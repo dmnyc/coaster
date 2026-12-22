@@ -109,6 +109,7 @@
       case 'rizful-code': return t('Rizful did not accept that code. Get a new one and try again.');
       case 'rizful-unreachable': return t('Rizful did not answer. Try again later.');
       case 'rizful-answer': return t('Rizful did not return a wallet connection.');
+      case 'no-relay': return tSec('Could not reach the wallet’s relay. Try again in a minute.');
       case 'no-answer': return tSec('The wallet did not answer. Check that it is online.');
       case 'backup-unreadable': return tSec('The backup could not be read.');
       case 'address-bad':

@@ -638,5 +638,6 @@
  "End this timer": "סיום הטיימר הזה",
  "Message: {{message}}": "הודעה: {{message}}",
  "Profile pictures on zaps": "תמונות פרופיל ב-Zap",
- "Loaded from sites those people chose.": "נטענות מאתרים שאותם אנשים בחרו."
+ "Loaded from sites those people chose.": "נטענות מאתרים שאותם אנשים בחרו.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה."
 }

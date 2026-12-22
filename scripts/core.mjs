@@ -4,6 +4,10 @@
 //   node scripts/core.mjs compare <sidecar> [ref]      local files against a Sidecar commit
 //   node scripts/core.mjs update  <sidecar> [ref]      copy them again and record the commit
 //
+// A file listed under "ahead" has a fix here that Sidecar does not have yet. `update` leaves it
+// alone until Sidecar's copy is the same, then drops the note. If Sidecar fixes it differently,
+// compare the two by hand and remove the note to take Sidecar's.
+//
 // `ref` defaults to origin/main. Reads committed files only, never Sidecar's working tree.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -19,6 +23,7 @@ const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], { maxB
 const [mode = 'check', repo, ref = 'origin/main'] = process.argv.slice(2);
 const list = JSON.parse(readFileSync(LIST, 'utf8'));
 const names = Object.keys(list.files);
+const ahead = list.ahead || {};
 
 if (mode === 'check') {
   const bad = names.filter((f) => !existsSync(join(ROOT, f)) || sha(readFileSync(join(ROOT, f))) !== list.files[f]);
@@ -35,14 +40,19 @@ const commit = git(repo, 'rev-parse', '--verify', ref + '^{commit}').toString().
 const theirs = new Map(names.map((f) => [f, git(repo, 'show', commit + ':' + f)]));
 if (mode === 'compare') {
   const differ = names.filter((f) => sha(theirs.get(f)) !== sha(readFileSync(join(ROOT, f))));
-  for (const f of differ) console.log('differs: ' + f);
+  for (const f of differ) console.log('differs: ' + f + (ahead[f] ? ' (ahead of Sidecar: ' + ahead[f] + ')' : ''));
   console.log(differ.length + ' of ' + names.length + ' shared files differ from Sidecar ' + commit.slice(0, 8));
   process.exit(differ.length ? 1 : 0);
 }
+const kept = [];
 for (const f of names) {
+  if (ahead[f] && sha(theirs.get(f)) !== sha(readFileSync(join(ROOT, f)))) { kept.push(f); continue; }
+  delete ahead[f];
   writeFileSync(join(ROOT, f), theirs.get(f));
   list.files[f] = sha(theirs.get(f));
 }
 list.commit = commit;
+if (!Object.keys(ahead).length) delete list.ahead;
 writeFileSync(LIST, JSON.stringify(list, null, 2) + '\n');
-console.log('Copied ' + names.length + ' files from Sidecar ' + commit.slice(0, 8));
+for (const f of kept) console.log('kept: ' + f + ' (ahead of Sidecar: ' + ahead[f] + ')');
+console.log('Copied ' + (names.length - kept.length) + ' files from Sidecar ' + commit.slice(0, 8));

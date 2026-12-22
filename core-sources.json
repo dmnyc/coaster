@@ -1,6 +1,9 @@
 {
   "repo": "dmnyc/sidecar",
   "commit": "c30c02683f5da14b043c34bd2d49ec7a182d724c",
+  "ahead": {
+    "nwc-client.js": "Tries again when the relay connection fails, instead of waiting 30 seconds for an answer to a request that was never sent. Sidecar has the same bug."
+  },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
     "keystore.js": "a8bd3bd75c3b9df3f049fb9f08362a2470f42b08484ef3936210c069e232516d",
@@ -21,7 +24,7 @@
     "nostr-tools.js": "ad5733e6a9bef26e60f61d712a073ff79263b678d7dcf0c562e26dc389a89562",
     "qr.js": "7c0bf4419349afbb755f620efba216301dfea31412558725e2e4f244c18a13a3",
     "qrcode-generator.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
-    "nwc-client.js": "1d220610363c951a05958f693c48261fe0fdb5aa22d2d3e0a9593a957e789d93",
+    "nwc-client.js": "746f1a10bc82a537efd36c88e66bd3883d3c4cff7c23a574510776f7bef67981",
     "wallet-budgets.js": "42add5f16f3766a6fe81915201661afa7799469b308a714f046029ab1f34bcb1",
     "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48"
   }

@@ -613,5 +613,6 @@
  "End this timer": "結束這個計時器",
  "Message: {{message}}": "訊息：{{message}}",
  "Profile pictures on zaps": "在 Zap 上顯示頭像",
- "Loaded from sites those people chose.": "從這些人選擇的網站載入。"
+ "Loaded from sites those people chose.": "從這些人選擇的網站載入。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。"
 }

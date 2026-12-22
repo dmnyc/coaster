@@ -613,5 +613,6 @@
  "End this timer": "结束这个计时器",
  "Message: {{message}}": "留言：{{message}}",
  "Profile pictures on zaps": "在 Zap 上显示头像",
- "Loaded from sites those people chose.": "从这些人选择的网站加载。"
+ "Loaded from sites those people chose.": "从这些人选择的网站加载。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "无法连接钱包的 relay。请一分钟后重试。"
 }

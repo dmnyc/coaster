@@ -115,7 +115,7 @@
         action: async () => {
           anyway.replaceChildren();
           try { await save(false); } catch (e) {
-            if (e.key !== 'no-answer') return errorText(e);
+            if (e.key !== 'no-answer' && e.key !== 'no-relay') return errorText(e);
             anyway.replaceChildren(UI.stack(h('button', { onclick: () => save(true).catch(UI.fault) }, t('Save it anyway'))));
             return errorText(e);
           }

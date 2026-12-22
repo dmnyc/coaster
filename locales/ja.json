@@ -613,5 +613,6 @@
  "End this timer": "このタイマーを終了",
  "Message: {{message}}": "メッセージ：{{message}}",
  "Profile pictures on zaps": "Zapにプロフィール画像を表示",
- "Loaded from sites those people chose.": "本人が選んだサイトから読み込まれます。"
+ "Loaded from sites those people chose.": "本人が選んだサイトから読み込まれます。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。"
 }

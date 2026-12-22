@@ -638,5 +638,6 @@
  "End this timer": "پایان این زمان‌سنج",
  "Message: {{message}}": "پیام: {{message}}",
  "Profile pictures on zaps": "تصاویر نمایه روی Zapها",
- "Loaded from sites those people chose.": "از سایت‌هایی بارگیری می‌شوند که آن افراد انتخاب کرده‌اند."
+ "Loaded from sites those people chose.": "از سایت‌هایی بارگیری می‌شوند که آن افراد انتخاب کرده‌اند.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید."
 }

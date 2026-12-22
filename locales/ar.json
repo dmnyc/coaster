@@ -738,5 +738,6 @@
  "End this timer": "إنهاء هذا المؤقت",
  "Message: {{message}}": "الرسالة: {{message}}",
  "Profile pictures on zaps": "صور الملفات الشخصية على Zap",
- "Loaded from sites those people chose.": "تُحمَّل من مواقع اختارها أصحابها."
+ "Loaded from sites those people chose.": "تُحمَّل من مواقع اختارها أصحابها.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة."
 }

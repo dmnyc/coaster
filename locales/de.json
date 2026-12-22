@@ -638,5 +638,6 @@
  "End this timer": "Diesen Timer beenden",
  "Message: {{message}}": "Nachricht: {{message}}",
  "Profile pictures on zaps": "Profilbilder bei Zaps",
- "Loaded from sites those people chose.": "Werden von Websites geladen, die diese Personen gewählt haben."
+ "Loaded from sites those people chose.": "Werden von Websites geladen, die diese Personen gewählt haben.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Das Relay der Wallet war nicht erreichbar. Versuche es in einer Minute erneut."
 }

@@ -688,5 +688,6 @@
  "End this timer": "Остановить этот таймер",
  "Message: {{message}}": "Сообщение: {{message}}",
  "Profile pictures on zaps": "Фото профиля у Zap",
- "Loaded from sites those people chose.": "Загружаются с сайтов, которые выбрали эти люди."
+ "Loaded from sites those people chose.": "Загружаются с сайтов, которые выбрали эти люди.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту."
 }

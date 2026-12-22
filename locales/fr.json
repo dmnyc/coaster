@@ -638,5 +638,6 @@
  "End this timer": "Arrêter ce minuteur",
  "Message: {{message}}": "Message : {{message}}",
  "Profile pictures on zaps": "Photos de profil sur les zaps",
- "Loaded from sites those people chose.": "Chargées depuis des sites choisis par ces personnes."
+ "Loaded from sites those people chose.": "Chargées depuis des sites choisis par ces personnes.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Impossible de joindre le relay du portefeuille. Réessayez dans une minute."
 }

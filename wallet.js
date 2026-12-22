@@ -60,6 +60,7 @@ async function connectWallet(pubkey, raw, force) {
     if (!force) await probe.getBalance();
   } catch (e) {
     // A connection may be allowed to pay and not to show its balance: it answered, so it works.
+    if (e && (e.relayDown || e.staleSocket || e.localSocketFailure)) throw codedError('no-relay', e.message);
     if (!(e && e.walletDenied)) throw codedError('no-answer', e.message);
   } finally {
     probe.close();

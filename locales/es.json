@@ -638,5 +638,6 @@
  "End this timer": "Terminar este temporizador",
  "Message: {{message}}": "Mensaje: {{message}}",
  "Profile pictures on zaps": "Fotos de perfil en los zaps",
- "Loaded from sites those people chose.": "Se cargan desde sitios que eligieron esas personas."
+ "Loaded from sites those people chose.": "Se cargan desde sitios que eligieron esas personas.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "No se pudo contactar con el relay de la billetera. Inténtalo de nuevo en un minuto."
 }

@@ -638,5 +638,6 @@
  "End this timer": "Időzítő leállítása",
  "Message: {{message}}": "Üzenet: {{message}}",
  "Profile pictures on zaps": "Profilképek a zapeknél",
- "Loaded from sites those people chose.": "Az adott személyek által választott oldalakról töltődnek be."
+ "Loaded from sites those people chose.": "Az adott személyek által választott oldalakról töltődnek be.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva."
 }

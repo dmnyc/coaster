@@ -688,5 +688,6 @@
  "End this timer": "Zakończ ten licznik",
  "Message: {{message}}": "Wiadomość: {{message}}",
  "Profile pictures on zaps": "Zdjęcia profilowe przy Zap",
- "Loaded from sites those people chose.": "Wczytywane ze stron wybranych przez te osoby."
+ "Loaded from sites those people chose.": "Wczytywane ze stron wybranych przez te osoby.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę."
 }
