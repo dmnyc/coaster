@@ -138,6 +138,16 @@
     if (s < 7 * 86400) return I18N.fmtRelative(-Math.floor(s / 86400), 'day');
     return I18N.fmtDate(new Date(ts), { month: 'short', day: 'numeric' });
   }
+  // A time that stays true: every half minute while the panel is in view, and at once when it
+  // comes back into view.
+  const when = (ts) => { const el = h('span.when', null, ago(ts)); el.dataset.at = ts; return el; };
+  const restamp = () => {
+    if (document.visibilityState !== 'visible') return;
+    for (const el of document.querySelectorAll('.when')) { const now = ago(Number(el.dataset.at)); if (el.textContent !== now) el.textContent = now; }
+  };
+  setInterval(restamp, 30000);
+  document.addEventListener('visibilitychange', restamp);
+
   function activityTab(app) {
     const pubkey = app.state.activePubkey;
     const box = h('div');
@@ -148,7 +158,7 @@
       box.replaceChildren(...[
         h('ul.list', null, list.slice(0, count).map((e) => h('li.item', null,
           h('div.item-main', null, icon(iconFor(e)), h('span.who', null, h('span.who-name', null, described(e)),
-            h('span.who-sub', null, h('bdi', null, e.host), ' · ', ago(e.ts)))),
+            h('span.who-sub', null, h('bdi', null, e.host), ' · ', when(e.ts)))),
           e.id ? h('div.item-actions', null, UI.copyIcon(self.NostrTools.nip19.noteEncode(e.id), t('Copy event ID'))) : null))),
         list.length > count ? h('div.buttons', null, h('button', { onclick: () => load(count + PAGE) }, t('Show more'))) : null,
         h('button.foot-btn', { onclick: () => clear() }, ...UI.footLabel('close', t('Clear activity'))),
@@ -165,5 +175,5 @@
     return box;
   }
 
-  self.PanelSites = { tab, here, activityTab, ago };
+  self.PanelSites = { tab, here, activityTab, when };
 })();

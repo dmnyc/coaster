@@ -306,7 +306,8 @@
       if (m.ok) UI.toast(m.sats == null ? tSec('Payment sent') : tSec('Sent {{amount}} sats', { amount: UI.num(m.sats) }));
       else UI.toast(String(m.error || tSec('The payment did not go through.')).slice(0, 200), 'error');
     }
-    if (m.event === 'walletChanged' && app.onWallet) app.onWallet();
+    if (m.event === 'walletChanged') self.PanelWallet.changed(app);
+    if (m.event === 'walletNotice' && app.state && !app.state.locked && m.pubkey === app.state.activePubkey) self.PanelWallet.notice(app, m);
   });
   // Showing an npub needs no PIN even when locked, so the worker says which this is.
   async function recheckLock() {

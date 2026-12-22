@@ -66,6 +66,23 @@
     return { events: [list, profile, newest(events, 3), newest(events, 10000)].filter(Boolean), profile: profile && profileOf(profile) };
   }
 
+  // Names for people met in passing, such as whoever sent a zap: all in one question, kept only
+  // while the panel is open, and no pictures. `onName` is called as each is found.
+  const met = new Map(); // pubkey -> { name, at }, or null once asked for
+  const nameFor = (pubkey) => (met.get(pubkey) || {}).name || '';
+  async function names(pubkeys, onName) {
+    const ask = [...new Set(pubkeys)].filter((pk) => !met.has(pk));
+    if (!ask.length) return;
+    for (const pk of ask) met.set(pk, null);
+    const configured = Object.entries(await send('COASTER_GET_RELAYS')).filter(([, f]) => f.read !== false).map(([u]) => u);
+    await read([...new Set([...configured, ...P.INDEXER_RELAYS])], { kinds: [0], authors: ask }, (e) => {
+      const p = profileOf(e);
+      if (!p || (met.get(e.pubkey) || { at: 0 }).at >= e.created_at) return;
+      met.set(e.pubkey, { name: p.name, at: e.created_at });
+      onName(e.pubkey);
+    });
+  }
+
   // Only the relay list, for something about to be written that cannot wait for the rest.
   async function relayList(pubkey) {
     const configured = Object.keys(await send('COASTER_GET_RELAYS'));
@@ -83,5 +100,5 @@
     return true;
   }
 
-  self.CoasterProfiles = { lookUp, refresh, relayList, pool };
+  self.CoasterProfiles = { lookUp, names, nameFor, refresh, relayList, pool };
 })();

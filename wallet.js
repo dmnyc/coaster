@@ -35,7 +35,7 @@ async function walletMeta(pubkey) {
     } catch (_) {}
   }
   const last = connection ? (await sgetSession(BALANCE_KEY + pubkey))[BALANCE_KEY + pubkey] : undefined;
-  return { has: !!connection, unreadable, lud16, relay, sats: last === undefined ? null : last };
+  return { has: !!connection, unreadable, lud16, relay, sats: last === undefined ? null : last, wakes: !!connection && NWC.wakesByPush(connection) };
 }
 
 // Check a connection by using it, before it replaces the one that works.
@@ -139,16 +139,59 @@ async function walletBalance(pubkey) {
   return { sats };
 }
 
+// ---- history ----
+// What a payment was for, for people to read. Wallets put different things in the description:
+// words, a Lightning address's own list of [type, text], or a zap's whole request (kind 9734),
+// which some keep in `metadata` instead.
+const HEX64 = /^[0-9a-f]{64}$/i;
+function zapRequest(value) {
+  let ev = value;
+  if (typeof ev === 'string') {
+    if (ev.trim().charAt(0) !== '{') return null;
+    try { ev = JSON.parse(ev); } catch (_) { return null; }
+  }
+  return ev && typeof ev === 'object' && ev.kind === 9734 ? ev : null;
+}
+function zapOf(tx) {
+  const m = tx.metadata || {};
+  const ev = [tx.description, m, m.nostr, m.zap_request, m.zapRequest].map(zapRequest).find(Boolean);
+  if (!ev) return null;
+  const tag = (name) => ((Array.isArray(ev.tags) ? ev.tags : []).find((x) => Array.isArray(x) && x[0] === name) || [])[1];
+  // A name goes only on a request its sender really signed, and never on an anonymous one,
+  // whose key was made up for the occasion.
+  let good = false;
+  try { good = self.NostrTools.verifyEvent(ev); } catch (_) {}
+  const party = tx.type === 'incoming' ? (tag('anon') === undefined ? ev.pubkey : '') : tag('p');
+  return { party: good && HEX64.test(party || '') ? party.toLowerCase() : '', text: typeof ev.content === 'string' ? ev.content : '' };
+}
+function memoOf(description) {
+  if (typeof description !== 'string') return '';
+  if (description.trim().charAt(0) === '[') {
+    try {
+      const plain = JSON.parse(description).find((x) => Array.isArray(x) && x[0] === 'text/plain');
+      return plain ? String(plain[1] || '') : '';
+    } catch (_) {}
+  }
+  // A zap request cut short by the wallet: no longer readable, and not something to show.
+  if (/^\s*\{/.test(description) && /"kind"\s*:\s*9734\b/.test(description)) return '';
+  return description;
+}
 async function walletHistory(pubkey) {
   const res = await (await walletFor(pubkey)).listTransactions({ limit: 20, unpaid: false });
   const list = res && Array.isArray(res.transactions) ? res.transactions : [];
-  return list.map((tx) => ({
-    incoming: tx.type === 'incoming',
-    sats: msatToSat(tx.amount),
-    fee: msatToSat(tx.fees_paid),
-    memo: typeof tx.description === 'string' ? tx.description.slice(0, 200) : '',
-    at: Number(tx.settled_at || tx.created_at) || 0,
-  }));
+  return list.filter((tx) => tx && typeof tx === 'object').map((tx) => {
+    const zap = zapOf(tx);
+    const fee = Number(tx.fees_paid);
+    return {
+      incoming: tx.type === 'incoming',
+      sats: msatToSat(tx.amount),
+      feeMsat: tx.type !== 'incoming' && tx.fees_paid != null && fee >= 0 ? fee : null,
+      zap: zap ? { pubkey: zap.party } : null,
+      memo: (zap ? zap.text : memoOf(tx.description)).trim().slice(0, 1000),
+      hash: HEX64.test(tx.payment_hash || '') ? tx.payment_hash : bolt11PaymentHash(tx.invoice),
+      at: Number(tx.settled_at || tx.created_at) || 0,
+    };
+  });
 }
 
 async function walletReceive(pubkey, amount, memo) {

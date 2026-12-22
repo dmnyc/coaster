@@ -17,13 +17,31 @@ function walletClient(pubkey) {
     // request times out. Deliberately the user's OWN configured relays: they are already
     // contacted routinely, so probing them tells no new host anything.
     try { NWC.setControlRelays(Object.keys(await getConfiguredRelays())); } catch (_) {}
-    return NWC.makeClient(connection);
+    const client = NWC.makeClient(connection);
+    listenToWallet(pubkey, client);
+    return client;
   })();
   walletClients.set(pubkey, made);
   // Neither a failure nor "no wallet" is worth remembering.
   const forget = () => { if (walletClients.get(pubkey) === made) walletClients.delete(pubkey); };
   made.then((c) => { if (!c) forget(); }, forget);
   return made;
+}
+// Many wallets say when a payment has come or gone. For as long as this connection is open, pass
+// that on to the panel. A relay that kept old notices repeats them on connecting: those are not news.
+function listenToWallet(pubkey, client) {
+  const since = Math.floor(Date.now() / 1000) - 60;
+  const heard = new Set();
+  client.subscribeNotifications((payload) => {
+    const type = payload && payload.notification_type;
+    if (type !== 'payment_received' && type !== 'payment_sent') return;
+    const n = payload.notification || {};
+    if (KS.isLocked() || (Number(n.settled_at) || since) < since) return;
+    const id = n.payment_hash ? type + n.payment_hash : '';
+    if (heard.has(id)) return; // said again after the connection dropped
+    if (id) heard.add(id);
+    tellPanelPayment('walletNotice', { pubkey, received: type === 'payment_received', sats: msatToSat(n.amount) });
+  });
 }
 // Close one account's connection, or every one when no account is named.
 function closeWalletClient(pubkey) {

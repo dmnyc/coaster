@@ -2,7 +2,8 @@
 // The connection itself stays in the worker; nothing here ever sees it again after it is saved.
 (function () {
   'use strict';
-  const { t, tn, tSec } = self.SidecarI18n;
+  const I18N = self.SidecarI18n;
+  const { t, tn, tSec } = I18N;
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, sheet, form, field, text, secret, num, link, errorText } = UI;
   const PAID_POLL_MS = 3000;
@@ -161,6 +162,14 @@
     ]);
   }
 
+  // The wallet on screen asks again every minute, for wallets that never say when money moves.
+  // Not one that wakes a phone for every question (meta.wakes): Refresh is there for those.
+  const POLL_MS = 60000;
+  let watching = null; // { list, memory, poll }
+  const inView = () => watching && watching.list.isConnected && document.visibilityState === 'visible';
+  setInterval(() => { if (inView()) watching.poll(); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (inView() && Date.now() - (watching.memory.askedAt || 0) > POLL_MS) watching.poll(); });
+
   function wallet(app, pubkey, meta, reload) {
     const note = h('p.note', { role: 'status' });
     const list = h('div');
@@ -170,16 +179,22 @@
     const showSaved = () => { saved.querySelector('.row-link-detail').textContent = backupWords(memory.backup); };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
-    const view = balance(app, memory, (money) => { if (memory.history) list.replaceChildren(...history(memory.history, money)); });
+    const view = balance(app, memory, (money) => { if (memory.history) history(app, list, memory, money); });
     const refresh = async () => {
-      note.textContent = '';
       const [b, tx] = await Promise.allSettled([readBalance(pubkey, memory), send('COASTER_WALLET_HISTORY', { pubkey })]);
-      if (b.status === 'rejected') note.textContent = t('The wallet did not share a balance.');
       if (tx.status === 'fulfilled') memory.history = tx.value;
-      if (b.status === 'rejected' && tx.status === 'rejected') note.textContent = t('The wallet did not answer.');
+      const words = b.status !== 'rejected' ? '' : tx.status === 'rejected' ? t('The wallet did not answer.') : t('The wallet did not share a balance.');
+      if (note.textContent !== words) note.textContent = words;
       view.paint();
     };
+    // One small question a minute, and the list only when the answer changed or never comes.
+    const poll = async () => {
+      const before = memory.sats;
+      const ok = await readBalance(pubkey, memory).then(() => true, () => false);
+      if (!ok || memory.sats !== before) await refresh();
+    };
     app.onWallet = refresh;
+    watching = meta.wakes ? null : { list, memory, poll };
     view.paint();
     refresh();
     return [
@@ -191,12 +206,75 @@
     ];
   }
 
-  function history(txs, money) {
-    if (!txs.length) return [h('p.note', null, t('No payments yet.'))];
-    return [h('h2.group', null, t('Payments')), h('ul.list', null, txs.map((x) => h('li.item', null,
-      h('div.item-main', null, h('span.way', null, icon(x.incoming ? 'down' : 'up')),
-        h('span.who', null, h('span.who-name', { dir: 'auto' }, x.memo || (x.incoming ? t('Received') : t('Sent'))), h('span.who-sub', null, x.at ? self.PanelSites.ago(x.at * 1000) : '')),
-        h('span.tx-amount', null, (x.incoming ? '+' : '−') + money(x.sats))))))];
+  // Money moved, whoever moved it: what is on screen reads the wallet again, and what is not does
+  // so when it is next opened.
+  function changed(app) {
+    for (const memory of known.values()) memory.askedAt = 0;
+    if (app.onWallet) app.onWallet();
+  }
+  // The active account's wallet said so itself.
+  let expecting = null; // the invoice on the Receive screen: () => Promise<was it that one?>
+  async function notice(app, { received, sats }) {
+    changed(app);
+    if (!received || (expecting && await expecting())) return;
+    UI.toast(app.settings.hideBalance === true || !sats ? t('Payment received') : tSec('Received {{amount}} sats', { amount: num(sats) }));
+  }
+
+  // ---- the payments ----
+  // "Zap from Alice": the name of one of these accounts or from the sender's profile, or a short
+  // npub until one is found.
+  function zapWords(app, x) {
+    const pk = x.zap.pubkey;
+    if (!pk) return [t('Zap')];
+    const mine = app.state.accounts.find((a) => a.pubkey === pk);
+    const [before, after] = (x.incoming ? t('Zap from {{name}}') : t('Zap to {{name}}')).split('{{name}}');
+    return [before, h('bdi', { className: 'name' }, mine ? UI.nameOf(mine) : self.CoasterProfiles.nameFor(pk) || UI.shortNpub({ pubkey: pk })), after];
+  }
+  const rowKey = (x) => [x.incoming, x.hash || x.at + ':' + x.sats].join();
+
+  // Drawn again only when something in it changed, keeping open rows open and focus where it was.
+  function history(app, list, memory, money) {
+    const txs = memory.history;
+    const now = JSON.stringify([txs, money(1)]);
+    if (list.dataset.drawn === now) return;
+    list.dataset.drawn = now;
+    if (!txs.length) { list.replaceChildren(h('p.note', null, t('No payments yet.'))); return; }
+    const opened = memory.opened || (memory.opened = new Set());
+    const focused = list.contains(document.activeElement) ? document.activeElement.closest('li').dataset.key : null;
+    const rows = txs.map((x) => txRow(app, x, money, opened));
+    list.replaceChildren(h('h2.group', null, t('Payments')), h('ul.list', null, rows.map((r) => r.li)));
+    rows.forEach((r) => { if (opened.has(r.li.dataset.key)) r.open(); if (r.li.dataset.key === focused) r.head.focus(); });
+    const strangers = txs.filter((x) => x.zap && x.zap.pubkey && !app.state.accounts.some((a) => a.pubkey === x.zap.pubkey)).map((x) => x.zap.pubkey);
+    self.CoasterProfiles.names(strangers, (pk) => {
+      for (const el of document.querySelectorAll('.tx [data-party="' + pk + '"] bdi')) el.textContent = self.CoasterProfiles.nameFor(pk) || el.textContent;
+    }).catch(() => {});
+  }
+  function txRow(app, x, money, opened) {
+    const title = h('span.who-name', { dir: 'auto' }, ...(x.zap ? zapWords(app, x) : [x.memo || (x.incoming ? t('Received') : t('Sent'))]));
+    if (x.zap) title.dataset.party = x.zap.pubkey;
+    let details = null;
+    const head = h('button.item-main', { 'aria-expanded': 'false', onclick: () => (details ? shut() : open()) },
+      h('span.way', null, icon(x.incoming ? 'down' : 'up')),
+      h('span.who', null, title, h('span.who-sub', null, x.at ? self.PanelSites.when(x.at * 1000) : '')),
+      h('span.tx-amount', { dir: 'ltr' }, (x.incoming ? '+' : '−') + money(x.sats)), icon('chevron'));
+    const li = h('li.item.tx', null, head);
+    li.dataset.key = rowKey(x);
+    const open = () => {
+      const line = (key, ...value) => h('div.row', null, h('span.row-key', null, key), h('span.row-val', { dir: 'auto' }, ...value));
+      const cut = title.scrollWidth > title.clientWidth || x.memo.includes('\n');
+      const fee = x.feeMsat == null ? '' : money(1) === num(1) ? I18N.fmtNum(x.feeMsat / 1000, { maximumFractionDigits: 3 }) : money(1);
+      details = h('div.tx-details', null, ...[
+        x.memo && (x.zap || cut) ? line(t('Message'), h('span.tx-message', null, x.memo)) : null,
+        x.at ? line(t('Date'), I18N.fmtDate(x.at * 1000, { dateStyle: 'medium', timeStyle: 'short' })) : null,
+        fee ? line(t('Fee'), tSec('{{amount}} sats', { amount: fee })) : null,
+        x.hash ? line(t('Payment hash'), h('span.npub-row', null, h('span.mono', null, UI.short(x.hash, 10, 6)), UI.copyIcon(x.hash, t('Copy payment hash')))) : null,
+      ].filter(Boolean));
+      li.append(details);
+      head.setAttribute('aria-expanded', 'true');
+      opened.add(li.dataset.key);
+    };
+    const shut = () => { details.remove(); details = null; head.setAttribute('aria-expanded', 'false'); opened.delete(li.dataset.key); };
+    return { li, head, open };
   }
 
   // ---- the copy on relays ----
@@ -342,5 +420,5 @@
     }, { onClose: () => { over = true; clearTimeout(timer); } });
   }
 
-  self.PanelWallet = { tab, line };
+  self.PanelWallet = { tab, line, changed, notice };
 })();
