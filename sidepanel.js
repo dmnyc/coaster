@@ -6,7 +6,7 @@
   const { t, tn, tSec } = I18N;
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, nameOf, sheet, form, field, secret } = UI;
-  const MIN_PIN = 4;
+  const MIN_PIN = 8; // the same as keystore.js
   const root = document.getElementById('app');
   const overlay = document.getElementById('approval');
 
@@ -106,10 +106,10 @@
     const el = h('main.setup', null, h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('h1', null, t('Welcome to Coaster')),
       h('p', null, tSec('Choose a PIN or passphrase. It locks your keys on this device, and nobody can recover it for you.')),
       form({
-        fields: [field(tSec('PIN or passphrase'), pin, tSec('At least 4 characters. Longer is safer.')), field(tSec('Again'), again)],
+        fields: [field(tSec('PIN or passphrase'), pin, tSec('At least 8 characters. Longer is safer.')), field(tSec('Again'), again)],
         submit: t('Continue'),
         action: async () => {
-          if (pin.value.length < MIN_PIN) return tSec('Use at least 4 characters.');
+          if (pin.value.length < MIN_PIN) return tSec('Use at least 8 characters.');
           if (pin.value !== again.value) return tSec('They do not match.');
           app.state = await send('COASTER_INIT', { pin: pin.value });
           draw();

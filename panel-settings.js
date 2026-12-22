@@ -5,7 +5,7 @@
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, sheet, form, field, text, secret, toggle, link } = UI;
   const SIDECAR_URL = 'https://sidecar.top';
-  const MIN_PIN = 4;
+  const MIN_PIN = 8; // the same as keystore.js
 
   function open(app) {
     sheet(t('Settings'), ({ redraw }) => {
@@ -49,10 +49,10 @@
       const pin = secret();
       const again = secret();
       return form({
-        fields: [field(tSec('Current PIN or passphrase'), old), field(tSec('New PIN or passphrase'), pin, tSec('At least 4 characters. Longer is safer.')), field(tSec('New one again'), again)],
+        fields: [field(tSec('Current PIN or passphrase'), old), field(tSec('New PIN or passphrase'), pin, tSec('At least 8 characters. Longer is safer.')), field(tSec('New one again'), again)],
         submit: t('Save'), cancel: close,
         action: async () => {
-          if (pin.value.length < MIN_PIN) return tSec('Use at least 4 characters.');
+          if (pin.value.length < MIN_PIN) return tSec('Use at least 8 characters.');
           if (pin.value !== again.value) return tSec('The new PINs do not match.');
           await send('COASTER_CHANGE_PIN', { oldPin: old.value, newPin: pin.value });
           close();

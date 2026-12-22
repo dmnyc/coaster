@@ -21,6 +21,10 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
   const state = () => x.ok({ type: 'COASTER_GET_STATE' });
 
   await t.test('choosing a PIN', async () => {
+    // What the screen asks for is what the keystore takes: one short of it is refused here.
+    await fill('.setup', '1234567', '1234567');
+    await x.press('Continue', '.setup');
+    await says('Use at least 8 characters.');
     await fill('.setup', PIN, 'different');
     await x.press('Continue', '.setup');
     await says('They do not match.');
@@ -108,7 +112,7 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
   });
 
   await t.test('and the vault brings everything back', async () => {
-    await fill('.setup', PIN, PIN);
+    await fill('.setup', '12345678', '12345678');
     await x.press('Continue', '.setup');
     await says('Add your first account');
     await row('Restore a vault');
