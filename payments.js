@@ -32,6 +32,16 @@ function closeWalletClient(pubkey) {
     walletClients.delete(pk);
     made.then((c) => { if (c) c.close(); }).catch(() => {});
   }
+  forgetBalance(pubkey);
+}
+
+// The last balance each wallet gave, so the panel has a number to show while it asks again. In
+// memory only, and gone with the connection: on lock, or when the wallet is changed or removed.
+const BALANCE_KEY = 'coaster_balance:';
+async function forgetBalance(pubkey) {
+  const keys = pubkey ? [BALANCE_KEY + pubkey]
+    : Object.keys(await chrome.storage.session.get(null)).filter((k) => k.startsWith(BALANCE_KEY));
+  await chrome.storage.session.remove(keys);
 }
 
 const msatToSat = (m) => Math.floor((m || 0) / 1000);

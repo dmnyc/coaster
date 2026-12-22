@@ -1,6 +1,15 @@
 // What the panel and the approval popup may ask for. One entry per message, and only from our
 // own pages: background.js checks the sender before anything here runs.
 
+// Accounts made here whose key has never been copied or downloaded: this browser has the only one.
+const UNSAVED_KEYS = 'coaster_unsaved_keys';
+const unsavedKeys = async () => (await sget(UNSAVED_KEYS))[UNSAVED_KEYS] || [];
+async function keysSaved(pubkeys) {
+  const left = (await unsavedKeys()).filter((pk) => !(pubkeys || []).includes(pk));
+  await sset({ [UNSAVED_KEYS]: left });
+  return left;
+}
+
 const CONTROL = {
   // ---- state, PIN, lock ----
   COASTER_GET_STATE: () => KS.getState(),
@@ -41,8 +50,11 @@ const CONTROL = {
     const made = await (generate ? KS.generateAccount() : KS.importSecret(secret, name));
     if (!name) await KS.renameAccount(made.pubkey, cocktailName(made.pubkey));
     else if (generate) await KS.renameAccount(made.pubkey, name);
+    if (generate) await sset({ [UNSAVED_KEYS]: [...(await unsavedKeys()), made.pubkey] });
     return made;
   },
+  COASTER_UNSAVED_KEYS: () => unsavedKeys(),
+  COASTER_KEYS_SAVED: ({ pubkeys }) => keysSaved(pubkeys),
   COASTER_REORDER_ACCOUNTS: ({ pubkeys }) => KS.reorderAccounts(pubkeys),
   COASTER_SET_PROFILE: ({ pubkey, name, picture }) => KS.setProfile(pubkey, { name: name || cocktailName(pubkey), picture }),
   async COASTER_SET_ACTIVE({ pubkey }) {
@@ -67,6 +79,7 @@ const CONTROL = {
     await forgetSecretReleases(null, pubkey);
     await clearSiteAccountsForPubkey(pubkey);
     await BASELINE.forget(pubkey);
+    await keysSaved([pubkey]);
     const lists = { ...((await sget(NIP65_STORE))[NIP65_STORE] || {}) };
     delete lists[pubkey];
     await sset({ [NIP65_STORE]: lists, [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey !== pubkey) });
@@ -88,7 +101,9 @@ const CONTROL = {
   },
   async COASTER_RESTORE({ accounts }) {
     if (KS.isLocked()) throw new Error('Keystore is locked');
-    return self.AccountVault.restore((accounts || []).map((a) => (a && !a.name && a.pubkey ? { ...a, name: cocktailName(a.pubkey) } : a)), KS);
+    const r = await self.AccountVault.restore((accounts || []).map((a) => (a && !a.name && a.pubkey ? { ...a, name: cocktailName(a.pubkey) } : a)), KS);
+    await keysSaved([...r.added, ...r.present]); // the vault they came from is a copy
+    return r;
   },
 
   // ---- what the panel read from relays ----

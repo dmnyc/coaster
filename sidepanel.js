@@ -22,7 +22,15 @@
     settings: {},
     tab: 'accounts',
     onWallet: null, // set by the wallet tab while it is showing
-    async reload() { app.state = await send('COASTER_GET_STATE'); draw(); },
+    unsaved: [], // accounts whose only key is the one in this browser
+    async reload() { [app.state, app.unsaved] = await Promise.all([send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS')]); draw(); },
+    show(id) { const b = root.querySelector('.tabs [data-tab="' + id + '"]'); b.click(); b.focus(); },
+    redrawTab() { if (document.getElementById('view')) drawTab(); },
+    async keysSaved(pubkeys) {
+      if (!pubkeys.some((pk) => app.unsaved.includes(pk))) return;
+      app.unsaved = await send('COASTER_KEYS_SAVED', { pubkeys });
+      if (app.tab === 'accounts') app.redrawTab();
+    },
     async activate(pubkey) {
       if (pubkey === app.state.activePubkey) return;
       app.state = await send('COASTER_SET_ACTIVE', { pubkey });
@@ -90,7 +98,7 @@
     const menu = h('div.menu.switcher', null, app.state.accounts.map((a) => {
       const on = a.pubkey === app.state.activePubkey;
       return h('button.option' + (on ? '.on' : ''), { 'aria-pressed': String(on), onclick: () => { menu.close(); app.activate(a.pubkey); } }, ...UI.who(a), on ? icon('check') : null);
-    }), h('button.option', { onclick: () => { menu.close(); self.PanelAccounts.addSheet(app); } }, h('span.who', null, t('Add account'))));
+    }), h('button.option.foot-btn', { onclick: () => { menu.close(); self.PanelAccounts.addSheet(app); } }, ...self.PanelAccounts.addLabel()));
     const outside = (e) => { if (!menu.contains(e.target) && !pill.contains(e.target)) menu.close(); };
     const key = (e) => { if (e.key === 'Escape') { menu.close(); pill.focus(); } };
     menu.close = () => { menu.remove(); pill.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', key); };
@@ -106,6 +114,7 @@
     const nav = h('nav.tabs', { 'aria-label': t('Sections') }, line, TABS.map(([id, label]) =>
       h('button', {
         'aria-current': id === app.tab ? 'page' : null,
+        'data-tab': id,
         onclick: (e) => {
           app.tab = id;
           nav.querySelector('[aria-current]').removeAttribute('aria-current');
@@ -327,7 +336,7 @@
   async function start() {
     await I18N.ready;
     I18N.applyDom();
-    [app.settings, app.state] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE')]);
+    [app.settings, app.state, app.unsaved] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS')]);
     UI.applyMode(app.settings);
     draw();
     UI.toastFromBefore();

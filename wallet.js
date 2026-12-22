@@ -34,7 +34,8 @@ async function walletMeta(pubkey) {
       relay = new URL(q.get('relay')).host;
     } catch (_) {}
   }
-  return { has: !!connection, unreadable, lud16, relay };
+  const last = connection ? (await sgetSession(BALANCE_KEY + pubkey))[BALANCE_KEY + pubkey] : undefined;
+  return { has: !!connection, unreadable, lud16, relay, sats: last === undefined ? null : last };
 }
 
 // Check a connection by using it, before it replaces the one that works.
@@ -130,8 +131,12 @@ function codedError(code, message) {
 }
 
 async function walletBalance(pubkey) {
-  const b = await (await walletFor(pubkey)).getBalance();
-  return { sats: msatToSat(b && b.balance) };
+  const client = await walletFor(pubkey);
+  const b = await client.getBalance();
+  const sats = msatToSat(b && b.balance);
+  // An answer from a wallet that has since been replaced is not this one's balance.
+  if (walletClients.has(pubkey) && (await walletClients.get(pubkey)) === client) await ssetSession({ [BALANCE_KEY + pubkey]: sats });
+  return { sats };
 }
 
 async function walletHistory(pubkey) {

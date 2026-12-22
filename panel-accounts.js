@@ -64,8 +64,9 @@
         h('button.item-main', {
           'aria-pressed': String(on),
           onclick: () => app.activate(a.pubkey),
-        }, ...who(a), on ? h('span.tag', null, t('Active')) : null),
-        h('div.item-actions', null, iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))));
+        }, ...who(a), on ? icon('check') : null),
+        h('div.item-actions', null, iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))),
+        on ? self.PanelWallet.line(app) : null);
       li.dataset.pubkey = a.pubkey;
       li.addEventListener('dragstart', (e) => { dragged = li; e.dataTransfer.effectAllowed = 'move'; li.classList.add('dragging'); });
       li.addEventListener('dragover', (e) => {
@@ -85,7 +86,16 @@
     list.append(...rows);
     const here = h('div');
     app.siteHere(here);
-    return [here, list, h('div.buttons', null, h('button', { onclick: () => addSheet(app) }, t('Add account')))];
+    return [here, list, h('button.foot-btn', { onclick: () => addSheet(app) }, ...addLabel()), reminder(app)].filter(Boolean);
+  }
+  // An account made here whose key was never saved: one at a time, the active one first.
+  function reminder(app) {
+    const left = app.state.accounts.filter((a) => app.unsaved.includes(a.pubkey));
+    const a = left.find((x) => x.pubkey === app.state.activePubkey) || left[0];
+    if (!a) return null;
+    return h('button.here.remind', { onclick: () => backupSheet(app, a) }, icon('warn'), h('span.who', null,
+      h('span.who-name.name', { dir: 'auto' }, tSec('Back up {{name}}', { name: nameOf(a) })),
+      h('span.who-sub', null, tSec('Its key is only in this browser.'))), icon('next'));
   }
   async function reorder(app, pubkeys) {
     await send('COASTER_REORDER_ACCOUNTS', { pubkeys }).catch(UI.fault);
@@ -115,7 +125,7 @@
         h('div.qr-face', null, UI.qr(npub, t('QR code of this npub'), 'face'), UI.avatar(a)),
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
         h('div.rows', null,
-          link(tSec('Back up key'), () => backupSheet(a)),
+          link(tSec('Back up key'), () => backupSheet(app, a)),
           all.length > 1 ? h('div.row-link.plain', null, h('span.row-link-label', null, t('Position')), h('div.item-actions', null, up, down)) : null,
           link(t('Remove account'), () => removeSheet(app, a, close))),
       ];
@@ -146,7 +156,7 @@
   // ---- backing up one key ----
   // Which form is asked for first, so someone who wants the encrypted key never has the plain
   // one on screen.
-  function backupSheet(a, fresh) {
+  function backupSheet(app, a, fresh) {
     sheet(tSec('Back up key'), ({ body, close }) => {
       let locked = false;
       const pin = secret({ 'data-first': '' });
@@ -178,25 +188,30 @@
             pin.value = '';
             if (encrypt) key = await nip49('encrypt', [NT.nip19.decode(key).data, password]);
             pass.value = again.value = '';
-            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(a, key, encrypt),
+            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(app, a, key, encrypt),
               h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
           },
         }),
-        fresh ? h('button.link', { onclick: close }, t('Later')) : null,
+        fresh ? UI.stack(h('button', { onclick: close }, t('Later'))) : null,
       ];
+    }, {
+      // Saving the key takes away the reminder that opened this, and focus needs a place to go. When
+      // the opener is still there, the sheet gives focus back to it after this.
+      onClose: () => { const at = document.querySelector('.tabs [aria-current]'); if (at) at.focus(); },
     });
   }
-  function keyView(a, key, locked) {
+  function keyView(app, a, key, locked) {
+    const saved = () => app.keysSaved([a.pubkey]).catch(UI.fault);
     const save = h('button', {
       onclick: async () => {
         const how = await saveText(keyFile(a, key, locked), 'coaster-' + (locked ? 'encrypted-' : '') + 'key-' + npubOf(a).slice(0, 12) + '.txt').catch(UI.fault);
-        if (how) UI.toast(tSec('Key file saved'));
+        if (how) { saved(); UI.toast(tSec('Key file saved')); }
       },
     }, tSec('Download as a text file'));
     return [
       h('div.block', null, h('div.block-label', null, locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)')),
-        h('div.secret-text.mono', null, key),
-        h('div.buttons.stack', null, copyButton(key, tSec('Copy key'), !locked), save)),
+        h('div.secret-text.mono', { oncopy: saved }, key),
+        UI.stack(copyButton(key, tSec('Copy key'), !locked, saved), save)),
       h('p.note', null, locked ? tSec('Keep the key and its password in different places.') : tSec('Never send the key or its file to anyone, not even by email to yourself.')),
     ];
   }
@@ -231,10 +246,12 @@
   }
 
   // ---- adding ----
-  const addChoices = (app) => [h('div.rows', null,
-    link(t('Import a key'), () => importSheet(app)),
-    link(t('Create a new account'), () => createSheet(app)),
-    link(t('Restore a vault'), () => restoreSheet(app), t('From Coaster or Sidecar')))];
+  const addChoices = (app) => [UI.stack(
+    h('button', { onclick: () => importSheet(app) }, t('Import a key')),
+    h('button', { onclick: () => createSheet(app) }, t('Create a new account')),
+    h('button', { onclick: () => restoreSheet(app) }, t('Restore a vault')))];
+  // As in Sidecar: here and at the foot of the switcher.
+  const addLabel = () => UI.footLabel('plus', t('Add account'));
   const addSheet = (app) => sheet(t('Add account'), () => addChoices(app));
 
   function createSheet(app) {
@@ -248,7 +265,7 @@
           UI.closeSheets();
           UI.toast(t('Account created'));
           // The only copy of a new key is the one in this browser, so saving it comes next.
-          backupSheet(app.state.accounts.find((a) => a.pubkey === made.pubkey), true);
+          backupSheet(app, app.state.accounts.find((a) => a.pubkey === made.pubkey), true);
         },
       }),
     ]);
@@ -317,7 +334,7 @@
     }
   }
 
-  function exportSheet() {
+  function exportSheet(app) {
     sheet(t('Export a vault'), ({ body, close }) => {
       const pass = secret({ 'data-first': '' });
       const again = secret();
@@ -336,6 +353,7 @@
             const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
             h('a', { href: url, download: 'coaster-vault-' + today() + '.json' }).click();
             setTimeout(() => URL.revokeObjectURL(url), 60000);
+            app.keysSaved(accounts.map((a) => a.pubkey)).catch(UI.fault);
             body.replaceChildren(h('p', null, tn('Your vault has {{count}} account.', 'Your vault has {{count}} accounts.', accounts.length)),
               h('p.note', null, tSec('Keep the file and its password in different places.')),
               h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
@@ -378,5 +396,5 @@
     });
   }
 
-  self.PanelAccounts = { tab, addSheet, exportSheet, restoreSheet };
+  self.PanelAccounts = { tab, addSheet, addLabel, exportSheet, restoreSheet };
 })();

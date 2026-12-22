@@ -36,15 +36,17 @@ function pretendWallet(sk, { balance = 50000, behave = async () => ({}) } = {}) 
   const pubkey = ctx.pub(sk);
   const paid = [];
   const w = {
-    pubkey, paid, behave, balance, busy: 0, mostAtOnce: 0,
+    pubkey, paid, behave, balance, busy: 0, mostAtOnce: 0, asked: 0, silent: false,
     connection: (relayUrl, clientSk) => `nostr+walletconnect://${pubkey}?relay=${encodeURIComponent(relayUrl)}&secret=${clientSk}`,
     // For startRelay's onEvent.
     async onEvent(ev, { push }) {
       if (ev.kind !== 23194 || !ev.tags.some((t) => t[0] === 'p' && t[1] === pubkey)) return;
       const { method, params } = JSON.parse(await ctx.open(sk, ev.pubkey, ev.content));
       let result = null; let error = null;
+      if (method === 'get_balance') w.asked++;
+      if (method === 'get_balance' && w.silent) return;
       if (method === 'get_balance') result = { balance: w.balance * 1000 };
-      else if (method === 'list_transactions') result = { transactions: paid.map((p) => ({ type: 'outgoing', amount: 1000, description: 'x', settled_at: 1 })) };
+      else if (method === 'list_transactions') result = { transactions: w.history || paid.map((p) => ({ type: 'outgoing', amount: 1000, description: 'x', settled_at: 1 })) };
       else if (method === 'lookup_invoice') result = { settled_at: w.settled ? 1 : null };
       else if (method === 'make_invoice') result = { invoice: invoice(params.amount / 1000, params.description) };
       else if (method === 'pay_invoice') {

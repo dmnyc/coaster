@@ -354,10 +354,11 @@
     });
     return b;
   }
-  function copyButton(value, label, isSecret) {
+  function copyButton(value, label, isSecret, onCopied) {
     const b = h('button', {
       onclick: async () => {
         try { await copy(value, isSecret); } catch (_) { b.textContent = t('Couldn’t copy'); return; }
+        if (onCopied) onCopied();
         b.textContent = isSecret ? tSec('Copied. Clears in a minute.') : t('Copied');
         say(b.textContent);
         setTimeout(() => { b.textContent = label; }, 2500);
@@ -406,12 +407,12 @@
   const link = (label, onclick, detail) => h('button.row-link', { onclick }, h('span.row-link-label', null, label),
     detail ? h('span.row-link-detail', { dir: 'auto' }, detail) : null, icon('next'));
 
-  // One of a few, as radio buttons.
   // The lists of apps and wallets live on Sidecar's site, so they stay current without an update here.
   const openList = (page) => chrome.tabs.create({ url: 'https://sidecar.top/' + page });
   // The one quiet thing at the foot of a list: a disc with a sign in it, and a few words.
   const footLabel = (sign, words) => [h('span.disc', null, icon(sign)), words];
 
+  // One of a few, as radio buttons.
   function choice(name, options, value, onchange) {
     return h('div.choice', { role: 'radiogroup', 'aria-label': name }, options.map(([v, label]) => {
       const r = h('input', { type: 'radio', name: name, checked: v === value });

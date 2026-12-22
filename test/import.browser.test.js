@@ -14,7 +14,7 @@ test('looking up the profile of a pasted key', { timeout: 60000 }, async (t) => 
   await x.reload();
   const paste = async (key) => {
     await x.press('Add account', '#view');
-    await x.evaluate(`[...document.querySelectorAll('.sheet .row-link')].find((b) => b.textContent.startsWith('Import a key')).click()`);
+    await x.evaluate(`[...document.querySelectorAll('.sheet .stack button')].find((b) => b.textContent.startsWith('Import a key')).click()`);
     await x.evaluate(`document.querySelector('.sheet:last-child input').value = '${key}'`);
     await x.press('Continue', '.sheet:last-child');
     await x.waitFor(`!!document.querySelector('.person')`);

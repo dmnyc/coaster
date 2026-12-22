@@ -27,7 +27,7 @@ test('names and pictures', { timeout: 60000 }, async (t) => {
     const name = await drink(x.bea);
     assert.match(name, /^\S+ \S+$/);
     await x.press('Add account', '#view');
-    await x.evaluate(`[...document.querySelectorAll('.sheet .row-link')].find((b) => b.textContent.startsWith('Import a key')).click()`);
+    await x.evaluate(`[...document.querySelectorAll('.sheet .stack button')].find((b) => b.textContent.startsWith('Import a key')).click()`);
     await x.evaluate(`document.querySelector('.sheet:last-child input').value = '${SK.bea}'`);
     await x.press('Continue', '.sheet:last-child');
     await x.waitFor(`/No profile found/.test((document.querySelector('.lookup') || {}).textContent)`, 15000);
@@ -43,7 +43,7 @@ test('names and pictures', { timeout: 60000 }, async (t) => {
 
   await t.test('a new account asks for no name', async () => {
     await x.press('Add account', '#view');
-    await x.evaluate(`[...document.querySelectorAll('.sheet .row-link')].find((b) => b.textContent.startsWith('Create')).click()`);
+    await x.evaluate(`[...document.querySelectorAll('.sheet .stack button')].find((b) => b.textContent.startsWith('Create')).click()`);
     assert.equal(await x.evaluate(`document.querySelectorAll('.sheet:last-child input').length`), 0);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'create.png', { width: 360, height: 640 });
     await x.press('Create', '.sheet:last-child');

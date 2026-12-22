@@ -13,6 +13,79 @@
   // Last known, per account, so switching back and forth does not flash empty.
   const known = new Map();
 
+  const remember = (pubkey) => { if (!known.has(pubkey)) known.set(pubkey, {}); return known.get(pubkey); };
+
+  // Ask for the balance. The newest question wins, so an answer from before a payment cannot
+  // replace the one from after it.
+  function readBalance(pubkey, memory) {
+    const asked = memory.asked = send('COASTER_WALLET_BALANCE', { pubkey }).then((b) => {
+      if (memory.asked === asked) { memory.sats = b.sats; memory.noBalance = false; }
+    }, (e) => { if (memory.asked === asked) memory.noBalance = true; throw e; }).finally(() => { memory.askedAt = Date.now(); });
+    return asked;
+  }
+  // The balance and the button that hides it. onpaint is for anything else that shows amounts.
+  function balance(app, memory, onpaint) {
+    const amount = h('strong');
+    let hidden = app.settings.hideBalance === true;
+    const eye = iconButton('eye', '', async () => {
+      hidden = !hidden;
+      paint();
+      // Now, not when it is saved: another tab opened in between must not show what was just hidden.
+      app.settings = { ...app.settings, hideBalance: hidden };
+      await send('COASTER_SET_SETTINGS', { settings: { hideBalance: hidden } }).catch(UI.fault);
+    });
+    const money = (n) => (hidden ? '•••' : num(n));
+    function paint() {
+      amount.textContent = memory.sats == null ? (memory.noBalance ? '—' : '…') : money(memory.sats);
+      const label = hidden ? t('Show balance') : t('Hide balance');
+      eye.title = label;
+      eye.setAttribute('aria-label', label);
+      eye.replaceChildren(icon(hidden ? 'eyeOff' : 'eye'));
+      if (onpaint) onpaint(money);
+    }
+    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
+    return { paint, eye, words: [before, amount, after] };
+  }
+
+  // On the Accounts tab: one line inside the active account's own row, so there is no doubt whose
+  // money it is. Only when it has a wallet. The page is redrawn often
+  // (a profile arriving, an account moved), so a balance read in the last minute is not asked for again.
+  const FRESH_MS = 60000;
+  function line(app) {
+    const pubkey = app.state.activePubkey;
+    if (!pubkey || app.settings.walletCard === false) return null;
+    const box = h('div.wallet-line', { role: 'group', 'aria-label': t('Wallet'), hidden: true });
+    const memory = remember(pubkey);
+    const note = h('p.note', { role: 'status' });
+    const view = balance(app, memory);
+    const refresh = async () => {
+      if (!memory.meta || !memory.meta.has) return;
+      try { await readBalance(pubkey, memory); note.textContent = ''; } catch (_) { note.textContent = t('Couldn’t read the balance.'); }
+      view.paint();
+    };
+    const draw = () => {
+      box.hidden = !memory.meta.has;
+      if (box.hidden) { box.replaceChildren(); return; }
+      if (memory.sats == null && memory.meta.sats != null) memory.sats = memory.meta.sats;
+      view.paint();
+      box.replaceChildren(
+        h('button.balance-amount', { title: t('Open wallet'), onclick: () => app.show('wallet') }, h('span', null, ...view.words), icon('next')),
+        view.eye,
+        iconButton('up', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
+        iconButton('down', t('Receive'), () => receiveSheet(pubkey, memory.meta, refresh), 'go'),
+        note);
+    };
+    app.onWallet = refresh;
+    if (memory.meta) draw();
+    send('COASTER_WALLET_META', { pubkey }).then((meta) => {
+      const same = memory.meta && memory.meta.has === meta.has && memory.meta.lud16 === meta.lud16;
+      memory.meta = meta;
+      if (!same) draw();
+      if (Date.now() - (memory.askedAt || 0) > FRESH_MS) { memory.askedAt = Date.now(); refresh(); }
+    }).catch(() => {}); // the Wallet tab says what is wrong
+    return box;
+  }
+
   function tab(app) {
     const pubkey = app.state.activePubkey;
     if (!pubkey) return h('div.empty', null, h('h2', null, t('Add an account first')));
@@ -89,44 +162,28 @@
   }
 
   function wallet(app, pubkey, meta, reload) {
-    const amount = h('strong', null, '…');
     const note = h('p.note', { role: 'status' });
     const list = h('div');
-    const memory = known.get(pubkey) || {};
-    known.set(pubkey, memory);
+    const memory = remember(pubkey);
+    if (memory.sats == null && meta.sats != null) memory.sats = meta.sats;
     const saved = link(t('Wallet backup'), () => backupSheet(pubkey, memory, showSaved, reload), ' ');
     const showSaved = () => { saved.querySelector('.row-link-detail').textContent = backupWords(memory.backup); };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
-    let hidden = app.settings.hideBalance === true;
-    const eye = iconButton('eye', '', async () => {
-      hidden = !hidden;
-      paint();
-      app.settings = await send('COASTER_SET_SETTINGS', { settings: { hideBalance: hidden } });
-    });
-    const money = (n) => (hidden ? '•••' : num(n));
-    function paint() {
-      amount.textContent = memory.sats == null ? (memory.noBalance ? '—' : '…') : money(memory.sats);
-      const label = hidden ? t('Show balance') : t('Hide balance');
-      eye.title = label;
-      eye.setAttribute('aria-label', label);
-      eye.replaceChildren(icon(hidden ? 'eyeOff' : 'eye'));
-      if (memory.history) list.replaceChildren(...history(memory.history, money));
-    }
+    const view = balance(app, memory, (money) => { if (memory.history) list.replaceChildren(...history(memory.history, money)); });
     const refresh = async () => {
       note.textContent = '';
-      const [b, tx] = await Promise.allSettled([send('COASTER_WALLET_BALANCE', { pubkey }), send('COASTER_WALLET_HISTORY', { pubkey })]);
-      if (b.status === 'fulfilled') memory.sats = b.value.sats; else { memory.noBalance = true; note.textContent = t('The wallet did not share a balance.'); }
+      const [b, tx] = await Promise.allSettled([readBalance(pubkey, memory), send('COASTER_WALLET_HISTORY', { pubkey })]);
+      if (b.status === 'rejected') note.textContent = t('The wallet did not share a balance.');
       if (tx.status === 'fulfilled') memory.history = tx.value;
       if (b.status === 'rejected' && tx.status === 'rejected') note.textContent = t('The wallet did not answer.');
-      paint();
+      view.paint();
     };
     app.onWallet = refresh;
-    paint();
+    view.paint();
     refresh();
-    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
     return [
-      h('div.balance', null, h('div.balance-amount', null, before, amount, after), h('div.item-actions', null, eye, iconButton('refresh', t('Refresh'), refresh))),
+      h('div.balance', null, h('div.balance-amount', null, ...view.words), h('div.item-actions', null, view.eye, iconButton('refresh', t('Refresh'), refresh))),
       note,
       h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
       h('div.rows.wallet-rows', null, saved, link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
@@ -137,7 +194,7 @@
   function history(txs, money) {
     if (!txs.length) return [h('p.note', null, t('No payments yet.'))];
     return [h('h2.group', null, t('Payments')), h('ul.list', null, txs.map((x) => h('li.item', null,
-      h('div.item-main', null, icon(x.incoming ? 'down' : 'up'),
+      h('div.item-main', null, h('span.way', null, icon(x.incoming ? 'down' : 'up')),
         h('span.who', null, h('span.who-name', { dir: 'auto' }, x.memo || (x.incoming ? t('Received') : t('Sent'))), h('span.who-sub', null, x.at ? self.PanelSites.ago(x.at * 1000) : '')),
         h('span.tx-amount', null, (x.incoming ? '+' : '−') + money(x.sats))))))];
   }
@@ -197,14 +254,20 @@
       const comment = text({ maxLength: 200 });
       const forAddress = h('div', { hidden: true }, field(t('Amount in sats'), amount), field(t('Message (optional)'), comment));
       to.addEventListener('input', () => { forAddress.hidden = !/@/.test(to.value); });
-      return form({
+      // What there is to send, unless it is hidden or the wallet does not say.
+      const memory = remember(pubkey);
+      const have = h('p.note.have', { role: 'status' });
+      const say = () => { have.textContent = memory.sats == null || app.settings.hideBalance === true ? '' : tSec('Balance: {{amount}} sats', { amount: num(memory.sats) }); };
+      say();
+      if (memory.asked) memory.asked.then(say, () => {});
+      return [have, form({
         fields: [field(t('Lightning address or invoice'), to), forAddress],
         submit: t('Review'),
         action: async () => {
           const r = await send('COASTER_WALLET_REVIEW', { to: to.value, amount: amount.value, comment: comment.value });
           review(app, pubkey, r, { body, close, redraw, refresh });
         },
-      });
+      })];
     });
   }
   function review(app, pubkey, r, { body, close, redraw, refresh }) {
@@ -279,5 +342,5 @@
     }, { onClose: () => { over = true; clearTimeout(timer); } });
   }
 
-  self.PanelWallet = { tab };
+  self.PanelWallet = { tab, line };
 })();
