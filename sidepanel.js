@@ -46,12 +46,12 @@
   // ---- which screen ----
   function draw() {
     app.onWallet = null;
+    drawBar();
     const s = app.state;
     if (!s.initialized) { UI.closeSheets(); root.replaceChildren(setup(), byline()); return; }
     if (s.locked) { UI.closeSheets(); if (!root.querySelector('.unlock')) root.replaceChildren(unlock(), byline()); focusFirst(); return; }
-    root.replaceChildren(header(), h('div', { id: 'bar' }), h('div', { id: 'notices' }), tabs(), h('main', { id: 'view' }));
+    root.replaceChildren(header(), h('div', { id: 'notices' }), tabs(), h('main', { id: 'view' }));
     drawTab();
-    drawBar();
     drawNotices();
   }
   // Only what is under the tabs, so changing tab leaves the header and its picture alone.
@@ -205,21 +205,74 @@
   }
 
   // ---- signing without asking, and how to stop it ----
-  let barTimer = null;
-  async function drawBar() {
-    clearTimeout(barTimer);
-    const bar = document.getElementById('bar');
-    if (!bar) return;
-    const list = await send('COASTER_GET_RELAX').catch(() => []);
-    if (!bar.isConnected) return;
-    bar.replaceChildren(...list.map((g) => {
-      const a = app.state.accounts.find((x) => x.pubkey === g.pubkey);
-      const left = Math.max(1, Math.ceil((g.expiresAt - Date.now()) / 60000));
-      return h('div.bar', null, h('span', null, tn('Signing on {{host}} as {{name}} without asking, {{count}} more minute', 'Signing on {{host}} as {{name}} without asking, {{count}} more minutes', left, { host: g.host, name: a ? nameOf(a) : '' })),
-        h('button', { onclick: async () => { await send('COASTER_REVOKE_RELAX', { host: g.host, pubkey: g.pubkey }); drawBar(); } }, t('End')));
-    }));
-    if (list.length) barTimer = setTimeout(drawBar, 20000);
+  // Sidecar's bar, doing what it does there: along the bottom of every screen but an approval, with
+  // the account, the site, the time left, Restart and End. The worker says what is running; once a
+  // second only the clock is drawn again.
+  const bar = document.getElementById('timer');
+  let timers = []; // [{ host, pubkey, expiresAt, duration }], soonest first
+  let timerTick = null;
+  let othersOpen = false;
+  const timerName = (g) => { const a = app.state.accounts.find((x) => x.pubkey === g.pubkey); return a ? nameOf(a) : t('your account'); };
+  const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 60), s % 60].map((n) => String(n).padStart(2, '0')).join(':'); };
+  async function endTimers(list) {
+    for (const g of list) await send('COASTER_REVOKE_RELAX', { host: g.host, pubkey: g.pubkey }).catch(UI.fault);
+    await drawBar();
   }
+  // The dot, whose timer it is, and where.
+  const timerWho = (g) => [h('span.timer-dot'), h('span.timer-who', null, h('bdi', { className: 'timer-name name' }, timerName(g)), h('span', null, '·'), h('bdi', { className: 'timer-host' }, g.host))];
+
+  async function drawBar() {
+    timers = app.state && app.state.initialized && !app.state.locked ? await send('COASTER_GET_RELAX').catch(() => []) : [];
+    clearInterval(timerTick);
+    bar.hidden = !timers.length;
+    if (timers.length) {
+      // The active account's timer if it has one, else the one that ends first. The toolbar icon follows the same rule.
+      const main = timers.find((g) => g.pubkey === app.state.activePubkey) || timers[0];
+      const others = timers.filter((g) => g !== main);
+      if (!others.length) othersOpen = false;
+      const held = bar.contains(document.activeElement) && document.activeElement.dataset.act;
+      const button = (act, name, label, onclick, title) => h('button.timer-btn.' + act, { 'data-act': act, 'aria-label': label, title: title || label, onclick }, icon(name));
+      const more = tn('{{count}} other timer running', '{{count}} other timers running', others.length);
+      bar.replaceChildren(...[
+        othersOpen ? h('div.timer-list', null, others.map((g) => {
+          const row = h('div.timer-row', null, ...timerWho(g), h('span.timer-time'), button('end', 'close', t('End this timer'), () => endTimers([g])));
+          row.timer = g;
+          return row;
+        })) : null,
+        h('div.timer-row', null, ...timerWho(main),
+          others.length ? h('button.timer-more', { 'data-act': 'more', 'aria-expanded': String(othersOpen), 'aria-label': more, title: more, onclick: () => { othersOpen = !othersOpen; drawBar(); } }, '+' + UI.num(others.length)) : null,
+          button('restart', 'refresh', t('Restart auto-sign timer'), async () => { await send('COASTER_RESTART_RELAX', { host: main.host, pubkey: main.pubkey }).catch(UI.fault); drawBar(); }, t('Restart timer')),
+          button('end', 'close', t('End auto-sign'), () => endTimers(timers))),
+        h('div.timer-row', null, h('span.timer-track', null, h('span.timer-fill')), h('span.timer-time')),
+      ].filter(Boolean));
+      bar.main = main;
+      if (held) (bar.querySelector('[data-act="' + held + '"]') || bar.querySelector('button')).focus();
+      tick();
+      timerTick = setInterval(tick, 1000);
+    }
+    // Pages and toasts end where the bar begins.
+    document.documentElement.style.setProperty('--foot', (timers.length ? bar.lastElementChild.getBoundingClientRect().bottom - bar.querySelector(':scope > .timer-row').getBoundingClientRect().top + 18 : 0) + 'px');
+  }
+  function tick() {
+    const left = (g) => g.expiresAt - Date.now();
+    if (timers.some((g) => left(g) <= 0)) { clearInterval(timerTick); drawBar(); return; }
+    const paint = (row, g) => {
+      const time = row.querySelector('.timer-time');
+      if (time) time.textContent = clock(left(g));
+      const dot = row.querySelector('.timer-dot');
+      if (dot) dot.classList.toggle('low', left(g) < 60000);
+    };
+    const g = bar.main;
+    for (const row of bar.querySelectorAll('.timer-row')) paint(row, row.timer || g);
+    bar.querySelector('.timer-fill').style.width = Math.max(0, Math.min(100, (left(g) / g.duration) * 100)) + '%';
+    const minutes = Math.max(1, Math.ceil(left(g) / 60000));
+    if (bar.dataset.said !== minutes + g.host + g.pubkey) {
+      bar.dataset.said = minutes + g.host + g.pubkey;
+      bar.setAttribute('aria-label', tn('Signing on {{host}} as {{name}} without asking, {{count}} more minute', 'Signing on {{host}} as {{name}} without asking, {{count}} more minutes', minutes, { host: g.host, name: timerName(g) }));
+    }
+  }
+  // The list of other timers is put away by a click anywhere else, as a menu is.
+  document.addEventListener('click', (e) => { if (othersOpen && e.target.isConnected && !bar.contains(e.target)) { othersOpen = false; drawBar(); } });
 
   // ---- things worth saying once ----
   async function drawNotices() {
@@ -297,8 +350,8 @@
       if (m.auto && overlay.hidden) UI.toast(t('Locked due to inactivity'));
     }
     if (m.event === 'unlocked' && app.state && app.state.locked && overlay.hidden) app.reload();
+    if (m.event === 'relaxChanged') drawBar();
     if (m.event === 'relaxStarted') {
-      drawBar();
       UI.toast(tSec('Signing for {{host}} as {{name}} without asking for 30 minutes.', { host: m.host || '', name: m.name || t('your account') }));
     }
     // A site's payment, which may have gone out without a card. The reason is the wallet's own words.

@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "Πάρα πολλές προσπάθειες. Όλα τα δεδομένα σε αυτή τη συσκευή διαγράφηκαν.",
  "Forgot your PIN?": "Ξεχάσατε το PIN σας;",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "Κανείς δεν μπορεί να το επαναφέρει. Μπορείτε να διαγράψετε το Coaster και να φέρετε πίσω τους λογαριασμούς σας από τα κλειδιά τους ή από ένα θησαυροφυλάκιο.",
- "End": "Τέλος",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "Εκτελείται και άλλη επέκταση υπογραφής, και οι ιστότοποι ίσως ρωτούν εκείνη. Απενεργοποιήστε μία από τις δύο.",
  "Dismiss": "Απόρριψη",
  "Locked due to inactivity": "Κλειδώθηκε λόγω αδράνειας",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "Δεν βρέθηκε αντίγραφο ασφαλείας πορτοφολιού στα relay σας.",
  "Coaster is ready": "Το Coaster είναι έτοιμο",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "Ανοίξτε το από το κομμάτι παζλ στη γραμμή εργαλείων. Καρφιτσώστε το εκεί για να το έχετε πρόχειρο.",
- "Open Coaster": "Άνοιγμα του Coaster"
+ "Open Coaster": "Άνοιγμα του Coaster",
+ "Restart auto-sign timer": "Επανεκκίνηση χρονοδιακόπτη αυτόματης υπογραφής",
+ "Restart timer": "Επανεκκίνηση χρονοδιακόπτη",
+ "End auto-sign": "Τέλος αυτόματης υπογραφής",
+ "{{count}} other timer running_one": "{{count}} ακόμη χρονόμετρο σε λειτουργία",
+ "{{count}} other timer running_other": "{{count}} ακόμη χρονόμετρα σε λειτουργία",
+ "End this timer": "Τερματισμός αυτού του χρονομέτρου"
 }

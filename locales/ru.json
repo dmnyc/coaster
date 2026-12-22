@@ -618,7 +618,6 @@
  "Too many attempts. All data on this device was erased.": "Слишком много попыток. Все данные на этом устройстве стёрты.",
  "Forgot your PIN?": "Забыли PIN?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "Сбросить PIN или фразу никто не может. Можно стереть данные Coaster и вернуть аккаунты с помощью их ключей или сейфа.",
- "End": "Завершить",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "Работает ещё одно расширение для подписи, и сайты могут обращаться к нему. Отключите одно из них.",
  "Dismiss": "Скрыть",
  "Locked due to inactivity": "Заблокировано из-за бездействия",
@@ -678,5 +677,13 @@
  "No wallet backup found on your relays.": "Резервная копия кошелька на ваших релеях не найдена.",
  "Coaster is ready": "Coaster готов к работе",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "Откройте его через значок пазла на панели инструментов. Закрепите его там, чтобы он был под рукой.",
- "Open Coaster": "Открыть Coaster"
+ "Open Coaster": "Открыть Coaster",
+ "Restart auto-sign timer": "Перезапустить таймер автоподписи",
+ "Restart timer": "Перезапустить таймер",
+ "End auto-sign": "Завершить автоподпись",
+ "{{count}} other timer running_few": "Работают ещё {{count}} таймера",
+ "{{count}} other timer running_many": "Работают ещё {{count}} таймеров",
+ "{{count}} other timer running_one": "Работает ещё {{count}} таймер",
+ "{{count}} other timer running_other": "Работает ещё {{count}} таймера",
+ "End this timer": "Остановить этот таймер"
 }

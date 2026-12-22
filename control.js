@@ -246,6 +246,12 @@ const CONTROL = {
     return true;
   },
   COASTER_GET_RELAX: () => RELAX.active(),
+  // From the start again, for as long as it was first given.
+  async COASTER_RESTART_RELAX({ host, pubkey }) {
+    const g = (await RELAX.active()).find((x) => x.host === host && x.pubkey === pubkey);
+    if (g) { await RELAX.grant(g.host, g.pubkey, g.duration); syncRelaxBadge(); }
+    return !!g;
+  },
   async COASTER_REVOKE_RELAX({ host, pubkey }) { await RELAX.revoke(host, pubkey); syncRelaxBadge(); return true; },
 
   // ---- activity ----

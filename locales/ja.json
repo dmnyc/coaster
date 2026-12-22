@@ -561,7 +561,6 @@
  "Too many attempts. All data on this device was erased.": "試行回数が多すぎます。この端末のすべてのデータを消去しました。",
  "Forgot your PIN?": "PINをお忘れですか？",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "誰にもリセットできません。Coasterのデータを消去し、鍵または保管庫からアカウントを戻すことはできます。",
- "End": "終了",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "別の署名用拡張機能も動作しており、サイトがそちらに要求することがあります。どちらかをオフにしてください。",
  "Dismiss": "閉じる",
  "Locked due to inactivity": "操作がなかったためロックされました",
@@ -606,5 +605,10 @@
  "No wallet backup found on your relays.": "リレーにウォレットのバックアップは見つかりませんでした。",
  "Coaster is ready": "Coasterの準備ができました",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "ツールバーのパズルのアイコンから開きます。ピン留めしておくと、すぐに使えます。",
- "Open Coaster": "Coasterを開く"
+ "Open Coaster": "Coasterを開く",
+ "Restart auto-sign timer": "自動署名タイマーを再開",
+ "Restart timer": "タイマーを再開",
+ "End auto-sign": "自動署名を終了",
+ "{{count}} other timer running_other": "ほかに{{count}}件のタイマーが動作中",
+ "End this timer": "このタイマーを終了"
 }

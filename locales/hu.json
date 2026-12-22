@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "Túl sok próbálkozás. Az eszközön lévő összes adat törölve lett.",
  "Forgot your PIN?": "Elfelejtette a PIN-kódot?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "Senki sem tudja visszaállítani. Törölheti a Coaster adatait, majd visszahozhatja a fiókjait a kulcsukból vagy egy széfből.",
- "End": "Befejezés",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "Egy másik aláíró bővítmény is fut, és a webhelyek ahhoz is fordulhatnak. Kapcsolja ki az egyiket.",
  "Dismiss": "Elvetés",
  "Locked due to inactivity": "Inaktivitás miatt zárolva",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "Nem található tárcamentés a reléken.",
  "Coaster is ready": "A Coaster készen áll",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "Nyissa meg az eszköztár puzzle ikonjáról. Tűzze ki oda, hogy mindig kéznél legyen.",
- "Open Coaster": "A Coaster megnyitása"
+ "Open Coaster": "A Coaster megnyitása",
+ "Restart auto-sign timer": "Automatikus aláírás időzítőjének újraindítása",
+ "Restart timer": "Időzítő újraindítása",
+ "End auto-sign": "Automatikus aláírás befejezése",
+ "{{count}} other timer running_one": "{{count}} további időzítő fut",
+ "{{count}} other timer running_other": "{{count}} további időzítő fut",
+ "End this timer": "Időzítő leállítása"
 }

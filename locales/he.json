@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "יותר מדי ניסיונות. כל הנתונים במכשיר הזה נמחקו.",
  "Forgot your PIN?": "שכחתם את קוד ה-PIN?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "איש לא יכול לאפס אותו. אפשר למחוק את Coaster ולהחזיר את החשבונות מהמפתחות שלהם או מכספת.",
- "End": "סיום",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "פועל גם תוסף חותם אחר, וייתכן שאתרים יפנו אליו במקום. כבו אחד מהם.",
  "Dismiss": "סגירה",
  "Locked due to inactivity": "ננעל בגלל חוסר פעילות",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "לא נמצא גיבוי ארנק בריליים שלכם.",
  "Coaster is ready": "Coaster מוכן",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "פתחו אותו מסמל חלק הפאזל בסרגל הכלים. הצמידו אותו שם כדי שיהיה בהישג יד.",
- "Open Coaster": "פתיחת Coaster"
+ "Open Coaster": "פתיחת Coaster",
+ "Restart auto-sign timer": "הפעלה מחדש של טיימר החתימה האוטומטית",
+ "Restart timer": "הפעלה מחדש של הטיימר",
+ "End auto-sign": "סיום החתימה האוטומטית",
+ "{{count}} other timer running_one": "טיימר נוסף אחד פועל",
+ "{{count}} other timer running_other": "{{count}} טיימרים נוספים פועלים",
+ "End this timer": "סיום הטיימר הזה"
 }

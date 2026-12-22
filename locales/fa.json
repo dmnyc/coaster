@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "تعداد تلاش‌ها بیش از حد مجاز بود. همهٔ داده‌های این دستگاه پاک شد.",
  "Forgot your PIN?": "PIN را فراموش کرده‌اید؟",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "هیچ‌کس نمی‌تواند آن را بازنشانی کند. می‌توانید Coaster را پاک کنید و حساب‌هایتان را از کلیدهایشان یا یک گاوصندوق بازگردانید.",
- "End": "پایان",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "افزونهٔ امضاکنندهٔ دیگری هم فعال است و ممکن است سایت‌ها سراغ آن بروند. یکی از آن‌ها را خاموش کنید.",
  "Dismiss": "رد کردن",
  "Locked due to inactivity": "به‌دلیل عدم فعالیت قفل شد",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "روی ریلی‌های شما نسخهٔ پشتیبانی برای کیف پول پیدا نشد.",
  "Coaster is ready": "Coaster آماده است",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "آن را از نماد تکهٔ پازل در نوار ابزار باز کنید. همان‌جا سنجاقش کنید تا دم دست باشد.",
- "Open Coaster": "باز کردن Coaster"
+ "Open Coaster": "باز کردن Coaster",
+ "Restart auto-sign timer": "راه‌اندازی دوبارهٔ زمان‌سنج امضای خودکار",
+ "Restart timer": "راه‌اندازی دوبارهٔ زمان‌سنج",
+ "End auto-sign": "پایان امضای خودکار",
+ "{{count}} other timer running_one": "{{count}} زمان‌سنج دیگر در حال اجرا",
+ "{{count}} other timer running_other": "{{count}} زمان‌سنج دیگر در حال اجرا",
+ "End this timer": "پایان این زمان‌سنج"
 }

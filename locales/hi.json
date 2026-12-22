@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "बहुत अधिक प्रयास। इस डिवाइस का सारा डेटा मिटा दिया गया।",
  "Forgot your PIN?": "PIN भूल गए?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "इसे कोई रीसेट नहीं कर सकता। आप Coaster को मिटाकर अपने अकाउंट उनकी कुंजियों या वॉल्ट से वापस ला सकते हैं।",
- "End": "खत्म करें",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "एक और साइनर एक्सटेंशन भी चल रहा है, और साइटें Coaster की जगह उससे पूछ सकती हैं। दोनों में से एक को बंद करें।",
  "Dismiss": "हटाएँ",
  "Locked due to inactivity": "निष्क्रियता के कारण लॉक हुआ",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "आपके रिले पर कोई वॉलेट बैकअप नहीं मिला।",
  "Coaster is ready": "Coaster तैयार है",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "इसे अपने टूलबार के पज़ल-पीस आइकन से खोलें। पास रखने के लिए इसे वहीं पिन करें।",
- "Open Coaster": "Coaster खोलें"
+ "Open Coaster": "Coaster खोलें",
+ "Restart auto-sign timer": "ऑटो-साइन टाइमर फिर शुरू करें",
+ "Restart timer": "टाइमर फिर शुरू करें",
+ "End auto-sign": "ऑटो-साइन खत्म करें",
+ "{{count}} other timer running_one": "{{count}} और टाइमर चल रहा है",
+ "{{count}} other timer running_other": "{{count}} और टाइमर चल रहे हैं",
+ "End this timer": "यह टाइमर बंद करें"
 }

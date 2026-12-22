@@ -276,6 +276,7 @@
     const app = document.getElementById('app');
     const covered = asking();
     app.inert = covered || open.length > 0;
+    document.getElementById('timer').inert = covered;
     open.forEach((s, i) => { s.el.inert = covered || i < open.length - 1; });
     if (!covered) for (const [message, kind] of held.splice(0)) toast(message, kind);
   }

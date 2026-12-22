@@ -561,7 +561,6 @@
  "Too many attempts. All data on this device was erased.": "시도 횟수가 너무 많아요. 이 기기의 모든 데이터가 지워졌어요.",
  "Forgot your PIN?": "PIN을 잊었나요?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "아무도 재설정할 수 없어요. Coaster를 지운 뒤 키나 보관함으로 계정을 다시 가져올 수는 있어요.",
- "End": "종료",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "다른 서명 확장 프로그램도 실행 중이라 사이트가 그쪽에 요청할 수 있어요. 둘 중 하나를 끄세요.",
  "Dismiss": "닫기",
  "Locked due to inactivity": "비활성 상태라서 잠김",
@@ -606,5 +605,10 @@
  "No wallet backup found on your relays.": "내 릴레이에서 지갑 백업을 찾지 못했어요.",
  "Coaster is ready": "Coaster가 준비됐어요",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "도구 모음의 퍼즐 조각 아이콘에서 여세요. 고정해 두면 바로 쓸 수 있어요.",
- "Open Coaster": "Coaster 열기"
+ "Open Coaster": "Coaster 열기",
+ "Restart auto-sign timer": "자동 서명 타이머 다시 시작",
+ "Restart timer": "타이머 다시 시작",
+ "End auto-sign": "자동 서명 종료",
+ "{{count}} other timer running_other": "다른 타이머 {{count}}개 실행 중",
+ "End this timer": "이 타이머 끝내기"
 }

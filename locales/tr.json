@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "Çok fazla deneme yapıldı. Bu cihazdaki tüm veriler silindi.",
  "Forgot your PIN?": "PIN’inizi mi unuttunuz?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "Bunu kimse sıfırlayamaz. Coaster’ı silip hesaplarınızı anahtarlarından veya bir kasadan geri getirebilirsiniz.",
- "End": "Bitir",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "Başka bir imzalayıcı uzantı da çalışıyor ve siteler Coaster yerine ona sorabilir. Birini kapatın.",
  "Dismiss": "Kapat",
  "Locked due to inactivity": "Hareketsizlik nedeniyle kilitlendi",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "Relay’lerinizde cüzdan yedeği bulunamadı.",
  "Coaster is ready": "Coaster hazır",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "Araç çubuğunuzdaki yapboz parçasından açın. Elinizin altında olması için oraya sabitleyin.",
- "Open Coaster": "Coaster’ı aç"
+ "Open Coaster": "Coaster’ı aç",
+ "Restart auto-sign timer": "Otomatik imza zamanlayıcısını yeniden başlat",
+ "Restart timer": "Zamanlayıcıyı yeniden başlat",
+ "End auto-sign": "Otomatik imzayı bitir",
+ "{{count}} other timer running_one": "{{count}} zamanlayıcı daha çalışıyor",
+ "{{count}} other timer running_other": "{{count}} zamanlayıcı daha çalışıyor",
+ "End this timer": "Bu zamanlayıcıyı bitir"
 }

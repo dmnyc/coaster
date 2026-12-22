@@ -15,6 +15,7 @@
 :root {
   color-scheme: dark;
   --bg: #1b130d;
+  --deep: #0b0705;     /* darker than the room, for the bar that has to stand out at its bright end */
   --raised: #2b1f16;
   --line: #48372a;
   --edge: #bba38c;     /* outlines of things you type in or press */
@@ -44,6 +45,7 @@
      surface they sit on. One gray for all text; size and weight say what matters more.
      test/appearance.browser.test.js measures it. */
   --bg: #000;
+  --deep: #000;
   --raised: #0c0c0c;
   --line: #222;
   --edge: #606060;
@@ -163,7 +165,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .choice input:checked:focus-visible + span { outline-color: var(--bg); }
 
 /* ---- the frame ---- */
-#app { display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+#app { display: flex; flex-direction: column; height: calc(100vh - var(--foot, 0px)); overflow-y: auto; }
 #app > * { flex: none; }
 .top { min-height: 60px; position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; padding-block: 10px; padding-inline: 12px 8px; }
 .top .item-actions { margin-inline-start: auto; }
@@ -211,8 +213,29 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 @media (prefers-reduced-motion: reduce) { .version { transition: none; } }
 .unlock .link { margin-top: 16px; }
 
-.bar { display: flex; align-items: center; gap: 10px; margin: 0 12px 8px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--tint); font-size: 13px; }
-.bar > span { flex: 1; min-width: 0; }
+/* Signing without asking, as in Sidecar: along the bottom, over every page but an approval. */
+#timer { position: fixed; inset: auto 0 0; z-index: 5; display: flex; flex-direction: column; gap: 7px; padding: 8px 12px 9px; border-top: 1px solid var(--line); background: var(--deep); }
+.timer-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.timer-who { flex: 1; min-width: 0; display: flex; gap: 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.timer-who > bdi { overflow: hidden; text-overflow: ellipsis; }
+.timer-name { flex: none; max-width: 55%; }
+.timer-host { flex: 0 1 auto; min-width: 0; }
+.timer-who > :not(.timer-name) { color: var(--muted); font-weight: 400; }
+.timer-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: timer-dot 1.6s ease-out infinite; }
+.timer-dot.low { background: var(--accent); }
+@keyframes timer-dot { from { box-shadow: 0 0 0 0 rgb(255 255 255 / .35); } 70%, to { box-shadow: 0 0 0 6px transparent; } }
+.timer-btn { flex: none; display: grid; place-items: center; width: 24px; height: 24px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--wash); }
+.timer-btn:hover { background: var(--wash-press); }
+.timer-btn.end { background: var(--accent); color: var(--on-accent); }
+.timer-btn.end:hover { background: var(--accent-press); }
+.timer-btn .icon { width: 13px; height: 13px; stroke-width: 2.8; }
+.timer-more { flex: none; min-height: 24px; padding: 0 8px; border: 0; border-radius: 12px; background: var(--wash); font-size: 11px; font-weight: 700; }
+.timer-track { flex: 1; height: 5px; border-radius: 3px; background: var(--wash); overflow: hidden; }
+.timer-fill { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width 1s linear; }
+.timer-time { flex: none; min-width: 3.5em; color: var(--accent); font-size: 16px; font-weight: 700; line-height: 1; text-align: end; font-variant-numeric: tabular-nums; }
+.timer-list { display: flex; flex-direction: column; gap: 8px; margin: 0 -12px; padding: 1px 12px 9px; border-bottom: 1px solid var(--line); }
+.timer-list .timer-time { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .timer-dot { animation: none; } .timer-fill { transition: none; } }
 .notice { background: var(--raised); }
 
 /* ---- people and lists ---- */
@@ -268,7 +291,7 @@ button.item-main:hover { background: none; }
 /* ---- toasts ---- */
 /* A pill as wide as its words, clear of the logo at the foot. Never over an approval: new ones
    wait (ui.js), and any already up when one arrives give way. */
-#toasts { position: fixed; z-index: 10; bottom: 100px; inset-inline: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+#toasts { position: fixed; z-index: 10; bottom: calc(100px + var(--foot, 0px)); inset-inline: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
 body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .toast { display: flex; align-items: center; gap: 7px; max-width: min(100%, 340px); padding: 7px 13px; border: 1px solid var(--accent); border-radius: 17px; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 32px rgb(0 0 0 / .55); cursor: pointer; pointer-events: auto; opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .25s cubic-bezier(.22, 1, .36, 1), transform .25s cubic-bezier(.22, 1, .36, 1); }
 .toast.shown { opacity: 1; transform: none; transition-duration: .35s; }
@@ -336,7 +359,7 @@ h2 + p { margin-top: 6px; }
 .plain-list li { font-weight: 600; }
 
 /* ---- sheets ---- */
-.sheet { position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; }
+.sheet { position: fixed; inset: 0 0 var(--foot, 0px); z-index: 4; display: flex; flex-direction: column; }
 .sheet-head { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .sheet-head h1 { font-size: 17px; outline: 0; }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px max(16px, 50% - 264px); }

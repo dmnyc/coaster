@@ -561,7 +561,6 @@
  "Too many attempts. All data on this device was erased.": "尝试次数过多。此设备上的所有数据已被抹除。",
  "Forgot your PIN?": "忘记 PIN？",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "没有人能重置它。你可以抹除 Coaster，再用密钥或保险库找回账户。",
- "End": "结束",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "另一个签名扩展程序也在运行，网站可能会转而向它发出请求。请关闭其中一个。",
  "Dismiss": "关闭",
  "Locked due to inactivity": "因长时间无操作已锁定",
@@ -606,5 +605,10 @@
  "No wallet backup found on your relays.": "在你的 relay 上未找到钱包备份。",
  "Coaster is ready": "Coaster 已准备就绪",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "点击工具栏中的拼图图标即可打开。将它固定在工具栏上，方便随时使用。",
- "Open Coaster": "打开 Coaster"
+ "Open Coaster": "打开 Coaster",
+ "Restart auto-sign timer": "重新开始自动签名计时",
+ "Restart timer": "重新计时",
+ "End auto-sign": "结束自动签名",
+ "{{count}} other timer running_other": "另有 {{count}} 个计时器正在运行",
+ "End this timer": "结束这个计时器"
 }

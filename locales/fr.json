@@ -580,7 +580,6 @@
  "Too many attempts. All data on this device was erased.": "Trop de tentatives. Toutes les données sur cet appareil ont été effacées.",
  "Forgot your PIN?": "Code PIN oublié ?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "Personne ne peut le réinitialiser. Vous pouvez effacer Coaster et récupérer vos comptes avec leurs clés ou un coffre.",
- "End": "Arrêter",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "Une autre extension de signature est aussi active, et les sites risquent de s’adresser à elle. Désactivez l’une des deux.",
  "Dismiss": "Fermer",
  "Locked due to inactivity": "Verrouillé pour cause d’inactivité",
@@ -630,5 +629,11 @@
  "No wallet backup found on your relays.": "Aucune sauvegarde de portefeuille trouvée sur vos relais.",
  "Coaster is ready": "Coaster est prêt",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "Ouvrez-le depuis la pièce de puzzle de votre barre d’outils. Épinglez-le pour le garder à portée de main.",
- "Open Coaster": "Ouvrir Coaster"
+ "Open Coaster": "Ouvrir Coaster",
+ "Restart auto-sign timer": "Relancer le minuteur de signature automatique",
+ "Restart timer": "Relancer le minuteur",
+ "End auto-sign": "Arrêter la signature automatique",
+ "{{count}} other timer running_one": "{{count}} autre minuteur en cours",
+ "{{count}} other timer running_other": "{{count}} autres minuteurs en cours",
+ "End this timer": "Arrêter ce minuteur"
 }

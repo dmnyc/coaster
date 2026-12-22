@@ -561,7 +561,6 @@
  "Too many attempts. All data on this device was erased.": "ลองหลายครั้งเกินไป ข้อมูลทั้งหมดบนอุปกรณ์นี้ถูกลบแล้ว",
  "Forgot your PIN?": "ลืม PIN?",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "ไม่มีใครรีเซ็ตให้ได้ คุณลบข้อมูล Coaster แล้วนำบัญชีกลับมาจากคีย์หรือห้องนิรภัยได้",
- "End": "สิ้นสุด",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "มีส่วนขยายตัวลงนามอื่นทำงานอยู่ด้วย และไซต์อาจไปถามส่วนขยายนั้นแทน ปิดตัวใดตัวหนึ่ง",
  "Dismiss": "ปิดทิ้ง",
  "Locked due to inactivity": "ล็อกเพราะไม่มีการใช้งาน",
@@ -606,5 +605,10 @@
  "No wallet backup found on your relays.": "ไม่พบข้อมูลสำรองกระเป๋าเงินบนรีเลย์ของคุณ",
  "Coaster is ready": "Coaster พร้อมใช้งานแล้ว",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "เปิดจากไอคอนจิ๊กซอว์ในแถบเครื่องมือ ปักหมุดไว้ที่นั่นเพื่อให้เปิดได้สะดวก",
- "Open Coaster": "เปิด Coaster"
+ "Open Coaster": "เปิด Coaster",
+ "Restart auto-sign timer": "เริ่มตัวจับเวลาลงนามอัตโนมัติใหม่",
+ "Restart timer": "เริ่มตัวจับเวลาใหม่",
+ "End auto-sign": "ยุติการลงนามอัตโนมัติ",
+ "{{count}} other timer running_other": "มีตัวจับเวลาอื่นทำงานอยู่ {{count}} ตัว",
+ "End this timer": "หยุดตัวจับเวลานี้"
 }

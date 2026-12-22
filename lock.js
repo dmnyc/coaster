@@ -186,6 +186,7 @@ async function relaxPerAccount() {
 
 function syncRelaxBadge() {
   RELAX.active().then(async (grants) => {
+    chrome.runtime.sendMessage({ type: 'COASTER_EVENT', event: 'relaxChanged' }).catch(() => {});
     if (grants && grants.length) {
       // The window the panel's bar shows: the active account's, else the one that lapses
       // next (active() sorts soonest-first).

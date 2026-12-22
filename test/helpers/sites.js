@@ -19,6 +19,17 @@ async function startWithSites(options = {}) {
     if (!r || !r.ok) throw new Error(m.type + ': ' + JSON.stringify(r));
     return r.result;
   };
+  // A test site that Chrome could not load shows an error page, which counts as loaded but has no signer in it.
+  // Say why, and load it again.
+  const open = x.openPage;
+  x.openPage = async (url) => {
+    const page = await open(url);
+    for (let i = 0; /^https:/.test(url) && i < 3 && await page.evaluate(`!window.nostr && (document.documentElement.innerText.match(/ERR_\\w+/) || [location.href + ' has no signer'])[0]`).then((why) => { if (why) console.error('test site ' + url + ' did not load: ' + why); return why; }); i++) {
+      await page.evaluate(`location.href = ${JSON.stringify(url)}`).catch(() => {});
+      await sleep(1500);
+    }
+    return page;
+  };
   // Start a request in a page without waiting for it, then read what came back.
   x.ask = async (page, expression) => {
     await page.evaluate(`window.__r = null; (async () => { try { __r = { ok: await (${expression}) }; } catch (e) { __r = { error: String(e && e.message || e) }; } })(); 0`);

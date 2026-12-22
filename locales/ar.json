@@ -656,7 +656,6 @@
  "Too many attempts. All data on this device was erased.": "عدد كبير جدًا من المحاولات غير الصحيحة. تم مسح جميع البيانات على هذا الجهاز.",
  "Forgot your PIN?": "هل نسيت رمز PIN؟",
  "Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.": "لا يمكن لأحد إعادة تعيينه. يمكنك مسح Coaster ثم إعادة حساباتك من مفاتيحها أو من خزنة.",
- "End": "إنهاء",
  "Another signer extension is also running, and sites may ask it instead. Turn one of them off.": "هناك إضافة توقيع أخرى تعمل أيضًا، وقد تتوجه المواقع إليها بدلًا من Coaster. أوقف إحداهما.",
  "Dismiss": "تجاهل",
  "Locked due to inactivity": "مقفل بسبب عدم النشاط",
@@ -726,5 +725,15 @@
  "No wallet backup found on your relays.": "لم يُعثر على نسخة احتياطية للمحفظة على مرحّلاتك.",
  "Coaster is ready": "Coaster جاهز",
  "Open it from the puzzle piece in your toolbar. Pin it there to keep it close.": "افتحه من أيقونة قطعة الأحجية في شريط أدوات المتصفح، وثبّته هناك ليبقى في متناولك.",
- "Open Coaster": "فتح Coaster"
+ "Open Coaster": "فتح Coaster",
+ "Restart auto-sign timer": "إعادة تشغيل مؤقت التوقيع التلقائي",
+ "Restart timer": "إعادة تشغيل المؤقت",
+ "End auto-sign": "إنهاء التوقيع التلقائي",
+ "{{count}} other timer running_few": "{{count}} مؤقتات أخرى قيد التشغيل",
+ "{{count}} other timer running_many": "{{count}} مؤقتًا آخر قيد التشغيل",
+ "{{count}} other timer running_one": "مؤقت آخر قيد التشغيل",
+ "{{count}} other timer running_other": "{{count}} مؤقت آخر قيد التشغيل",
+ "{{count}} other timer running_two": "مؤقتان آخران قيد التشغيل",
+ "{{count}} other timer running_zero": "لا توجد مؤقتات أخرى قيد التشغيل",
+ "End this timer": "إنهاء هذا المؤقت"
 }
