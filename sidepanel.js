@@ -65,7 +65,7 @@
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
   // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
-  const logo = () => [h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')];
+  const { logo } = UI;
   const lockup = () => h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, ...logo());
 
   // Behind the logo at the foot of every tab.

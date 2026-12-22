@@ -236,11 +236,13 @@
 
   // ---- sheets: a page over the panel, with a way back ----
   const open = [];
-  function sheet(title, build, { onClose } = {}) {
+  // `foot` puts the logo below what is on the page, for pages with room to spare. It scrolls with them.
+  function sheet(title, build, { onClose, foot } = {}) {
     const back = document.activeElement;
-    const body = h('div.sheet-body');
+    const body = h(foot ? 'div.view-body' : 'div.sheet-body');
     const head = h('h1', { tabIndex: -1 }, title);
-    const el = h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), head), body);
+    const el = h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), head),
+      foot ? h('div.sheet-body.footed', null, body, h('div.lockup', { 'aria-hidden': 'true' }, ...logo())) : body);
     const entry = { el, close };
     function close() {
       const i = open.indexOf(entry);
@@ -255,7 +257,9 @@
       if (onClose) onClose();
       if (back && back.isConnected) back.focus();
     }
-    const redraw = () => body.replaceChildren(...[build({ close, redraw, body })].flat().filter(Boolean));
+    // The next step of the same page starts at its top, however far down the last one was read.
+    const turn = (...nodes) => { body.replaceChildren(...nodes); (foot ? body.parentNode : body).scrollTop = 0; };
+    const redraw = () => body.replaceChildren(...[build({ close, redraw, body, turn })].flat().filter(Boolean));
     entry.redraw = redraw;
     redraw();
     open.push(entry);
@@ -265,6 +269,8 @@
     (first || head).focus();
     return entry;
   }
+  // The horizontal logo.
+  const logo = () => [h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')];
   // Only the topmost layer can be reached by keyboard or a screen reader.
   function cover() {
     const app = document.getElementById('app');
@@ -427,5 +433,5 @@
     try { const u = new URL(tab.url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.host : ''; } catch (_) { return ''; }
   }
 
-  Object.assign(UI, { say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost });
+  Object.assign(UI, { logo, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost });
 })();

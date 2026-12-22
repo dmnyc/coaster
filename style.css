@@ -175,7 +175,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 @media (prefers-reduced-motion: reduce) { .tab-line.slides { transition: none; } }
 #app > #view { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; }
 .view-body { flex: 1 0 auto; }
-#view > .lockup { --mark: 32px; flex: none; margin: 34px auto 0; padding: 6px 10px; border: 0; }
+:is(#view, .footed) > .lockup { --mark: 32px; flex: none; margin: 34px auto 0; padding: 6px 10px; border: 0; }
 /* About: the logo and what there is to know, with "by Sidecar" at the very foot. */
 .about-page { min-height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .about-page > .lockup { margin: 32px auto 24px; }
@@ -336,14 +336,16 @@ h2 + p { margin-top: 6px; }
 .sheet-head { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .sheet-head h1 { font-size: 17px; outline: 0; }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px max(16px, 50% - 264px); }
-.sheet-body > form:first-child .field:first-child { margin-top: 0; }
+:is(.sheet-body, .footed > .view-body) > form:first-child .field:first-child { margin-top: 0; }
+.footed { display: flex; flex-direction: column; }
 .foot { margin-top: 24px; }
 details { margin-top: 20px; }
 summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .block { margin-top: 16px; }
 .block + .note { margin-top: 14px; }
 .block-label { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
-.secret-text { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
+.invoice-text { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+:is(.secret-text, .invoice-text) { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
 
 /* ---- wallet ---- */
 /* Inside the active account's row, starting where its name does. */
@@ -377,11 +379,24 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .balance-amount, .amount { font-size: 16px; font-weight: 500; }
 .balance-amount strong, .amount strong { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .tx-amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
-.note.done { color: var(--green); font-weight: 600; display: flex; align-items: center; gap: 6px; }
 
-.have { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The number is the size it is on the Accounts tab. */
+.have { font-size: 13px; font-variant-numeric: tabular-nums; }
+.have strong { color: var(--text); font-size: 18px; white-space: nowrap; }
 .have:empty { display: none; }
 .have:empty + form .field:first-child { margin-top: 0; }
+
+/* A payment came in. Behind the words, over the room. */
+.glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow i { position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgb(var(--light) / .34) 0 52%, rgb(var(--light) / .5) 62%, transparent 70%); animation: glow 3s ease-out both; --light: 248 140 52; }
+.glow i:nth-child(3n) { --light: 255 178 84; }
+.glow i:nth-child(4n) { --light: 255 214 150; }
+[data-mode="blackout"] .glow i { --light: 72 72 72; }
+[data-mode="blackout"] .received { color: #a0a0a0; }
+@keyframes glow { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: var(--bright); } 60% { opacity: var(--bright); } 100% { opacity: 0; transform: translateY(var(--rise)) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .glow i { animation: none; opacity: calc(var(--bright) * .5); } }
+.received { padding-top: 22vh; }
 
 /* ---- approvals ---- */
 #approval { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; }

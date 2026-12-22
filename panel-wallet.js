@@ -326,7 +326,7 @@
 
   // ---- sending: what to pay, then a look at what the invoice says, then pay ----
   function sendSheet(app, pubkey, refresh) {
-    sheet(t('Send'), ({ body, close, redraw }) => {
+    sheet(t('Send'), ({ close, redraw, turn }) => {
       const to = text({ 'data-first': '', placeholder: 'name@example.com' });
       const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric' });
       const comment = text({ maxLength: 200 });
@@ -335,7 +335,8 @@
       // What there is to send, unless it is hidden or the wallet does not say.
       const memory = remember(pubkey);
       const have = h('p.note.have', { role: 'status' });
-      const say = () => { have.textContent = memory.sats == null || app.settings.hideBalance === true ? '' : tSec('Balance: {{amount}} sats', { amount: num(memory.sats) }); };
+      const [before, after] = tSec('Balance: {{amount}} sats').split('{{amount}}');
+      const say = () => { have.replaceChildren(...(memory.sats == null || app.settings.hideBalance === true ? [] : [before, h('strong', null, num(memory.sats)), after])); };
       say();
       if (memory.asked) memory.asked.then(say, () => {});
       return [have, form({
@@ -343,12 +344,12 @@
         submit: t('Review'),
         action: async () => {
           const r = await send('COASTER_WALLET_REVIEW', { to: to.value, amount: amount.value, comment: comment.value });
-          review(app, pubkey, r, { body, close, redraw, refresh });
+          review(app, pubkey, r, { close, redraw, turn, refresh });
         },
       })];
-    });
+    }, { foot: true });
   }
-  function review(app, pubkey, r, { body, close, redraw, refresh }) {
+  function review(app, pubkey, r, { close, redraw, turn, refresh }) {
     let armed = 0;
     const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
     const me = app.state.accounts.find((a) => a.pubkey === pubkey);
@@ -360,13 +361,13 @@
         if (r.large && Date.now() - armed > LARGE_WINDOW_MS) { armed = Date.now(); pay.textContent = label; return; }
         await send('COASTER_WALLET_PAY', { pubkey, invoice: r.invoice });
         refresh();
-        body.replaceChildren(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, tSec('Paid {{amount}} sats', { amount: num(r.sats) }))),
+        turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, tSec('Paid {{amount}} sats', { amount: num(r.sats) }))),
           h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
         UI.say(tSec('Paid {{amount}} sats', { amount: num(r.sats) }));
       },
     });
     const pay = f.querySelector('.primary');
-    body.replaceChildren(...[
+    turn(...[
       h('div.amount', null, before, h('strong', null, num(r.sats)), after),
       r.address ? h('div.row', null, h('span.row-key', null, t('To')), h('span.row-val', null, r.address)) : null,
       r.memo ? h('div.row', null, h('span.row-key', null, t('Memo')), h('span.row-val', { dir: 'auto' }, r.memo)) : null,
@@ -377,11 +378,22 @@
   }
 
   // ---- receiving ----
+  const BACK_MS = 4500;
+  // Candlelight out of focus: a few soft rounds of light, drifting up behind the words.
+  function glow() {
+    const between = (a, b) => a + Math.random() * (b - a);
+    return h('div.glow', { 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) => {
+      const light = h('i');
+      const set = { left: ((i * 37) % 100) + between(-6, 6) + '%', top: between(25, 95) + '%', '--size': between(28, 120) + 'px', '--rise': -between(60, 220) + 'px', '--bright': between(.35, .9), 'animation-delay': between(0, 900) + 'ms', 'animation-duration': between(2600, 3600) + 'ms' };
+      for (const [k, v] of Object.entries(set)) light.style.setProperty(k, v);
+      return light;
+    }));
+  }
   const PRESETS = [21, 100, 1000, 10000];
   function receiveSheet(pubkey, meta, refresh) {
     let timer = null;
     let over = false;
-    sheet(t('Receive'), ({ body, close }) => {
+    sheet(t('Receive'), ({ close, turn }) => {
       // With an address the code comes first, so the panel opens on it and not in the amount.
       const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', ...(meta.lud16 ? {} : { 'data-first': '' }) });
       const memo = text({ maxLength: 200 });
@@ -402,22 +414,32 @@
             if (over) return;
             const status = h('p.note', { role: 'status' }, t('Waiting for payment…'));
             const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-            body.replaceChildren(h('div.amount', null, before, h('strong', null, num(sats)), after),
+            turn(h('div.amount', null, before, h('strong', null, num(sats)), after),
               UI.qr(invoice.toUpperCase(), t('QR code of this invoice')), status,
+              h('div.invoice-text.mono', { dir: 'ltr' }, invoice),
               h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close }, t('Done'))));
-            const poll = async () => {
-              const paid = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
-              if (over) return;
-              if (!paid) { timer = setTimeout(poll, PAID_POLL_MS); return; }
-              status.replaceChildren(icon('check'), ' ', t('Received'));
-              status.classList.add('done');
+            let paid = false;
+            const check = async () => {
+              const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
+              if (over || paid || !yes) return paid || !!yes;
+              paid = true;
+              clearTimeout(timer);
+              const words = tSec('Received {{amount}} sats', { amount: num(sats) });
+              const done = h('button.primary', { onclick: close }, t('Done'));
+              turn(glow(), h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
+              done.focus();
+              UI.say(words);
+              timer = setTimeout(close, BACK_MS); // it is in the list there
               refresh();
+              return true;
             };
+            const poll = async () => { if (!(await check()) && !over) timer = setTimeout(poll, PAID_POLL_MS); };
+            expecting = check;
             poll();
           },
         }),
       ].filter(Boolean);
-    }, { onClose: () => { over = true; clearTimeout(timer); } });
+    }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, foot: true });
   }
 
   self.PanelWallet = { tab, line, changed, notice };

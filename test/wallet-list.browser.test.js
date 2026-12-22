@@ -131,5 +131,29 @@ test('the payments', { timeout: 60000 }, async (t) => {
     await sleep(500);
     assert.equal(mine.asked, 0);
   });
+
+  await t.test('the invoice on screen turns to Received at once, without a toast as well, and the panel goes back by itself', async () => {
+    await x.press('Receive', '#view');
+    await x.evaluate(`document.querySelector('.sheet input[type=number]').value = 5`);
+    await x.press('Create invoice', '.sheet');
+    await x.waitFor(`/Waiting for payment/.test(document.querySelector('.sheet').innerText)`);
+    mine.settled = true;
+    await mine.notify(x.relay, APP, 'payment_received', { amount: 5000, payment_hash: hash('c1'), settled_at: Math.floor(Date.now() / 1000) });
+    await x.waitFor(`/Received 5 sats/.test(document.querySelector('.sheet').innerText)`, 2000);
+    assert.deepEqual(await x.evaluate(`[document.querySelectorAll('.glow i').length, document.activeElement.textContent, !!document.querySelector('.sheet .qr')]`), [16, 'Done', false]);
+    for (const n of [1, 2, 3]) { await sleep(700); await shot('glow-' + n); }
+    assert.equal(await toasts(), '');
+    await x.waitFor(`!document.querySelector('.sheet')`, 6000);
+    assert.equal(await x.evaluate(`document.querySelector('.tabs [aria-current]').textContent`), 'Wallet');
+    if (process.env.SHOTS) {
+      await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
+      await x.press('Receive', '#view');
+      await x.evaluate(`document.querySelector('.sheet input[type=number]').value = 5`);
+      await x.press('Create invoice', '.sheet');
+      await x.waitFor(`!!document.querySelector('.glow')`);
+      await sleep(1400);
+      await shot('glow-black');
+    }
+  });
   assert.deepEqual(x.errors, []);
 });

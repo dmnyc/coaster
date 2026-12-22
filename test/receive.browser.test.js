@@ -73,9 +73,19 @@ test('receiving', { timeout: 60000 }, async (t) => {
     assert.deepEqual(await state(), ['150', [false, false, false, false]]);
     await press(2);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'picked.png', { width: 360, height: 640 });
+    await x.size();
+    await x.evaluate(`document.querySelector('.sheet-body').scrollTop = 9999`);
     await x.press('Create invoice', '.sheet');
     await x.waitFor(`document.querySelector('.sheet .amount') && document.querySelector('.sheet .amount').textContent.includes('1,000')`);
-    assert.match(await scan('invoice') || '', /^LNBC10000N1/);
+    const code = await scan('invoice') || '';
+    assert.match(code, /^LNBC10000N1/);
+    assert.equal(await x.evaluate(`document.querySelector('.sheet-body').scrollTop`), 0, 'the amount is out of sight');
+    // The same invoice in full as text, and a real one's length still leaves the buttons in view.
+    assert.equal(await x.evaluate(`document.querySelector('.invoice-text').textContent.toUpperCase()`), code);
+    await x.evaluate(`(() => { const e = document.querySelector('.invoice-text'); e.textContent = e.textContent.padEnd(330, 'q'); })()`);
+    await x.size();
+    assert.ok(await x.evaluate(`document.querySelector('.sheet .buttons').getBoundingClientRect().bottom <= innerHeight`));
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'invoice-text.png', { width: 360, height: 640 });
   });
   await sleep(100);
   assert.deepEqual(x.errors, []);
