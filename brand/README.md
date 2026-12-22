@@ -23,12 +23,16 @@ A drink stain: the ring a glass leaves, with the liquid pooled at the lower righ
 | --- | --- |
 | `../icons/icon.svg` | The mark, 24px and up |
 | `../icons/icon-small.svg` | The mark with a heavier ring, below 24px |
+| `icon-filled.svg`, `icon-filled-small.svg` | The browser's icons (`../icons/icon*.png`), and anywhere the background is not ours |
 | `logo-horizontal.svg`, `logo-horizontal-on-dark.svg` | Headers, website, documents |
 | `logo-stacked.svg`, `logo-stacked-on-dark.svg` | About screen, store art, square spaces |
 
 The mark is drawn from four circle radii (240, 220, 80 and 125) that meet at exact tangents,
 and the logo's spacing comes from the mark. The numbers are in `scripts/icon.mjs` and
 `scripts/logo.mjs`. Change them there and run the scripts; do not edit the SVGs by hand.
+
+**Filled:** the ring's inside is Ink (`#18181B`). A toolbar can be any color,
+and a hollow ring lets it through. On Coaster's own surfaces the ring stays hollow.
 
 **Clear space:** a quarter of the mark's width on every side.
 **Smallest size:** mark 16px, horizontal logo 100px wide, stacked logo 64px wide.
@@ -59,8 +63,8 @@ The interface is always dark, in two modes:
 
 ## Do not
 
-- Turn, flip or recolor the mark (Blackout aside), or fill the inside of the ring.
-- Put it on a photo, a gradient, or orange.
+- Turn, flip or recolor the mark (Blackout aside), or fill the ring with anything but Ink.
+- Put the hollow mark on a photo, a gradient, or a color.
 - Stretch it, outline it, or add a shadow.
 - Combine it with Sidecar's glass.
 

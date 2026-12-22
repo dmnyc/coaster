@@ -1,4 +1,4 @@
-// The Coaster mark, built from circles.  node scripts/icon.mjs   writes the two SVGs.
+// The Coaster mark, built from circles.  node scripts/icon.mjs   writes the four SVGs.
 //
 // Upright, origin at the center, y down, outer radius 240:
 //
@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 export const OUTER = 240;
 export const COLOR = '#EA772F';
+export const INK = '#18181B';
 export const TROUGH = { x: 60 * Math.sqrt(5), y: 40 };
 export const CREST = { x: 0, y: 195 };
 
@@ -50,14 +51,22 @@ export function path(inset = 0) {
     arc(g.trough, 0, 1, -g.rim.x, g.rim.y) + 'Z';
 }
 
-export function svg(inset = 0) {
+// Filled, for the browser's own icons: a toolbar can be any color, and a hollow ring lets it
+// through. The disc ends under the middle of the ring's thinnest part, so no fill shows outside.
+export function svg(inset = 0, filled = false) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Coaster">\n' +
+    (filled ? `  <circle cx="${OUTER}" cy="${OUTER}" r="230" fill="${INK}"/>\n` : '') +
     `  <path fill="${COLOR}" fill-rule="evenodd" d="${path(inset)}"/>\n</svg>\n`;
 }
 
-export const FILES = { 'icon.svg': 0, 'icon-small.svg': 30 };
+export const FILES = {
+  'icons/icon.svg': svg(0),
+  'icons/icon-small.svg': svg(30),
+  'brand/icon-filled.svg': svg(0, true), // icon32, icon48 and icon128.png
+  'brand/icon-filled-small.svg': svg(30, true), // icon16.png
+};
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'icons');
-  for (const [name, inset] of Object.entries(FILES)) writeFileSync(join(dir, name), svg(inset));
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '..');
+  for (const [name, text] of Object.entries(FILES)) writeFileSync(join(dir, name), text);
 }

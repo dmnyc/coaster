@@ -8,8 +8,8 @@ const load = import('../scripts/icon.mjs');
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, a + ' is not ' + b);
 
 test('every join is tangent, at both sizes', async () => {
-  const { geometry, TROUGH, CREST, FILES } = await load;
-  for (const inset of Object.values(FILES)) {
+  const { geometry, TROUGH, CREST } = await load;
+  for (const inset of [0, 30]) {
     const g = geometry(inset);
     near(Math.hypot(TROUGH.x, TROUGH.y), g.inner - g.trough);
     near(Math.hypot(TROUGH.x - CREST.x, TROUGH.y - CREST.y), g.crest + g.trough);
@@ -22,9 +22,9 @@ test('every join is tangent, at both sizes', async () => {
 });
 
 test('the SVG files are the ones the script writes', async () => {
-  const { svg, FILES } = await load;
-  for (const [name, inset] of Object.entries(FILES)) {
-    assert.equal(fs.readFileSync(path.join(__dirname, '..', 'icons', name), 'utf8'), svg(inset));
+  const { FILES } = await load;
+  for (const [name, text] of Object.entries(FILES)) {
+    assert.equal(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'), text);
   }
 });
 
