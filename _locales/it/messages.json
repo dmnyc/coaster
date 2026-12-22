@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Un semplice strumento di firma Nostr"
+  },
+  "extDescription": {
+    "message": "Uno strumento di firma Nostr multi-account con un wallet Lightning per ogni account, nella barra laterale del browser."
+  },
+  "actionTitle": {
+    "message": "Apri Coaster"
+  }
+}

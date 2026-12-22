@@ -15,6 +15,7 @@ const files = [
   ...readdirSync('icons').map((f) => 'icons/' + f),
   ...readdirSync('fonts').map((f) => 'fonts/' + f),
   ...readdirSync('textures').map((f) => 'textures/' + f),
+  ...readdirSync('locales').map((f) => 'locales/' + f),
   ...readdirSync('_locales').map((l) => `_locales/${l}/messages.json`),
 ].filter((f) => !f.includes('.DS_Store')).sort();
 

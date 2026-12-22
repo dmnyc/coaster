@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | חותם Nostr פשוט"
+  },
+  "extDescription": {
+    "message": "חותם Nostr לכמה חשבונות, עם ארנק Lightning לכל חשבון, בסרגל הצד של הדפדפן."
+  },
+  "actionTitle": {
+    "message": "פתיחת Coaster"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | एक सरल Nostr साइनर"
+  },
+  "extDescription": {
+    "message": "कई अकाउंट वाला Nostr साइनर, हर अकाउंट के लिए एक Lightning वॉलेट के साथ, आपके ब्राउज़र के साइडबार में।"
+  },
+  "actionTitle": {
+    "message": "Coaster खोलें"
+  }
+}

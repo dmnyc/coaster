@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | 簡單的 Nostr 簽署工具"
+  },
+  "extDescription": {
+    "message": "多帳號 Nostr 簽署工具，每個帳號都能有自己的 Lightning 錢包，就在瀏覽器側邊欄中。"
+  },
+  "actionTitle": {
+    "message": "開啟 Coaster"
+  }
+}

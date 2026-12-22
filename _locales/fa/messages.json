@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | یک امضاکنندهٔ سادهٔ Nostr"
+  },
+  "extDescription": {
+    "message": "امضاکنندهٔ Nostr برای چند حساب، با یک کیف پول Lightning برای هر حساب، در نوار کناری مرورگر شما."
+  },
+  "actionTitle": {
+    "message": "باز کردن Coaster"
+  }
+}

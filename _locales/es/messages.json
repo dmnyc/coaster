@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Un firmador Nostr sencillo"
+  },
+  "extDescription": {
+    "message": "Un firmador Nostr multicuenta con una billetera Lightning para cada cuenta, en la barra lateral de tu navegador."
+  },
+  "actionTitle": {
+    "message": "Abrir Coaster"
+  }
+}

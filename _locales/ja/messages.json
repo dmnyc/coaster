@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | シンプルなNostr署名ツール"
+  },
+  "extDescription": {
+    "message": "アカウントごとにLightningウォレットを持てる、マルチアカウント対応のNostr署名ツール。ブラウザのサイドバーで使えます。"
+  },
+  "actionTitle": {
+    "message": "Coasterを開く"
+  }
+}

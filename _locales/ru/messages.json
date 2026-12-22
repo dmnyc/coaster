@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Простая подпись в Nostr"
+  },
+  "extDescription": {
+    "message": "Подпись в Nostr для нескольких аккаунтов, с Lightning-кошельком для каждого, в боковой панели браузера."
+  },
+  "actionTitle": {
+    "message": "Открыть Coaster"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Un signataire Nostr simple"
+  },
+  "extDescription": {
+    "message": "Un signataire Nostr multicomptes avec un portefeuille Lightning par compte, dans la barre latérale de votre navigateur."
+  },
+  "actionTitle": {
+    "message": "Ouvrir Coaster"
+  }
+}

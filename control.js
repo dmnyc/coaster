@@ -325,7 +325,6 @@ async function eraseEverything() {
   await lockKeystore();
   await new Promise((r) => chrome.storage.local.clear(r));
   await new Promise((r) => chrome.storage.session.clear(r));
-  await keepEnglish();
 }
 
 async function handleControl(message, sendResponse) {

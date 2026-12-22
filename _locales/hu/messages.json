@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Egyszerű Nostr-aláíró"
+  },
+  "extDescription": {
+    "message": "Nostr-aláíró több fiókhoz, mindegyikhez külön Lightning-tárcával, a böngésző oldalsávjában."
+  },
+  "actionTitle": {
+    "message": "A Coaster megnyitása"
+  }
+}

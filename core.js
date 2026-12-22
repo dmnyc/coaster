@@ -18,10 +18,3 @@ const DEFAULT_AUTO_LOCK_MINUTES = 30; // 0 = when the browser closes
 function resolveSettings(stored) {
   return { autoLockMinutes: DEFAULT_AUTO_LOCK_MINUTES, ...(stored || {}) };
 }
-
-// Coaster has no translations yet. Without this, a browser in another language would get
-// English words with that language's numbers and direction. Remove it with the first locale file.
-async function keepEnglish() {
-  const s = (await sget('sidecar_settings')).sidecar_settings || {};
-  if (!s.language) await sset({ sidecar_settings: { ...s, language: 'en' } });
-}

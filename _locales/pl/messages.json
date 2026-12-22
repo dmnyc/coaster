@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Proste podpisywanie w Nostr"
+  },
+  "extDescription": {
+    "message": "Podpisywanie w Nostr dla wielu kont, z portfelem Lightning dla każdego z nich, w bocznym panelu przeglądarki."
+  },
+  "actionTitle": {
+    "message": "Otwórz Coaster"
+  }
+}

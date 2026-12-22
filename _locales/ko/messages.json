@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | 간단한 Nostr 서명기"
+  },
+  "extDescription": {
+    "message": "계정마다 Lightning 지갑을 둘 수 있는 다중 계정 Nostr 서명기. 브라우저 사이드바에서 사용하세요."
+  },
+  "actionTitle": {
+    "message": "Coaster 열기"
+  }
+}

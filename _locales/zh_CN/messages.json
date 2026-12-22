@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | 简单的 Nostr 签名器"
+  },
+  "extDescription": {
+    "message": "多账户 Nostr 签名器，每个账户都可配有自己的 Lightning 钱包，就在浏览器侧边栏中。"
+  },
+  "actionTitle": {
+    "message": "打开 Coaster"
+  }
+}

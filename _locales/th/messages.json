@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | ตัวลงนาม Nostr ที่เรียบง่าย"
+  },
+  "extDescription": {
+    "message": "ตัวลงนาม Nostr หลายบัญชี พร้อมกระเป๋าเงิน Lightning สำหรับแต่ละบัญชี ในแถบด้านข้างของเบราว์เซอร์"
+  },
+  "actionTitle": {
+    "message": "เปิด Coaster"
+  }
+}

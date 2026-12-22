@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Ein einfacher Nostr-Signer"
+  },
+  "extDescription": {
+    "message": "Ein Nostr-Signer für mehrere Konten mit einer Lightning-Wallet für jedes Konto, in der Seitenleiste deines Browsers."
+  },
+  "actionTitle": {
+    "message": "Coaster öffnen"
+  }
+}

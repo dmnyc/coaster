@@ -26,7 +26,6 @@ if (typeof importScripts === 'function') {
 // ---- opening the panel ----
 chrome.runtime.onInstalled.addListener((details) => {
   if (chrome.sidePanel) chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
-  keepEnglish();
   if (details.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
 });
 chrome.action.onClicked.addListener((tab) => {

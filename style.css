@@ -90,7 +90,11 @@ p, h1, h2, .hint, .link, .toggle-label, .row-link-label, .check > span { text-wr
 .icon.icon-flower { fill: currentColor; stroke: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-[dir="rtl"] .sheet-head .icon, [dir="rtl"] .row-link > .icon, [dir="rtl"] .item-main > .icon:last-child, [dir="rtl"] .here > .icon, [dir="rtl"] .wallet-line .balance-amount .icon { transform: scaleX(-1); }
+/* Arrows that point along the line of reading. */
+[dir="rtl"] :is(.icon-next, .icon-back) { transform: scaleX(-1); }
+/* A name keeps its own direction and still starts beside its picture. */
+[dir="rtl"] :is(.who-name, .who-sub, .row-val, .row-link-detail) { text-align: right; }
+[dir="ltr"] :is(.who-name, .who-sub, .row-val, .row-link-detail) { text-align: left; }
 
 /* ---- controls ---- */
 button, input, select { font: inherit; color: inherit; }
@@ -415,7 +419,7 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .account-line + * { margin-top: 6px; }
 .about { padding-top: 16px; border-top: 1px solid var(--line); }
 .row { display: flex; gap: 12px; padding: 4px 0; }
-.row-key { flex: 0 0 76px; color: var(--muted); }
+.row-key { flex: 0 0 76px; min-width: min-content; overflow-wrap: normal; color: var(--muted); }
 .row-val { flex: 1; min-width: 0; }
 .content { margin-top: 10px; padding: 12px; border-radius: 8px; background: var(--raised); white-space: pre-wrap; }
 :is(.danger, .caution) + .note { margin-top: 12px; }

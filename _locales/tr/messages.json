@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Basit Bir Nostr İmzalayıcısı"
+  },
+  "extDescription": {
+    "message": "Tarayıcınızın kenar çubuğunda, her hesap için ayrı Lightning cüzdanı olan çok hesaplı bir Nostr imzalayıcısı."
+  },
+  "actionTitle": {
+    "message": "Coaster’ı aç"
+  }
+}

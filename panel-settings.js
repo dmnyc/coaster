@@ -1,7 +1,8 @@
 // Settings: when it locks, relays, backups, starting over.
 (function () {
   'use strict';
-  const { t, tn, tSec } = self.SidecarI18n;
+  const I18N = self.SidecarI18n;
+  const { t, tn, tSec } = I18N;
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, sheet, form, field, text, secret, toggle, link } = UI;
   const SIDECAR_URL = 'https://sidecar.top';
@@ -18,10 +19,20 @@
         h('option', { value: '0' }, tSec('Browser closes')));
       lock.value = String(s.autoLockMinutes);
       lock.addEventListener('change', () => set({ autoLockMinutes: Number(lock.value) }));
+      // The page is loaded again: it picks its language as it starts, before the settings are read.
+      const lang = h('select', { 'aria-label': t('Language') }, h('option', { value: 'auto' }, t('Automatic (browser language)')),
+        I18N.languages().map((l) => h('option', { value: l.code, lang: l.code }, l.name)));
+      lang.value = s.language || 'auto';
+      lang.addEventListener('change', async () => {
+        try { await set({ language: lang.value }); } catch (e) { UI.fault(e); return; }
+        try { localStorage.setItem(I18N.CACHE_KEY, I18N.resolveSetting(lang.value)); } catch (_) {}
+        location.reload();
+      });
       return [
         h('h2.group', null, t('Appearance')),
         UI.choice(t('Appearance'), [['dimmed', t('Dimmed')], ['blackout', t('Blackout')]], s.appearance === 'blackout' ? 'blackout' : 'dimmed', (v) => set({ appearance: v })),
-        h('div.rows', null, toggle(t('Wallet on the Accounts tab'), s.walletCard !== false, async (on) => { await set({ walletCard: on }); app.redrawTab(); }, t('The balance, Send and Receive.'))),
+        h('div.rows', null, toggle(t('Wallet on the Accounts tab'), s.walletCard !== false, async (on) => { await set({ walletCard: on }); app.redrawTab(); }, t('The balance, Send and Receive.')),
+          h('label.row-link.plain', null, h('span.row-link-label', null, t('Language')), UI.dropdown(lang))),
         h('h2.group', null, tSec('Security')),
         h('div.rows', null,
           h('label.row-link.plain', null, h('span.row-link-label', null, tSec('Lock after')), UI.dropdown(lock)),

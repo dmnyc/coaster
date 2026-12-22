@@ -29,10 +29,10 @@
     if (m === 'signEvent') {
       const kind = eventOf(data).kind;
       return count > 1
-        ? tSec('wants to sign {{count}} events: {{kind}}', { count: num(count), kind: Kinds.name(kind) })
+        ? tn('wants to sign {{count}} event: {{kind}}', 'wants to sign {{count}} events: {{kind}}', count, { kind: Kinds.name(kind) })
         : tSec('wants to sign: {{kind}}', { kind: Kinds.name(kind) });
     }
-    if (isEncrypt(m) && count > 1) return tSec('wants to encrypt {{count}} messages', { count: num(count) });
+    if (isEncrypt(m) && count > 1) return tn('wants to encrypt {{count}} message', 'wants to encrypt {{count}} messages', count);
     const asks = {
       getPublicKey: tSec('wants to see your public key (npub)'),
       getRelays: tSec('wants to read your relay list'),

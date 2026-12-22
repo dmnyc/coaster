@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | موقّع Nostr بسيط"
+  },
+  "extDescription": {
+    "message": "موقّع Nostr متعدد الحسابات مع محفظة Lightning لكل حساب، في الشريط الجانبي لمتصفحك."
+  },
+  "actionTitle": {
+    "message": "فتح Coaster"
+  }
+}

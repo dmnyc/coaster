@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | Ένα απλό εργαλείο υπογραφής Nostr"
+  },
+  "extDescription": {
+    "message": "Εργαλείο υπογραφής Nostr για πολλούς λογαριασμούς, με πορτοφόλι Lightning για τον καθένα, στην πλαϊνή γραμμή του περιηγητή."
+  },
+  "actionTitle": {
+    "message": "Άνοιγμα του Coaster"
+  }
+}
