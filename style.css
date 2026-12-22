@@ -1,0 +1,289 @@
+/* Coaster. One look, from the three brand colors (brand/README.md). Orange buttons carry
+   ink text. */
+
+@font-face { font-family: Manrope; font-weight: 400; src: url(fonts/manrope-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 500; src: url(fonts/manrope-500.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 600; src: url(fonts/manrope-600.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 700; src: url(fonts/manrope-700.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-latin-ext.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-cyrillic.woff2) format('woff2'); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-greek.woff2) format('woff2'); font-display: swap; unicode-range: U+0370-03FF; }
+
+/* Two modes, both dark whatever the system is set to. Dimmed, the default, is a tiled
+   bar by candlelight: the candle stands just out of view at the lower right, where the pool in the mark
+   is, and the far corner is nearly black. --bg is the shade solid surfaces take. */
+:root {
+  color-scheme: dark;
+  --bg: #1b130d;
+  --raised: #2b1f16;
+  --line: #48372a;
+  --edge: #bba38c;     /* outlines of things you type in or press */
+  --text: #f8ebda;
+  --muted: #d5c3af;
+  --accent: #ea772f;
+  --accent-press: #f08c4c;
+  --on-accent: #18181b;
+  --tint: #42291a;
+  --red: #ffa394;
+  --red-tint: #3d1c17;
+  --green: #9bd1a0;
+  --room:
+    radial-gradient(42vmax 34vmax at 90% 103%, rgb(255 178 84 / .13), rgb(248 140 52 / .06) 45%, transparent),
+    radial-gradient(105vmax 92vmax at 90% 104%, rgb(232 128 46 / .25), rgb(176 82 28 / .16) 36%, rgb(120 52 20 / .06) 68%, transparent),
+    radial-gradient(150vmax 130vmax at 90% 104%, rgb(24 13 6 / .5), rgb(22 13 8 / .8) 42%, rgb(13 8 5 / .95) 86%),
+    url(textures/penny-tile.svg);
+}
+
+/* Blackout: black and dark grays, pictures included. The one color left is a muted red on the
+   warnings that hold an approval. Everything else color says in Dimmed is also said by an icon,
+   a border or words. */
+:root[data-mode="blackout"] {
+  /* As dark as WCAG AA allows: text just over 4.5:1 and outlines just over 3:1, on the lightest
+     surface they sit on. One gray for all text; size and weight say what matters more.
+     test/appearance.browser.test.js measures it. */
+  --bg: #000;
+  --raised: #0c0c0c;
+  --line: #222;
+  --edge: #606060;
+  --text: #7b7b7b;
+  --muted: #7b7b7b;
+  --accent: #7b7b7b;
+  --accent-press: #8c8c8c;
+  --on-accent: #000;
+  --tint: #0c0c0c;
+  --red: #7b7b7b;
+  --red-tint: #0c0c0c;
+  --green: #7b7b7b;
+  /* The candle is out. Only a trace of the tile is left, no lighter than --raised. */
+  --room: radial-gradient(120vmax 110vmax at 88% 104%, rgb(0 0 0 / .86), rgb(0 0 0 / .97) 80%), url(textures/penny-tile.svg);
+}
+[data-mode="blackout"] .danger { --red: #bb6158; --red-tint: #160b0a; border-color: #92433b; }
+[data-mode="blackout"] .avatar { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+[data-mode="blackout"] .avatar img { filter: grayscale(1) brightness(.6); }
+[data-mode="blackout"] .sidecar-logo::before { filter: grayscale(1) brightness(.48); }
+[data-mode="blackout"] :is(.logo, .mark) { filter: brightness(0) invert(0.48); }
+[data-mode="blackout"] .qr { filter: brightness(.6); } /* still 7:1, which cameras read */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+::selection { background: var(--text); color: var(--bg); }
+/* Each of these fills the panel and scrolls inside itself, so the light stays where it is. */
+body, .sheet, #approval { background: var(--room) var(--bg); background-size: auto, auto, auto, 19px 33px; }
+[data-mode="blackout"] :is(body, .sheet, #approval) { background-size: auto, 19px 33px; }
+body { margin: 0; min-height: 100vh; color: var(--text); font: 400 14px/1.45 Manrope, system-ui, sans-serif; overflow-wrap: anywhere; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 20px; font-weight: 600; line-height: 1.25; }
+h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+ul { list-style: none; }
+a { color: inherit; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.note, .hint { color: var(--muted); font-size: 13px; }
+.icon.icon-more, .icon.icon-drag { stroke-width: 3; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .sheet-head .icon, [dir="rtl"] .row-link > .icon, [dir="rtl"] .item-main > .icon:last-child, [dir="rtl"] .here > .icon { transform: scaleX(-1); }
+
+/* ---- controls ---- */
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 40px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-weight: 600; }
+button:hover { background: var(--raised); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.primary:hover:not(:disabled) { background: var(--accent-press); }
+.danger-btn { border-color: var(--red); color: var(--red); }
+.danger-btn:hover { background: var(--red-tint); }
+.link { border: 0; padding: 6px 0; min-height: 32px; background: none; text-align: start; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font-weight: 500; }
+.link:hover { background: none; text-decoration-color: currentColor; }
+.icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.buttons > button { flex: 1 1 120px; }
+
+.field { display: block; margin-top: 16px; }
+.label { display: block; margin-bottom: 6px; font-weight: 600; }
+.hint { display: block; margin-top: 6px; }
+input:not([type=checkbox], [type=radio], [type=file]), select { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: rgb(0 0 0 / .28); }
+/* The arrow sits as far from its edge as the words do from theirs. */
+.dropdown { position: relative; display: block; }
+.dropdown select { appearance: none; padding-inline-end: 40px; text-overflow: ellipsis; }
+.dropdown .icon { position: absolute; inset-block-start: calc(50% - 8px); inset-inline-end: 12px; width: 16px; height: 16px; pointer-events: none; }
+input[type=file] { width: 100%; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--accent); }
+.check { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; cursor: pointer; }
+/* A field with its button on the end, one control: no gap, one seam, and one focus ring around
+   both. As on Sidecar's lock screen. */
+.joined { display: flex; border-radius: 8px; }
+.joined input:not([type=checkbox]) { flex: 1; min-width: 0; min-height: 46px; border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.joined input:focus-visible { outline: none; }
+.joined:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.joined button { flex: none; width: 50px; padding: 0; display: grid; place-items: center; border-start-start-radius: 0; border-end-start-radius: 0; }
+.error { color: var(--red); margin-top: 12px; }
+.error:empty { display: none; }
+
+.toggle { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; }
+.toggle > span { flex: 1; min-width: 0; }
+.toggle-label { display: block; font-weight: 500; }
+.toggle .hint { margin-top: 2px; }
+.check input[type=checkbox] { appearance: none; border: 1px solid var(--edge); border-radius: 4px; background: rgb(0 0 0 / .28); display: grid; place-items: center; cursor: pointer; }
+.check input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+.check input[type=checkbox]:checked::before { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.switch[type=checkbox] { appearance: none; width: 40px; height: 24px; border-radius: 12px; border: 1px solid var(--edge); background: var(--raised); position: relative; cursor: pointer; }
+.switch::before { content: ''; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); }
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::before { inset-inline-start: 19px; background: var(--on-accent); }
+
+.choice { display: flex; flex-wrap: wrap; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; margin-top: 8px; }
+.choice label { flex: 1 1 auto; position: relative; cursor: pointer; }
+.choice label + label { border-inline-start: 1px solid var(--edge); }
+.choice input { position: absolute; opacity: 0; }
+.choice span { display: block; padding: 9px 10px; text-align: center; font-weight: 500; }
+.choice input:checked + span { background: var(--text); color: var(--bg); }
+.choice input:focus-visible + span { outline: 2px solid var(--text); outline-offset: -4px; }
+.choice input:checked:focus-visible + span { outline-color: var(--bg); }
+
+/* ---- the frame ---- */
+#app { display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+#app > * { flex: none; }
+.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.logo { width: 28px; height: 28px; flex: none; }
+.wordmark { flex: 1; font-weight: 700; font-size: 16px; }
+.pill { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; min-height: 40px; border-color: var(--line); }
+.pill .icon { width: 16px; height: 16px; }
+.pill-name { flex: 1; min-width: 0; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-actions { display: flex; flex: none; gap: 2px; }
+.tabs { display: flex; padding: 0 12px; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1 1 auto; min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); }
+.tabs [aria-current] { color: var(--text); border-bottom-color: var(--accent); }
+#app > #view { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.setup { margin: auto; width: 100%; max-width: 400px; padding: 24px; }
+.setup .mark { width: 72px; height: 72px; margin-bottom: 20px; }
+.setup h1 { margin-bottom: 8px; }
+/* The horizontal logo, in the proportions of scripts/logo.mjs: the gap is a quarter of the mark,
+   and so is the height of the letters. */
+/* Everything starts at the edge of the PIN field, as on Sidecar's lock screen. */
+.lockup { --mark: 56px; direction: ltr; display: flex; align-items: center; width: fit-content; gap: calc(var(--mark) / 4); margin-bottom: 28px; }
+.setup .lockup .mark { width: var(--mark); height: var(--mark); margin: 0; }
+.coaster-name { background: var(--text); mask: url(icons/name.svg) center / contain no-repeat; width: calc(var(--mark) * 990.17 / 480); aspect-ratio: 990.17 / 124; }
+/* The coupe keeps its tones; the lettering takes the color of the text. The lettering stands on
+   the bottom edge of the artwork, so lining that up with "by" puts both on one baseline. */
+.byline { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 8px 16px 6px; white-space: pre; }
+/* Spaced from the foot of the coupe, not its wider bowl, so "by" tucks in under the bowl. */
+.sidecar-logo { position: relative; height: 34px; aspect-ratio: 824 / 226; margin-left: -11px; }
+.sidecar-logo::before, .sidecar-logo::after { content: ''; position: absolute; inset: 0; }
+.sidecar-logo::before { background: url(icons/sidecar-coupe.svg) center / contain no-repeat; }
+.sidecar-logo::after { background: var(--text); mask: url(icons/sidecar-letters.svg) center / contain no-repeat; }
+/* Always holds its line, so nothing moves as it comes and goes. */
+.version-row { padding-bottom: 10px; text-align: center; }
+.version { display: inline-block; padding: 4px 8px; border-radius: 6px; color: var(--muted); font-size: 12px; cursor: text; user-select: all; opacity: 0; transition: opacity .7s ease; }
+.version:is(.shown, :hover, :focus) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .version { transition: none; } }
+.unlock .link { margin-top: 16px; }
+
+.bar { display: flex; align-items: center; gap: 10px; margin: 0 12px 8px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--tint); font-size: 13px; }
+.bar > span { flex: 1; min-width: 0; }
+.notice { background: var(--raised); }
+
+/* ---- people and lists ---- */
+.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--line); font-weight: 700; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.small { width: 28px; height: 28px; font-size: 12px; }
+.avatar.big { width: 72px; height: 72px; font-size: 28px; }
+.who { flex: 1; min-width: 0; text-align: start; }
+.who-name, .who-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who-name { font-weight: 600; }
+.who-sub { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+.tag { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; }
+.item { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 4px; border: 0; }
+button.item-main:hover { background: var(--raised); }
+.dragging { opacity: .4; }
+.stack { display: flex; flex: none; }
+.stack .avatar + .avatar { margin-inline-start: -10px; box-shadow: 0 0 0 2px var(--bg); }
+.group { margin: 24px 0 4px; font-size: 13px; color: var(--muted); }
+.group:first-child { margin-top: 0; }
+.empty { padding: 24px 0 8px; }
+.empty .note { margin-top: 6px; }
+.here { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; border: 0; background: var(--tint); }
+.here:hover { background: var(--raised); }
+.menu { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.menu .note { padding: 10px 12px; }
+.option { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px; border: 0; border-radius: 0; }
+.option + .option { border-top: 1px solid var(--line); }
+.option:focus-visible { outline-offset: -3px; }
+.switcher { position: absolute; z-index: 3; top: 100%; inset-inline: 12px; margin: 0; max-height: 70vh; overflow-y: auto; background: var(--raised); border-color: var(--edge); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+.person { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 12px; text-align: center; }
+.person-line { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.npub-row { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.qr { display: block; width: 220px; max-width: 100%; margin: 12px auto; border-radius: 8px; }
+.rows { margin-top: 4px; }
+.row-link { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-weight: 500; text-align: start; }
+.rows > :last-child { border-bottom: 0; }
+.rows > .toggle { border-bottom: 1px solid var(--line); }
+.row-link-label { flex: 1; min-width: 0; }
+.row-link-detail { color: var(--muted); font-size: 13px; }
+.row-link .dropdown { flex: 0 1 auto; min-width: 0; max-width: 65%; }
+.buttons + .note, .buttons + div > .note { margin-top: 12px; }
+h2 + p { margin-top: 6px; }
+.relay { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.relay-line { display: flex; align-items: center; gap: 16px; }
+.relay-line .check { margin: 0; }
+.relay-url { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-account { border-top: 1px solid var(--line); padding-top: 16px; }
+.plain-list li { font-weight: 600; }
+
+/* ---- sheets ---- */
+.sheet { position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; }
+.sheet-head { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.sheet-head h1 { font-size: 17px; outline: 0; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px max(16px, 50% - 264px); }
+.sheet-body > form:first-child .field:first-child { margin-top: 0; }
+.foot { margin-top: 24px; }
+details { margin-top: 20px; }
+summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.block { margin-top: 16px; }
+.block-label { margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.secret-text { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
+
+/* ---- wallet ---- */
+.balance { display: flex; align-items: center; justify-content: space-between; }
+.balance-amount, .amount { font-size: 16px; font-weight: 500; }
+.balance-amount strong, .amount strong { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tx-amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.note.done { color: var(--green); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+/* ---- approvals ---- */
+#approval { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; }
+.waiting { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; background: var(--raised); font-size: 13px; }
+.waiting:empty { display: none; }
+.approval-card { flex: 1; min-height: 0; }
+.card { display: flex; flex-direction: column; height: 100%; }
+.card-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 16px; }
+.card-foot { padding: 12px 16px 16px; border-top: 1px solid var(--line); max-height: 62%; overflow-y: auto; }
+.card-foot > .buttons { margin-top: 12px; }
+.card-foot .field { margin-top: 10px; }
+.host { font-size: 19px; }
+.ask { font-size: 16px; margin: 4px 0; }
+.account-line { display: flex; align-items: center; gap: 12px; }
+.about { padding-top: 16px; border-top: 1px solid var(--line); }
+.row { display: flex; gap: 12px; padding: 4px 0; }
+.row-key { flex: 0 0 76px; color: var(--muted); }
+.row-val { flex: 1; min-width: 0; }
+.content { margin-top: 10px; padding: 12px; border-radius: 8px; background: var(--raised); white-space: pre-wrap; }
+.content.clamped { max-height: 9.2em; overflow: hidden; }
+pre.content { overflow-x: auto; margin-bottom: 0; }
+.reaction { font-size: 32px; }
+.caution { display: flex; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--tint); }
+.danger { margin-top: 14px; padding: 14px; border: 1px solid var(--red); border-radius: 8px; background: var(--red-tint); }
+.danger h2 { display: flex; gap: 8px; color: var(--red); margin-bottom: 6px; }
+.danger .note { margin-top: 6px; color: var(--text); }
+.danger button { margin-top: 12px; width: 100%; }
+.offer { margin-bottom: 12px; padding: 12px; border-radius: 8px; background: var(--raised); }
+.offer .buttons { margin-top: 10px; }
+.offer:has(> .link:only-child) { padding: 0; background: none; margin-bottom: 4px; }
+.popup #root { height: 100vh; }
+
+.welcome main { max-width: 420px; margin: 18vh auto 0; padding: 24px; }
+.welcome h1 { font-size: 28px; margin: 20px 0 8px; }
+.welcome p { font-size: 16px; }

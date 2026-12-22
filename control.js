@@ -1,0 +1,328 @@
+// What the panel and the approval popup may ask for. One entry per message, and only from our
+// own pages: background.js checks the sender before anything here runs.
+
+const CONTROL = {
+  // ---- state, PIN, lock ----
+  COASTER_GET_STATE: () => KS.getState(),
+  COASTER_ACTIVITY_PING: () => { bumpAutoLock(); return true; },
+  async COASTER_INIT({ pin }) {
+    const state = await KS.initialize(pin);
+    bumpAutoLock();
+    return state;
+  },
+  // Resolves with a status and never rejects for a wrong PIN:
+  //   ok | bad { remaining, nextWaitMs } | throttled { waitMs, remaining } | wiped | error
+  async COASTER_UNLOCK({ pin }) {
+    const guard = await loadUnlockGuard();
+    const waitMs = unlockDelayMs(guard.fails) - (Date.now() - guard.lastAt);
+    if (waitMs > 0) return { status: 'throttled', waitMs, remaining: MAX_UNLOCK_FAILS - guard.fails };
+    try {
+      const state = await KS.unlock(pin);
+      await clearUnlockGuard();
+      bumpAutoLock();
+      announce('unlocked');
+      return { status: 'ok', state };
+    } catch (e) {
+      if (!/incorrect pin/i.test(e.message || '')) return { status: 'error', error: e.message };
+      const fails = guard.fails + 1;
+      if (fails >= MAX_UNLOCK_FAILS) { await eraseEverything(); return { status: 'wiped' }; }
+      await saveUnlockGuard({ fails, lastAt: Date.now() });
+      return { status: 'bad', remaining: MAX_UNLOCK_FAILS - fails, nextWaitMs: unlockDelayMs(fails) };
+    }
+  },
+  async COASTER_LOCK() { await lockKeystore(); return KS.getState(); },
+  async COASTER_CHANGE_PIN({ oldPin, newPin }) { await guardPinAttempt(() => KS.changePin(oldPin, newPin)); return true; },
+  async COASTER_RESET_ALL() { await eraseEverything(); return true; },
+
+  // ---- accounts ----
+  COASTER_ADD_ACCOUNT: ({ generate, secret, name }) => (generate ? KS.generateAccount(name) : KS.importSecret(secret, name)),
+  // A name typed here is kept when the profile is read again; clearing it hands the name back.
+  async COASTER_RENAME_ACCOUNT({ pubkey, name }) {
+    const clean = String(name || '').trim().slice(0, 60);
+    await setOwnName(pubkey, !!clean);
+    return clean ? KS.renameAccount(pubkey, clean) : KS.setProfile(pubkey, { clearName: true });
+  },
+  COASTER_REORDER_ACCOUNTS: ({ pubkeys }) => KS.reorderAccounts(pubkeys),
+  async COASTER_SET_PROFILE({ pubkey, name, picture }) {
+    const own = ((await sget(OWN_NAMES_KEY))[OWN_NAMES_KEY] || {})[pubkey];
+    return KS.setProfile(pubkey, { name: own ? undefined : name, picture });
+  },
+  async COASTER_SET_ACTIVE({ pubkey }) {
+    // Switching ends the 30-minute windows: with two accounts able to sign without asking, a
+    // mix-up goes out under the wrong name and nobody is asked.
+    const before = await KS.getActivePubkey();
+    const state = await KS.setActive(pubkey);
+    if (before && before !== pubkey) await RELAX.revokeAll();
+    syncRelaxBadge();
+    return state;
+  },
+  async COASTER_REMOVE_ACCOUNT({ pubkey, pin }) {
+    // This may be the only copy of the key, so it takes the PIN here, where no caller can skip it.
+    await stepUpPin(pin);
+    const state = await KS.removeAccount(pubkey);
+    closeWalletClient(pubkey);
+    await PERMS.clearAccount(pubkey);
+    await BUDGETS.clearAccount(pubkey);
+    await KINDS.clearAccount(pubkey);
+    await RELAX.revokeAll();
+    syncRelaxBadge();
+    await forgetSecretReleases(null, pubkey);
+    await clearSiteAccountsForPubkey(pubkey);
+    await BASELINE.forget(pubkey);
+    await setOwnName(pubkey, false);
+    const lists = { ...((await sget(NIP65_STORE))[NIP65_STORE] || {}) };
+    delete lists[pubkey];
+    await sset({ [NIP65_STORE]: lists, [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey !== pubkey) });
+    return state;
+  },
+  async COASTER_REVEAL_KEY({ pubkey, pin }) {
+    await stepUpPin(pin);
+    return { nsec: self.NostrTools.nip19.nsecEncode(await KS.getPrivkey(pubkey)) };
+  },
+  // Every account's key and wallet connection, for the vault file the panel is about to encrypt.
+  async COASTER_EXPORT_ALL({ pin }) {
+    await stepUpPin(pin);
+    const { accounts } = await KS.getState();
+    return Promise.all(accounts.map(async (a) => ({
+      pubkey: a.pubkey, npub: self.NostrTools.nip19.npubEncode(a.pubkey), name: a.name || '', picture: a.picture || '',
+      nsec: self.NostrTools.nip19.nsecEncode(await KS.getPrivkey(a.pubkey)),
+      nwc: await KS.getNwc(a.pubkey),
+    })));
+  },
+  async COASTER_RESTORE({ accounts }) {
+    if (KS.isLocked()) throw new Error('Keystore is locked');
+    return self.AccountVault.restore(accounts, KS);
+  },
+
+  // ---- what the panel read from relays ----
+  // Relay lists and the lists a site might overwrite. The panel checked the signatures; the
+  // author is checked again here, since these decide warnings.
+  async COASTER_SEEN_EVENTS({ pubkey, events }) {
+    if (!(await KS.hasAccount(pubkey))) return false;
+    for (const ev of Array.isArray(events) ? events : []) {
+      if (!ev || ev.pubkey !== pubkey || !self.NostrTools.verifyEvent(ev)) continue;
+      if (ev.kind === 10002) await rememberSignedRelayList(ev);
+      if (BASELINE.isTracked(ev.kind)) await BASELINE.recordIfNewer(pubkey, ev, ev.created_at || 0);
+    }
+    return true;
+  },
+  async COASTER_RELAYS_FOR({ pubkey }) { return relaysForAccount(pubkey); },
+  COASTER_GET_RELAYS: () => getConfiguredRelays(),
+  async COASTER_SET_RELAYS({ relays }) {
+    const clean = {};
+    for (const [url, f] of Object.entries(relays || {})) {
+      // Typed by the person, so a relay on their own machine is fine. Lists read from a profile
+      // are not given that (see profiles.js).
+      if (!/^wss?:\/\/[^\s/]+/i.test(url)) throw new Error('Not a relay address');
+      clean[url] = { read: !!f.read, write: !!f.write };
+    }
+    if (Object.keys(clean).length) await sset({ sidecar_relays: clean });
+    else await new Promise((r) => chrome.storage.local.remove('sidecar_relays', r));
+    return getConfiguredRelays();
+  },
+
+  // ---- settings ----
+  async COASTER_GET_SETTINGS() { return resolveSettings((await sget('sidecar_settings')).sidecar_settings); },
+  async COASTER_SET_SETTINGS({ settings }) {
+    const prev = (await sget('sidecar_settings')).sidecar_settings || {};
+    const next = { ...prev, ...settings };
+    await sset({ sidecar_settings: next });
+    if (next.language !== prev.language) await self.SidecarI18n.reload();
+    if ('autoLockMinutes' in settings) { await chrome.alarms.clear(AUTO_LOCK_ALARM); bumpAutoLock(); }
+    if (next.weblnTakeover !== prev.weblnTakeover) tellTabs({ type: 'COASTER_EVENT', event: 'settings', weblnTakeover: next.weblnTakeover === true });
+    return resolveSettings(next);
+  },
+
+  // ---- sites ----
+  // Everything the Sites tab draws, in one read, so a row can never mix two moments.
+  async COASTER_GET_SITES() {
+    const bindings = await getAllSiteAccounts();
+    const authorized = await getAllAuthorized();
+    const always = await getAllAlwaysActive();
+    const noInvoices = await getAllInvoicesDisabled();
+    const { accounts } = await KS.getState();
+    const held = new Set(accounts.map((a) => a.pubkey));
+    const levels = {};
+    const grants = {};
+    const budgets = {};
+    for (const a of accounts) {
+      levels[a.pubkey] = await PERMS.getAll(a.pubkey);
+      grants[a.pubkey] = await KINDS.listFor(a.pubkey);
+      budgets[a.pubkey] = await BUDGETS.getAll(a.pubkey);
+    }
+    const hosts = new Set([...Object.keys(bindings), ...Object.keys(authorized), ...Object.keys(noInvoices)]);
+    for (const pk of held) {
+      Object.keys(levels[pk]).forEach((h) => hosts.add(h));
+      Object.keys(budgets[pk]).forEach((h) => hosts.add(h));
+    }
+    return [...hosts].sort().map((host) => {
+      const pinned = held.has(bindings[host]) ? bindings[host] : null;
+      const signedIn = (authorized[host] || []).filter((pk) => held.has(pk));
+      const people = accounts.map((a) => a.pubkey).filter((pk) =>
+        pk === pinned || signedIn.includes(pk) || levels[pk][host] || budgets[pk][host]);
+      return {
+        host, pinned, shared: signedIn.length >= 2, alwaysActive: always[host] === true, invoicesOff: noInvoices[host] === true,
+        accounts: people.map((pk) => ({
+          pubkey: pk, signedIn: signedIn.includes(pk),
+          level: (levels[pk][host] && levels[pk][host].level) || 'ask',
+          grants: (grants[pk] || []).filter((g) => g.host === host).map((g) => ({ kind: g.kind, d: g.d == null ? null : g.d })),
+          budget: budgets[pk][host] || null,
+        })),
+      };
+    });
+  },
+  async COASTER_SET_LEVEL({ pubkey, host, level }) {
+    if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+    await PERMS.setLevel(pubkey, host, level);
+    if (level === 'blocked') await forgetSecretReleases(host, pubkey);
+    return true;
+  },
+  // Pin a site to another account. The site itself still shows the old one until the person
+  // signs out and back in there, and the panel says so.
+  async COASTER_MOVE_SITE({ host, pubkey }) {
+    if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+    await setSiteAccount(host, pubkey);
+    await RELAX.revokeForHost(host);
+    syncRelaxBadge();
+    return true;
+  },
+  async COASTER_SET_ALWAYS_ACTIVE({ host, on }) { await setAlwaysActiveHost(host, on === true); return true; },
+  async COASTER_SET_INVOICES_DISABLED({ host, disabled }) { await setInvoicesDisabled(host, disabled === true); return true; },
+  async COASTER_REMOVE_SITE_ACCOUNT({ host, pubkey }) {
+    await removeAuthorizedAccount(host, pubkey);
+    if ((await getSiteAccount(host)) === pubkey) await clearSiteAccount(host);
+    return true;
+  },
+  async COASTER_REMOVE_KIND_GRANT({ host, pubkey, kind, d }) { await KINDS.revoke(host, pubkey, kind, d); return true; },
+  async COASTER_SET_BUDGET({ host, pubkey, budgetSats }) {
+    if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+    if (budgetSats > 0) await BUDGETS.setBudget(pubkey, host, { budgetSats, perPaymentSats: 0 });
+    else await BUDGETS.revoke(pubkey, host);
+    return true;
+  },
+  async COASTER_FORGET_SITE({ host }) {
+    const { accounts } = await KS.getState();
+    for (const { pubkey } of accounts) {
+      await PERMS.removeHost(pubkey, host);
+      await KINDS.revokeForHost(pubkey, host);
+      await BUDGETS.revoke(pubkey, host);
+    }
+    await clearSiteAccount(host);
+    await clearAuthorizedForHost(host);
+    await clearAlwaysActiveHost(host);
+    await clearInvoicesDisabled(host);
+    forgetStandingApprovals(host);
+    await clearApproveCountsForHost(host);
+    await forgetSecretReleases(host);
+    await RELAX.revokeForHost(host);
+    syncRelaxBadge();
+    return true;
+  },
+  async COASTER_FORGET_ALL_SITES() {
+    const { accounts } = await KS.getState();
+    for (const { pubkey } of accounts) await BUDGETS.clearAccount(pubkey);
+    await PERMS.clearAll();
+    await KINDS.clearAll();
+    await sset({ [SITE_ACCTS_KEY]: {}, [SITE_AUTHZ_KEY]: {}, [SITE_ALWAYS_ACTIVE_KEY]: {}, [SITE_INVOICES_DISABLED_KEY]: {}, [SECRET_RELEASE_KEY]: {}, [ACTIVITY_KEY]: [] });
+    contentGrants.clear();
+    decryptGrants.clear();
+    pubkeyGrants.clear();
+    await clearAllApproveCounts();
+    await new Promise((r) => chrome.storage.session.remove(WEBLN_READ_GRANT_KEY, r));
+    await RELAX.revokeAll();
+    syncRelaxBadge();
+    return true;
+  },
+  COASTER_GET_RELAX: () => RELAX.active(),
+  async COASTER_REVOKE_RELAX({ host, pubkey }) { await RELAX.revoke(host, pubkey); syncRelaxBadge(); return true; },
+
+  // ---- activity ----
+  async COASTER_GET_ACTIVITY({ pubkey }) { return (await allActivity()).filter((e) => !pubkey || e.pubkey === pubkey || !e.pubkey); },
+  async COASTER_CLEAR_ACTIVITY({ pubkey }) {
+    await sset({ [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey && e.pubkey !== pubkey) });
+    return true;
+  },
+
+  // ---- wallet ----
+  COASTER_WALLET_META: ({ pubkey }) => walletMeta(pubkey),
+  COASTER_WALLET_CONNECT: ({ pubkey, connection, force }) => connectWallet(pubkey, connection, force === true),
+  async COASTER_WALLET_DISCONNECT({ pubkey }) { await KS.clearNwc(pubkey); closeWalletClient(pubkey); return true; },
+  COASTER_WALLET_BALANCE: ({ pubkey }) => walletBalance(pubkey),
+  COASTER_WALLET_HISTORY: ({ pubkey }) => walletHistory(pubkey),
+  COASTER_WALLET_RECEIVE: ({ pubkey, sats, memo }) => walletReceive(pubkey, sats, memo),
+  COASTER_WALLET_PAID: ({ pubkey, invoice }) => walletInvoicePaid(pubkey, invoice),
+  COASTER_WALLET_REVIEW: (message) => reviewPayment(message),
+  COASTER_WALLET_PAY: ({ pubkey, invoice }) => payFromPanel(pubkey, invoice),
+
+  // ---- approvals ----
+  COASTER_GET_PENDING: () => pendingView(),
+  COASTER_GET_PROMPT_DATA({ id }) {
+    const e = queue.find((x) => x.id === id);
+    if (!e || !e.data || !callbacks.has(e.id)) throw new Error('Prompt expired');
+    return e.data;
+  },
+  // The panel saying a card is on screen. Without it the queue would wait on a panel that
+  // never drew one, and hold up everything behind it (PANEL_ACK_MS).
+  COASTER_APPROVAL_SHOWN({ id }) {
+    const e = queue.find((x) => x.id === id);
+    if (e && e.state === 'showing' && e.display === 'panel') e.acked = true;
+    return true;
+  },
+  // One card is one decision, however many requests it covers, so only the first of a batch
+  // counts toward "you approve this a lot".
+  COASTER_PROMPT_RESULT({ ids, action, extra }) {
+    (ids || []).forEach((id, i) => settlePrompt(id, action, i ? { ...extra, uncounted: true } : extra));
+    return true;
+  },
+  COASTER_REJECT_ALL_PENDING() {
+    for (const e of [...queue]) if (callbacks.has(e.id)) settlePrompt(e.id, 'reject');
+    return true;
+  },
+  COASTER_DISMISS_INTERRUPTED() {
+    for (let i = queue.length - 1; i >= 0; i--) if (queue[i].state === 'interrupted') queue.splice(i, 1);
+    qPersist();
+    broadcastQueue();
+    return true;
+  },
+  async COASTER_SHOW_TAB({ tabId }) {
+    const tab = await chrome.tabs.update(tabId, { active: true });
+    if (tab && tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+    return true;
+  },
+};
+
+const OWN_NAMES_KEY = 'coaster_own_names'; // { [pubkey]: true } where the person typed the name
+async function setOwnName(pubkey, on) {
+  const all = { ...((await sget(OWN_NAMES_KEY))[OWN_NAMES_KEY] || {}) };
+  if (on) all[pubkey] = true; else delete all[pubkey];
+  await sset({ [OWN_NAMES_KEY]: all });
+}
+
+async function allActivity() { return (await sget(ACTIVITY_KEY))[ACTIVITY_KEY] || []; }
+
+function announce(event, fields) {
+  chrome.runtime.sendMessage({ type: 'COASTER_EVENT', event, ...fields }).catch(() => {});
+}
+
+function tellTabs(message) {
+  chrome.tabs.query({}, (tabs) => {
+    for (const t of tabs || []) if (t.id != null) chrome.tabs.sendMessage(t.id, message, () => void chrome.runtime.lastError);
+  });
+}
+
+async function eraseEverything() {
+  await lockKeystore();
+  await new Promise((r) => chrome.storage.local.clear(r));
+  await new Promise((r) => chrome.storage.session.clear(r));
+  await keepEnglish();
+}
+
+async function handleControl(message, sendResponse) {
+  try {
+    if (!Object.prototype.hasOwnProperty.call(CONTROL, message.type)) throw new Error('Unknown control message: ' + message.type);
+    await KS.ensureLoaded(); // an unlocked session survives the worker being stopped
+    sendResponse({ ok: true, result: await CONTROL[message.type](message) });
+  } catch (e) {
+    sendResponse({ ok: false, error: e.message, errorKey: e.errorKey, errorParams: e.errorParams });
+  }
+}

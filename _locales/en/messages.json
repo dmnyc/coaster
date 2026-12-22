@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Coaster | A Simple Nostr Signer",
+    "description": "The extension's name in the browser and the stores. \"Coaster\" is not translated; the part after the bar is, plainly."
+  },
+  "extDescription": {
+    "message": "A multi-account Nostr signer with a Lightning wallet for each account, in your browser sidebar.",
+    "description": "One line under the name. Keep \"Nostr\" and \"Lightning\" as written."
+  },
+  "actionTitle": { "message": "Open Coaster", "description": "Tooltip on the toolbar button." }
+}
