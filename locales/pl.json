@@ -689,5 +689,6 @@
  "Message: {{message}}": "Wiadomość: {{message}}",
  "Profile pictures on zaps": "Zdjęcia profilowe przy Zap",
  "Loaded from sites those people chose.": "Wczytywane ze stron wybranych przez te osoby.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Nie udało się połączyć z żadnym z twoich przekaźników. Spróbuj ponownie za minutę lub uruchom przeglądarkę ponownie."
 }

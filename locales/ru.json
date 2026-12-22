@@ -689,5 +689,6 @@
  "Message: {{message}}": "Сообщение: {{message}}",
  "Profile pictures on zaps": "Фото профиля у Zap",
  "Loaded from sites those people chose.": "Загружаются с сайтов, которые выбрали эти люди.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Не удалось подключиться ни к одному из ваших релеев. Повторите попытку через минуту или перезапустите браузер."
 }

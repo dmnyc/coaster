@@ -639,5 +639,6 @@
  "Message: {{message}}": "Messaggio: {{message}}",
  "Profile pictures on zaps": "Immagini del profilo sugli zap",
  "Loaded from sites those people chose.": "Caricate da siti scelti da quelle persone.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Impossibile connettersi ai tuoi relay. Riprova tra un minuto o riavvia il browser."
 }

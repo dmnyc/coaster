@@ -639,5 +639,6 @@
  "Message: {{message}}": "Üzenet: {{message}}",
  "Profile pictures on zaps": "Profilképek a zapeknél",
  "Loaded from sites those people chose.": "Az adott személyek által választott oldalakról töltődnek be.",
- "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva."
+ "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Egyik reléhez sem sikerült csatlakozni. Próbáld újra egy perc múlva, vagy indítsd újra a böngészőt."
 }

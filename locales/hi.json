@@ -639,5 +639,6 @@
  "Message: {{message}}": "संदेश: {{message}}",
  "Profile pictures on zaps": "ज़ैप पर प्रोफ़ाइल तस्वीरें",
  "Loaded from sites those people chose.": "उन लोगों की चुनी हुई साइटों से लोड होती हैं।",
- "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।"
+ "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "आपके किसी भी रिले से कनेक्ट नहीं हो सका। एक मिनट में फिर कोशिश करें, या ब्राउज़र रीस्टार्ट करें।"
 }

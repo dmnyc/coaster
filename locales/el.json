@@ -639,5 +639,6 @@
  "Message: {{message}}": "Μήνυμα: {{message}}",
  "Profile pictures on zaps": "Εικόνες προφίλ στα zap",
  "Loaded from sites those people chose.": "Φορτώνονται από ιστότοπους που επέλεξαν αυτά τα άτομα.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Δεν ήταν δυνατή η σύνδεση με κανένα από τα relay σας. Δοκιμάστε ξανά σε ένα λεπτό ή επανεκκινήστε το πρόγραμμα περιήγησης."
 }

@@ -639,5 +639,6 @@
  "Message: {{message}}": "הודעה: {{message}}",
  "Profile pictures on zaps": "תמונות פרופיל ב-Zap",
  "Loaded from sites those people chose.": "נטענות מאתרים שאותם אנשים בחרו.",
- "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה."
+ "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "לא ניתן היה להתחבר לאף אחד מהריליים שלכם. נסו שוב בעוד דקה, או הפעילו מחדש את הדפדפן."
 }

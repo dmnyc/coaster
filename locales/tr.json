@@ -639,5 +639,6 @@
  "Message: {{message}}": "Mesaj: {{message}}",
  "Profile pictures on zaps": "Zap'lerde profil resimleri",
  "Loaded from sites those people chose.": "Bu kişilerin seçtiği sitelerden yüklenir.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Relay’lerinizin hiçbirine bağlanılamadı. Bir dakika sonra tekrar deneyin veya tarayıcıyı yeniden başlatın."
 }

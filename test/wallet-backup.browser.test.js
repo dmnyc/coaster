@@ -143,5 +143,21 @@ test('wallet backup', { timeout: 90000 }, async (t) => {
     await x.press('Replace backup', TOP);
     await says('None of your relays accepted it.', TOP);
   });
+
+  await t.test('when no relay at all would open, Restore says so and what to do', async () => {
+    await x.ok({ type: 'COASTER_WALLET_DISCONNECT', pubkey: x.bea });
+    const restore = async (relays) => {
+      await x.ok({ type: 'COASTER_SET_RELAYS', relays: Object.fromEntries(relays.map((u) => [u, { read: true, write: true }])) });
+      await x.reload();
+      await x.press('Wallet', '.tabs');
+      await x.press('Restore from Nostr', '#view');
+    };
+    await restore(['ws://127.0.0.1:9', 'ws://127.0.0.1:19']);
+    await says('None of your relays would open.', '#view');
+    await shot('none-open');
+    // One dead relay is most likely that relay.
+    await restore(['ws://127.0.0.1:9']);
+    await says('Could not reach your relays', '#view');
+  });
   assert.deepEqual(x.errors, []);
 });

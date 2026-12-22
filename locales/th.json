@@ -614,5 +614,6 @@
  "Message: {{message}}": "ข้อความ: {{message}}",
  "Profile pictures on zaps": "รูปโปรไฟล์บน Zap",
  "Loaded from sites those people chose.": "โหลดจากเว็บไซต์ที่คนเหล่านั้นเลือก",
- "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที"
+ "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "เชื่อมต่อรีเลย์ของคุณไม่ได้เลย ลองอีกครั้งในหนึ่งนาที หรือรีสตาร์ทเบราว์เซอร์"
 }

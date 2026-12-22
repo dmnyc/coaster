@@ -614,5 +614,6 @@
  "Message: {{message}}": "留言：{{message}}",
  "Profile pictures on zaps": "在 Zap 上显示头像",
  "Loaded from sites those people chose.": "从这些人选择的网站加载。",
- "Could not reach the wallet’s relay. Try again in a minute.": "无法连接钱包的 relay。请一分钟后重试。"
+ "Could not reach the wallet’s relay. Try again in a minute.": "无法连接钱包的 relay。请一分钟后重试。",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "无法连接你的任何 relay。请一分钟后重试，或重启浏览器。"
 }

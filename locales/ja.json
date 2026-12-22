@@ -614,5 +614,6 @@
  "Message: {{message}}": "メッセージ：{{message}}",
  "Profile pictures on zaps": "Zapにプロフィール画像を表示",
  "Loaded from sites those people chose.": "本人が選んだサイトから読み込まれます。",
- "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。"
+ "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "どのリレーにも接続できませんでした。1分後にもう一度試すか、ブラウザを再起動してください。"
 }

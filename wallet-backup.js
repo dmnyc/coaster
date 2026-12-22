@@ -17,7 +17,9 @@
   const EOSE = 'closed automatically on eose'; // what nostr-tools gives as the reason
 
   const dOf = (e) => (e.tags.find((x) => x[0] === 'd') || [])[1];
-  const unreachable = () => new Error(t('Could not reach your relays to check for a backup.'));
+  const RETRY_MS = 2000;
+  // Several relays failing together is this browser or the network, not all of them being down.
+  const unreachable = (none) => new Error(none ? t('None of your relays would open. Try again in a minute, or restart the browser.') : t('Could not reach your relays to check for a backup.'));
 
   // Where the account writes, and Settings' relays with them. Read from the same places, so a
   // backup is looked for where it was put. An account's list may name an address on some
@@ -32,16 +34,24 @@
 
   // Every relay's copies, and whether all of them really answered. A relay that connects and says
   // nothing ends the same way as one that has nothing, only later: the clock tells them apart.
-  function ask(urls, pubkey, tags) {
+  // `none`: two or more, and not one could be connected to, even on a second try.
+  async function ask(urls, pubkey, tags) {
+    const first = await askOnce(urls, pubkey, tags);
+    if (!first.none) return first;
+    await new Promise((r) => setTimeout(r, RETRY_MS));
+    return askOnce(urls, pubkey, tags);
+  }
+  function askOnce(urls, pubkey, tags) {
     const events = [];
+    let failed = 0;
     return Promise.all(urls.map((url) => new Promise((resolve) => {
       const start = Date.now();
       self.CoasterProfiles.pool().subscribeEose([url], { kinds: [30078], authors: [pubkey], '#d': tags }, {
         maxWait: WAIT_MS,
         onevent: (e) => { if (e.kind === 30078 && e.pubkey === pubkey && tags.includes(dOf(e)) && NT.verifyEvent(e)) events.push(e); },
-        onclose: (why) => resolve((why || [])[0] === EOSE && Date.now() - start < WAIT_MS),
+        onclose: (why) => { if (/^(connection|relay connection) (failed|timed out)/.test(String((why || [])[0]))) failed++; resolve((why || [])[0] === EOSE && Date.now() - start < WAIT_MS); },
       });
-    }))).then((ok) => ({ events, sure: ok.length > 0 && ok.every(Boolean) }));
+    }))).then((ok) => ({ events, sure: ok.length > 0 && ok.every(Boolean), none: urls.length > 1 && failed === urls.length }));
   }
   // An empty record, or one marked deleted, is a deleted backup, and outranks older copies.
   const newest = (events, tag) => events.filter((e) => dOf(e) === tag).sort((a, b) => b.created_at - a.created_at || (a.id < b.id ? -1 : 1))[0] || null;
@@ -81,10 +91,10 @@
   }
 
   async function restore(pubkey) {
-    const { events, sure } = await ask(await relays(pubkey), pubkey, [DTAG, ...OTHERS]);
+    const { events, sure, none } = await ask(await relays(pubkey), pubkey, [DTAG, ...OTHERS]);
     const own = live(newest(events, DTAG));
     const found = own ? [own] : OTHERS.map((d) => live(newest(events, d))).filter(Boolean).sort((a, b) => b.created_at - a.created_at);
-    if (!found.length) throw sure ? new Error(t('No wallet backup found on your relays.')) : unreachable();
+    if (!found.length) throw sure ? new Error(t('No wallet backup found on your relays.')) : unreachable(none);
     return send('COASTER_WALLET_RESTORE', { pubkey, events: found });
   }
 

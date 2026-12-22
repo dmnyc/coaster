@@ -739,5 +739,6 @@
  "Message: {{message}}": "الرسالة: {{message}}",
  "Profile pictures on zaps": "صور الملفات الشخصية على Zap",
  "Loaded from sites those people chose.": "تُحمَّل من مواقع اختارها أصحابها.",
- "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة."
+ "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "تعذّر الاتصال بأي من مرحّلاتك. حاول مجددًا بعد دقيقة، أو أعد تشغيل المتصفح."
 }

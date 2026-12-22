@@ -639,5 +639,6 @@
  "Message: {{message}}": "پیام: {{message}}",
  "Profile pictures on zaps": "تصاویر نمایه روی Zapها",
  "Loaded from sites those people chose.": "از سایت‌هایی بارگیری می‌شوند که آن افراد انتخاب کرده‌اند.",
- "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید."
+ "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "اتصال به هیچ‌یک از ریلی‌های شما برقرار نشد. یک دقیقه دیگر دوباره امتحان کنید یا مرورگر را دوباره راه‌اندازی کنید."
 }
