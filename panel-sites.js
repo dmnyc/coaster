@@ -56,7 +56,11 @@
         if (!site) { s.close(); return; }
         box.replaceChildren(...build(site));
       };
-      const change = async (type, fields) => { await send(type, { host, ...fields }); await draw(); };
+      // `done` is said once it has happened; the choices on this page show their own answer.
+      const change = async (type, fields, done) => {
+        try { await send(type, { host, ...fields }); if (done) UI.toast(done); } catch (e) { UI.fault(e); }
+        await draw();
+      };
       const build = (site) => {
         const moved = h('p.note', { role: 'status' });
         const picker = h('div.menu', null, app.state.accounts.map((a) => {
@@ -78,7 +82,7 @@
           h('h2.group', null, t('Site')),
           h('div.rows', null,
             toggle(tSec('Payment requests'), !site.invoicesOff, (on) => change('COASTER_SET_INVOICES_DISABLED', { disabled: !on }))),
-          h('div.buttons', null, h('button.danger-btn', { onclick: async () => { await send('COASTER_FORGET_SITE', { host }); s.close(); } }, t('Forget this site'))),
+          h('div.buttons', null, h('button.danger-btn', { onclick: async () => { try { await send('COASTER_FORGET_SITE', { host }); } catch (e) { UI.fault(e); return; } s.close(); UI.toast(t('{{host}} removed', { host })); } }, t('Forget this site'))),
           h('p.note', null, t('Forgetting it removes everything above. The site asks again next time.')),
         ].filter(Boolean);
       };
@@ -88,7 +92,7 @@
         if (a.level === 'readonly') levels.push(['readonly', levelName('readonly')]);
         const spend = a.budget ? h('div.row-link.plain', null, h('span.row-link-label', null,
           tSec('Pays without asking: {{left}} of {{total}} sats left today', { left: UI.num(a.budget.remainingSats), total: UI.num(a.budget.budgetSats) })),
-        h('div.item-actions', null, UI.iconButton('close', tSec('Stop paying without asking'), () => change('COASTER_SET_BUDGET', { pubkey: a.pubkey, budgetSats: 0 })))) : null;
+        h('div.item-actions', null, UI.iconButton('close', tSec('Stop paying without asking'), () => change('COASTER_SET_BUDGET', { pubkey: a.pubkey, budgetSats: 0 }, tSec('Budget updated'))))) : null;
         return h('section.block.site-account', null,
           h('div.person-line', null, ...who(acct)),
           UI.choice(tSec('Requests from {{host}} as {{name}}', { host, name: nameOf(acct) }), levels, a.level, (level) => change('COASTER_SET_LEVEL', { pubkey: a.pubkey, level })),
@@ -99,7 +103,7 @@
               : tSec('Always signs: {{kind}}', { kind: self.CoasterKinds.name(g.kind) })),
             h('div.item-actions', null, UI.iconButton('close', tSec('Ask again for this'), () => change('COASTER_REMOVE_KIND_GRANT', { pubkey: a.pubkey, kind: g.kind, d: g.d }))))),
           spend,
-          site.accounts.length > 1 ? h('button.link', { onclick: () => change('COASTER_REMOVE_SITE_ACCOUNT', { pubkey: a.pubkey }) }, t('Remove {{name}} from this site', { name: nameOf(acct) })) : null);
+          site.accounts.length > 1 ? h('button.link', { onclick: () => change('COASTER_REMOVE_SITE_ACCOUNT', { pubkey: a.pubkey }, t('{{name}} removed from {{host}}', { name: nameOf(acct), host })) }, t('Remove {{name}} from this site', { name: nameOf(acct) })) : null);
       };
       draw().catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
       return box;

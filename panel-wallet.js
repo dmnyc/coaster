@@ -27,7 +27,7 @@
   function connect(pubkey, meta, done) {
     const conn = secret({ placeholder: 'nostr+walletconnect://…' });
     const anyway = h('div');
-    const save = async (force) => { await send('COASTER_WALLET_CONNECT', { pubkey, connection: conn.value, force }); conn.value = ''; known.delete(pubkey); await done(); };
+    const save = async (force) => { await send('COASTER_WALLET_CONNECT', { pubkey, connection: conn.value, force }); conn.value = ''; known.delete(pubkey); await done(); UI.toast(t('Wallet connected')); };
     return [
       h('h2', null, t('Connect a wallet')),
       meta.unreadable ? h('p.caution', null, icon('warn'), h('span', null, tSec('The saved wallet connection can’t be read. Connect it again.'))) : null,
@@ -102,7 +102,7 @@
     sheet(t('Disconnect wallet'), ({ close }) => [
       meta.relay ? h('p', null, tSec('Connected through {{relay}}', { relay: meta.relay })) : null,
       h('p', null, tSec('Coaster forgets the connection. To end it for good, delete it in your wallet too.')),
-      form({ fields: [], submit: t('Disconnect'), danger: true, cancel: close, action: async () => { await send('COASTER_WALLET_DISCONNECT', { pubkey }); known.delete(pubkey); close(); await reload(); } }),
+      form({ fields: [], submit: t('Disconnect'), danger: true, cancel: close, action: async () => { await send('COASTER_WALLET_DISCONNECT', { pubkey }); known.delete(pubkey); close(); await reload(); UI.toast(tSec('Wallet disconnected')); } }),
     ].filter(Boolean));
   }
 

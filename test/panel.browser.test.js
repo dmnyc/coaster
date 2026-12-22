@@ -115,6 +115,11 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
     await fill('.setup', '12345678', '12345678');
     await x.press('Continue', '.setup');
     await says('Add your first account');
+    // Laid out as in Sidecar: Settings then Lock at the top, the logo at the foot, and rows that
+    // reach both edges, so a highlight does not stop at the words.
+    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('.top .icon-btn')].map((b) => b.title)`), ['Settings', 'Lock']);
+    assert.equal(await x.evaluate(`document.querySelector('.top .mark') === null && !!document.querySelector('#view > .lockup:last-child')`), true);
+    assert.equal(await x.evaluate(`[...document.querySelectorAll('.row-link')].every((r) => { const b = r.getBoundingClientRect(), v = document.querySelector('#view').getBoundingClientRect(); return b.left === v.left && b.right === v.left + document.querySelector('#view').clientWidth; })`), true);
     await row('Restore a vault');
     await x.evaluate(`(() => { const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(vault)}], 'v.json')); document.querySelector('${TOP} input[type=file]').files = d.files; })()`);
     await fill(TOP, 'not it at all');

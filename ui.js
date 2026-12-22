@@ -28,7 +28,7 @@
     accounts: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
     unlock: 'M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1M8 11V7a4 4 0 0 1 7.9-.8',
     lock: 'M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1M8 11V7a4 4 0 0 1 8 0v4',
-    gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+    sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
     more: 'M5 12h.01M12 12h.01M19 12h.01',
     chevron: 'M6 9l6 6 6-6',
     next: 'M9 6l6 6-6 6',
@@ -117,13 +117,17 @@
 
   // A picture from the person's profile, or their initial. Pictures come from whatever host
   // the profile names, so only over https and without saying where the request came from.
+  // One already shown here is put straight back: only its first arrival fades in.
+  const seen = new Set();
   function avatar(a, cls) {
     const first = Array.from(String(a.name || '').trim())[0] || '';
     const box = h('span.avatar' + (cls ? '.' + cls : ''), { 'aria-hidden': 'true' }, first.toUpperCase());
     if (/^https:\/\//i.test(a.picture || '')) {
-      const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'async' });
-      img.onload = () => box.replaceChildren(img);
+      const known = seen.has(a.picture);
+      const img = h(known ? 'img' : 'img.new', { alt: '', referrerPolicy: 'no-referrer', decoding: known ? 'sync' : 'async' });
+      img.onload = () => { seen.add(a.picture); box.replaceChildren(img); };
       img.src = a.picture;
+      if (known && img.complete && img.naturalWidth) box.replaceChildren(img);
     }
     return box;
   }
@@ -163,6 +167,38 @@
 
   const say = (text) => { const live = document.getElementById('live'); if (live) live.textContent = text; };
 
+  // ---- toasts ----
+  // For what just happened, and for a failure with nowhere of its own to say so. As in Sidecar,
+  // a tap that can be confirmed where it was made (copying, a field that is wrong) is confirmed
+  // there instead. The host is a live region, so a toast is read out without say().
+  const TOAST_MS = 3200;
+  const TOAST_ERROR_MS = 6000;
+  // Nothing may cover an approval, neither the site's name nor the buttons, so a toast waits
+  // until it is answered. See cover().
+  const held = [];
+  const asking = () => { const a = document.getElementById('approval'); return !!a && !a.hidden; };
+  function toast(message, kind) {
+    const host = document.getElementById('toasts');
+    if (!host || !message) return;
+    if (asking()) { held.push([message, kind]); return; }
+    const bad = kind === 'error';
+    // The same words again replace the ones on screen, rather than stacking up.
+    for (const old of host.children) if (old.textContent === message) old.remove();
+    const el = h('div.toast' + (bad ? '.bad' : ''), null, icon(bad ? 'warn' : 'check'), h('span', { dir: 'auto' }, message));
+    const end = () => { clearTimeout(timer); el.classList.remove('shown'); setTimeout(() => el.remove(), 250); };
+    const timer = setTimeout(end, bad ? TOAST_ERROR_MS : TOAST_MS);
+    el.addEventListener('click', end);
+    host.append(el);
+    requestAnimationFrame(() => el.classList.add('shown'));
+  }
+  const fault = (e) => toast(errorText(e), 'error');
+  // Erasing starts the panel over, so its toast waits for the new one.
+  const AFTER = 'coaster_toast';
+  function toastAfterReload(message) { try { sessionStorage.setItem(AFTER, message); } catch (_) {} }
+  function toastFromBefore() {
+    try { const m = sessionStorage.getItem(AFTER); sessionStorage.removeItem(AFTER); toast(m); } catch (_) {}
+  }
+
   // ---- sheets: a page over the panel, with a way back ----
   const open = [];
   function sheet(title, build, { onClose } = {}) {
@@ -197,15 +233,14 @@
   // Only the topmost layer can be reached by keyboard or a screen reader.
   function cover() {
     const app = document.getElementById('app');
-    const approval = document.getElementById('approval');
-    const asking = approval && !approval.hidden;
-    app.inert = asking || open.length > 0;
-    open.forEach((s, i) => { s.el.inert = asking || i < open.length - 1; });
+    const covered = asking();
+    app.inert = covered || open.length > 0;
+    open.forEach((s, i) => { s.el.inert = covered || i < open.length - 1; });
+    if (!covered) for (const [message, kind] of held.splice(0)) toast(message, kind);
   }
   const closeSheets = () => { while (open.length) open[open.length - 1].close(); };
   document.addEventListener('keydown', (e) => {
-    const approval = document.getElementById('approval');
-    if (e.key === 'Escape' && open.length && !(approval && !approval.hidden)) open[open.length - 1].close();
+    if (e.key === 'Escape' && open.length && !asking()) open[open.length - 1].close();
   });
 
   // ---- forms ----
@@ -222,15 +257,31 @@
         if (go.disabled) return;
         error.textContent = '';
         go.disabled = true;
+        go.setAttribute('aria-busy', 'true');
         try {
           const problem = await action();
           if (problem) error.textContent = problem;
         } catch (err) { error.textContent = errorText(err); }
         go.disabled = false;
+        go.removeAttribute('aria-busy');
       },
     }, ...(joined ? [h('div.joined', null, joined.input, go), error]
       : [...fields, error, h('div.buttons', null, cancel ? h('button', { onclick: cancel }, t('Cancel')) : null, go)]));
     return f;
+  }
+  // A button that works on something by itself: busy until it is done, and a toast if it fails.
+  function act(label, action, cls) {
+    const b = h('button' + (cls ? '.' + cls : ''), {
+      onclick: async () => {
+        if (b.disabled) return;
+        b.disabled = true;
+        b.setAttribute('aria-busy', 'true');
+        try { await action(); } catch (e) { fault(e); }
+        b.disabled = false;
+        b.removeAttribute('aria-busy');
+      },
+    }, label);
+    return b;
   }
   function field(label, input, hint) {
     return h('label.field', null, h('span.label', null, label), input, hint ? h('span.hint', null, hint) : null);
@@ -241,7 +292,7 @@
     const box = h('input.switch', { type: 'checkbox', checked: on, role: 'switch' });
     box.addEventListener('change', async () => {
       box.disabled = true;
-      try { await onchange(box.checked); } catch (e) { box.checked = !box.checked; say(errorText(e)); }
+      try { await onchange(box.checked); } catch (e) { box.checked = !box.checked; fault(e); }
       box.disabled = false;
     });
     return h('label.toggle', null, h('span', null, h('span.toggle-label', null, label), hint ? h('span.hint', null, hint) : null), box);
@@ -261,7 +312,7 @@
   // Confirms on the button itself.
   function copyIcon(value, label) {
     const b = iconButton('copy', label, async () => {
-      try { await copy(value); } catch (_) { say(t('Couldn’t copy')); return; }
+      try { await copy(value); } catch (_) { toast(t('Couldn’t copy'), 'error'); return; }
       b.replaceChildren(icon('check'));
       say(t('Copied'));
       setTimeout(() => b.replaceChildren(icon('copy')), 1500);
@@ -317,5 +368,5 @@
     try { const u = new URL(tab.url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.host : ''; } catch (_) { return ''; }
   }
 
-  Object.assign(UI, { say, sheet, cover, closeSheets, form, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, choice, currentHost });
+  Object.assign(UI, { say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, choice, currentHost });
 })();

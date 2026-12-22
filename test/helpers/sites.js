@@ -10,7 +10,7 @@ async function startWithSites(options = {}) {
   });
   const x = await startExtension({
     ...options,
-    chromeArgs: ['--host-resolver-rules=MAP one.test 127.0.0.1:' + server.port + ', MAP two.test 127.0.0.1:' + server.port, ...(options.chromeArgs || [])],
+    chromeArgs: ['--host-resolver-rules=MAP one.test 127.0.0.1:' + server.port + ', MAP two.test 127.0.0.1:' + server.port + (options.hosts ? ', ' + options.hosts : ''), ...(options.chromeArgs || [])],
   }).catch((e) => { server.close(); throw e; });
   const close = x.close;
   x.close = () => { close(); server.close(); };

@@ -56,7 +56,7 @@
           if (pin.value !== again.value) return tSec('The new PINs do not match.');
           await send('COASTER_CHANGE_PIN', { oldPin: old.value, newPin: pin.value });
           close();
-          UI.say(tSec('PIN changed'));
+          UI.toast(tSec('PIN changed'));
         },
       });
     });
@@ -66,7 +66,7 @@
     sheet(t('Relays'), () => {
       const box = h('div');
       const draw = async (map) => {
-        const save = async (next) => draw(await send('COASTER_SET_RELAYS', { relays: next }));
+        const save = async (next) => { try { await draw(await send('COASTER_SET_RELAYS', { relays: next })); return true; } catch (e) { UI.fault(e); return false; } };
         const add = text({ placeholder: 'wss://', 'aria-label': t('Relay address') });
         const check = (url, dir, label) => {
           const c = h('input', { type: 'checkbox', checked: map[url][dir] !== false });
@@ -88,7 +88,7 @@
               await save({ ...map, [url]: { read: true, write: true } });
             },
           }),
-          h('button.link', { onclick: () => save({}) }, t('Go back to the default relays')));
+          h('button.link', { onclick: async () => { if (await save({})) UI.toast(t('Relays reset to defaults')); } }, t('Go back to the default relays')));
       };
       send('COASTER_GET_RELAYS').then(draw).catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
       return box;
@@ -110,6 +110,7 @@
         action: async () => {
           if (typed.value.trim().toUpperCase() !== word) return tSec('Type {{word}} to confirm', { word });
           await send('COASTER_RESET_ALL');
+          UI.toastAfterReload(t('Coaster erased'));
           location.reload();
         },
       }),

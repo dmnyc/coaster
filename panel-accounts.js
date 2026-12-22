@@ -87,7 +87,7 @@
     return [here, list, h('div.buttons', null, h('button', { onclick: () => addSheet(app) }, t('Add account')))];
   }
   async function reorder(app, pubkeys) {
-    await send('COASTER_REORDER_ACCOUNTS', { pubkeys }).catch(() => {});
+    await send('COASTER_REORDER_ACCOUNTS', { pubkeys }).catch(UI.fault);
     await app.reload();
   }
 
@@ -153,6 +153,7 @@
             await app.reload();
             close();
             closeAccount();
+            UI.toast(t('Account removed'));
           },
         }),
       ];
@@ -220,6 +221,7 @@
           if (name.value.trim()) await send('COASTER_RENAME_ACCOUNT', { pubkey: made.pubkey, name: name.value });
           await app.reload();
           UI.closeSheets();
+          UI.toast(t('Account created'));
           // The only copy of a new key is the one in this browser, so saving it comes next.
           backupSheet(app.state.accounts.find((a) => a.pubkey === made.pubkey), true);
         },
@@ -267,6 +269,7 @@
         value = '';
         await app.reload();
         UI.closeSheets();
+        UI.toast(t('Account added'));
         app.refreshProfile(pubkey);
       },
     });

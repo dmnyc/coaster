@@ -27,7 +27,7 @@
       if (pubkey === app.state.activePubkey) return;
       app.state = await send('COASTER_SET_ACTIVE', { pubkey });
       draw();
-      UI.say(t('{{name}} is active', { name: nameOf(app.state.accounts.find((a) => a.pubkey === pubkey)) }));
+      UI.toast(t('Switched to {{name}}', { name: nameOf(app.state.accounts.find((a) => a.pubkey === pubkey)) }));
     },
     async refreshProfile(pubkey) {
       try { if (await self.CoasterProfiles.refresh(pubkey)) await app.reload(); } catch (_) { /* the next open tries again */ }
@@ -41,21 +41,48 @@
     const s = app.state;
     if (!s.initialized) { UI.closeSheets(); root.replaceChildren(setup(), byline()); return; }
     if (s.locked) { UI.closeSheets(); if (!root.querySelector('.unlock')) root.replaceChildren(unlock(), byline()); focusFirst(); return; }
-    root.replaceChildren(header(), h('div', { id: 'bar' }), h('div', { id: 'notices' }), tabs(), h('main', { id: 'view' }, TABS.find(([id]) => id === app.tab)[2]()));
+    root.replaceChildren(header(), h('div', { id: 'bar' }), h('div', { id: 'notices' }), tabs(), h('main', { id: 'view' }));
+    drawTab();
     drawBar();
     drawNotices();
   }
+  // Only what is under the tabs, so changing tab leaves the header and its picture alone.
+  function drawTab() {
+    app.onWallet = null;
+    const view = document.getElementById('view');
+    view.replaceChildren(h('div.view-body', null, TABS.find(([id]) => id === app.tab)[2]()),
+      h('button.lockup', { title: t('About Coaster'), 'aria-label': t('About Coaster'), onclick: about }, ...logo()));
+    view.scrollTop = 0;
+  }
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
-  const logo = () => h('img.logo', { src: 'icons/icon-small.svg', alt: '' });
+  // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
+  const logo = () => [h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')];
+  const lockup = () => h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, ...logo());
+
+  // Behind the logo at the foot of every tab.
+  const SITE = 'https://sidecar.top';
+  const CREATOR = 'npub1aeh2zw4elewy5682lxc6xnlqzjnxksq303gwu2npfaxd49vmde6qcq4nwx';
+  function about() {
+    const away = (href, ...inside) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, ...inside);
+    const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version });
+    const [before, after] = t('Created by {{creator}}').split('{{creator}}');
+    sheet(t('About'), () => h('div.about-page', null,
+      lockup(),
+      h('p', null, t('A simple multi-account Nostr signer with a Lightning wallet for each account. Your keys stay encrypted on this device.')),
+      h('p.note', null, before, away('https://njump.me/' + CREATOR, 'The Daniel'), after),
+      h('div.about-version', null, h('span', null, v), UI.copyIcon(v, t('Copy version'))),
+      h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/support', t('Support'))),
+      away(SITE, bySidecar())));
+  }
 
   function header() {
     const active = app.state.accounts.find((a) => a.pubkey === app.state.activePubkey);
     const pill = active ? h('button.pill', { 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => switcher(pill) },
-      UI.avatar(active, 'small'), h('span.pill-name', { dir: 'auto' }, nameOf(active)), icon('chevron')) : h('span.wordmark', null, 'Coaster');
-    return h('header.top', null, logo(), pill, h('div.item-actions', null,
-      iconButton('lock', tSec('Lock'), async () => { app.state = await send('COASTER_LOCK'); draw(); }),
-      iconButton('gear', t('Settings'), () => self.PanelSettings.open(app))));
+      UI.avatar(active, 'small'), h('span.pill-name.name', { dir: 'auto' }, nameOf(active)), icon('chevron')) : null;
+    return h('header.top', null, pill, h('div.item-actions', null,
+      iconButton('sliders', t('Settings'), () => self.PanelSettings.open(app)),
+      iconButton('lock', tSec('Lock'), async () => { app.state = await send('COASTER_LOCK'); draw(); UI.toast(tSec('Locked')); })));
   }
   function switcher(pill) {
     const old = root.querySelector('.switcher');
@@ -75,14 +102,41 @@
   }
 
   function tabs() {
-    return h('nav.tabs', { 'aria-label': t('Sections') }, TABS.map(([id, label]) =>
-      h('button', { 'aria-current': id === app.tab ? 'page' : null, onclick: () => { app.tab = id; draw(); root.querySelector('.tabs [aria-current]').focus(); } }, label())));
+    const line = h('span.tab-line', { 'aria-hidden': 'true' });
+    const nav = h('nav.tabs', { 'aria-label': t('Sections') }, line, TABS.map(([id, label]) =>
+      h('button', {
+        'aria-current': id === app.tab ? 'page' : null,
+        onclick: (e) => {
+          app.tab = id;
+          nav.querySelector('[aria-current]').removeAttribute('aria-current');
+          e.currentTarget.setAttribute('aria-current', 'page');
+          place(true);
+          drawTab();
+        },
+      }, label())));
+    // One line that travels to the tab picked, as wide as its word, as in Sidecar. It slides for
+    // a click only: when the panel is drawn or dragged wider it is simply there.
+    function place(slide) {
+      const tab = nav.querySelector('[aria-current]');
+      const word = document.createRange();
+      word.selectNodeContents(tab);
+      const box = word.getBoundingClientRect();
+      if (!box.width) return;
+      line.classList.toggle('slides', slide);
+      line.style.transform = 'translateX(' + (box.left - nav.getBoundingClientRect().left) + 'px)';
+      line.style.width = box.width + 'px';
+    }
+    new ResizeObserver(() => place(false)).observe(nav);
+    return nav;
   }
 
   // "by Sidecar" at the foot of the screens that stand in for the whole app.
   function byline() {
+    return h('footer', null, bySidecar(), version());
+  }
+  function bySidecar() {
     const [before, after] = t('by {{sidecar}}').split('{{sidecar}}');
-    return h('footer', null, h('div.byline', null, before, h('span.sidecar-logo', { role: 'img', 'aria-label': 'Sidecar' }), after), version());
+    return h('div.byline', null, before, h('span.sidecar-logo', { role: 'img', 'aria-label': 'Sidecar' }), after);
   }
 
   // Fades in, stays long enough to read, and fades out. It comes back under the pointer or with
@@ -103,7 +157,7 @@
   function setup() {
     const pin = secret({ 'data-first': '' });
     const again = secret();
-    const el = h('main.setup', null, h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('h1', null, t('Welcome to Coaster')),
+    const el = h('main.setup', null, lockup(), h('h1', null, t('Welcome')),
       h('p', null, tSec('Choose a PIN or passphrase. It locks your keys on this device, and nobody can recover it for you.')),
       form({
         fields: [field(tSec('PIN or passphrase'), pin, tSec('At least 8 characters. Longer is safer.')), field(tSec('Again'), again)],
@@ -113,6 +167,7 @@
           if (pin.value !== again.value) return tSec('They do not match.');
           app.state = await send('COASTER_INIT', { pin: pin.value });
           draw();
+          UI.toast(t('Keystore created'));
         },
       }));
     setTimeout(() => pin.focus());
@@ -122,7 +177,7 @@
   // ---- locked ----
   function unlock() {
     const pin = secret({ 'data-first': '', 'aria-label': tSec('PIN or passphrase'), placeholder: tSec('PIN or passphrase') });
-    return h('main.setup.unlock', null, h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')),
+    return h('main.setup.unlock', null, lockup(),
       h('h1.sr-only', null, tSec('Locked')),
       form({
         joined: { input: pin, icon: 'unlock' }, submit: tSec('Unlock'),
@@ -130,7 +185,7 @@
           const r = await send('COASTER_UNLOCK', { pin: pin.value });
           pin.value = '';
           pin.focus();
-          if (r.status === 'wiped') { await app.reload(); return; }
+          if (r.status === 'wiped') { await app.reload(); UI.toast(tSec('Too many attempts. All data on this device was erased.'), 'error'); return; }
           if (r.status !== 'ok') return UI.unlockProblem(r);
           app.state = r.state;
           draw();
@@ -225,9 +280,23 @@
   }
   chrome.runtime.onMessage.addListener((m) => {
     if (!m || m.type !== 'COASTER_EVENT') return;
-    if (m.event === 'locked') { if (card) recheckLock(); app.reload(); }
+    if (m.event === 'locked') {
+      if (card) recheckLock();
+      app.reload();
+      // Only when nobody pressed Lock: it explains why the panel changed by itself. An approval
+      // asks for the PIN where it is, and may have unlocked again by the time it is gone.
+      if (m.auto && overlay.hidden) UI.toast(t('Locked due to inactivity'));
+    }
     if (m.event === 'unlocked' && app.state && app.state.locked && overlay.hidden) app.reload();
-    if (m.event === 'relaxStarted') drawBar();
+    if (m.event === 'relaxStarted') {
+      drawBar();
+      UI.toast(tSec('Signing for {{host}} as {{name}} without asking for 30 minutes.', { host: m.host || '', name: m.name || t('your account') }));
+    }
+    // A site's payment, which may have gone out without a card. The reason is the wallet's own words.
+    if (m.event === 'paymentSettled') {
+      if (m.ok) UI.toast(m.sats == null ? tSec('Payment sent') : tSec('Sent {{amount}} sats', { amount: UI.num(m.sats) }));
+      else UI.toast(String(m.error || tSec('The payment did not go through.')).slice(0, 200), 'error');
+    }
     if (m.event === 'walletChanged' && app.onWallet) app.onWallet();
   });
   // Showing an npub needs no PIN even when locked, so the worker says which this is.
@@ -239,7 +308,7 @@
   // The tab in front changed, so the line about its site may be wrong.
   const siteChanged = () => {
     if (!app.state || app.state.locked || UI.currentHost === undefined) return;
-    const slot = document.querySelector('#view > div:first-child');
+    const slot = document.querySelector('.view-body > div:first-child');
     if (app.tab === 'accounts' && app.state.accounts.length && slot) app.siteHere(slot);
   };
   chrome.tabs.onActivated.addListener(siteChanged);
@@ -261,6 +330,7 @@
     [app.settings, app.state] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE')]);
     UI.applyMode(app.settings);
     draw();
+    UI.toastFromBefore();
     connect();
     // One at a time: a dozen accounts at once would open every relay a dozen times.
     for (const a of app.state.accounts) await app.refreshProfile(a.pubkey);
