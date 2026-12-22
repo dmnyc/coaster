@@ -260,7 +260,7 @@
     function paintAccount() {
       const picked = choices.find((a) => a.pubkey === (payment ? payer : signer)) || asked;
       const line = h('div.account-line', null, avatar(picked),
-        h('span.who', null, h('span.who-name', { dir: 'auto' }, nameOf(picked)), h('span.who-sub', null, shortNpub(picked))));
+        h('span.who', null, h('span.who-name.name', { dir: 'auto' }, nameOf(picked)), h('span.who-sub', null, shortNpub(picked))));
       accountBox.replaceChildren(h('div.block-label', null, payment ? tSec('Paying from') : tSec('Signing as')), line);
       if (choices.length || elsewhere.length) {
         accountBox.append(disclosure(payment ? t('Pay from a different account') : tSec('Use a different account'), t('Keep this account'), () => accountMenu(picked)));
@@ -271,7 +271,7 @@
     }
     function accountMenu(picked) {
       const option = (a, onclick, on) => h('button.option' + (on ? '.on' : ''), { onclick }, avatar(a),
-        h('span.who', null, h('span.who-name', { dir: 'auto' }, nameOf(a)), h('span.who-sub', null, shortNpub(a))), on ? icon('check') : null);
+        h('span.who', null, h('span.who-name.name', { dir: 'auto' }, nameOf(a)), h('span.who-sub', null, shortNpub(a))), on ? icon('check') : null);
       const menu = h('div.menu');
       if (choices.length) {
         menu.append(...[asked, ...choices].map((a) => option(a, () => {

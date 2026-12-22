@@ -35,18 +35,16 @@ const CONTROL = {
   async COASTER_RESET_ALL() { await eraseEverything(); return true; },
 
   // ---- accounts ----
-  COASTER_ADD_ACCOUNT: ({ generate, secret, name }) => (generate ? KS.generateAccount(name) : KS.importSecret(secret, name)),
-  // A name typed here is kept when the profile is read again; clearing it hands the name back.
-  async COASTER_RENAME_ACCOUNT({ pubkey, name }) {
-    const clean = String(name || '').trim().slice(0, 60);
-    await setOwnName(pubkey, !!clean);
-    return clean ? KS.renameAccount(pubkey, clean) : KS.setProfile(pubkey, { clearName: true });
+  // A name comes from the account's profile (kind 0) and from nowhere else. Without one the
+  // account goes by a drink (names.js).
+  async COASTER_ADD_ACCOUNT({ generate, secret, name }) {
+    const made = await (generate ? KS.generateAccount() : KS.importSecret(secret, name));
+    if (!name) await KS.renameAccount(made.pubkey, cocktailName(made.pubkey));
+    else if (generate) await KS.renameAccount(made.pubkey, name);
+    return made;
   },
   COASTER_REORDER_ACCOUNTS: ({ pubkeys }) => KS.reorderAccounts(pubkeys),
-  async COASTER_SET_PROFILE({ pubkey, name, picture }) {
-    const own = ((await sget(OWN_NAMES_KEY))[OWN_NAMES_KEY] || {})[pubkey];
-    return KS.setProfile(pubkey, { name: own ? undefined : name, picture });
-  },
+  COASTER_SET_PROFILE: ({ pubkey, name, picture }) => KS.setProfile(pubkey, { name: name || cocktailName(pubkey), picture }),
   async COASTER_SET_ACTIVE({ pubkey }) {
     // Switching ends the 30-minute windows: with two accounts able to sign without asking, a
     // mix-up goes out under the wrong name and nobody is asked.
@@ -69,7 +67,6 @@ const CONTROL = {
     await forgetSecretReleases(null, pubkey);
     await clearSiteAccountsForPubkey(pubkey);
     await BASELINE.forget(pubkey);
-    await setOwnName(pubkey, false);
     const lists = { ...((await sget(NIP65_STORE))[NIP65_STORE] || {}) };
     delete lists[pubkey];
     await sset({ [NIP65_STORE]: lists, [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey !== pubkey) });
@@ -91,7 +88,7 @@ const CONTROL = {
   },
   async COASTER_RESTORE({ accounts }) {
     if (KS.isLocked()) throw new Error('Keystore is locked');
-    return self.AccountVault.restore(accounts, KS);
+    return self.AccountVault.restore((accounts || []).map((a) => (a && !a.name && a.pubkey ? { ...a, name: cocktailName(a.pubkey) } : a)), KS);
   },
 
   // ---- what the panel read from relays ----
@@ -290,13 +287,6 @@ const CONTROL = {
     return true;
   },
 };
-
-const OWN_NAMES_KEY = 'coaster_own_names'; // { [pubkey]: true } where the person typed the name
-async function setOwnName(pubkey, on) {
-  const all = { ...((await sget(OWN_NAMES_KEY))[OWN_NAMES_KEY] || {}) };
-  if (on) all[pubkey] = true; else delete all[pubkey];
-  await sset({ [OWN_NAMES_KEY]: all });
-}
 
 async function allActivity() { return (await sget(ACTIVITY_KEY))[ACTIVITY_KEY] || []; }
 

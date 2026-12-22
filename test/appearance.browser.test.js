@@ -1,5 +1,6 @@
 'use strict';
 // Blackout removes every color but the muted red of a warning, on every screen it can reach.
+// People are not the interface: their names stay light and their pictures keep their color.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startWithSites, sleep } = require('./helpers/sites.js');
@@ -16,7 +17,7 @@ const COLORED = `(() => {
       if (pseudo && s.content === 'none') continue;
       for (const p of ['color', 'backgroundColor', 'borderTopColor', 'borderBottomColor', 'outlineColor', 'accentColor', 'textDecorationColor']) if (!gray(s[p])) out.push([e.tagName, e.className, p, s[p]].join(' '));
     }
-    if (e.tagName === 'IMG' && getComputedStyle(e).filter === 'none') out.push('IMG ' + e.className);
+    if (e.tagName === 'IMG' && !e.closest('.avatar') && getComputedStyle(e).filter === 'none') out.push('IMG ' + e.className);
   }
   return out;
 })()`;
@@ -34,7 +35,7 @@ const CONTRAST = `(() => {
     let b = e;
     while (b && rgb(getComputedStyle(b).backgroundColor).a === 0) b = b.parentElement;
     const [x, y] = [lum(rgb(getComputedStyle(e, e.matches('input') ? '::placeholder' : null).color).c), lum(rgb(getComputedStyle(b).backgroundColor).c)].sort((p, q) => q - p);
-    out.push([(x + 0.05) / (y + 0.05), words.slice(0, 40)]);
+    out.push([(x + 0.05) / (y + 0.05), words.slice(0, 40), !!e.closest('.name, .avatar')]);
   }
   return out;
 })()`;
@@ -80,12 +81,16 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
   assert.notDeepEqual(await x.evaluate(COLORED), [], 'the check sees no color in Dimmed either, so it proves nothing');
 
   // Every screen: enough contrast to read, and in Blackout no more than that needs.
+  let people = 0;
   const check = async (where, blackout = true) => {
     if (blackout) assert.deepEqual(await x.evaluate(COLORED), [], where);
     const all = await x.evaluate(CONTRAST);
     assert.ok(all.length > 2, where + ': nothing was measured');
     assert.deepEqual(all.filter(([r]) => r < 4.5), [], where + ': too faint');
-    if (blackout) assert.deepEqual(all.filter(([r]) => r > 5.2), [], where + ': brighter than it needs to be');
+    if (!blackout) return;
+    assert.deepEqual(all.filter(([r, , person]) => !person && r > 5.2), [], where + ': brighter than it needs to be');
+    assert.deepEqual(all.filter(([r, , person]) => person && r < 10), [], where + ': a name too dark to see');
+    people += all.filter((a) => a[2]).length;
   };
   await check('Dimmed', false);
   const lit = await brightest(x);
@@ -126,6 +131,9 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
   }
   await x.ok({ type: 'COASTER_LOCK' });
   await x.waitFor(`!!document.querySelector('.unlock')`);
-  await check('the lock screen');
+  await x.evaluate(`CoasterUI.toast('Done'); CoasterUI.toast('Not done', 'error')`);
+  await sleep(500);
+  await check('the lock screen, with toasts');
+  assert.ok(people > 5, 'no names were measured');
   assert.deepEqual(x.errors, []);
 });

@@ -58,8 +58,9 @@
   --room: radial-gradient(120vmax 110vmax at 88% 104%, rgb(0 0 0 / .86), rgb(0 0 0 / .97) 80%), url(textures/penny-tile.svg);
 }
 [data-mode="blackout"] .danger { --red: #bb6158; --red-tint: #160b0a; border-color: #92433b; }
-[data-mode="blackout"] .avatar { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
-[data-mode="blackout"] .avatar img { filter: grayscale(1) brightness(.6); }
+[data-mode="blackout"] .avatar:not(:has(.mark)) { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+/* Blackout is for the interface: people keep their pictures, and their names stay easy to read, as in Sidecar's Film Noir. */
+[data-mode="blackout"] .name { color: #e0e0e0; }
 [data-mode="blackout"] .sidecar-logo::before { filter: grayscale(1) brightness(.48); }
 [data-mode="blackout"] .mark { filter: brightness(0) invert(0.48); }
 [data-mode="blackout"] .qr { filter: grayscale(1) brightness(.6); } /* still 7:1, which cameras read */
@@ -196,10 +197,11 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .notice { background: var(--raised); }
 
 /* ---- people and lists ---- */
-.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--line); font-weight: 700; }
+.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--line); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.avatar.small { width: 28px; height: 28px; font-size: 12px; }
-.avatar.big { width: 72px; height: 72px; font-size: 28px; }
+.avatar:has(.mark) { background: radial-gradient(closest-side, #18181b 96%, transparent); }
+.avatar.small { width: 28px; height: 28px; }
+.avatar.big { width: 72px; height: 72px; }
 .who { flex: 1; min-width: 0; text-align: start; }
 .who-name, .who-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who-name { font-weight: 600; }
@@ -272,6 +274,10 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .person-line { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .npub-row { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .qr { display: block; width: 220px; max-width: 100%; margin: 12px auto; border-radius: 8px; }
+.qr-face { position: relative; width: fit-content; margin: 12px auto 6px; }
+.qr-face .qr { margin: 0; }
+.qr-face .avatar { position: absolute; inset: 50% auto auto 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); }
+.account-name { text-align: center; }
 .rows { margin-top: 4px; }
 .row-link { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 0; font-weight: 500; text-align: start; }
 .rows > :last-child { border-bottom: 0; }

@@ -33,9 +33,9 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
     await says('Add your first account');
   });
 
+  let drink;
   await t.test('a new account leads to its backup', async () => {
     await row('Create a new account');
-    await fill(TOP, 'Fresh');
     await x.press('Create', TOP);
     await says('Whoever has this key has the account');
     await fill(TOP, PIN);
@@ -44,7 +44,9 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
     assert.match(shown, /^nsec1/);
     await x.press('Done', TOP);
     assert.equal(await x.evaluate(`document.body.innerHTML.includes('nsec1')`), false, 'the key is still in the page');
-    assert.equal((await state()).accounts[0].name, 'Fresh');
+    const [made] = (await state()).accounts;
+    drink = await x.evaluate(`cocktailName('${made.pubkey}')`);
+    assert.equal(made.name, drink);
   });
 
   let locked;
@@ -75,15 +77,12 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
   });
 
   await t.test('a private key pasted into a plain field is stopped', async () => {
-    await x.evaluate(`document.querySelector('.item .icon-btn').click()`);
-    await row('Rename');
-    const stopped = await x.evaluate(`(() => { const d = new DataTransfer(); d.setData('text', 'nsec1' + 'q'.repeat(58)); return !document.querySelector('${TOP} input').dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); })()`);
+    await x.evaluate(`document.querySelector('.icon-btn[title="Settings"]').click()`);
+    await row('Relays');
+    await x.waitFor(`!!document.querySelector('${TOP} input[type=text]')`);
+    const stopped = await x.evaluate(`(() => { const d = new DataTransfer(); d.setData('text', 'nsec1' + 'q'.repeat(58)); return !document.querySelector('${TOP} input[type=text]').dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); })()`);
     assert.equal(stopped, true);
-    await fill(TOP, 'Renamed');
-    await x.press('Save', TOP);
-    await x.waitFor(`document.querySelectorAll('.sheet').length === 1`);
-    assert.equal((await state()).accounts[0].name, 'Renamed');
-    await x.evaluate('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))');
+    await x.evaluate('CoasterUI.closeSheets()');
   });
 
   let vault;
@@ -129,7 +128,7 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
     await x.press('Restore', TOP);
     await says('2 accounts restored');
     const { accounts } = await state();
-    assert.equal(accounts[0].name, 'Renamed');
+    assert.equal(accounts[0].name, drink);
     assert.equal(accounts[1].pubkey, x.cal);
   });
   assert.deepEqual(x.errors, []);

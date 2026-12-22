@@ -15,7 +15,7 @@
   function row(app, s, onChange) {
     return h('li.item', null, h('button.item-main', { onclick: () => siteSheet(app, s.host, onChange) },
       h('span.stack', null, s.accounts.slice(0, 3).map((a) => UI.avatar(person(app, a.pubkey), 'small'))),
-      h('span.who', null, h('span.who-name', null, s.host), h('span.who-sub', { dir: 'auto' }, usedBy(app, s))), icon('next')));
+      h('span.who', null, h('span.who-name', null, s.host), h('span.who-sub' + (s.accounts.length ? '.name' : ''), { dir: 'auto' }, usedBy(app, s))), icon('next')));
   }
 
   function tab(app) {
@@ -45,7 +45,7 @@
     const a = person(app, s.pinned);
     slot.replaceChildren(h('button.here', { onclick: () => siteSheet(app, host, () => here(app, slot)) },
       UI.avatar(a, 'small'), h('span.who', null,
-        h('span.who-sub', null, host), h('span.who-name', { dir: 'auto' }, t('Signs as {{name}}', { name: nameOf(a) }))), icon('next')));
+        h('span.who-sub', null, host), h('span.who-name.name', { dir: 'auto' }, t('Signs as {{name}}', { name: nameOf(a) }))), icon('next')));
   }
 
   function siteSheet(app, host, onChange) {

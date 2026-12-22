@@ -113,19 +113,21 @@
   const npubOf = (a) => a.npub || self.NostrTools.nip19.npubEncode(a.pubkey);
   const short = (s, head, tail) => (s.length > head + tail + 1 ? s.slice(0, head) + '…' + s.slice(-tail) : s);
   const shortNpub = (a) => short(npubOf(a), 10, 6);
-  const nameOf = (a) => a.name || shortNpub(a);
+  const nameOf = (a) => a.name || self.cocktailName(a.pubkey);
 
-  // A picture from the person's profile, or their initial. Pictures come from whatever host
+  // A picture from the person's profile, or Coaster's mark when there is none or it will not load. Pictures come from whatever host
   // the profile names, so only over https and without saying where the request came from.
   // One already shown here is put straight back: only its first arrival fades in.
   const seen = new Set();
   function avatar(a, cls) {
-    const first = Array.from(String(a.name || '').trim())[0] || '';
-    const box = h('span.avatar' + (cls ? '.' + cls : ''), { 'aria-hidden': 'true' }, first.toUpperCase());
-    if (/^https:\/\//i.test(a.picture || '')) {
+    const box = h('span.avatar' + (cls ? '.' + cls : ''), { 'aria-hidden': 'true' });
+    const none = () => box.replaceChildren(h('img.mark', { src: 'icons/icon.svg', alt: '' }));
+    if (!/^https:\/\//i.test(a.picture || '')) none();
+    else {
       const known = seen.has(a.picture);
       const img = h(known ? 'img' : 'img.new', { alt: '', referrerPolicy: 'no-referrer', decoding: known ? 'sync' : 'async' });
       img.onload = () => { seen.add(a.picture); box.replaceChildren(img); };
+      img.onerror = none;
       img.src = a.picture;
       if (known && img.complete && img.naturalWidth) box.replaceChildren(img);
     }
@@ -134,7 +136,7 @@
   // Avatar, name and npub: the line that says who, wherever one is needed.
   const who = (a, detail) => [
     avatar(a),
-    h('span.who', null, h('span.who-name', { dir: 'auto' }, nameOf(a)), h('span.who-sub', null, detail || shortNpub(a))),
+    h('span.who', null, h('span.who-name.name', { dir: 'auto' }, nameOf(a)), h('span.who-sub', null, detail || shortNpub(a))),
   ];
 
   // ---- numbers ----
@@ -342,9 +344,27 @@
     at.after(h('p.error.paste-note', { role: 'alert' }, tSec('That is a private key, so it was not pasted here.')));
   }, true);
 
-  const qr = (value, label) => {
+  // `middle` clears a disc in the center: 'logo' draws the mark there, 'face' leaves it for an
+  // avatar laid over it (.qr-face). It hides some of the code, so the code is then drawn with
+  // the most spare data there is (H), which leaves it readable.
+  const MARK = 'M0 240a240 240 0 1 0 480 0a240 240 0 1 0 -480 0ZM135.368 433.526A220 220 0 1 1 433.526 135.368A80 80 0 0 1 368.902 253.209A125 125 0 0 0 253.209 368.902A80 80 0 0 1 135.368 433.526Z'; // icons/icon.svg
+  const qr = (value, label, middle) => {
     const c = h('canvas.qr', { role: 'img', 'aria-label': label });
-    self.SidecarQR.draw(c, value, 440, value.length > 300 ? 'L' : 'M');
+    self.SidecarQR.draw(c, value, 440, middle ? 'H' : value.length > 300 ? 'L' : 'M');
+    if (middle) {
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff';
+      g.beginPath();
+      g.arc(220, 220, 56, 0, 2 * Math.PI);
+      g.fill();
+    }
+    if (middle === 'logo') {
+      const g = c.getContext('2d');
+      g.translate(172, 172);
+      g.scale(0.2, 0.2);
+      g.fillStyle = '#EA772F';
+      g.fill(new Path2D(MARK), 'evenodd');
+    }
     return c;
   };
   // A dropdown with our own arrow: the browser draws its arrow against the edge.

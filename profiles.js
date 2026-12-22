@@ -10,17 +10,27 @@
   const { send } = self.CoasterUI;
   const MAX_RELAYS = 8;
   const WAIT_MS = 5000;
-  let pool = null;
+  let shared = null;
+  const pool = () => shared || (shared = new NT.SimplePool({ websocketImplementation: self.SidecarWsGuard.impl() }));
 
   const newest = (events, kind) => events.filter((e) => e.kind === kind).sort((a, b) => b.created_at - a.created_at)[0] || null;
 
   // One filter per call: this build of nostr-tools takes a filter, not a list of them.
-  async function read(relays, filter) {
+  // `onevent` hears each good event as it arrives; the answer itself waits for every relay.
+  async function read(relays, filter, onevent) {
     if (!relays.length) return [];
-    if (!pool) pool = new NT.SimplePool({ websocketImplementation: self.SidecarWsGuard.impl() });
     try {
-      const events = await pool.querySync(relays, filter, { maxWait: WAIT_MS });
-      return events.filter((e) => filter.authors.includes(e.pubkey) && filter.kinds.includes(e.kind) && NT.verifyEvent(e));
+      const events = [];
+      await new Promise((resolve) => pool().subscribeEose(relays, filter, {
+        maxWait: WAIT_MS,
+        onevent(e) {
+          if (!filter.authors.includes(e.pubkey) || !filter.kinds.includes(e.kind) || !NT.verifyEvent(e)) return;
+          events.push(e);
+          if (onevent) onevent(e);
+        },
+        onclose: resolve,
+      }));
+      return events;
     } catch (_) { return []; }
   }
 
@@ -33,15 +43,26 @@
     return { name: (text(p.display_name) || text(p.name)).slice(0, 60), picture: /^https:\/\//i.test(text(p.picture)) ? text(p.picture).slice(0, 2000) : '' };
   }
 
-  async function lookUp(pubkey) {
+  // One slow relay holds up each round of this for seconds, so `onProfile` is given the first
+  // profile any relay has, and again whenever a newer one turns up.
+  async function lookUp(pubkey, onProfile) {
+    let shown = null;
+    const early = (e) => {
+      if (e.kind !== 0 || (shown && shown.created_at >= e.created_at)) return;
+      const p = profileOf(e);
+      if (!p) return;
+      shown = e;
+      onProfile(p);
+    };
     const configured = Object.entries(await send('COASTER_GET_RELAYS')).filter(([, f]) => f.read !== false).map(([u]) => u);
     const indexers = P.NIP65_INDEXER_RELAYS;
+    if (onProfile) read([...new Set([...configured, ...P.INDEXER_RELAYS])], { kinds: [0], authors: [pubkey] }, early);
     const lists = await read([...new Set([...indexers, ...configured])], { kinds: [10002], authors: [pubkey] });
     const list = newest(lists, 10002);
     const own = ((list && P.listFromTags(list.tags)) || { write: [] }).write.filter((u) => !P.isPrivateAddress(u));
     const relays = [...new Set([...own.slice(0, MAX_RELAYS), ...configured, ...P.INDEXER_RELAYS])];
-    const events = await read(relays, { kinds: [0, 3, 10000], authors: [pubkey] });
-    const profile = newest(events, 0);
+    const events = await read(relays, { kinds: [0, 3, 10000], authors: [pubkey] }, onProfile && early);
+    const profile = newest(shown ? [...events, shown] : events, 0);
     return { events: [list, profile, newest(events, 3), newest(events, 10000)].filter(Boolean), profile: profile && profileOf(profile) };
   }
 

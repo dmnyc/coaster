@@ -3,9 +3,10 @@
   'use strict';
   const { t, tn, tSec } = self.SidecarI18n;
   const UI = self.CoasterUI;
-  const { h, icon, iconButton, send, nameOf, who, npubOf, sheet, form, field, text, secret, copyIcon, copyButton, link } = UI;
+  const { h, icon, iconButton, send, nameOf, who, npubOf, sheet, form, field, secret, copyIcon, copyButton, link } = UI;
   const NT = self.NostrTools;
   const MIN_KEY_PASSWORD = 8;
+  const SLOW_MS = 4000;
 
   // ---- encrypted keys (ncryptsec, NIP-49) ----
   // The work is deliberately slow, so it runs in its own thread.
@@ -110,32 +111,14 @@
       down.disabled = at === all.length - 1;
       const npub = npubOf(a);
       return [
-        h('div.person', null, UI.avatar(a, 'big'), h('h2', { dir: 'auto' }, nameOf(a))),
+        h('h2.account-name.name', { dir: 'auto' }, nameOf(a)),
+        h('div.qr-face', null, UI.qr(npub, t('QR code of this npub'), 'face'), UI.avatar(a)),
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
-        UI.qr(npub, t('QR code of this npub')),
         h('div.rows', null,
-          link(t('Rename'), () => renameSheet(app, a, redraw)),
           link(tSec('Back up key'), () => backupSheet(a)),
           all.length > 1 ? h('div.row-link.plain', null, h('span.row-link-label', null, t('Position')), h('div.item-actions', null, up, down)) : null,
           link(t('Remove account'), () => removeSheet(app, a, close))),
       ];
-    });
-  }
-
-  function renameSheet(app, a, done) {
-    sheet(t('Rename'), ({ close }) => {
-      const name = text({ value: a.name, maxLength: 60, 'data-first': '' });
-      return form({
-        fields: [field(t('Name'), name, t('Only shown in Coaster. Leave it empty to use the name from your profile.'))],
-        submit: t('Save'), cancel: close,
-        action: async () => {
-          await send('COASTER_RENAME_ACCOUNT', { pubkey: a.pubkey, name: name.value });
-          await app.reload();
-          if (!name.value.trim()) app.refreshProfile(a.pubkey);
-          done();
-          close();
-        },
-      });
     });
   }
 
@@ -211,22 +194,20 @@
   const addSheet = (app) => sheet(t('Add account'), () => addChoices(app));
 
   function createSheet(app) {
-    sheet(t('Create a new account'), () => {
-      const name = text({ maxLength: 60, 'data-first': '' });
-      return form({
-        fields: [field(t('Name'), name, t('Only shown in Coaster. You can set up a public profile in any Nostr app.'))],
-        submit: t('Create'),
+    sheet(t('Create a new account'), () => [
+      h('p', null, t('The name is generated randomly. To change it, set up a profile in any Nostr app.')),
+      form({
+        fields: [], submit: t('Create'),
         action: async () => {
-          const made = await send('COASTER_ADD_ACCOUNT', { generate: true, name: name.value.trim() });
-          if (name.value.trim()) await send('COASTER_RENAME_ACCOUNT', { pubkey: made.pubkey, name: name.value });
+          const made = await send('COASTER_ADD_ACCOUNT', { generate: true });
           await app.reload();
           UI.closeSheets();
           UI.toast(t('Account created'));
           // The only copy of a new key is the one in this browser, so saving it comes next.
           backupSheet(app.state.accounts.find((a) => a.pubkey === made.pubkey), true);
         },
-      });
-    });
+      }),
+    ]);
   }
 
   function importSheet(app) {
@@ -253,19 +234,20 @@
   // Whose key it is, before it is added.
   function confirm(app, body, value, pubkey) {
     const person = h('div.person');
-    const show = (p) => person.replaceChildren(UI.avatar({ pubkey, ...p }, 'big'), h('h2', { dir: 'auto' }, nameOf({ pubkey, ...p })), h('p.mono.note', null, UI.shortNpub({ pubkey })));
-    show({});
-    const state = h('p.note', { role: 'status' }, t('Looking for its profile…'));
-    let found = null;
-    self.CoasterProfiles.lookUp(pubkey).then((r) => {
-      found = r;
-      if (r.profile) show(r.profile);
-      state.textContent = r.profile ? '' : t('No profile found. You can still add it.');
-    }).catch(() => { state.textContent = t('No profile found. You can still add it.'); });
+    const npub = h('p.mono.note', null, UI.shortNpub({ pubkey }));
+    const show = (p) => person.replaceChildren(h('div.halo', null, UI.avatar({ pubkey, ...p }, 'big')), h('h2.arrived.name', { dir: 'auto' }, nameOf({ pubkey, ...p })), npub);
+    // Until a profile arrives: a ring turning around the picture, and a bar where the name goes.
+    person.append(h('div.halo.looking', null, UI.avatar({ pubkey }, 'big')), h('h2.placeholder', { 'aria-hidden': 'true' }), npub);
+    const state = h('p.note.lookup', { role: 'status' }, t('Looking for its profile…'));
+    const slow = setTimeout(() => { state.textContent = t('Still looking. Some relays are slow to answer.'); }, SLOW_MS);
+    let profile = null;
+    const arrived = (p) => { clearTimeout(slow); profile = p; show(p); state.textContent = ''; };
+    const nothing = () => { clearTimeout(slow); show({}); state.textContent = t('No profile found. You can still add it.'); };
+    self.CoasterProfiles.lookUp(pubkey, arrived).then((r) => { if (!r.profile && !profile) nothing(); }).catch(() => { if (!profile) nothing(); });
     const f = form({
       fields: [], submit: t('Add this account'),
       action: async () => {
-        await send('COASTER_ADD_ACCOUNT', { secret: value, name: (found && found.profile && found.profile.name) || '' });
+        await send('COASTER_ADD_ACCOUNT', { secret: value, name: (profile && profile.name) || '' });
         value = '';
         await app.reload();
         UI.closeSheets();
@@ -338,7 +320,7 @@
           pass.value = '';
           await app.reload();
           r.added.forEach((pk) => app.refreshProfile(pk));
-          const names = (list) => list.map((pk) => { const a = app.state.accounts.find((x) => x.pubkey === pk); return h('li', { dir: 'auto' }, a ? nameOf(a) : UI.short(pk || '?', 12, 6)); });
+          const names = (list) => list.map((pk) => { const a = app.state.accounts.find((x) => x.pubkey === pk); return h('li.name', { dir: 'auto' }, a ? nameOf(a) : UI.short(pk || '?', 12, 6)); });
           const part = (title, list) => (list.length ? h('div.block', null, h('div.block-label', null, title), h('ul.plain-list', null, names(list))) : null);
           body.replaceChildren(...[
             part(tn('{{count}} account restored', '{{count}} accounts restored', r.added.length), r.added),

@@ -34,6 +34,8 @@ and the logo's spacing comes from the mark. The numbers are in `scripts/icon.mjs
 **Filled:** the ring's inside is Ink (`#18181B`). A toolbar can be any color,
 and a hollow ring lets it through. On Coaster's own surfaces the ring stays hollow.
 
+An account without a profile picture wears the filled mark, gray in Blackout.
+
 **Clear space:** a quarter of the mark's width on every side.
 **Smallest size:** mark 16px, horizontal logo 100px wide, stacked logo 64px wide.
 
@@ -52,7 +54,8 @@ The interface is always dark, in two modes:
 
 - **Dimmed**, the default: a penny-tiled bar by candlelight. The candle is out of view at the lower
   right, where the pool in the mark is. Cream text (`#F8EBDA`), warm browns, orange buttons.
-- **Blackout:** the candle is out. Black, a trace of the tile, and one gray (`#7B7B7B`), as dark as WCAG AA allows. The one color left is a muted
+- **Blackout:** the candle is out. Black, a trace of the tile, and one gray (`#7B7B7B`), as dark as WCAG AA allows.
+  That is for the interface: account names are `#E0E0E0` and profile pictures keep their color. The one color left in the interface is a muted
   red (`#BB6158`) on the
   warnings that hold an approval. This is the only place the mark turns gray. Whatever color says in Dimmed must also be said by an icon, a border or words.
 
