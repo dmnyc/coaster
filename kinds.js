@@ -88,5 +88,18 @@
     return kindLabels()[kind] || tSec('kind {{kind}}', { kind });
   }
 
-  self.CoasterKinds = { label, name, warning, isNote };
+  // The icon beside a signed kind in Activity: Sidecar's choices, and the same idea for kinds it
+  // leaves to the feather. The feather means "you wrote this", and is what a new kind gets.
+  const ICONS = {
+    userCheck: [0, 30315], accounts: [3, 4550, 10004, 10009, 10020, 30000, 34550, 39089, 39092], mail: [4, 14, 15, 1222, 1244],
+    trash: [5, 62], repeat: [6, 16], heart: [7, 17, 10030, 30030], award: [8, 10008, 30008, 30009], barChart: [1018, 1068],
+    lock: [13, 1059], messageCircle: [9, 11, 1111, 1311], fileText: [1337, 30023, 30024, 30818], pin: [1985, 10001, 10015, 30015],
+    key: [4454, 4455, 10044], zap: [9041, 9321, 9734, 9735, 13194, 23194, 23195], highlighter: [9802], userX: [10000],
+    wifi: [10002, 10006, 10007, 10012, 10050, 30002], flower: [10063, 24242], tower: [22242], share: [24133], globe: [27235],
+    copy: [30078], bookmark: [10003, 30003, 39701], warn: [1984],
+  };
+  const iconOf = new Map(Object.entries(ICONS).flatMap(([name, kinds]) => kinds.map((kind) => [kind, name])));
+  const icon = (kind) => iconOf.get(kind) || 'feather';
+
+  self.CoasterKinds = { label, name, warning, isNote, icon };
 })();

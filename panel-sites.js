@@ -122,6 +122,11 @@
     if (e.method === 'signEvent') return tSec('Signed: {{kind}}', { kind: self.CoasterKinds.name(e.kind) });
     return M[e.method] || String(e.method || '');
   }
+  const METHOD_ICONS = {
+    getPublicKey: 'key', getRelays: 'wifi', 'nip04.encrypt': 'lock', 'nip44.encrypt': 'lock',
+    'nip04.decrypt': 'unlock', 'nip44.decrypt': 'unlock', 'webln.sendPayment': 'zap', sendPayment: 'zap',
+  };
+  const iconFor = (e) => (e.rejected ? 'warn' : e.method === 'signEvent' ? self.CoasterKinds.icon(e.kind) : METHOD_ICONS[e.method] || 'feather');
   function ago(ts) {
     const s = Math.round((Date.now() - ts) / 1000);
     if (s < 60) return t('Just now');
@@ -139,7 +144,7 @@
       if (!list.length) { box.replaceChildren(h('div.empty', null, h('h2', null, t('Nothing yet')), h('p.note', null, t('What this account signs and pays shows here. The list stays on this device.')))); return; }
       box.replaceChildren(...[
         h('ul.list', null, list.slice(0, count).map((e) => h('li.item', null,
-          h('div.item-main', null, h('span.who', null, h('span.who-name', null, described(e)),
+          h('div.item-main', null, icon(iconFor(e)), h('span.who', null, h('span.who-name', null, described(e)),
             h('span.who-sub', null, h('bdi', null, e.host), ' · ', ago(e.ts)))),
           e.id ? h('div.item-actions', null, UI.copyIcon(self.NostrTools.nip19.noteEncode(e.id), t('Copy event ID'))) : null))),
         list.length > count ? h('div.buttons', null, h('button', { onclick: () => load(count + PAGE) }, t('Show more'))) : null,

@@ -80,6 +80,8 @@ a { color: inherit; }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
 .note, .hint { color: var(--muted); font-size: 13px; }
 .icon.icon-more, .icon.icon-drag { stroke-width: 3; }
+/* Blossom's mark is a solid shape, not a line. */
+.icon.icon-flower { fill: currentColor; stroke: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 [dir="rtl"] .sheet-head .icon, [dir="rtl"] .row-link > .icon, [dir="rtl"] .item-main > .icon:last-child, [dir="rtl"] .here > .icon { transform: scaleX(-1); }
