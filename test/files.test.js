@@ -25,3 +25,12 @@ test('no page or manifest names a missing file', () => {
   named.push(...[...read('style.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]));
   assert.deepEqual(named.filter((f) => !fs.existsSync(path.join(ROOT, f))), []);
 });
+
+// Chrome puts short_name above the side panel when there is one, in place of the whole name.
+test('the panel is headed by the whole name', () => {
+  const manifest = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'manifest.json'), 'utf8'));
+  const { extName } = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '_locales', 'en', 'messages.json'), 'utf8'));
+  assert.equal(manifest.short_name, undefined);
+  assert.equal(manifest.name, '__MSG_extName__');
+  assert.equal(extName.message, 'Coaster | A Simple Nostr Signer');
+});
