@@ -95,6 +95,7 @@ button:disabled { opacity: .5; cursor: default; }
 .danger-btn { border-color: var(--red); color: var(--red); }
 .danger-btn:hover { background: var(--red-tint); }
 .link { border: 0; padding: 6px 0; min-height: 32px; background: none; text-align: start; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .link:hover { background: none; text-decoration-color: currentColor; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -280,6 +281,14 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .qr-face .qr { margin: 0; }
 .qr-face .avatar { position: absolute; inset: 50% auto auto 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); }
 .account-name { text-align: center; }
+.address { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.address .qr { width: 176px; margin-block: 8px 6px; }
+/* No small arrows: amounts are typed or tapped. */
+input[type=number] { appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.presets button { padding-inline: 4px; font-variant-numeric: tabular-nums; }
+.presets [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .rows { margin-top: 4px; }
 .row-link { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 0; font-weight: 500; text-align: start; }
 .rows > :last-child { border-bottom: 0; }
@@ -310,6 +319,8 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .secret-text { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
 
 /* ---- wallet ---- */
+.wallet-rows { margin-top: 16px; }
+.backup-state { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-bottom: 8px; font-weight: 600; }
 .balance { display: flex; align-items: center; justify-content: space-between; }
 .balance-amount, .amount { font-size: 16px; font-weight: 500; }
 .balance-amount strong, .amount strong { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }

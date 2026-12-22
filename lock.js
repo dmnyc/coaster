@@ -46,6 +46,7 @@ async function lockKeystore(auto = false) {
   SIGNER.clearCache();
   markPendingUnlocks();
   closeWalletClient();
+  rizfulIssued = null;
   // Plaintext previews of sealed DMs and short-lived in-memory coalesce grants must
   // never survive a lock (even if the service worker stays warm across re-unlock).
   if (typeof sealedText !== 'undefined') sealedText.clear();

@@ -1,0 +1,70 @@
+'use strict';
+// Receive: the wallet's Lightning address as a code a camera can read with the logo on it, and
+// amounts to tap.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { startWithSites, sleep } = require('./helpers/sites.js');
+const { pretendWallet } = require('./helpers/wallet.js');
+const { scanner } = require('./helpers/scan.js');
+
+test('receiving', { timeout: 60000 }, async (t) => {
+  const w = pretendWallet('0a'.repeat(32));
+  let x;
+  try { x = await startWithSites({ relayOptions: { onEvent: (e, r) => w.onEvent(e, r) } }); } catch (e) { if (e.skip) return t.skip(e.message); throw e; }
+  t.after(() => x.close());
+  await x.reload();
+  await x.front();
+  await x.size();
+  const connect = (extra = '') => x.ok({ type: 'COASTER_WALLET_CONNECT', pubkey: x.me, force: true, connection: w.connection(x.relay.url, '0c'.repeat(32)) + extra });
+  const open = async () => {
+    await x.press('Accounts', '.tabs');
+    await x.press('Wallet', '.tabs');
+    await x.press('Receive', '#view');
+    await x.waitFor(`!!document.querySelector('.presets')`);
+  };
+  const press = (n) => x.evaluate(`document.querySelectorAll('.presets button')[${n}].click()`);
+  const state = () => x.evaluate(`[document.querySelector('.sheet input[type=number]').value, [...document.querySelectorAll('.presets button')].map((b) => b.getAttribute('aria-pressed') === 'true')]`);
+  const scan = await scanner(t, x);
+
+  await t.test('no address, no code; the amount is ready to type', async () => {
+    await connect();
+    await open();
+    assert.equal(await x.evaluate(`document.querySelectorAll('.sheet .qr').length`), 0);
+    assert.equal(await x.evaluate(`document.activeElement.type`), 'number');
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'none.png', { width: 360, height: 640 });
+    await x.evaluate('CoasterUI.closeSheets()');
+  });
+
+  for (const address of ['me@pay.test', 'a.much.longer.name.than.most.people.have@wallet.example-lightning.test']) {
+    await t.test('the code reads with the logo on it: ' + address.length + ' characters', async () => {
+      await connect('&lud16=' + encodeURIComponent(address));
+      await open();
+      assert.equal(await scan(String(address.length)), 'lightning:' + address);
+      await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
+      assert.equal(await scan('blackout-' + address.length), 'lightning:' + address, 'in Blackout');
+      await x.evaluate(`document.documentElement.dataset.mode = 'dimmed'`);
+      const [r, g, b] = await x.evaluate(`(() => { const c = document.querySelector('.sheet .qr'); return [...c.getContext('2d').getImageData(250, 250, 1, 1).data]; })()`);
+      assert.deepEqual([r, g, b], [234, 119, 47], 'the logo is not in the middle');
+      assert.equal(await x.evaluate(`document.documentElement.scrollWidth <= 360 && document.querySelector('.sheet-body').scrollWidth <= 360`), true, 'wider than the panel');
+      assert.equal(await x.evaluate(`document.querySelector('.sheet button.primary').getBoundingClientRect().bottom <= 640`), true, 'Create invoice is out of view');
+      if (address.length < 20) await x.evaluate('CoasterUI.closeSheets()');
+    });
+  }
+
+  await t.test('a tapped amount fills the field, and the invoice is for it', async () => {
+    assert.deepEqual(await state(), ['', [false, false, false, false]]);
+    await press(2);
+    assert.deepEqual(await state(), ['1000', [false, false, true, false]]);
+    await press(1);
+    assert.deepEqual(await state(), ['100', [false, true, false, false]]);
+    await x.evaluate(`(() => { const i = document.querySelector('.sheet input[type=number]'); i.value = 150; i.dispatchEvent(new Event('input')); })()`);
+    assert.deepEqual(await state(), ['150', [false, false, false, false]]);
+    await press(2);
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'picked.png', { width: 360, height: 640 });
+    await x.press('Create invoice', '.sheet');
+    await x.waitFor(`document.querySelector('.sheet .amount') && document.querySelector('.sheet .amount').textContent.includes('1,000')`);
+    assert.match(await scan('invoice') || '', /^LNBC10000N1/);
+  });
+  await sleep(100);
+  assert.deepEqual(x.errors, []);
+});

@@ -112,6 +112,18 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
     await sleep(400);
     await check(tab);
   }
+  // The backup sheet, then the wallet tab and the quick start of an account with no wallet.
+  const shot = async (name) => { if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + name + '.png', { width: 360, height: 640 }); };
+  await x.evaluate(`document.querySelector('.wallet-rows .row-link').click()`);
+  await x.waitFor(`document.querySelector('.sheet .backup-state svg')`, 20000);
+  await check('the wallet backup');
+  await shot('dark-backup');
+  await x.evaluate('CoasterUI.closeSheets()');
+  await x.evaluate(`document.querySelector('#view > .lockup').click()`);
+  await check('About');
+  await shot('dark-about');
+  await x.evaluate('CoasterUI.closeSheets()');
+  assert.equal(await x.evaluate(`(() => { const i = document.createElement('img'); document.querySelector('.top .avatar').append(i); const f = getComputedStyle(i).filter; i.remove(); return f; })()`), 'none', 'a picture lost its color');
   const now = Math.floor(Date.now() / 1000);
   for (const [name, ask] of [
     ['a warning', `window.nostr.signEvent({ kind: 1, created_at: ${now}, tags: [], content: '<script>alert(1)</script>' })`],
@@ -129,6 +141,16 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
     for (const tab of ['Accounts', 'Wallet']) { await x.press(tab, '.tabs'); await sleep(500); await x.screenshot(process.env.SHOTS + tab + '.png', { width: 360, height: 640 }); }
     await x.evaluate(`document.querySelector('.icon-btn[title="Settings"]').click()`); await x.screenshot(process.env.SHOTS + 'set.png', { width: 360, height: 640 });
   }
+  await x.evaluate('CoasterUI.closeSheets()');
+  await x.ok({ type: 'COASTER_WALLET_DISCONNECT', pubkey: x.me });
+  await x.press('Accounts', '.tabs');
+  await x.press('Wallet', '.tabs');
+  await x.press('Quick start with Rizful', '#view');
+  await sleep(400);
+  await check('Rizful');
+  await shot('dark-rizful');
+  await x.evaluate('CoasterUI.closeSheets()');
+  await check('no wallet');
   await x.ok({ type: 'COASTER_LOCK' });
   await x.waitFor(`!!document.querySelector('.unlock')`);
   await x.evaluate(`CoasterUI.toast('Done'); CoasterUI.toast('Not done', 'error')`);

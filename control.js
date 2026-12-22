@@ -243,7 +243,13 @@ const CONTROL = {
   // ---- wallet ----
   COASTER_WALLET_META: ({ pubkey }) => walletMeta(pubkey),
   COASTER_WALLET_CONNECT: ({ pubkey, connection, force }) => connectWallet(pubkey, connection, force === true),
+  COASTER_WALLET_RIZFUL: ({ pubkey, code }) => connectRizful(pubkey, code),
   async COASTER_WALLET_DISCONNECT({ pubkey }) { await KS.clearNwc(pubkey); closeWalletClient(pubkey); return true; },
+  // The backup on relays: these write, open and compare it here, so the panel only carries it.
+  COASTER_WALLET_BACKUP: ({ pubkey, after }) => walletBackupEvent(pubkey, after),
+  COASTER_WALLET_BACKUP_DELETE: ({ pubkey, after }) => walletBackupDeletion(pubkey, after),
+  COASTER_WALLET_BACKUP_MATCHES: ({ pubkey, event }) => walletBackupMatches(pubkey, event),
+  COASTER_WALLET_RESTORE: ({ pubkey, events }) => restoreWallet(pubkey, events),
   COASTER_WALLET_BALANCE: ({ pubkey }) => walletBalance(pubkey),
   COASTER_WALLET_HISTORY: ({ pubkey }) => walletHistory(pubkey),
   COASTER_WALLET_RECEIVE: ({ pubkey, sats, memo }) => walletReceive(pubkey, sats, memo),

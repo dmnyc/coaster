@@ -1,7 +1,7 @@
 // Reading an account's own profile, relay list and follow list from relays, so accounts have
 // names and pictures and the overwrite warnings have something to compare against.
 //
-// Read only: Coaster never publishes. An account's own write relays are the authority; the
+// Nothing here publishes; the one thing Coaster does is in wallet-backup.js. An account's own write relays are the authority; the
 // indexers are where to learn which relays those are.
 (function () {
   'use strict';
@@ -66,6 +66,13 @@
     return { events: [list, profile, newest(events, 3), newest(events, 10000)].filter(Boolean), profile: profile && profileOf(profile) };
   }
 
+  // Only the relay list, for something about to be written that cannot wait for the rest.
+  async function relayList(pubkey) {
+    const configured = Object.keys(await send('COASTER_GET_RELAYS'));
+    const list = newest(await read([...new Set([...P.NIP65_INDEXER_RELAYS, ...configured])], { kinds: [10002], authors: [pubkey] }), 10002);
+    if (list) await send('COASTER_SEEN_EVENTS', { pubkey, events: [list] });
+  }
+
   // Look an account up and hand what was found to the worker. True when its name or picture
   // may have changed.
   async function refresh(pubkey) {
@@ -76,5 +83,5 @@
     return true;
   }
 
-  self.CoasterProfiles = { lookUp, refresh };
+  self.CoasterProfiles = { lookUp, refresh, relayList, pool };
 })();

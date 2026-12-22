@@ -81,6 +81,12 @@
     const p = (e && e.params) || {};
     switch (e && e.key) {
       case 'bad-connection': return t('That is not a wallet connection. It starts with nostr+walletconnect://');
+      case 'primal': return t('Primal’s connection only works in Primal’s own apps. Use one from another wallet.');
+      case 'rizful-code': return t('Rizful did not accept that code. Get a new one and try again.');
+      case 'rizful-unreachable': return t('Rizful did not answer. Try again later.');
+      case 'rizful-answer': return t('Rizful did not return a wallet connection.');
+      case 'no-answer': return tSec('The wallet did not answer. Check that it is online.');
+      case 'backup-unreadable': return tSec('The backup could not be read.');
       case 'address-bad':
       case 'address-missing': return t('That Lightning address was not found.');
       case 'address-unreachable': return t('That Lightning address did not answer. Try again later.');

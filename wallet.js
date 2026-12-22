@@ -51,6 +51,10 @@ async function connectWallet(pubkey, raw, force) {
     if (probe) probe.close();
     throw codedError('bad-connection', 'That is not a wallet connection string');
   }
+  if (isPrimalNwc(connection)) {
+    probe.close();
+    throw codedError('primal', 'Primal connections only work in Primal’s own apps');
+  }
   try {
     if (!force) await probe.getBalance();
   } catch (e) {
@@ -62,6 +66,61 @@ async function connectWallet(pubkey, raw, force) {
   await KS.setNwc(pubkey, connection);
   closeWalletClient(pubkey);
   return walletMeta(pubkey);
+}
+
+// Primal hands out a well-formed connection that nothing but its own apps can use: asked
+// anything, it never answers. As in Sidecar, a primal.net relay among others is not the sign.
+function isPrimalNwc(connection) {
+  const q = new URLSearchParams(connection.split('?')[1] || '');
+  if (/@primal\.net$/i.test((q.get('lud16') || '').trim())) return true;
+  const relays = q.getAll('relay').map((r) => r.trim()).filter(Boolean);
+  return relays.length > 0 && relays.every((r) => {
+    try { return /(^|\.)primal\.net$/i.test(new URL(r).hostname); } catch (_) { return false; }
+  });
+}
+
+// ---- Rizful quick start ----
+// Someone with no wallet makes a Rizful account, copies a one-time code, and the code is traded
+// here for an ordinary connection. What comes back is a stranger's text on its way to being
+// spent from, so it goes through connectWallet like a pasted one.
+const RIZFUL_EXCHANGE_URL = 'https://rizful.com/nostr_onboarding_auth_token/post_for_secrets';
+// A code works once. If the new wallet is slow to answer, the same code tried again must find
+// the connection it already bought. Memory only, and dropped on lock.
+let rizfulIssued = null;
+
+async function rizfulExchange(pubkey, code) {
+  let res;
+  try {
+    res = await fetch(RIZFUL_EXCHANGE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      body: JSON.stringify({ secret_code: code, nostr_public_key: pubkey }),
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (_) { throw codedError('rizful-unreachable', 'Rizful did not answer'); }
+  if (!res.ok) throw codedError(res.status >= 500 ? 'rizful-unreachable' : 'rizful-code', 'Rizful refused the code (' + res.status + ')');
+  const data = await res.json().catch(() => null);
+  let connection = data && typeof data.nwc_uri === 'string' ? data.nwc_uri.trim() : '';
+  if (!/^nostr\+walletconnect:\/\/[^?]+\?/i.test(connection)) throw codedError('rizful-answer', 'Rizful did not return a wallet connection');
+  // The address is shown under Receive from the connection itself, so it is kept in it.
+  const address = typeof data.lightning_address === 'string' ? data.lightning_address.trim() : '';
+  if (parseLightningAddress(address) && !new URLSearchParams(connection.split('?')[1]).get('lud16')) connection += '&lud16=' + encodeURIComponent(address);
+  return connection;
+}
+async function connectRizful(pubkey, raw) {
+  if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+  if (KS.isLocked()) throw new Error('Keystore is locked');
+  const code = String(raw || '').trim();
+  if (!code) throw codedError('rizful-code', 'No code');
+  if (!rizfulIssued || rizfulIssued.code !== code || rizfulIssued.pubkey !== pubkey) {
+    const connection = await rizfulExchange(pubkey, code);
+    if (KS.isLocked()) throw new Error('Keystore is locked');
+    rizfulIssued = { pubkey, code, connection };
+  }
+  const meta = await connectWallet(pubkey, rizfulIssued.connection, false);
+  rizfulIssued = null;
+  return meta;
 }
 
 function codedError(code, message) {
@@ -101,6 +160,66 @@ async function walletInvoicePaid(pubkey, invoice) {
   try {
     return invSettled(await (await walletFor(pubkey)).lookupInvoice(hash ? { payment_hash: hash } : { invoice }));
   } catch (_) { return false; } // not yet, or it cannot say: the panel asks again
+}
+
+// ---- the backup on relays (NIP-78) ----
+// The same record Sidecar keeps, so each restores the other's. NIP-44 only when writing: this
+// string can spend, and falling back to weaker encryption is the wrong way to fail. Older
+// NIP-04 copies are still read. The panel finds the relays: wallet-backup.js.
+const WALLET_BACKUP_DTAG = 'sidecar:nwc-backup';
+const WALLET_BACKUP_TAGS = [WALLET_BACKUP_DTAG, 'nwc-wallet-backup', 'zapcooking-nwc-backup'];
+
+async function signOwn(pubkey, event) {
+  const signed = await SIGNER.perform('signEvent', { event }, await KS.getPrivkey(pubkey), pubkey);
+  await logActivity({ ts: Date.now(), host: PANEL_HOST, method: 'signEvent', kind: signed.kind, id: signed.id, pubkey });
+  return signed;
+}
+// A relay keeps the newest record, so a new one has to be later than the one it replaces, even
+// if that was written by a computer whose clock runs ahead.
+const backupTime = (after) => Math.max(Math.floor(Date.now() / 1000), (Number(after) || 0) + 1);
+
+async function walletBackupEvent(pubkey, after) {
+  if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+  if (KS.isLocked()) throw new Error('Keystore is locked');
+  const connection = await KS.getNwc(pubkey);
+  if (!connection) throw new Error('No wallet connected in Coaster');
+  const content = await SIGNER.perform('nip44.encrypt', { pubkey, plaintext: connection }, await KS.getPrivkey(pubkey), pubkey);
+  return signOwn(pubkey, { kind: 30078, created_at: backupTime(after), tags: [['d', WALLET_BACKUP_DTAG], ['encryption', 'nip44']], content });
+}
+async function walletBackupDeletion(pubkey, after) {
+  if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+  if (KS.isLocked()) throw new Error('Keystore is locked');
+  const created_at = backupTime(after);
+  return {
+    empty: await signOwn(pubkey, { kind: 30078, created_at, tags: [['d', WALLET_BACKUP_DTAG]], content: '' }),
+    request: await signOwn(pubkey, { kind: 5, created_at, tags: [['a', '30078:' + pubkey + ':' + WALLET_BACKUP_DTAG], ['k', '30078']], content: '' }),
+  };
+}
+
+// The connection inside a backup, or ''. Only the account's own signed backup is opened, so this
+// cannot be used to decrypt anything else.
+async function openWalletBackup(pubkey, event) {
+  if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
+  if (KS.isLocked()) throw new Error('Keystore is locked');
+  const tag = (name) => ((event && event.tags || []).find((x) => x[0] === name) || [])[1];
+  if (!event || event.kind !== 30078 || event.pubkey !== pubkey || !WALLET_BACKUP_TAGS.includes(tag('d')) || !self.NostrTools.verifyEvent(event)) return '';
+  try {
+    const text = await SIGNER.perform(tag('encryption') === 'nip04' ? 'nip04.decrypt' : 'nip44.decrypt', { pubkey, ciphertext: event.content }, await KS.getPrivkey(pubkey), pubkey);
+    return /^nostr\+walletconnect:/i.test(String(text).trim()) ? String(text).trim() : '';
+  } catch (_) { return ''; }
+}
+async function walletBackupMatches(pubkey, event) {
+  const saved = await openWalletBackup(pubkey, event);
+  const connection = await KS.getNwc(pubkey);
+  if (!saved || !connection) return 'unknown';
+  return saved === connection.trim() ? 'current' : 'stale';
+}
+async function restoreWallet(pubkey, events) {
+  for (const event of Array.isArray(events) ? events : []) {
+    const connection = await openWalletBackup(pubkey, event);
+    if (connection) return connectWallet(pubkey, connection, false);
+  }
+  throw codedError('backup-unreadable', 'The backup could not be read');
 }
 
 // ---- Lightning addresses ----
