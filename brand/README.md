@@ -77,6 +77,8 @@ Text must pass WCAG AA beside the flame too; the tests measure the brightest spo
 
 ## Layout
 
+- Words have room: at least 8px between text and a control, and no paragraph that ends on a word
+  or two alone. `test/spacing.browser.test.js` measures it on every screen.
 - An arrow in a dropdown never touches its edge: it has the same 12px the text has on the other
   side. Use `UI.dropdown`, not a bare `select`.
 

@@ -79,6 +79,8 @@ ul { list-style: none; }
 a { color: inherit; }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
 .note, .hint { color: var(--muted); font-size: 13px; }
+/* Lines of about the same length, so a paragraph never ends on a word or two alone. */
+p, h1, h2, .hint, .link, .toggle-label, .row-link-label, .check > span { text-wrap: balance; }
 .icon.icon-more, .icon.icon-drag { stroke-width: 3; }
 /* Blossom's mark is a solid shape, not a line. */
 .icon.icon-flower { fill: currentColor; stroke: none; }
@@ -98,6 +100,9 @@ button:disabled { opacity: .5; cursor: default; }
 .danger-btn:hover { background: var(--red-tint); }
 .link { border: 0; padding: 6px 0; min-height: 32px; background: none; text-align: start; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font-weight: 500; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+:is(.buttons, form, .choice) + :is(.link, .links) { margin-top: 6px; }
+.sheet-body > p + p { margin-top: 10px; }
+.wallet-rows + * + .link, .list + .link { margin-top: 12px; }
 .link:hover { background: none; text-decoration-color: currentColor; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -106,8 +111,8 @@ button:disabled { opacity: .5; cursor: default; }
 .buttons.stack > button { flex: none; }
 
 .field { display: block; margin-top: 16px; }
-.label { display: block; margin-bottom: 6px; font-weight: 600; }
-.hint { display: block; margin-top: 6px; }
+.label { display: block; margin-bottom: 9px; font-weight: 600; }
+.hint { display: block; margin-top: 8px; }
 input:not([type=checkbox], [type=radio], [type=file]), select { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; background: rgb(0 0 0 / .28); }
 /* The arrow sits as far from its edge as the words do from theirs. */
 .dropdown { position: relative; display: block; }
@@ -299,6 +304,7 @@ input[type=number]::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .row-link-detail { color: var(--muted); font-size: 13px; }
 .row-link .dropdown { flex: 0 1 auto; min-width: 0; max-width: 65%; }
 .buttons + .note, .buttons + div > .note { margin-top: 12px; }
+.choice + .note { margin-top: 10px; }
 h2 + p { margin-top: 6px; }
 .relay { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .relay-line { display: flex; align-items: center; gap: 16px; }
@@ -317,7 +323,8 @@ h2 + p { margin-top: 6px; }
 details { margin-top: 20px; }
 summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .block { margin-top: 16px; }
-.block-label { margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.block + .note { margin-top: 14px; }
+.block-label { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .secret-text { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
 
 /* ---- wallet ---- */
@@ -342,6 +349,7 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .host { font-size: 19px; }
 .ask { font-size: 16px; margin: 4px 0; }
 .account-line { display: flex; align-items: center; gap: 12px; }
+.account-line + * { margin-top: 6px; }
 .about { padding-top: 16px; border-top: 1px solid var(--line); }
 .row { display: flex; gap: 12px; padding: 4px 0; }
 .row-key { flex: 0 0 76px; color: var(--muted); }
@@ -357,7 +365,7 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .danger button { margin-top: 12px; width: 100%; }
 .offer { margin-bottom: 12px; padding: 12px; border-radius: 8px; background: var(--raised); }
 .offer .buttons { margin-top: 10px; }
-.offer:has(> .link:only-child) { padding: 0; background: none; margin-bottom: 4px; }
+.offer:has(> .link:only-child) { padding: 0; background: none; margin-bottom: 8px; }
 .popup #root { height: 100vh; }
 
 .welcome main { max-width: 420px; margin: 18vh auto 0; padding: 24px; }
