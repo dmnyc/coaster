@@ -685,5 +685,8 @@
  "{{count}} other timer running_many": "{{count}} innych liczników działa",
  "{{count}} other timer running_one": "{{count}} inny licznik działa",
  "{{count}} other timer running_other": "{{count}} innego licznika działa",
- "End this timer": "Zakończ ten licznik"
+ "End this timer": "Zakończ ten licznik",
+ "Message: {{message}}": "Wiadomość: {{message}}",
+ "Profile pictures on zaps": "Zdjęcia profilowe przy Zap",
+ "Loaded from sites those people chose.": "Wczytywane ze stron wybranych przez te osoby."
 }

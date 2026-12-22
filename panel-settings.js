@@ -32,6 +32,7 @@
         h('h2.group', null, t('Appearance')),
         UI.choice(t('Appearance'), [['dimmed', t('Dimmed')], ['blackout', t('Blackout')]], s.appearance === 'blackout' ? 'blackout' : 'dimmed', (v) => set({ appearance: v })),
         h('div.rows', null, toggle(t('Wallet on the Accounts tab'), s.walletCard !== false, async (on) => { await set({ walletCard: on }); app.redrawTab(); }, t('The balance, Send and Receive.')),
+          toggle(t('Profile pictures on zaps'), s.zapPictures !== false, async (on) => { await set({ zapPictures: on }); app.redrawTab(); }, t('Loaded from sites those people chose.')),
           h('label.row-link.plain', null, h('span.row-link-label', null, t('Language')), UI.dropdown(lang))),
         h('h2.group', null, tSec('Security')),
         h('div.rows', null,

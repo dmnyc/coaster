@@ -179,7 +179,16 @@
     const showSaved = () => { saved.querySelector('.row-link-detail').textContent = backupWords(memory.backup); };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
-    const view = balance(app, memory, (money) => { if (memory.history) history(app, list, memory, money); });
+    // The balance again, small, once the page has scrolled past the big one.
+    const small = h('strong');
+    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
+    const pinned = h('div.pinned', { 'aria-hidden': 'true' }, h('div.pinned-balance', null, h('span', null, before, small, after)));
+    const view = balance(app, memory, (money) => {
+      small.textContent = view.words[1].textContent;
+      if (memory.history) history(app, list, memory, money);
+    });
+    const big = h('div.balance', null, h('div.balance-amount', null, ...view.words), h('div.item-actions', null, view.eye, iconButton('refresh', t('Refresh'), () => refresh())));
+    new IntersectionObserver(([e]) => pinned.classList.toggle('shown', !e.isIntersecting && e.rootBounds !== null && e.boundingClientRect.bottom <= e.rootBounds.top + 1), { root: document.getElementById('view') }).observe(big);
     const refresh = async () => {
       const [b, tx] = await Promise.allSettled([readBalance(pubkey, memory), send('COASTER_WALLET_HISTORY', { pubkey })]);
       if (tx.status === 'fulfilled') memory.history = tx.value;
@@ -198,7 +207,8 @@
     view.paint();
     refresh();
     return [
-      h('div.balance', null, h('div.balance-amount', null, ...view.words), h('div.item-actions', null, view.eye, iconButton('refresh', t('Refresh'), refresh))),
+      pinned,
+      big,
       note,
       h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
       h('div.rows.wallet-rows', null, saved, link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
@@ -230,6 +240,25 @@
     const [before, after] = (x.incoming ? t('Zap from {{name}}') : t('Zap to {{name}}')).split('{{name}}');
     return [before, h('bdi', { className: 'name' }, mine ? UI.nameOf(mine) : self.CoasterProfiles.nameFor(pk) || UI.shortNpub({ pubkey: pk })), after];
   }
+  // Their picture in place of the arrow, which moves to a badge, as in Sidecar. The arrow stays until
+  // the picture has loaded, and for good if there is none.
+  function face(app, way, pubkey) {
+    if (!pubkey || app.settings.zapPictures === false) return;
+    const mine = app.state.accounts.find((a) => a.pubkey === pubkey);
+    const url = mine ? mine.picture : self.CoasterProfiles.pictureFor(pubkey);
+    if (!/^https:\/\//i.test(url || '') || way.dataset.face === url) return;
+    way.dataset.face = url;
+    const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'sync' });
+    const show = () => {
+      if (way.dataset.face !== url || way.contains(img)) return;
+      const arrow = way.querySelector('.icon');
+      way.classList.add('face');
+      way.replaceChildren(img, h('span.way-badge', null, arrow));
+    };
+    img.onload = show;
+    img.src = url;
+    if (img.complete && img.naturalWidth) show();
+  }
   const rowKey = (x) => [x.incoming, x.hash || x.at + ':' + x.sats].join();
 
   // Drawn again only when something in it changed, keeping open rows open and focus where it was.
@@ -246,15 +275,26 @@
     rows.forEach((r) => { if (opened.has(r.li.dataset.key)) r.open(); if (r.li.dataset.key === focused) r.head.focus(); });
     const strangers = txs.filter((x) => x.zap && x.zap.pubkey && !app.state.accounts.some((a) => a.pubkey === x.zap.pubkey)).map((x) => x.zap.pubkey);
     self.CoasterProfiles.names(strangers, (pk) => {
-      for (const el of document.querySelectorAll('.tx [data-party="' + pk + '"] bdi')) el.textContent = self.CoasterProfiles.nameFor(pk) || el.textContent;
+      for (const el of document.querySelectorAll('.tx [data-party="' + pk + '"]')) {
+        const name = el.querySelector('bdi');
+        name.textContent = self.CoasterProfiles.nameFor(pk) || name.textContent;
+        face(app, el.closest('.tx').querySelector('.way'), pk);
+      }
     }).catch(() => {});
   }
   function txRow(app, x, money, opened) {
-    const title = h('span.who-name', { dir: 'auto' }, ...(x.zap ? zapWords(app, x) : [x.memo || (x.incoming ? t('Received') : t('Sent'))]));
+    const title = h('span.who-name', { dir: 'auto' }, ...(x.zap ? [h('span.zap-words', null, zapWords(app, x))] : [x.memo || (x.incoming ? t('Received') : t('Sent'))]));
     if (x.zap) title.dataset.party = x.zap.pubkey;
+    // As in Sidecar: a zap that came with a message says so beside the name, and hovering reads it.
+    if (x.zap && x.memo.trim()) {
+      title.classList.add('has-message');
+      title.append(h('span.message-mark', { role: 'img', title: x.memo, 'aria-label': t('Message: {{message}}', { message: x.memo }) }, icon('message')));
+    }
+    const way = h('span.way.' + (x.incoming ? 'in' : 'out'), null, icon(x.incoming ? 'down' : 'up'));
+    if (x.zap) face(app, way, x.zap.pubkey);
     let details = null;
     const head = h('button.item-main', { 'aria-expanded': 'false', onclick: () => (details ? shut() : open()) },
-      h('span.way', null, icon(x.incoming ? 'down' : 'up')),
+      way,
       h('span.who', null, title, h('span.who-sub', null, x.at ? self.PanelSites.when(x.at * 1000) : '')),
       h('span.tx-amount', { dir: 'ltr' }, (x.incoming ? '+' : '−') + money(x.sats)), icon('chevron'));
     const li = h('li.item.tx', null, head);

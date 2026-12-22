@@ -635,5 +635,8 @@
  "End auto-sign": "סיום החתימה האוטומטית",
  "{{count}} other timer running_one": "טיימר נוסף אחד פועל",
  "{{count}} other timer running_other": "{{count}} טיימרים נוספים פועלים",
- "End this timer": "סיום הטיימר הזה"
+ "End this timer": "סיום הטיימר הזה",
+ "Message: {{message}}": "הודעה: {{message}}",
+ "Profile pictures on zaps": "תמונות פרופיל ב-Zap",
+ "Loaded from sites those people chose.": "נטענות מאתרים שאותם אנשים בחרו."
 }

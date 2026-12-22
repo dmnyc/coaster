@@ -635,5 +635,8 @@
  "End auto-sign": "Τέλος αυτόματης υπογραφής",
  "{{count}} other timer running_one": "{{count}} ακόμη χρονόμετρο σε λειτουργία",
  "{{count}} other timer running_other": "{{count}} ακόμη χρονόμετρα σε λειτουργία",
- "End this timer": "Τερματισμός αυτού του χρονομέτρου"
+ "End this timer": "Τερματισμός αυτού του χρονομέτρου",
+ "Message: {{message}}": "Μήνυμα: {{message}}",
+ "Profile pictures on zaps": "Εικόνες προφίλ στα zap",
+ "Loaded from sites those people chose.": "Φορτώνονται από ιστότοπους που επέλεξαν αυτά τα άτομα."
 }

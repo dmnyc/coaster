@@ -635,5 +635,8 @@
  "End auto-sign": "Otomatik imzayı bitir",
  "{{count}} other timer running_one": "{{count}} zamanlayıcı daha çalışıyor",
  "{{count}} other timer running_other": "{{count}} zamanlayıcı daha çalışıyor",
- "End this timer": "Bu zamanlayıcıyı bitir"
+ "End this timer": "Bu zamanlayıcıyı bitir",
+ "Message: {{message}}": "Mesaj: {{message}}",
+ "Profile pictures on zaps": "Zap'lerde profil resimleri",
+ "Loaded from sites those people chose.": "Bu kişilerin seçtiği sitelerden yüklenir."
 }

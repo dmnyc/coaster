@@ -735,5 +735,8 @@
  "{{count}} other timer running_other": "{{count}} مؤقت آخر قيد التشغيل",
  "{{count}} other timer running_two": "مؤقتان آخران قيد التشغيل",
  "{{count}} other timer running_zero": "لا توجد مؤقتات أخرى قيد التشغيل",
- "End this timer": "إنهاء هذا المؤقت"
+ "End this timer": "إنهاء هذا المؤقت",
+ "Message: {{message}}": "الرسالة: {{message}}",
+ "Profile pictures on zaps": "صور الملفات الشخصية على Zap",
+ "Loaded from sites those people chose.": "تُحمَّل من مواقع اختارها أصحابها."
 }

@@ -2,7 +2,9 @@
 // The payments in the Wallet tab: who a zap is from, what a row opens to, and staying current.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { startWithSites, sleep, SK } = require('./helpers/sites.js');
+const { startWithSites, startRelay, sleep, SK } = require('./helpers/sites.js');
+const { png } = require('./helpers/png.js');
+const { _internals } = require('./helpers/real-extension.js');
 const { pretendWallet, zapRequest, signProfile, pubOf } = require('./helpers/wallet.js');
 
 const ALICE = '0e'.repeat(32);
@@ -12,8 +14,11 @@ const LONG = 'Thank you for the long post about sourdough, the photos and the st
 
 test('the payments', { timeout: 60000 }, async (t) => {
   const mine = pretendWallet('0a'.repeat(32));
+  const asked = [];
+  const pictures = await startRelay({ tls: _internals.localCert(), http: (q, r) => { asked.push(q.url); r.writeHead(200, { 'content-type': 'image/png' }); r.end(png()); } });
+  t.after(() => pictures.close());
   let x;
-  try { x = await startWithSites({ relayOptions: { onEvent: (e, r) => mine.onEvent(e, r) } }); } catch (e) { if (e.skip) return t.skip(e.message); throw e; }
+  try { x = await startWithSites({ hosts: `MAP pics.test 127.0.0.1:${pictures.port}`, relayOptions: { onEvent: (e, r) => mine.onEvent(e, r) } }); } catch (e) { if (e.skip) return t.skip(e.message); throw e; }
   t.after(() => x.close());
   const now = Math.floor(Date.now() / 1000);
   const tx = (o) => ({ type: 'incoming', amount: 21000, settled_at: now - 300, ...o });
@@ -33,6 +38,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
   await x.ok({ type: 'COASTER_ADD_ACCOUNT', secret: SK.bea, name: 'Bea' });
   await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.me });
   x.relay.events.push(signProfile(ALICE, { name: 'Alice', picture: 'https://pics.test/a.png' }));
+  x.relay.events.push(signProfile(NOBODY, { picture: 'https://192.168.1.1/a.png' })); // no name, and a picture that is not theirs to ask for
   await x.ok({ type: 'COASTER_WALLET_CONNECT', pubkey: x.me, connection: mine.connection(x.relay.url, APP) });
   await x.reload();
   await x.front();
@@ -53,7 +59,60 @@ test('the payments', { timeout: 60000 }, async (t) => {
     assert.equal(list[3], 'Zap', 'an anonymous zap was given a name');
     assert.equal(list[4], 'Zap to Bea');
     assert.deepEqual(list.slice(5), [LONG, 'For lunch', 'Received', 'Received']);
-    assert.equal(await x.evaluate(`document.querySelectorAll('.tx img, .tx b').length`), 0);
+    assert.equal(await x.evaluate(`document.querySelectorAll('.tx .who img, .tx b').length`), 0);
+  });
+
+  await t.test('a zap that came with a message is marked, however long the name', async () => {
+    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('.tx')].map((e) => { const m = e.querySelector('.message-mark'); return m ? m.title : ''; })`),
+      ['Great post <b>🍊</b>', '', 'send me money', '', '', '', '', '', '']);
+    await x.evaluate(`document.querySelector('#view').scrollTop = 0`);
+    await shot('marks');
+    const right = await x.evaluate(`(() => { const b = ${row(0)}.querySelector('bdi'), was = b.textContent; b.textContent = 'A very long name indeed '.repeat(4); const m = ${row(0)}.querySelector('.message-mark').getBoundingClientRect(), n = ${row(0)}.querySelector('.tx-amount').getBoundingClientRect(); b.textContent = was; return [m.width, m.right <= n.left]; })()`);
+    assert.deepEqual(right, [13, true]);
+  });
+
+  await t.test('a zap wears the picture of who sent it, with the arrow as a badge, unless that is turned off', async () => {
+    const faces = () => x.evaluate(`[...document.querySelectorAll('.tx')].map((e) => (e.querySelector('.way img') ? 'face' : '') + (e.querySelector('.way .icon-down, .way .icon-up') ? '+arrow' : ''))`);
+    await x.waitFor(`!!document.querySelector('.tx .way.face img')`);
+    assert.deepEqual(await faces(), ['face+arrow', ...Array(8).fill('+arrow')]); // not the forged one or the anonymous one
+    assert.equal(await x.evaluate(`CoasterProfiles.pictureFor('${pubOf(NOBODY)}')`), '');
+    // A picture of any shape fills the circle from its middle, in a row and in an account's own picture.
+    for (const [w, tall] of [[20, 60], [60, 20]]) {
+      const got = await x.evaluate(`(async () => {
+        const c = document.createElement('canvas'); c.width = ${w}; c.height = ${tall}; const g = c.getContext('2d'); g.fillStyle = '#7c5cff'; g.fillRect(0, 0, ${w}, ${tall}); g.fillStyle = '#fff'; g.beginPath(); g.arc(${w} / 2, ${tall} / 2, 9, 0, 7); g.fill();
+        const out = [];
+        for (const box of [document.querySelector('.tx .way.face'), document.querySelector('.top .avatar')]) {
+          const was = box.querySelector('img'), img = new Image(); img.src = c.toDataURL(); await img.decode(); was.replaceWith(img);
+          const b = box.getBoundingClientRect(), i = img.getBoundingClientRect();
+          out.push([i.left - b.left, i.top - b.top, i.width - b.width, i.height - b.height].map(Math.round).join());
+          window.__undo = [...(window.__undo || []), () => img.replaceWith(was)];
+        }
+        return out; })()`);
+      await shot('faces-' + w);
+      await x.evaluate(`__undo.forEach((f) => f()); __undo = []; 0`);
+      assert.deepEqual(got, ['0,0,0,0', '0,0,0,0'], w + ' by ' + tall);
+    }
+    await shot('faces');
+    await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
+    await shot('faces-blackout');
+    await x.evaluate(`delete document.documentElement.dataset.mode`);
+    const flip = async () => {
+      await x.evaluate(`document.querySelector('[aria-label="Settings"]').click()`);
+      await x.waitFor(`!!document.querySelector('.sheet .rows')`);
+      await x.evaluate(`[...document.querySelectorAll('.sheet label')].find((l) => /Profile pictures on zaps/.test(l.textContent)).querySelector('input').click()`);
+      await shot('faces-setting');
+      await x.evaluate('CoasterUI.closeSheets()');
+    };
+    await flip();
+    await x.waitFor(`document.querySelectorAll('.tx').length === 9 && !document.querySelector('.tx .way img')`);
+    const before = asked.length;
+    await x.reload(); await x.press('Wallet', '.tabs');
+    await x.waitFor(`document.querySelectorAll('.tx').length === 9 && document.querySelector('.tx .who-name').textContent === 'Zap from Alice'`);
+    await sleep(500);
+    assert.equal(await x.evaluate(`document.querySelectorAll('.tx .way img').length`), 0);
+    assert.equal(asked.length, before, 'a picture was asked for with pictures off');
+    await flip();
+    await x.waitFor(`!!document.querySelector('.tx .way.face img')`);
   });
 
   await t.test('a row opens to the rest, and closes', async () => {
@@ -77,6 +136,23 @@ test('the payments', { timeout: 60000 }, async (t) => {
     assert.doesNotMatch(await x.evaluate(`${row(6)}.innerText`), /Message/); // it is all in the title already
     for (const n of [4, 5, 6]) await click(n);
     assert.equal(await x.evaluate(`document.querySelectorAll('.tx-details').length`), 1);
+  });
+
+  await t.test('the balance stays in view, small, when the page scrolls, and moves nothing', async () => {
+    const at = () => x.evaluate(`(() => { const p = document.querySelector('.pinned-balance'), v = document.querySelector('#view').getBoundingClientRect(), r = p.getBoundingClientRect(); return { shown: getComputedStyle(p).visibility === 'visible', words: p.textContent, top: Math.round(r.top - v.top), wide: Math.round(r.width - document.querySelector('#view').clientWidth), all: document.querySelector('#view').scrollHeight }; })()`);
+    const to = async (y) => { await x.evaluate(`document.querySelector('#view').scrollTop = ${y}`); await sleep(500); return at(); };
+    const top = await to(0);
+    assert.equal(top.shown, false);
+    const down = await to(300);
+    await shot('pinned');
+    await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
+    await shot('pinned-blackout');
+    await x.evaluate(`delete document.documentElement.dataset.mode`);
+    assert.deepEqual({ ...down, words: down.words.replace(/\d+,\d+/, 'N') }, { shown: true, words: 'N sats', top: 0, wide: 0, all: top.all });
+    await x.evaluate(`document.querySelector('.balance .icon-btn').click()`);
+    assert.equal((await at()).words, '••• sats');
+    await x.evaluate(`document.querySelector('.balance .icon-btn').click()`);
+    assert.equal((await to(0)).shown, false);
   });
 
   await t.test('hiding the balance hides every amount', async () => {

@@ -239,7 +239,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .notice { background: var(--raised); }
 
 /* ---- people and lists ---- */
-.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--line); }
+.avatar { flex: none; display: grid; grid-template: 100% / 100%; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--line); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar:has(.mark) { background: radial-gradient(closest-side, #18181b 96%, transparent); }
 .avatar.small { width: 28px; height: 28px; }
@@ -388,8 +388,13 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .go, .way { background: var(--wash); }
 .go:hover { background: var(--wash-press); }
 /* Which way a payment went. A circle, so it does not look like something to press. */
-.way { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.way { flex: none; display: grid; grid-template: 100% / 100%; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
 .way .icon { width: 18px; height: 18px; }
+.way.face { position: relative; background: none; }
+.way.face img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--line); }
+.way-badge { position: absolute; inset-inline-end: -3px; bottom: -3px; display: grid; place-items: center; width: 17px; height: 17px; border: 2px solid var(--bg); border-radius: 50%; background: var(--green); color: var(--on-accent); }
+.out .way-badge { background: var(--accent); }
+.way-badge .icon { width: 10px; height: 10px; stroke-width: 3; }
 /* A payment, and what it opens to: under the words, not under the circle. */
 .tx { flex-wrap: wrap; }
 .tx .item-main { flex: 0 0 100%; }
@@ -398,12 +403,23 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 @media (prefers-reduced-motion: reduce) { .tx .item-main > .icon { transition: none; } }
 .tx-details { flex: 0 0 100%; min-width: 0; padding-block: 0 12px; padding-inline: 64px 16px; font-size: 13px; }
 .tx-message { white-space: pre-wrap; }
+/* The name gives way, the mark after it does not. */
+.has-message { display: flex; align-items: center; gap: 5px; }
+.zap-words { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.message-mark { flex: none; display: flex; color: var(--muted); }
+.message-mark .icon { width: 13px; height: 13px; fill: currentColor; stroke: none; }
 .tx-details .row-val .npub-row { justify-content: flex-start; margin: 0; }
 .wallet-line .note { flex: 0 0 100%; }
 .wallet-line .note:empty { display: none; }
 .wallet-rows { margin-top: 16px; }
 .backup-state { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-bottom: 8px; font-weight: 600; }
 .balance { display: flex; align-items: center; justify-content: space-between; }
+/* Takes no room of its own, so nothing on the page moves when it comes and goes. */
+.pinned { position: sticky; top: -16px; z-index: 1; height: 0; margin-inline: -16px; }
+.pinned-balance { padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 500; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .15s, transform .15s, visibility .15s; }
+.pinned.shown .pinned-balance { opacity: 1; visibility: visible; transform: none; }
+.pinned-balance strong { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .pinned-balance { transition: none; } }
 .balance-amount, .amount { font-size: 16px; font-weight: 500; }
 .balance-amount strong, .amount strong { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .tx-amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }

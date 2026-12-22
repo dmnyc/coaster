@@ -635,5 +635,8 @@
  "End auto-sign": "Encerrar a assinatura automática",
  "{{count}} other timer running_one": "{{count}} outro cronômetro ativo",
  "{{count}} other timer running_other": "{{count}} outros cronômetros ativos",
- "End this timer": "Encerrar este cronômetro"
+ "End this timer": "Encerrar este cronômetro",
+ "Message: {{message}}": "Mensagem: {{message}}",
+ "Profile pictures on zaps": "Fotos de perfil nos zaps",
+ "Loaded from sites those people chose.": "Carregadas de sites escolhidos por essas pessoas."
 }

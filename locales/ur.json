@@ -635,5 +635,8 @@
  "End auto-sign": "آٹو سائن ختم کریں",
  "{{count}} other timer running_one": "{{count}} اور ٹائمر چل رہا ہے",
  "{{count}} other timer running_other": "{{count}} اور ٹائمر چل رہے ہیں",
- "End this timer": "یہ ٹائمر ختم کریں"
+ "End this timer": "یہ ٹائمر ختم کریں",
+ "Message: {{message}}": "پیغام: {{message}}",
+ "Profile pictures on zaps": "Zap پر پروفائل تصاویر",
+ "Loaded from sites those people chose.": "ان لوگوں کی منتخب کردہ سائٹوں سے لوڈ ہوتی ہیں۔"
 }

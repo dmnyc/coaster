@@ -635,5 +635,8 @@
  "End auto-sign": "Arrêter la signature automatique",
  "{{count}} other timer running_one": "{{count}} autre minuteur en cours",
  "{{count}} other timer running_other": "{{count}} autres minuteurs en cours",
- "End this timer": "Arrêter ce minuteur"
+ "End this timer": "Arrêter ce minuteur",
+ "Message: {{message}}": "Message : {{message}}",
+ "Profile pictures on zaps": "Photos de profil sur les zaps",
+ "Loaded from sites those people chose.": "Chargées depuis des sites choisis par ces personnes."
 }

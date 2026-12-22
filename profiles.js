@@ -66,10 +66,11 @@
     return { events: [list, profile, newest(events, 3), newest(events, 10000)].filter(Boolean), profile: profile && profileOf(profile) };
   }
 
-  // Names for people met in passing, such as whoever sent a zap: all in one question, kept only
-  // while the panel is open, and no pictures. `onName` is called as each is found.
-  const met = new Map(); // pubkey -> { name, at }, or null once asked for
+  // Names and pictures of people met in passing, such as whoever sent a zap: all in one question, kept
+  // only while the panel is open. `onName` is called as each is found.
+  const met = new Map(); // pubkey -> { name, picture, at }, or null once asked for
   const nameFor = (pubkey) => (met.get(pubkey) || {}).name || '';
+  const pictureFor = (pubkey) => (met.get(pubkey) || {}).picture || '';
   async function names(pubkeys, onName) {
     const ask = [...new Set(pubkeys)].filter((pk) => !met.has(pk));
     if (!ask.length) return;
@@ -78,7 +79,8 @@
     await read([...new Set([...configured, ...P.INDEXER_RELAYS])], { kinds: [0], authors: ask }, (e) => {
       const p = profileOf(e);
       if (!p || (met.get(e.pubkey) || { at: 0 }).at >= e.created_at) return;
-      met.set(e.pubkey, { name: p.name, at: e.created_at });
+      // A stranger's profile must not have this browser ask something on the home network.
+      met.set(e.pubkey, { name: p.name, picture: P.isPrivateAddress(p.picture.replace(/^https:/i, 'wss:')) ? '' : p.picture, at: e.created_at });
       onName(e.pubkey);
     });
   }
@@ -100,5 +102,5 @@
     return true;
   }
 
-  self.CoasterProfiles = { lookUp, names, nameFor, refresh, relayList, pool };
+  self.CoasterProfiles = { lookUp, names, nameFor, pictureFor, refresh, relayList, pool };
 })();

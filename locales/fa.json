@@ -635,5 +635,8 @@
  "End auto-sign": "پایان امضای خودکار",
  "{{count}} other timer running_one": "{{count}} زمان‌سنج دیگر در حال اجرا",
  "{{count}} other timer running_other": "{{count}} زمان‌سنج دیگر در حال اجرا",
- "End this timer": "پایان این زمان‌سنج"
+ "End this timer": "پایان این زمان‌سنج",
+ "Message: {{message}}": "پیام: {{message}}",
+ "Profile pictures on zaps": "تصاویر نمایه روی Zapها",
+ "Loaded from sites those people chose.": "از سایت‌هایی بارگیری می‌شوند که آن افراد انتخاب کرده‌اند."
 }

@@ -610,5 +610,8 @@
  "Restart timer": "타이머 다시 시작",
  "End auto-sign": "자동 서명 종료",
  "{{count}} other timer running_other": "다른 타이머 {{count}}개 실행 중",
- "End this timer": "이 타이머 끝내기"
+ "End this timer": "이 타이머 끝내기",
+ "Message: {{message}}": "메시지: {{message}}",
+ "Profile pictures on zaps": "Zap에 프로필 사진 표시",
+ "Loaded from sites those people chose.": "해당 사용자가 선택한 사이트에서 불러옵니다."
 }

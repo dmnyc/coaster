@@ -610,5 +610,8 @@
  "Restart timer": "重新計時",
  "End auto-sign": "結束自動簽署",
  "{{count}} other timer running_other": "另有 {{count}} 個計時器正在執行",
- "End this timer": "結束這個計時器"
+ "End this timer": "結束這個計時器",
+ "Message: {{message}}": "訊息：{{message}}",
+ "Profile pictures on zaps": "在 Zap 上顯示頭像",
+ "Loaded from sites those people chose.": "從這些人選擇的網站載入。"
 }
