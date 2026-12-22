@@ -276,9 +276,10 @@ button.item-main:hover { background: none; }
 .group:first-child { margin-top: 0; }
 .empty { padding: 24px 0 8px; text-align: center; }
 .empty .note { margin-top: 6px; }
-.here { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; border: 0; background: var(--tint); }
+.here { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 8px 12px; border: 0; background: var(--tint); }
 .here:hover { background: var(--raised); }
 .here-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; color: var(--muted); }
+.here-icon img { width: 22px; height: 22px; border-radius: 5px; object-fit: contain; }
 .remind { margin: 10px 0 0; }
 .remind .who-sub { white-space: normal; }
 .menu { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }

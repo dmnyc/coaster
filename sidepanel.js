@@ -375,7 +375,7 @@
     if (app.tab === 'accounts' && app.state.accounts.length && slot) app.siteHere(slot);
   };
   chrome.tabs.onActivated.addListener(siteChanged);
-  chrome.tabs.onUpdated.addListener((id, info) => { if (info.url || info.status === 'complete') siteChanged(); });
+  chrome.tabs.onUpdated.addListener((id, info) => { if (info.url || info.favIconUrl || info.status === 'complete') siteChanged(); });
 
   // Using the panel counts as being here, at most once every 20 seconds.
   let lastPing = 0;

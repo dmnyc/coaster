@@ -429,10 +429,22 @@
   }
 
   // The site in the front tab of this window, or ''.
+  const frontTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || {};
+  // That site's own icon, or a globe when it has none or it does not load. For the Accounts tab only:
+  // a site picks its icon, so on an approval it could dress as another.
+  async function siteIcon() {
+    const box = h('span.here-icon', null, icon('globe'));
+    const url = (await frontTab()).favIconUrl || '';
+    if (!/^(https?:|data:image\/)/i.test(url)) return box;
+    const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'sync' });
+    img.onload = () => box.replaceChildren(img);
+    img.src = url;
+    return box;
+  }
   async function currentHost() {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const tab = await frontTab();
     try { const u = new URL(tab.url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.host : ''; } catch (_) { return ''; }
   }
 
-  Object.assign(UI, { logo, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost });
+  Object.assign(UI, { logo, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost, siteIcon });
 })();

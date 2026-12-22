@@ -57,17 +57,27 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
     assert.equal((await x.ok({ type: 'COASTER_GET_RELAX' })).length, 0);
   });
 
-  await t.test('the site line shows a picture only when the site signs as someone else', async () => {
+  await t.test('the site line shows the site’s own icon, and a face only when it signs as someone else', async () => {
+    const icons = () => `[!!document.querySelector('.here .avatar'), !!document.querySelector('.here .here-icon img'), !!document.querySelector('.here .here-icon .icon-globe')]`;
+    const PNG = `(() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#7c5cff'; g.fillRect(0, 0, 32, 32); const l = document.createElement('link'); l.rel = 'icon'; l.href = c.toDataURL(); document.head.append(l); })()`;
     const line = async (active, name) => {
       await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: active });
       await x.reload();
-      await x.evaluate(`CoasterUI.currentHost = async () => 'one.test'; [...document.querySelectorAll('.tabs button')].find((b) => b.textContent === 'Accounts').click()`);
+      await x.evaluate(`{ const all = chrome.tabs.query.bind(chrome.tabs); chrome.tabs.query = () => all({ url: 'https://one.test/*' }); } [...document.querySelectorAll('.tabs button')].find((b) => b.textContent === 'Accounts').click()`);
       await x.waitFor(`/Signs as/.test((document.querySelector('.here:not(.remind)') || {}).textContent)`);
       if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'here-' + name + '.png', { width: 360, height: 480 });
-      return x.evaluate(`(() => { const e = document.querySelector('.here:not(.remind)'); return [!!e.querySelector('.avatar'), !!e.querySelector('.here-icon'), e.textContent]; })()`);
+      return x.evaluate(`(() => { const e = document.querySelector('.here:not(.remind)'); return e.textContent; })()`);
     };
-    assert.deepEqual(await line(x.bea, 'same'), [false, true, 'one.testSigns as Bea']);
-    assert.deepEqual(await line(x.me, 'other'), [true, false, 'one.testSigns as Bea']);
+    assert.equal(await line(x.bea, 'none'), 'one.testSigns as Bea');
+    assert.deepEqual(await x.evaluate(icons()), [false, false, true]);
+    await one.evaluate(PNG);
+    await x.waitFor(`!!document.querySelector('.here .here-icon img')`); // by itself, when the icon turns up
+    await line(x.bea, 'same');
+    await x.waitFor(`!!document.querySelector('.here .here-icon img')`);
+    assert.deepEqual(await x.evaluate(icons()), [false, true, false]);
+    assert.equal(await line(x.me, 'other'), 'one.testSigns as Bea');
+    await x.waitFor(`!!document.querySelector('.here .here-icon img')`);
+    assert.deepEqual(await x.evaluate(icons()), [true, true, false]);
   });
 
   await t.test('removing an account needs the PIN and leaves nothing of it behind', async () => {
