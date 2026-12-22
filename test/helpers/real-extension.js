@@ -315,6 +315,8 @@ async function startExtension({ relayDelayMs = 0, settings = {}, bare = false, c
         return {
           targetId,
           sessionId,
+          // Any DevTools call on this window.
+          cdp: (method, params = {}) => chrome.send(method, params, sessionId),
           evaluate: async (expression, { wait = true } = {}) => {
             const r = await chrome.send('Runtime.evaluate', { expression, awaitPromise: wait, returnByValue: true }, sessionId);
             if (r.exceptionDetails) throw new Error('target threw: ' + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text));

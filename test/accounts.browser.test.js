@@ -57,6 +57,19 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
     assert.equal((await x.ok({ type: 'COASTER_GET_RELAX' })).length, 0);
   });
 
+  await t.test('the site line shows a picture only when the site signs as someone else', async () => {
+    const line = async (active, name) => {
+      await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: active });
+      await x.reload();
+      await x.evaluate(`CoasterUI.currentHost = async () => 'one.test'; [...document.querySelectorAll('.tabs button')].find((b) => b.textContent === 'Accounts').click()`);
+      await x.waitFor(`/Signs as/.test((document.querySelector('.here:not(.remind)') || {}).textContent)`);
+      if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'here-' + name + '.png', { width: 360, height: 480 });
+      return x.evaluate(`(() => { const e = document.querySelector('.here:not(.remind)'); return [!!e.querySelector('.avatar'), !!e.querySelector('.here-icon'), e.textContent]; })()`);
+    };
+    assert.deepEqual(await line(x.bea, 'same'), [false, true, 'one.testSigns as Bea']);
+    assert.deepEqual(await line(x.me, 'other'), [true, false, 'one.testSigns as Bea']);
+  });
+
   await t.test('removing an account needs the PIN and leaves nothing of it behind', async () => {
     assert.equal((await x.message({ type: 'COASTER_REMOVE_ACCOUNT', pubkey: x.bea, pin: 'wrong' })).ok, false);
     await x.ok({ type: 'COASTER_REMOVE_ACCOUNT', pubkey: x.bea, pin: 'testpin1234' });

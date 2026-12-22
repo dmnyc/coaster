@@ -251,6 +251,7 @@ button.item-main:hover { background: none; }
 .empty .note { margin-top: 6px; }
 .here { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; border: 0; background: var(--tint); }
 .here:hover { background: var(--raised); }
+.here-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; color: var(--muted); }
 .remind { margin: 10px 0 0; }
 .remind .who-sub { white-space: normal; }
 .menu { margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -406,7 +407,10 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .offer { margin-bottom: 12px; padding: 12px; border-radius: 8px; background: var(--raised); }
 .offer .buttons { margin-top: 10px; }
 .offer:has(> .stack:only-child) { padding: 0; background: none; margin-bottom: 8px; }
-.popup #root { height: 100vh; }
+/* A window of its own, so it says whose it is before it asks for a PIN. */
+.popup { height: 100vh; display: flex; flex-direction: column; }
+.popup > .lockup { --mark: 22px; flex: none; margin: 14px 16px 0; }
+.popup #root { flex: 1; min-height: 0; }
 
 .welcome main { max-width: 420px; margin: 18vh auto 0; padding: 24px; }
 .welcome h1 { font-size: 28px; margin: 0 0 8px; }

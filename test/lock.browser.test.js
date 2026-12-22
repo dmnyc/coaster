@@ -110,6 +110,20 @@ test('locking, unlocking and restarting', { timeout: 60000 }, async (t) => {
     const p = await x.attachTarget(popup.targetId);
     await p.waitFor(`!!document.querySelector('.card .primary')`);
     assert.match(await p.evaluate('document.body.innerText'), /one\.test[\s\S]*Tester/);
+    // It says it is Coaster, above the card, and the buttons still fit in the window.
+    const at = await p.evaluate(`(() => { const r = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: b.height, w: b.width }; };
+      return { logo: r('.lockup'), mark: r('.lockup .mark'), root: r('#root'), button: r('.card .primary'), win: innerHeight, page: document.documentElement.scrollHeight }; })()`);
+    assert.ok(at.logo.top >= 8 && at.mark.h >= 20 && at.logo.bottom <= at.root.top, JSON.stringify(at));
+    assert.ok(at.button.bottom <= at.win && at.page <= at.win, JSON.stringify(at));
+    if (process.env.SHOTS) {
+      for (const mode of ['', 'blackout']) {
+        await p.evaluate(`document.documentElement.dataset.mode = '${mode}'`);
+        await p.cdp('Page.bringToFront');
+        await sleep(500);
+        const shot = await p.cdp('Page.captureScreenshot', { format: 'png' });
+        require('node:fs').writeFileSync(process.env.SHOTS + 'popup' + (mode && '-' + mode) + '.png', Buffer.from(shot.data, 'base64'));
+      }
+    }
     await p.evaluate(`document.querySelector('.card .primary').click()`);
     assert.equal((await answer()).ok.pubkey, x.me);
   });

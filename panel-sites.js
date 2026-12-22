@@ -46,7 +46,8 @@
     if (!s || !s.pinned) { slot.replaceChildren(); return; }
     const a = person(app, s.pinned);
     slot.replaceChildren(h('button.here', { onclick: () => siteSheet(app, host, () => here(app, slot)) },
-      UI.avatar(a, 'small'), h('span.who', null,
+      // Your picture is already in the header and the list, so here it means one thing: this site signs as someone else.
+      a.pubkey === app.state.activePubkey ? h('span.here-icon', null, icon('globe')) : UI.avatar(a, 'small'), h('span.who', null,
         h('span.who-sub', null, host), h('span.who-name.name', { dir: 'auto' }, t('Signs as {{name}}', { name: nameOf(a) }))), icon('next')));
   }
 

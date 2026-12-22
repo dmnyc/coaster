@@ -274,7 +274,7 @@ function openPrompt(data, originWindowId) {
 }
 
 // ---- popup window helpers ----
-const POPUP_W = 440, POPUP_H = 660;
+const POPUP_W = 440, POPUP_H = 700;
 function closePopupWindow() {
   if (popupWindowId == null) return;
   const wid = popupWindowId;
