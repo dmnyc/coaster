@@ -44,12 +44,24 @@ test('receiving', { timeout: 60000 }, async (t) => {
       assert.equal(await scan('blackout-' + address.length), 'lightning:' + address, 'in Blackout');
       await x.evaluate(`document.documentElement.dataset.mode = 'dimmed'`);
       const [r, g, b] = await x.evaluate(`(() => { const c = document.querySelector('.sheet .qr'); return [...c.getContext('2d').getImageData(250, 250, 1, 1).data]; })()`);
-      assert.deepEqual([r, g, b], [234, 119, 47], 'the logo is not in the middle');
+      assert.deepEqual([r, g, b], [0, 0, 0], 'the logo is not in the middle');
       assert.equal(await x.evaluate(`document.documentElement.scrollWidth <= 360 && document.querySelector('.sheet-body').scrollWidth <= 360`), true, 'wider than the panel');
       assert.equal(await x.evaluate(`document.querySelector('.sheet button.primary').getBoundingClientRect().bottom <= 640`), true, 'Create invoice is out of view');
       if (address.length < 20) await x.evaluate('CoasterUI.closeSheets()');
     });
   }
+
+  await t.test('a button at work keeps its color under the mouse', async () => {
+    const go = `.sheet button.primary`;
+    const color = () => x.evaluate(`getComputedStyle(document.querySelector('${go}')).backgroundColor`);
+    const rest = await color();
+    await x.evaluate(`document.querySelector('${go}').scrollIntoView()`);
+    await x.hover(go);
+    await x.waitFor(`document.querySelector('${go}').matches(':hover')`);
+    await x.evaluate(`(() => { const b = document.querySelector('${go}'); b.disabled = true; b.setAttribute('aria-busy', 'true'); })()`);
+    assert.equal(await color(), rest);
+    await x.evaluate(`(() => { const b = document.querySelector('${go}'); b.disabled = false; b.removeAttribute('aria-busy'); })()`);
+  });
 
   await t.test('a tapped amount fills the field, and the invoice is for it', async () => {
     assert.deepEqual(await state(), ['', [false, false, false, false]]);

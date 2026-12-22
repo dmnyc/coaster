@@ -389,7 +389,7 @@
       const g = c.getContext('2d');
       g.translate(172, 172);
       g.scale(0.2, 0.2);
-      g.fillStyle = '#EA772F';
+      g.fillStyle = '#000';
       g.fill(new Path2D(MARK), 'evenodd');
     }
     return c;

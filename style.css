@@ -91,13 +91,14 @@ p, h1, h2, .hint, .link, .toggle-label, .row-link-label, .check > span { text-wr
 /* ---- controls ---- */
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; min-height: 40px; padding: 8px 16px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-weight: 600; }
-button:hover { background: var(--raised); }
+/* Not while it is at work: the pointer is usually still on it, and an orange button would lose its orange. */
+button:where(:not(:disabled)):hover { background: var(--raised); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .primary:hover:not(:disabled) { background: var(--accent-press); }
 .danger-btn { border-color: var(--red); color: var(--red); }
-.danger-btn:hover { background: var(--red-tint); }
+.danger-btn:hover:not(:disabled) { background: var(--red-tint); }
 .link { border: 0; padding: 6px 0; min-height: 32px; background: none; text-align: start; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font-weight: 500; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 :is(.buttons, form, .choice) + :is(.link, .links) { margin-top: 6px; }

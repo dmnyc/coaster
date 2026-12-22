@@ -436,6 +436,11 @@ async function startExtension({ relayDelayMs = 0, settings = {}, bare = false, c
       clearCalls: () => evaluate('window.__calls = []'),
       // The panel brought to the front, as it is when you use it: a hidden page's timers are held back.
       front: () => chrome.send('Page.bringToFront', {}, session.sessionId),
+      // The mouse, resting on something in the panel.
+      hover: async (selector) => {
+        const [px, py] = await evaluate(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+        await chrome.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: px, y: py }, session.sessionId);
+      },
       // The panel at the size people keep it, from now on, whatever window the test was given.
       size: ({ width = 360, height = 640 } = {}) => chrome.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false }, session.sessionId),
       // A picture of the panel at its real width, as a PNG file: for looking at a change where it is seen.
