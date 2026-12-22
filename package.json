@@ -1,0 +1,10 @@
+{
+  "name": "coaster",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A simple multi-account Nostr signer with a Lightning wallet for each account, in your browser sidebar",
+  "scripts": {
+    "test": "node --test --test-force-exit test/*.test.js",
+    "compare-core": "node scripts/core.mjs compare"
+  }
+}
