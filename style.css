@@ -221,6 +221,16 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 /* A row reaches both edges of the panel, so its highlight does too; the words and the line
    under it keep to the page's margins. */
 .item, .row-link { position: relative; margin-inline: -16px; width: calc(100% + 32px); }
+/* Quiet, since it is used now and then: the accounts are what the page is for. */
+.foot-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 13px; }
+.foot-btn:not(.option) { margin-top: 10px; border: 0; }
+.foot-btn:not(.option):hover { background: none; }
+.option.foot-btn { min-height: 44px; }
+.disc { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.foot-btn:hover .disc { background: var(--accent-press); }
+.disc .icon { width: 12px; height: 12px; stroke-width: 4; }
+/* The active account, here and in the switcher. The button also says it is pressed. */
+.on .icon-check { width: 18px; height: 18px; color: var(--accent); stroke-width: 2.4; }
 .item::after, .row-link::after { content: ''; position: absolute; inset-inline: 16px; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
 .item:last-child::after, .rows > :last-child::after { content: none; }
 .item { display: flex; align-items: center; }
@@ -234,7 +244,7 @@ button.item-main:hover { background: none; }
 .stack .avatar + .avatar { margin-inline-start: -10px; box-shadow: 0 0 0 2px var(--bg); }
 .group { margin: 24px 0 4px; font-size: 13px; color: var(--muted); }
 .group:first-child { margin-top: 0; }
-.empty { padding: 24px 0 8px; }
+.empty { padding: 24px 0 8px; text-align: center; }
 .empty .note { margin-top: 6px; }
 .here { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px 12px; border: 0; background: var(--tint); }
 .here:hover { background: var(--raised); }

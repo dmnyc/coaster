@@ -34,6 +34,8 @@
     next: 'M9 6l6 6-6 6',
     back: 'M15 6l-6 6 6 6',
     check: 'M20 6L9 17l-5-5',
+    plus: 'M12 5v14M5 12h14',
+    away: 'M7 17L17 7M8 7h9v9',
     close: 'M18 6L6 18M6 6l12 12',
     copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
     eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
@@ -170,6 +172,10 @@
   const num = (n) => I18N.fmtNum(Number(n) || 0);
   const sats = (n) => tn('{{count}} sat', '{{count}} sats', Number(n) || 0);
 
+  // Things to do, one under another. An outlined button does something; a row with an arrow
+  // (link) opens a page of settings; underlined words are a minor extra beside something else.
+  const stack = (...buttons) => h('div.buttons.stack', null, ...buttons);
+
   // Dimmed or Blackout. Remembered beside the page as well as in Settings, because Settings take
   // a moment to arrive and a black screen should not flash gray first.
   const MODE_KEY = 'coaster_mode';
@@ -184,7 +190,7 @@
   }
   try { setMode(localStorage.getItem(MODE_KEY)); } catch (_) {}
 
-  self.CoasterUI = { h, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, applyMode };
+  self.CoasterUI = { h, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, stack, applyMode };
 })();
 
 // ---- pieces only the panel uses: sheets, forms, copying, secrets ----
@@ -401,6 +407,11 @@
     detail ? h('span.row-link-detail', { dir: 'auto' }, detail) : null, icon('next'));
 
   // One of a few, as radio buttons.
+  // The lists of apps and wallets live on Sidecar's site, so they stay current without an update here.
+  const openList = (page) => chrome.tabs.create({ url: 'https://sidecar.top/' + page });
+  // The one quiet thing at the foot of a list: a disc with a sign in it, and a few words.
+  const footLabel = (sign, words) => [h('span.disc', null, icon(sign)), words];
+
   function choice(name, options, value, onchange) {
     return h('div.choice', { role: 'radiogroup', 'aria-label': name }, options.map(([v, label]) => {
       const r = h('input', { type: 'radio', name: name, checked: v === value });
@@ -415,5 +426,5 @@
     try { const u = new URL(tab.url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.host : ''; } catch (_) { return ''; }
   }
 
-  Object.assign(UI, { say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, choice, currentHost });
+  Object.assign(UI, { say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost });
 })();

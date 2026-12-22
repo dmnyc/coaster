@@ -18,11 +18,12 @@
       h('span.who', null, h('span.who-name', null, s.host), h('span.who-sub' + (s.accounts.length ? '.name' : ''), { dir: 'auto' }, usedBy(app, s))), icon('next')));
   }
 
+  const findApps = () => h('button.foot-btn', { onclick: () => UI.openList('apps') }, ...UI.footLabel('away', t('Find Nostr apps')));
   function tab(app) {
     const box = h('div');
     const load = async () => {
       const [sites, here] = await Promise.all([send('COASTER_GET_SITES'), UI.currentHost()]);
-      if (!sites.length) { box.replaceChildren(h('div.empty', null, h('h2', null, t('No sites yet')), h('p.note', null, t('Sites appear here after you sign in to them with Coaster.')))); return; }
+      if (!sites.length) { box.replaceChildren(h('div.empty', null, h('h2', null, t('No sites yet')), h('p.note', null, t('Sites appear here after you sign in to them with Coaster.')), findApps())); return; }
       const now = sites.find((s) => s.host === here);
       const rest = sites.filter((s) => s !== now);
       box.replaceChildren(...[
@@ -30,6 +31,7 @@
         now ? h('ul.list', null, row(app, now, load)) : null,
         now && rest.length ? h('h2.group', null, t('Other sites')) : null,
         rest.length ? h('ul.list', null, rest.map((s) => row(app, s, load))) : null,
+        findApps(),
       ].filter(Boolean));
     };
     load().catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
@@ -103,7 +105,7 @@
               : tSec('Always signs: {{kind}}', { kind: self.CoasterKinds.name(g.kind) })),
             h('div.item-actions', null, UI.iconButton('close', tSec('Ask again for this'), () => change('COASTER_REMOVE_KIND_GRANT', { pubkey: a.pubkey, kind: g.kind, d: g.d }))))),
           spend,
-          site.accounts.length > 1 ? h('button.link', { onclick: () => change('COASTER_REMOVE_SITE_ACCOUNT', { pubkey: a.pubkey }, t('{{name}} removed from {{host}}', { name: nameOf(acct), host })) }, t('Remove {{name}} from this site', { name: nameOf(acct) })) : null);
+          site.accounts.length > 1 ? UI.stack(h('button', { 'aria-label': t('Remove {{name}} from this site', { name: nameOf(acct) }), onclick: () => change('COASTER_REMOVE_SITE_ACCOUNT', { pubkey: a.pubkey }, t('{{name}} removed from {{host}}', { name: nameOf(acct), host })) }, t('Remove from this site'))) : null);
       };
       draw().catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
       return box;
@@ -148,9 +150,16 @@
             h('span.who-sub', null, h('bdi', null, e.host), ' · ', ago(e.ts)))),
           e.id ? h('div.item-actions', null, UI.copyIcon(self.NostrTools.nip19.noteEncode(e.id), t('Copy event ID'))) : null))),
         list.length > count ? h('div.buttons', null, h('button', { onclick: () => load(count + PAGE) }, t('Show more'))) : null,
-        h('button.link', { onclick: async () => { await send('COASTER_CLEAR_ACTIVITY', { pubkey }); load(PAGE); } }, t('Clear activity')),
+        h('button.foot-btn', { onclick: () => clear() }, ...UI.footLabel('close', t('Clear activity'))),
       ].filter(Boolean));
     };
+    const clear = () => sheet(t('Clear activity'), ({ close }) => [
+      h('p', null, t('This erases the list for {{name}} on this device. Your posts and payments are not affected.', { name: nameOf(person(app, pubkey)) })),
+      UI.form({
+        fields: [], submit: t('Clear activity'), danger: true, cancel: close,
+        action: async () => { await send('COASTER_CLEAR_ACTIVITY', { pubkey }); close(); await load(PAGE); UI.toast(t('Activity cleared')); },
+      }),
+    ]);
     load(PAGE).catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
     return box;
   }

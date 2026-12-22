@@ -60,7 +60,7 @@
       missing,
       h('h2.group', null, t('New to Lightning?')),
       h('p.note', null, t('Set up a hosted wallet with Rizful in about a minute.')),
-      h('div.buttons', null, h('button', { onclick: () => rizfulSheet(pubkey, done) }, t('Quick start with Rizful'))),
+      UI.stack(h('button', { onclick: () => rizfulSheet(pubkey, done) }, t('Quick start with Rizful')), h('button', { onclick: () => UI.openList('wallets') }, t('Find another wallet'))),
     ].filter(Boolean);
   }
 
