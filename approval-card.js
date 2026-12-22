@@ -10,7 +10,7 @@
   'use strict';
   const I18N = self.SidecarI18n;
   const { t, tn, tSec } = I18N;
-  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num } = self.CoasterUI;
+  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack } = self.CoasterUI;
   const Kinds = self.CoasterKinds;
   const RELAX_MS = 30 * 60000;
   const LARGE_WINDOW_MS = 15000; // how long the first press on a large payment stays armed
@@ -310,8 +310,8 @@
               always ? t('Always sign') : t('Sign for 30 min'))));
       } else if (shown && !o && data.relaxHint) {
         offerBox.hidden = false;
-        offerBox.replaceChildren(h('button.link', { onclick: () => decide('relax', { relaxMs: RELAX_MS }) },
-          tSec('Keep signing as {{name}} for 30 minutes', { name: nameOf(asked) })));
+        offerBox.replaceChildren(stack(h('button', { onclick: () => decide('relax', { relaxMs: RELAX_MS }) },
+          tSec('Keep signing as {{name}} for 30 minutes', { name: nameOf(asked) }))));
       } else offerBox.hidden = true;
       paint();
     }
@@ -319,7 +319,7 @@
     // Trust is not offered where it would not stop the asking, nor next to a warning.
     const offerTrust = !payment && !data.refused && single && data.needApproval && data.method !== 'signEvent' &&
       !data.sharedIdentity && !data.suspicious && !data.secretWarning;
-    const trust = offerTrust ? h('button.link', { onclick: () => decide('trust') }, t('Trust this site')) : null;
+    const trust = offerTrust ? h('button', { onclick: () => decide('trust') }, t('Trust this site')) : null;
 
     // ---- the answer ----
     async function decide(action, extra) {
@@ -432,9 +432,9 @@
       foot.append(pinBox);
     }
     foot.append(error, h('div.buttons', null, reject, data.refused ? null : approve));
-    if (trust) foot.append(trust);
+    if (trust) foot.append(stack(trust));
     if (payment && !data.refused) {
-      foot.append(h('button.link', { onclick: () => decide('disable_invoices') }, tSec('Not expecting this? Turn off payments here')));
+      foot.append(stack(h('button', { onclick: () => decide('disable_invoices') }, tSec('Turn off payments here'))));
     }
     if (!data.refused) paintOffer();
     root.replaceChildren(h('div.card', { role: 'dialog', 'aria-label': tSec('Approval') }, body, foot));

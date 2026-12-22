@@ -42,7 +42,7 @@
           anyway.replaceChildren();
           try { await save(false); } catch (e) {
             if (e.key !== 'no-answer') return errorText(e);
-            anyway.replaceChildren(h('button.link', { onclick: () => save(true).catch(UI.fault) }, t('Save it anyway')));
+            anyway.replaceChildren(UI.stack(h('button', { onclick: () => save(true).catch(UI.fault) }, t('Save it anyway'))));
             return errorText(e);
           }
         },
@@ -71,7 +71,7 @@
     const [before, after] = tSec('Run by {{company}}. They hold the funds, not Coaster. You can switch to a self-custodial wallet later.').split('{{company}}');
     sheet(t('Start with Rizful'), ({ close }) => [
       h('p', null, t('A hosted Lightning wallet, ready in about a minute.')),
-      h('div.buttons.stack', null, visit(t('Create a Rizful account'), '/create-account'), visit(t('Get your one-time code'), '/nostr_onboarding_auth_token/get_token')),
+      UI.stack(visit(t('Create a Rizful account'), '/create-account'), visit(t('Get your one-time code'), '/nostr_onboarding_auth_token/get_token')),
       form({
         fields: [field(t('One-time code'), code)],
         submit: t('Connect wallet'),
@@ -129,9 +129,8 @@
       h('div.balance', null, h('div.balance-amount', null, before, amount, after), h('div.item-actions', null, eye, iconButton('refresh', t('Refresh'), refresh))),
       note,
       h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
-      h('div.rows.wallet-rows', null, saved),
+      h('div.rows.wallet-rows', null, saved, link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
       list,
-      h('button.link', { onclick: () => disconnect(app, pubkey, meta, reload) }, t('Disconnect wallet')),
     ];
   }
 
@@ -166,14 +165,14 @@
       return [
         h('p.backup-state', { role: 'status' }, b ? icon(state === 'current' ? 'check' : 'warn') : h('span.spinner'), h('span', null, line)),
         h('p.note', null, tSec('The connection is encrypted with this account’s key and kept on its relays. Coaster and Sidecar can both restore it.')),
-        b ? h('div.buttons', null,
+        b ? UI.stack(...[
           UI.act(t('Back up'), () => (risky ? sure(t('Replace the backup?'), state === 'stale'
             ? t('Your relays hold a different wallet. Backing up replaces it. Restore it first if you still need it.')
             : t('Coaster couldn’t check what your relays hold. Backing up replaces it.'), t('Replace backup'), save) : save()), state === 'current' ? '' : 'primary'),
-          risky ? UI.act(t('Restore'), () => sure(t('Replace this wallet?'), tSec('The wallet connected now is replaced by the one in the backup.'), t('Replace wallet'), restore)) : null) : null,
-        h('div.links', null,
-          b && state === 'unknown' ? h('button.link', { onclick: () => { set(null); } }, t('Check again')) : null,
-          b && state !== 'none' ? h('button.link', { onclick: () => sure(t('Delete the backup?'), t('The connected wallet stays. Some relays may keep a copy.'), t('Delete backup'), remove) }, t('Delete backup')) : null),
+          risky ? UI.act(t('Restore'), () => sure(t('Replace this wallet?'), tSec('The wallet connected now is replaced by the one in the backup.'), t('Replace wallet'), restore)) : null,
+          state === 'unknown' ? h('button', { onclick: () => { set(null); } }, t('Check again')) : null,
+          state !== 'none' ? h('button', { onclick: () => sure(t('Delete the backup?'), t('The connected wallet stays. Some relays may keep a copy.'), t('Delete backup'), remove) }, t('Delete backup')) : null,
+        ].filter(Boolean)) : null,
       ].filter(Boolean);
     });
   }

@@ -88,7 +88,7 @@
               await save({ ...map, [url]: { read: true, write: true } });
             },
           }),
-          h('button.link', { onclick: async () => { if (await save({})) UI.toast(t('Relays reset to defaults')); } }, t('Go back to the default relays')));
+          UI.stack(h('button', { onclick: async () => { if (await save({})) UI.toast(t('Relays reset to defaults')); } }, t('Go back to the default relays'))));
       };
       send('COASTER_GET_RELAYS').then(draw).catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
       return box;

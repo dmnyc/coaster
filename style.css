@@ -100,10 +100,10 @@ button:disabled { opacity: .5; cursor: default; }
 .danger-btn { border-color: var(--red); color: var(--red); }
 .danger-btn:hover:not(:disabled) { background: var(--red-tint); }
 .link { border: 0; padding: 6px 0; min-height: 32px; background: none; text-align: start; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; font-weight: 500; }
-.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
-:is(.buttons, form, .choice) + :is(.link, .links) { margin-top: 6px; }
+:is(.buttons, form, .choice) + .link { margin-top: 6px; }
 .sheet-body > p + p { margin-top: 10px; }
-.wallet-rows + * + .link, .list + .link { margin-top: 12px; }
+.list + .link { margin-top: 12px; }
+form + .stack { margin-top: 8px; } /* as far apart as buttons in one stack */
 .link:hover { background: none; text-decoration-color: currentColor; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -376,10 +376,11 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .danger button { margin-top: 12px; width: 100%; }
 .offer { margin-bottom: 12px; padding: 12px; border-radius: 8px; background: var(--raised); }
 .offer .buttons { margin-top: 10px; }
-.offer:has(> .link:only-child) { padding: 0; background: none; margin-bottom: 8px; }
+.offer:has(> .stack:only-child) { padding: 0; background: none; margin-bottom: 8px; }
 .popup #root { height: 100vh; }
 
 .welcome main { max-width: 420px; margin: 18vh auto 0; padding: 24px; }
 .welcome h1 { font-size: 28px; margin: 0 0 8px; }
 .welcome p { font-size: 16px; }
+.card-foot > .stack { margin-top: 8px; }
 .welcome p + p { margin-top: 16px; }
