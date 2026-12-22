@@ -144,19 +144,41 @@
   }
 
   // ---- backing up one key ----
+  // Which form is asked for first, so someone who wants the encrypted key never has the plain
+  // one on screen.
   function backupSheet(a, fresh) {
     sheet(tSec('Back up key'), ({ body, close }) => {
+      let locked = false;
       const pin = secret({ 'data-first': '' });
+      const pass = secret();
+      const again = secret();
+      const passwords = [field(tSec('Password for the key'), pass, tSec('At least 8 characters. Without it the key is useless.')), field(tSec('Password again'), again)];
+      const about = h('p.note');
+      const pick = (kind) => {
+        locked = kind === 'ncryptsec';
+        about.textContent = locked ? tSec('Encrypted with a password you choose. Only some apps can open it.') : tSec('The plain key. It works in every Nostr app.');
+        for (const f of passwords) f.hidden = !locked;
+        if (!locked) pass.value = again.value = '';
+      };
+      pick('nsec');
       return [
         h('div.person-line', null, ...who(a)),
         h('p', null, tSec('Whoever has this key has the account, and nobody can reset it. Save it in a password manager.')),
+        UI.choice(tSec('Kind of key'), [['nsec', 'nsec'], ['ncryptsec', 'ncryptsec']], 'nsec', pick),
+        about,
         form({
-          fields: [field(tSec('PIN or passphrase'), pin)],
+          fields: [...passwords, field(tSec('PIN or passphrase'), pin)],
           submit: tSec('Show key'), cancel: fresh ? null : close,
           action: async () => {
-            const { nsec } = await send('COASTER_REVEAL_KEY', { pubkey: a.pubkey, pin: pin.value });
+            if (locked && pass.value.length < MIN_KEY_PASSWORD) return tSec('Use a password of at least 8 characters.');
+            if (locked && pass.value !== again.value) return tSec('The passwords do not match.');
+            const encrypt = locked; // what was asked for when the button was pressed
+            const password = pass.value;
+            let { nsec: key } = await send('COASTER_REVEAL_KEY', { pubkey: a.pubkey, pin: pin.value });
             pin.value = '';
-            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(nsec),
+            if (encrypt) key = await nip49('encrypt', [NT.nip19.decode(key).data, password]);
+            pass.value = again.value = '';
+            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(a, key, encrypt),
               h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
           },
         }),
@@ -164,26 +186,48 @@
       ];
     });
   }
-  function keyView(nsec) {
-    const box = h('div.secret-text.mono', null, nsec);
-    const pass = secret();
-    const again = secret();
-    const out = h('div');
+  function keyView(a, key, locked) {
+    const save = h('button', {
+      onclick: async () => {
+        const how = await saveText(keyFile(a, key, locked), 'coaster-' + (locked ? 'encrypted-' : '') + 'key-' + npubOf(a).slice(0, 12) + '.txt').catch(UI.fault);
+        if (how) UI.toast(tSec('Key file saved'));
+      },
+    }, tSec('Download as a text file'));
     return [
-      h('div.block', null, h('div.block-label', null, tSec('Private key')), box, h('div.buttons', null, copyButton(nsec, tSec('Copy key'), true))),
-      h('details', null, h('summary', null, tSec('Copy it protected by a password')),
-        form({
-          fields: [field(tSec('Password'), pass, tSec('At least 8 characters. You need it to use this copy.')), field(tSec('Password again'), again)],
-          submit: tSec('Encrypt'),
-          action: async () => {
-            if (pass.value.length < MIN_KEY_PASSWORD) return tSec('Use a password of at least 8 characters.');
-            if (pass.value !== again.value) return tSec('The passwords do not match.');
-            const locked = await nip49('encrypt', [NT.nip19.decode(nsec).data, pass.value]);
-            pass.value = again.value = '';
-            out.replaceChildren(h('div.secret-text.mono', null, locked), h('div.buttons', null, copyButton(locked, tSec('Copy encrypted key'))));
-          },
-        }), out),
+      h('div.block', null, h('div.block-label', null, locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)')),
+        h('div.secret-text.mono', null, key),
+        h('div.buttons.stack', null, copyButton(key, tSec('Copy key'), !locked), save)),
+      h('p.note', null, locked ? tSec('Keep the key and its password in different places.') : tSec('Never send the key or its file to anyone, not even by email to yourself.')),
     ];
+  }
+  // A name is whatever the profile says, so it is kept to one line: it cannot add lines of its own.
+  function keyFile(a, key, locked) {
+    return [
+      tSec('Nostr key backup'), '',
+      tSec('Account: {{name}}', { name: nameOf(a).replace(/[\s\p{C}]+/gu, ' ').trim() }),
+      tSec('Public key: {{npub}}', { npub: npubOf(a) }), '',
+      locked ? tSec('Encrypted private key (needs its password):') : tSec('Private key:'), key, '',
+      locked ? tSec('Whoever has this key and its password has the account. Keep them in different places.')
+        : tSec('Whoever has this key has the account, and nobody can reset it. Keep this file private.'), '',
+    ].join('\n');
+  }
+  // Asks where to put it, where the browser can: Downloads is often copied to a cloud drive.
+  // False when the person changed their mind.
+  async function saveText(words, filename) {
+    const blob = new Blob([words], { type: 'text/plain;charset=utf-8' });
+    if (typeof window.showSaveFilePicker === 'function') {
+      try {
+        const file = await window.showSaveFilePicker({ suggestedName: filename, types: [{ accept: { 'text/plain': ['.txt'] } }] });
+        const w = await file.createWritable();
+        await w.write(blob);
+        await w.close();
+        return true;
+      } catch (e) { if (e && e.name === 'AbortError') return false; } // anything else: an ordinary download
+    }
+    const url = URL.createObjectURL(blob);
+    h('a', { href: url, download: filename }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return true;
   }
 
   // ---- adding ----

@@ -99,6 +99,8 @@ button:disabled { opacity: .5; cursor: default; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .buttons > button { flex: 1 1 120px; }
+.buttons.stack { flex-direction: column; }
+.buttons.stack > button { flex: none; }
 
 .field { display: block; margin-top: 16px; }
 .label { display: block; margin-bottom: 6px; font-weight: 600; }

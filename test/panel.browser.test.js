@@ -15,7 +15,7 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
   await x.browser('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await x.front();
   const TOP = '#sheets .sheet:last-child';
-  const fill = (scope, ...values) => x.evaluate(`(() => { const f = [...document.querySelectorAll('${scope} input:not([type=file])')].filter((i) => i.offsetParent); ${JSON.stringify(values)}.forEach((v, i) => { f[i].value = v; f[i].dispatchEvent(new Event('input')); }); })()`);
+  const fill = (scope, ...values) => x.evaluate(`(() => { const f = [...document.querySelectorAll('${scope} input:not([type=file], [type=radio])')].filter((i) => i.offsetParent); ${JSON.stringify(values)}.forEach((v, i) => { f[i].value = v; f[i].dispatchEvent(new Event('input')); }); })()`);
   const row = (label) => x.evaluate(`[...document.querySelectorAll('.row-link')].filter((b) => b.offsetParent && b.textContent.startsWith(${JSON.stringify(label)})).pop().click()`);
   const says = (text) => x.waitFor(`document.body.innerText.includes(${JSON.stringify(text)})`);
   const state = () => x.ok({ type: 'COASTER_GET_STATE' });
