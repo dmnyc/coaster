@@ -28,6 +28,7 @@ function load() {
   };
   ctx.self = ctx;
   vm.createContext(ctx);
+  vm.runInContext(read('seed-words.js'), ctx);
   vm.runInContext(read('signing-policy.js'), ctx);
   // The rest of the worker, as far as the queue calls it.
   vm.runInContext(`var sget = async () => ({}), sset = async () => {}, sgetSession = async () => ({}), ssetSession = async () => {};

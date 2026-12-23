@@ -1,21 +1,22 @@
 {
   "repo": "dmnyc/sidecar",
-  "commit": "3aef8ca5eb3f788b1c86095ce9079fab5b19a086",
+  "commit": "03e9a3870b85959e425561d637e00f4cbf50cd16",
   "ahead": {
-    "signing-policy.js": "Recognizes a wallet’s recovery phrase, with seed-phrase.js, which Sidecar does not have yet.",
-    "sealed-summary.js": "Recognizes a wallet’s recovery phrase, with seed-phrase.js, which Sidecar does not have yet."
+    "signing-policy.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
+    "sealed-summary.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
+    "seed-words.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet."
   },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
     "keystore.js": "a8bd3bd75c3b9df3f049fb9f08362a2470f42b08484ef3936210c069e232516d",
     "permissions.js": "6c7c5e0490e70812c36dc68d5167dfa2aefeb1fd712a4fb8cde9071ac3ca6543",
     "signer.js": "bd86a1cbd967b09b4fab31bd988ef5ca78e3726430d5d28c1805391db64c5b8a",
-    "signing-policy.js": "0bc933849b1d7c332f9c3944a25df091848314aae9e323cbcf75e18f281dcce8",
+    "signing-policy.js": "17718bde3fdd44781a0081a1535974a452b184bafb77626c295304593b4a62bd",
     "kind-grants.js": "1ac26ffb28e351e115570fdc5bbd7319e9c04ce0bf5db8d6f3fb184b930c5d93",
     "relax-grants.js": "1cde1fb052c0edd90296b546dca9c268ae64c97d9cd891b4e8a150905975b019",
     "replaceable-baseline.js": "0795fb314a082dc2b8126150c63595d933b6564e89bdf0d0346904a45758eea9",
     "event-summary.js": "5bd5f68b4a25aa93d323faf0d98b71fa5f4453ddb91ebee84e29c4548fcd58cd",
-    "sealed-summary.js": "cced86e5e64f1d1a92e0616b024b4641e55bcb19aced4d1b2881c699427a052e",
+    "sealed-summary.js": "d79a7dfaa7bc5d83e376ed20a18125a17c8ab7a6ce09dd87cf7633df4583435f",
     "private-host.js": "75549687ea26174fd2471769d8c0ad3d689bb44a92de1eba858a0f138c65649a",
     "ws-guard.js": "c83632c913667adff05a965458f88e056ad6e761cd11ec7614b87c201f7d9759",
     "relay-policy.js": "d166a48b31a305a45a7c1e269b2466d2274c65c41390817fa633d725924588f1",
@@ -27,6 +28,7 @@
     "qrcode-generator.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
     "nwc-client.js": "746f1a10bc82a537efd36c88e66bd3883d3c4cff7c23a574510776f7bef67981",
     "wallet-budgets.js": "2326fb20f4cd6510ccbef0c73fb2fb94a5685960a2f8fe2870e8d63f374da1a9",
-    "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48"
+    "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48",
+    "seed-words.js": "3f9518d133109a785b0f2926bb3c53389fdb188c5787fbee04a81d585a9f18c5"
   }
 }

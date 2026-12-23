@@ -774,5 +774,5 @@
  "wants to read your wallet’s recovery phrase": "chce odczytać frazę odzyskiwania Twojego portfela",
  "a recovery phrase": "frazę odzyskiwania",
  "A recovery phrase": "Fraza odzyskiwania",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Kto ma tę frazę, kontroluje cały portfel. Zezwól tylko wtedy, gdy właśnie nastąpiło tu logowanie lub przywrócenie tego portfela. Ta strona nie zapyta ponownie."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę."
 }

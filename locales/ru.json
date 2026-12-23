@@ -774,5 +774,5 @@
  "wants to read your wallet’s recovery phrase": "хочет прочитать фразу восстановления вашего кошелька",
  "a recovery phrase": "фразу восстановления",
  "A recovery phrase": "Фраза восстановления",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Тот, у кого есть эта фраза, управляет всем кошельком. Разрешайте, только если вы только что вошли или восстановили этот кошелёк здесь. Этот сайт больше не спросит."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Любой, у кого есть эта фраза, может забрать всё из кошелька. Разрешайте, только если вы пользуетесь этим кошельком на этом сайте или восстанавливаете его здесь. Об этой же фразе сайт больше не спросит."
 }

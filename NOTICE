@@ -9,7 +9,7 @@ nip49.js            Bundled from the same nostr-tools and the @noble and @scure 
                     it pins (MIT, Copyright (c) Paul Miller).
 qrcode-generator.js qrcode-generator 2.0.4, dist/qrcode.js, unmodified. MIT,
                     Copyright (c) 2009 Kazuhiko Arase.
-seed-phrase.js      The BIP-39 English word list, from github.com/bitcoin/bips (MIT).
+seed-words.js       The BIP-39 English word list, from github.com/bitcoin/bips (MIT).
 fonts/manrope-*     Manrope, SIL Open Font License 1.1, see fonts/OFL-Manrope.txt.
 Icons in ui.js      Several are from Feather (MIT, Copyright (c) 2013-2023 Cole Bemis) and
                     Tabler Icons (MIT, Copyright (c) 2020-2026 Paweł Kuna).

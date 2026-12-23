@@ -719,8 +719,8 @@
  "Comment (optional)": "הערה (אופציונלי)",
  "Pay": "תשלום",
  "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "חשבון אחד, כטקסט, כקובץ או כקוד QR להתחברות בטלפון. נמצא מאחורי … שליד החשבון.",
- "wants to read your wallet’s recovery phrase": "רוצה לקרוא את ביטוי השחזור של הארנק שלך",
- "a recovery phrase": "ביטוי שחזור",
- "A recovery phrase": "ביטוי שחזור",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "מי שמחזיק בביטוי הזה שולט בכל הארנק. אשר רק אם התחברת או שחזרת את הארנק הזה כאן עכשיו. האתר הזה לא ישאל שוב."
+ "wants to read your wallet’s recovery phrase": "רוצה לקרוא את משפט השחזור של הארנק שלך",
+ "a recovery phrase": "משפט שחזור",
+ "A recovery phrase": "משפט שחזור",
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "מי שמחזיק במשפט הזה יכול לקחת את כל מה שבארנק. יש לאשר רק אם הארנק הזה בשימוש באתר הזה או משוחזר כאן. האתר הזה לא ישאל שוב על אותו משפט."
 }

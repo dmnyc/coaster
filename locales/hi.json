@@ -719,8 +719,8 @@
  "Comment (optional)": "कमेंट (वैकल्पिक)",
  "Pay": "भुगतान करें",
  "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "एक अकाउंट, टेक्स्ट, फ़ाइल या फ़ोन पर साइन इन करने के लिए QR कोड के रूप में। यह अकाउंट के बगल में … में है।",
- "wants to read your wallet’s recovery phrase": "आपके वॉलेट का रिकवरी वाक्यांश पढ़ना चाहता है",
- "a recovery phrase": "रिकवरी वाक्यांश",
- "A recovery phrase": "रिकवरी वाक्यांश",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "जिसके पास यह वाक्यांश है, पूरा वॉलेट उसके नियंत्रण में है। अनुमति तभी दें जब आपने अभी यहाँ लॉग इन किया हो या वह वॉलेट पुनर्स्थापित किया हो। यह साइट फिर से नहीं पूछेगी।"
+ "wants to read your wallet’s recovery phrase": "आपके वॉलेट का रिकवरी फ़्रेज़ पढ़ना चाहता है",
+ "a recovery phrase": "रिकवरी फ़्रेज़",
+ "A recovery phrase": "एक रिकवरी फ़्रेज़",
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "जिसके पास यह फ़्रेज़ है, वह वॉलेट का सब कुछ ले सकता है। अनुमति तभी दें जब आप इस साइट पर वह वॉलेट इस्तेमाल करते हों या उसे यहाँ पुनर्स्थापित कर रहे हों। यह साइट इसी फ़्रेज़ के लिए फिर से नहीं पूछेगी।"
 }

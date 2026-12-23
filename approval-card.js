@@ -484,7 +484,7 @@
       }
       if (data.secretWarning && data.secretWarning.direction === 'read-wallet') {
         body.append(h('p.note', null, data.secretWarning.kind === 'seed'
-          ? tSec('Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.')
+          ? tSec('Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.')
           : tSec('Apps read this to connect your wallet, as when you log in or restore one. Allow it only if you just did that here. This site won’t ask again.')));
       }
       if (data.scope === 'webln' && !payment) {

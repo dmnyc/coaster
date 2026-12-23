@@ -696,5 +696,5 @@
  "wants to read your wallet’s recovery phrase": "想要读取您钱包的恢复短语",
  "a recovery phrase": "恢复短语",
  "A recovery phrase": "恢复短语",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "拥有此短语的人即可控制整个钱包。只有在您刚在这里登录或恢复该钱包时才允许。此网站不会再询问。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有这组短语，就能拿走钱包里的一切。只有在您于此网站使用该钱包，或正在这里恢复它时才允许。对于同一组短语，此网站不会再询问。"
 }

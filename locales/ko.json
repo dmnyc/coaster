@@ -696,5 +696,5 @@
  "wants to read your wallet’s recovery phrase": "지갑의 복구 문구를 읽으려고 합니다",
  "a recovery phrase": "복구 문구",
  "A recovery phrase": "복구 문구",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "이 문구를 가진 사람은 지갑 전체를 제어할 수 있습니다. 방금 여기서 로그인했거나 그 지갑을 복원했을 때만 허용하세요. 이 사이트는 다시 묻지 않습니다."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "이 문구를 가진 사람은 지갑에 있는 모든 것을 가져갈 수 있습니다. 이 사이트에서 그 지갑을 사용하거나 여기서 복원하는 중일 때만 허용하세요. 이 사이트는 같은 문구에 대해 다시 묻지 않습니다."
 }

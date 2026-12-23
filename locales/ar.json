@@ -826,5 +826,5 @@
  "wants to read your wallet’s recovery phrase": "يريد قراءة عبارة استرداد محفظتك",
  "a recovery phrase": "عبارة استرداد",
  "A recovery phrase": "عبارة استرداد",
- "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "من يملك هذه العبارة يتحكم في المحفظة بأكملها. اسمح به فقط إذا كنت قد سجّلت الدخول أو استعدت تلك المحفظة هنا للتو. لن يسألك هذا الموقع مرة أخرى."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها."
 }

@@ -35,21 +35,27 @@ test('reading your own wallet', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await again(), { ok: OTHER });
   });
 
-  await t.test('a recovery phrase asks in its own words, even on a trusted site that may read wallets', async () => {
+  // The site may read this account's wallets by now, and is trusted: a phrase still asks, each one.
+  await t.test('a recovery phrase asks in its own words, once for each phrase, wallets allowed or not', async () => {
     const PHRASE = 'legal winner thank year wave sausage worth useful legal winner thank yellow';
+    const SECOND = 'letter advice cage absurd amount doctor acoustic avoid letter advice cage above';
     await x.ok({ type: 'COASTER_SET_LEVEL', host: 'one.test', pubkey: x.me, level: 'trusted' });
-    const answer = await read(one, await seal(PHRASE));
-    const card = await says('wants to read your wallet’s recovery phrase');
-    assert.match(card, /controls the whole wallet/);
-    assert.doesNotMatch(card, /legal winner|I understand/);
-    if (process.env.SHOTS) { await sleep(400); await x.screenshot(process.env.SHOTS + 'seed-read.png', { width: 360, height: 640 }); await x.size(); }
-    await x.press('Allow');
-    assert.deepEqual(await answer(), { ok: PHRASE });
-    const again = await read(one, await seal(JSON.stringify({ mnemonic: PHRASE }))); // no card
-    assert.deepEqual(await again(), { ok: JSON.stringify({ mnemonic: PHRASE }) });
-    assert.equal(await x.evaluate(`document.querySelector('#approval').hidden`), true);
-    const wallet = await read(one, await seal(WALLET)); // and the wallets allowed before still are
-    assert.deepEqual(await wallet(), { ok: WALLET });
+    const beside = JSON.stringify({ mnemonic: PHRASE, nwc: WALLET });
+    for (const text of [PHRASE, beside, SECOND, JSON.stringify({ a: { b: SECOND.split(' ') } }, null, 4)]) {
+      const answer = await read(one, await seal(text));
+      const card = await says('wants to read your wallet’s recovery phrase');
+      assert.match(card, /can take everything in the wallet/);
+      assert.doesNotMatch(card, /legal winner|letter advice|I understand/);
+      if (process.env.SHOTS && text === PHRASE) { await sleep(400); await x.screenshot(process.env.SHOTS + 'seed-read.png', { width: 360, height: 640 }); await x.size(); }
+      await x.press('Allow');
+      assert.deepEqual(await answer(), { ok: text });
+      await x.gone();
+      const again = await read(one, await seal(text)); // the same one: no card
+      assert.deepEqual(await again(), { ok: text });
+      assert.equal(await x.evaluate(`document.querySelector('#approval').hidden`), true);
+    }
+    const wallet = await read(one, await seal(OTHER)); // and the wallets allowed before still are
+    assert.deepEqual(await wallet(), { ok: OTHER });
     await x.ok({ type: 'COASTER_SET_LEVEL', host: 'one.test', pubkey: x.me, level: 'ask' });
   });
 
