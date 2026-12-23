@@ -26,7 +26,7 @@ test('About', { timeout: 60000 }, async (t) => {
     ['njump.me/npub1aeh2zw4elewy5682lxc6xnlqzjnxksq303gwu2npfaxd49vmde6qcq4nwx', '_blank', 'noopener noreferrer'],
     ['sidecar.top/coaster', '_blank', 'noopener noreferrer'],
     ['github.com/dmnyc/coaster', '_blank', 'noopener noreferrer'],
-    ['sidecar.top/support', '_blank', 'noopener noreferrer'],
+    ['sidecar.top/coaster/feedback', '_blank', 'noopener noreferrer'],
     ['sidecar.top/', '_blank', 'noopener noreferrer'],
   ]);
   assert.equal(await x.evaluate(`getComputedStyle(document.querySelector('.about-page')).borderTopWidth`), '0px', 'it took the approval card’s line');

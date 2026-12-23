@@ -1,0 +1,14 @@
+Coaster
+Copyright (c) Sidecar contributors. MIT License, see LICENSE.
+
+It includes work by others:
+
+nostr-tools.js      nostr-tools 2.23.11, lib/nostr.bundle.js, unmodified. Unlicense.
+                    https://github.com/nbd-wtf/nostr-tools
+nip49.js            Bundled from the same nostr-tools and the @noble and @scure packages
+                    it pins (MIT, Copyright (c) Paul Miller).
+qrcode-generator.js qrcode-generator 2.0.4, dist/qrcode.js, unmodified. MIT,
+                    Copyright (c) 2009 Kazuhiko Arase.
+fonts/manrope-*     Manrope, SIL Open Font License 1.1, see fonts/OFL-Manrope.txt.
+Icons in ui.js      Several are from Feather (MIT, Copyright (c) 2013-2023 Cole Bemis) and
+                    Tabler Icons (MIT, Copyright (c) 2020-2026 Paweł Kuna).

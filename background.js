@@ -33,6 +33,13 @@ chrome.action.onClicked.addListener((tab) => {
   else if (typeof browser !== 'undefined' && browser.sidebarAction) browser.sidebarAction.toggle();
 });
 
+// The page the browser opens when Coaster is removed. A bare address: no version, no ID, nothing
+// about the person or the browser. Set at every start, as the browser may forget it.
+try {
+  const set = chrome.runtime.setUninstallURL && chrome.runtime.setUninstallURL('https://sidecar.top/coaster/uninstall');
+  if (set && set.catch) set.catch(() => {});
+} catch (_) { /* nothing depends on it */ }
+
 // An update cuts the relay script in every open tab off from the extension, and the browser
 // does not put a new one in. Once per start of the extension, find the tabs with no live copy
 // and give them one, so signing keeps working without a reload.

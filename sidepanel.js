@@ -79,7 +79,7 @@
       h('p', null, UI.pitch()),
       h('p.note', null, before, away('https://njump.me/' + CREATOR, 'The Daniel'), after),
       h('div.about-version', null, h('span', null, v), UI.copyIcon(v, t('Copy version'))),
-      h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/support', t('Support'))),
+      h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/coaster/feedback', t('Support'))),
       away(SITE, bySidecar())), { card: t('Close') });
     s.el.querySelector('h1').classList.add('sr-only'); // the logo says it
   }
