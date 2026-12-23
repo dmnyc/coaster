@@ -1,7 +1,8 @@
 // Accounts: the list, one account's page, adding, backing up and restoring.
 (function () {
   'use strict';
-  const { t, tn, tSec } = self.SidecarI18n;
+  const I18N = self.SidecarI18n;
+  const { t, tn, tSec } = I18N;
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, nameOf, who, npubOf, sheet, form, field, secret, copyIcon, link } = UI;
   const NT = self.NostrTools;
@@ -443,37 +444,73 @@
     });
   }
 
+  // A file dropped anywhere else on the panel would open in its place.
+  const hasFiles = (e) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  for (const type of ['dragover', 'drop']) document.addEventListener(type, (e) => { if (hasFiles(e)) e.preventDefault(); });
+
+  // The file first, then its password. A file that is not a vault is turned away before that.
+  const MAX_VAULT_BYTES = 10 * 1024 * 1024;
   function restoreSheet(app) {
-    sheet(t('Restore a vault'), ({ body }) => {
-      const file = h('input', { type: 'file', accept: '.json,application/json', 'data-first': '' });
-      const pass = secret();
-      return form({
-        fields: [field(t('Vault file'), file, t('From Coaster or Sidecar')), field(tSec('Password for the file'), pass)],
-        submit: t('Restore'),
-        action: async () => {
-          if (!file.files[0]) return t('Choose a vault file.');
-          let accounts;
-          try {
-            let data = null;
-            try { data = JSON.parse(await file.files[0].text()); } catch (_) {}
-            accounts = await self.AccountVault.open(data, pass.value);
-          } catch (e) { return vaultProblem(e); }
-          const r = await send('COASTER_RESTORE', { accounts });
-          pass.value = '';
-          await app.reload();
-          r.added.forEach((pk) => app.refreshProfile(pk));
-          const names = (list) => list.map((pk) => { const a = app.state.accounts.find((x) => x.pubkey === pk); return h('li.name', { dir: 'auto' }, a ? nameOf(a) : UI.short(pk || '?', 12, 6)); });
-          const part = (title, list) => (list.length ? h('div.block', null, h('div.block-label', null, title), h('ul.plain-list', null, names(list))) : null);
-          body.replaceChildren(...[
-            part(tn('{{count}} account restored', '{{count}} accounts restored', r.added.length), r.added),
-            part(t('Already here'), r.present),
-            part(tSec('Could not be restored'), r.failed),
-            part(tSec('Restored without its wallet. Connect it again.'), r.walletFailed),
-            h('div.buttons', null, h('button.primary', { onclick: UI.closeSheets }, t('Done'))),
-          ].filter(Boolean));
-        },
-      });
-    });
+    sheet(t('Restore a vault'), ({ redraw, turn, close }) => {
+      const error = h('p.error', { role: 'alert' });
+      const file = h('input.sr-only', { type: 'file', accept: '.json,application/json', 'data-first': '' });
+      const take = async (picked) => {
+        error.textContent = '';
+        if (!picked) return;
+        let data = null;
+        try { if (picked.size <= MAX_VAULT_BYTES) data = JSON.parse(await picked.text()); } catch (_) {}
+        try { self.AccountVault.check(data); } catch (e) { error.textContent = vaultProblem(e); file.value = ''; return; }
+        if (error.isConnected) unlock(picked.name, data);
+      };
+      file.addEventListener('change', () => take(file.files[0]));
+      const drop = h('label.drop', {
+        ondragover: (e) => { if (hasFiles(e)) drop.classList.add('over'); },
+        ondragleave: (e) => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over'); },
+        ondrop: (e) => { drop.classList.remove('over'); take(e.dataTransfer.files[0]); },
+      }, file, h('span.way', null, icon('fileText')), h('span.drop-title', null, t('Choose a vault file')), h('span.note', null, t('From Coaster or Sidecar')));
+
+      function unlock(name, data) {
+        const pass = secret();
+        const saved = Date.parse(data.exportedAt);
+        turn(h('div.panel-box.file-line', null, h('span.way', null, icon('fileText')),
+          h('span.who', null, h('span.who-name', { dir: 'auto', title: name }, name),
+            saved ? h('span.who-sub', null, I18N.fmtDate(saved, { dateStyle: 'medium' })) : null),
+          UI.iconButton('close', t('Choose another file'), () => { redraw(); document.querySelector('.drop input').focus(); })),
+        form({
+          fields: [field(tSec('Password for the file'), pass, tSec('The one you chose when you saved it, not your PIN.'))],
+          submit: t('Restore'),
+          action: async () => {
+            let accounts;
+            try { accounts = await self.AccountVault.open(data, pass.value); } catch (e) { pass.select(); return vaultProblem(e); }
+            const r = await send('COASTER_RESTORE', { accounts });
+            pass.value = '';
+            await app.reload();
+            r.added.forEach((pk) => app.refreshProfile(pk));
+            done(r);
+          },
+        }));
+        pass.focus();
+      }
+
+      function done(r) {
+        const line = (pk) => {
+          const a = app.state.accounts.find((x) => x.pubkey === pk);
+          return h('li', null, h('div.person-line', null, ...(a ? UI.who(a) : [h('span.mono', null, UI.short(pk || '?', 12, 6))])));
+        };
+        const part = (title, list) => (list.length ? h('div.block', null, title ? h('div.block-label', null, title) : null, h('ul.people.panel-box', null, list.map(line))) : null);
+        const title = r.added.length ? h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, tn('{{count}} account restored', '{{count}} accounts restored', r.added.length))) : null;
+        const ok = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
+        turn(...[title,
+          part('', r.added),
+          part(tSec('Restored without its wallet. Connect it again.'), r.walletFailed),
+          part(t('Already here'), r.present),
+          part(tSec('Could not be restored'), r.failed),
+          h('div.buttons', null, ok),
+        ].filter(Boolean));
+        (title ? title.lastChild : ok).focus();
+      }
+      return [drop, error];
+    }, { card: t('Cancel') });
   }
 
   self.PanelAccounts = { tab, addSheet, addLabel, exportSheet, restoreSheet };

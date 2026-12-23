@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "קוד ה-PIN או ביטוי הסיסמה שלכם",
  "Export": "ייצוא",
  "Keep the file and its password in different places.": "שמרו את הקובץ ואת הסיסמה שלו במקומות נפרדים.",
- "Vault file": "קובץ כספת",
  "From Coaster or Sidecar": "מ-Coaster או מ-Sidecar",
  "Restore": "שחזור",
- "Choose a vault file.": "בחרו קובץ כספת.",
  "Already here": "כבר נמצאים כאן",
  "Could not be restored": "לא ניתן היה לשחזר",
  "Restored without its wallet. Connect it again.": "שחזור בלי הארנק. חברו את הארנק שוב.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "הלוח נוקה",
  "Clear clipboard": "ניקוי הלוח",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} הועתק. יש לנקות את הלוח אחרי ההדבקה.",
- "Saved without its wallet, which could not be read:": "נשמר בלי הארנק, כי לא היה אפשר לקרוא אותו:"
+ "Saved without its wallet, which could not be read:": "נשמר בלי הארנק, כי לא היה אפשר לקרוא אותו:",
+ "Choose a vault file": "בחרו קובץ כספת",
+ "Choose another file": "בחירת קובץ אחר",
+ "The one you chose when you saved it, not your PIN.": "הסיסמה שבחרתם בעת השמירה, לא קוד ה-PIN."
 }

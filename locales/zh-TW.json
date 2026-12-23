@@ -309,10 +309,8 @@
  "Your PIN or passphrase": "您的 PIN 碼或密語",
  "Export": "匯出",
  "Keep the file and its password in different places.": "請將檔案和它的密碼存放在不同的地方。",
- "Vault file": "保險庫檔案",
  "From Coaster or Sidecar": "來自 Coaster 或 Sidecar",
  "Restore": "還原",
- "Choose a vault file.": "請選擇保險庫檔案。",
  "Already here": "已經在這裡",
  "Could not be restored": "無法還原",
  "Restored without its wallet. Connect it again.": "已還原，但不含錢包。請重新連接錢包。",
@@ -691,5 +689,8 @@
  "Clipboard cleared": "剪貼簿已清除",
  "Clear clipboard": "清除剪貼簿",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}}已複製。貼上後請清除剪貼簿。",
- "Saved without its wallet, which could not be read:": "已儲存，但不含錢包，因為無法讀取："
+ "Saved without its wallet, which could not be read:": "已儲存，但不含錢包，因為無法讀取：",
+ "Choose a vault file": "請選擇保險庫檔案",
+ "Choose another file": "選擇其他檔案",
+ "The one you chose when you saved it, not your PIN.": "儲存檔案時設定的密碼，不是您的 PIN。"
 }

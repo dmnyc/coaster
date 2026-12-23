@@ -143,7 +143,6 @@ input:not([type=checkbox], [type=radio], [type=file]), select { width: 100%; min
 .dropdown { position: relative; display: block; }
 .dropdown select { appearance: none; padding-inline-end: 40px; text-overflow: ellipsis; }
 .dropdown .icon { position: absolute; inset-block-start: calc(50% - 8px); inset-inline-end: 12px; width: 16px; height: 16px; pointer-events: none; }
-input[type=file] { width: 100%; }
 input::placeholder { color: var(--muted); opacity: 1; }
 input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--accent); }
 .check { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; cursor: pointer; }
@@ -330,6 +329,15 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .toast.clip-card { display: block; width: 100%; padding: 14px; border-color: var(--edge); border-radius: 12px; background: var(--raised); color: var(--text); font-size: 13.5px; font-weight: 500; cursor: default; }
 .clip-card .buttons { margin-top: 12px; }
 
+/* ---- a file to bring in ---- */
+.drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 200px; padding: 28px 20px; border: 1.5px dashed var(--edge); border-radius: 12px; background: var(--well); text-align: center; cursor: pointer; }
+.drop:is(:hover, .over) { border-color: var(--accent); background: var(--wash); }
+.drop:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: -1.5px; }
+.drop .way { width: 56px; height: 56px; margin-bottom: 8px; }
+.drop .way .icon { width: 26px; height: 26px; }
+.drop-title { font-size: 16px; font-weight: 600; }
+.file-line { display: flex; align-items: center; gap: 12px; }
+.file-line .who { flex: 1; min-width: 0; }
 .people .person-line { margin: 0; }
 .people li + li { margin-top: 12px; }
 
@@ -413,7 +421,7 @@ h2 + p { margin-top: 6px; }
 .icon-label { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .icon-label .icon { width: 18px; height: 18px; }
 .card-close { display: block; width: 100%; margin-top: 8px; border: 0; color: var(--muted); }
-.box:has([data-cancel]) .card-close { display: none; }
+.box:has([data-cancel], [data-done]) .card-close { display: none; }
 .box-body > .note + .reveal { margin-top: 12px; }
 .reveal > .note { margin-top: 10px; }
 .reveal > .qr { margin-block: 0; }

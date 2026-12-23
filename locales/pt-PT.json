@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "O teu PIN ou frase-passe",
  "Export": "Exportar",
  "Keep the file and its password in different places.": "Guarda o ficheiro e a respetiva palavra-passe em locais diferentes.",
- "Vault file": "Ficheiro do cofre",
  "From Coaster or Sidecar": "Do Coaster ou do Sidecar",
  "Restore": "Restaurar",
- "Choose a vault file.": "Escolhe um ficheiro de cofre.",
  "Already here": "Já estão aqui",
  "Could not be restored": "Não foi possível restaurar",
  "Restored without its wallet. Connect it again.": "Restauro sem a carteira. Volta a ligá-la.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Área de transferência limpa",
  "Clear clipboard": "Limpar área de transferência",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} copiado. Limpe a área de transferência depois de colar.",
- "Saved without its wallet, which could not be read:": "Guardada sem a carteira, que não foi possível ler:"
+ "Saved without its wallet, which could not be read:": "Guardada sem a carteira, que não foi possível ler:",
+ "Choose a vault file": "Escolhe um ficheiro de cofre",
+ "Choose another file": "Escolher outro ficheiro",
+ "The one you chose when you saved it, not your PIN.": "A que escolheste ao guardar, não o teu PIN."
 }

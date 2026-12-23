@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "आपका PIN या पासफ़्रेज़",
  "Export": "एक्सपोर्ट करें",
  "Keep the file and its password in different places.": "फ़ाइल और उसका पासवर्ड अलग-अलग जगह रखें।",
- "Vault file": "वॉल्ट फ़ाइल",
  "From Coaster or Sidecar": "Coaster या Sidecar से",
  "Restore": "रीस्टोर करें",
- "Choose a vault file.": "वॉल्ट फ़ाइल चुनें।",
  "Already here": "यहाँ पहले से मौजूद",
  "Could not be restored": "रीस्टोर नहीं हो सके",
  "Restored without its wallet. Connect it again.": "वॉलेट के बिना रीस्टोर हुए। वॉलेट फिर से कनेक्ट करें।",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "क्लिपबोर्ड साफ़ हो गया",
  "Clear clipboard": "क्लिपबोर्ड साफ़ करें",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} कॉपी हो गया। पेस्ट करने के बाद क्लिपबोर्ड साफ़ करें।",
- "Saved without its wallet, which could not be read:": "वॉलेट के बिना सेव हुआ, क्योंकि उसे पढ़ा नहीं जा सका:"
+ "Saved without its wallet, which could not be read:": "वॉलेट के बिना सेव हुआ, क्योंकि उसे पढ़ा नहीं जा सका:",
+ "Choose a vault file": "वॉल्ट फ़ाइल चुनें",
+ "Choose another file": "दूसरी फ़ाइल चुनें",
+ "The one you chose when you saved it, not your PIN.": "वही जो आपने सेव करते समय चुना था, आपका PIN नहीं।"
 }

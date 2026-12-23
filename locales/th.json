@@ -309,10 +309,8 @@
  "Your PIN or passphrase": "PIN หรือวลีรหัสผ่านของคุณ",
  "Export": "ส่งออก",
  "Keep the file and its password in different places.": "เก็บไฟล์กับรหัสผ่านของไฟล์ไว้คนละที่",
- "Vault file": "ไฟล์ห้องนิรภัย",
  "From Coaster or Sidecar": "จาก Coaster หรือ Sidecar",
  "Restore": "กู้คืน",
- "Choose a vault file.": "เลือกไฟล์ห้องนิรภัย",
  "Already here": "มีอยู่แล้ว",
  "Could not be restored": "กู้คืนไม่ได้",
  "Restored without its wallet. Connect it again.": "กู้คืนแล้วแต่ไม่มีกระเป๋าเงิน เชื่อมต่อกระเป๋าเงินอีกครั้ง",
@@ -691,5 +689,8 @@
  "Clipboard cleared": "ล้างคลิปบอร์ดแล้ว",
  "Clear clipboard": "ล้างคลิปบอร์ด",
  "{{what}} copied. Clear your clipboard after pasting.": "คัดลอก {{what}} แล้ว ล้างคลิปบอร์ดหลังจากวาง",
- "Saved without its wallet, which could not be read:": "บันทึกโดยไม่มีกระเป๋าเงิน เพราะอ่านไม่ได้:"
+ "Saved without its wallet, which could not be read:": "บันทึกโดยไม่มีกระเป๋าเงิน เพราะอ่านไม่ได้:",
+ "Choose a vault file": "เลือกไฟล์ห้องนิรภัย",
+ "Choose another file": "เลือกไฟล์อื่น",
+ "The one you chose when you saved it, not your PIN.": "รหัสผ่านที่คุณตั้งตอนบันทึก ไม่ใช่ PIN"
 }

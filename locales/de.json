@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "Deine PIN oder Passphrase",
  "Export": "Exportieren",
  "Keep the file and its password in different places.": "Bewahre die Datei und ihr Passwort an verschiedenen Orten auf.",
- "Vault file": "Tresordatei",
  "From Coaster or Sidecar": "Aus Coaster oder Sidecar",
  "Restore": "Wiederherstellen",
- "Choose a vault file.": "Wähle eine Tresordatei.",
  "Already here": "Schon vorhanden",
  "Could not be restored": "Nicht wiederherstellbar",
  "Restored without its wallet. Connect it again.": "Ohne Wallet wiederhergestellt. Verbinde sie erneut.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Zwischenablage geleert",
  "Clear clipboard": "Zwischenablage leeren",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} kopiert. Leere die Zwischenablage nach dem Einfügen.",
- "Saved without its wallet, which could not be read:": "Ohne die Wallet gespeichert, da sie nicht gelesen werden konnte:"
+ "Saved without its wallet, which could not be read:": "Ohne die Wallet gespeichert, da sie nicht gelesen werden konnte:",
+ "Choose a vault file": "Wähle eine Tresordatei",
+ "Choose another file": "Andere Datei wählen",
+ "The one you chose when you saved it, not your PIN.": "Das Passwort, das du beim Speichern gewählt hast, nicht deine PIN."
 }

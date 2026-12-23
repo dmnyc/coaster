@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "Az Ön PIN-kódja vagy jelmondata",
  "Export": "Exportálás",
  "Keep the file and its password in different places.": "A fájlt és a jelszavát tartsa külön helyen.",
- "Vault file": "Széffájl",
  "From Coaster or Sidecar": "A Coasterből vagy a Sidecarból",
  "Restore": "Visszaállítás",
- "Choose a vault file.": "Válasszon széffájlt.",
  "Already here": "Már itt van",
  "Could not be restored": "Nem sikerült visszaállítani",
  "Restored without its wallet. Connect it again.": "Tárca nélkül visszaállítva. Csatlakoztassa újra a tárcát.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Vágólap törölve",
  "Clear clipboard": "Vágólap törlése",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} másolva. Beillesztés után töröld a vágólapot.",
- "Saved without its wallet, which could not be read:": "A tárcája nélkül mentve, mert azt nem lehetett beolvasni:"
+ "Saved without its wallet, which could not be read:": "A tárcája nélkül mentve, mert azt nem lehetett beolvasni:",
+ "Choose a vault file": "Válasszon széffájlt",
+ "Choose another file": "Másik fájl választása",
+ "The one you chose when you saved it, not your PIN.": "Az, amelyet a mentéskor választott, nem a PIN-kódja."
 }

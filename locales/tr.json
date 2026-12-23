@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "PIN’iniz veya parolanız",
  "Export": "Dışa aktar",
  "Keep the file and its password in different places.": "Dosyayı ve parolasını farklı yerlerde saklayın.",
- "Vault file": "Kasa dosyası",
  "From Coaster or Sidecar": "Coaster’dan veya Sidecar’dan",
  "Restore": "Geri yükle",
- "Choose a vault file.": "Bir kasa dosyası seçin.",
  "Already here": "Zaten burada",
  "Could not be restored": "Geri yüklenemedi",
  "Restored without its wallet. Connect it again.": "Cüzdanı olmadan geri yüklendi. Cüzdanı yeniden bağlayın.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Pano temizlendi",
  "Clear clipboard": "Panoyu temizle",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} kopyalandı. Yapıştırdıktan sonra panoyu temizle.",
- "Saved without its wallet, which could not be read:": "Okunamadığı için cüzdanı olmadan kaydedildi:"
+ "Saved without its wallet, which could not be read:": "Okunamadığı için cüzdanı olmadan kaydedildi:",
+ "Choose a vault file": "Bir kasa dosyası seçin",
+ "Choose another file": "Başka dosya seç",
+ "The one you chose when you saved it, not your PIN.": "PIN’iniz değil, kaydederken seçtiğiniz parola."
 }

@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "Tu PIN o frase de contraseña",
  "Export": "Exportar",
  "Keep the file and its password in different places.": "Guarda el archivo y su contraseña en lugares distintos.",
- "Vault file": "Archivo de bóveda",
  "From Coaster or Sidecar": "De Coaster o Sidecar",
  "Restore": "Restaurar",
- "Choose a vault file.": "Elige un archivo de bóveda.",
  "Already here": "Ya estaban aquí",
  "Could not be restored": "No se pudieron restaurar",
  "Restored without its wallet. Connect it again.": "Restauradas sin su billetera. Vuelve a conectarla.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Portapapeles borrado",
  "Clear clipboard": "Borrar portapapeles",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} copiado. Borra el portapapeles después de pegar.",
- "Saved without its wallet, which could not be read:": "Guardada sin su billetera, que no se pudo leer:"
+ "Saved without its wallet, which could not be read:": "Guardada sin su billetera, que no se pudo leer:",
+ "Choose a vault file": "Elige un archivo de bóveda",
+ "Choose another file": "Elegir otro archivo",
+ "The one you chose when you saved it, not your PIN.": "La que elegiste al guardarlo, no tu PIN."
 }

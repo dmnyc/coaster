@@ -309,10 +309,8 @@
  "Your PIN or passphrase": "내 PIN 또는 암호 문구",
  "Export": "내보내기",
  "Keep the file and its password in different places.": "파일과 비밀번호를 서로 다른 곳에 보관하세요.",
- "Vault file": "보관함 파일",
  "From Coaster or Sidecar": "Coaster 또는 Sidecar에서 만든 파일",
  "Restore": "복원",
- "Choose a vault file.": "보관함 파일을 선택하세요.",
  "Already here": "이미 있음",
  "Could not be restored": "복원하지 못함",
  "Restored without its wallet. Connect it again.": "지갑 없이 복원됐어요. 지갑을 다시 연결하세요.",
@@ -691,5 +689,8 @@
  "Clipboard cleared": "클립보드를 지웠어요",
  "Clear clipboard": "클립보드 지우기",
  "{{what}} copied. Clear your clipboard after pasting.": "복사됨: {{what}}. 붙여넣은 후 클립보드를 지우세요.",
- "Saved without its wallet, which could not be read:": "지갑을 읽을 수 없어 지갑 없이 저장했어요:"
+ "Saved without its wallet, which could not be read:": "지갑을 읽을 수 없어 지갑 없이 저장했어요:",
+ "Choose a vault file": "보관함 파일을 선택하세요",
+ "Choose another file": "다른 파일 선택",
+ "The one you chose when you saved it, not your PIN.": "PIN이 아니라 저장할 때 정한 비밀번호예요."
 }

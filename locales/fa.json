@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "PIN یا عبارت عبور شما",
  "Export": "خروجی گرفتن",
  "Keep the file and its password in different places.": "فایل و گذرواژهٔ آن را در دو جای جداگانه نگه دارید.",
- "Vault file": "فایل گاوصندوق",
  "From Coaster or Sidecar": "از Coaster یا Sidecar",
  "Restore": "بازیابی",
- "Choose a vault file.": "یک فایل گاوصندوق انتخاب کنید.",
  "Already here": "از قبل اینجا هستند",
  "Could not be restored": "بازیابی نشدند",
  "Restored without its wallet. Connect it again.": "بازیابی بدون کیف پول. کیف پول را دوباره وصل کنید.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "کلیپ‌بورد پاک شد",
  "Clear clipboard": "پاک کردن کلیپ‌بورد",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} کپی شد. پس از چسباندن، کلیپ‌بورد را پاک کنید.",
- "Saved without its wallet, which could not be read:": "بدون کیف پول ذخیره شد، چون کیف پول خوانده نشد:"
+ "Saved without its wallet, which could not be read:": "بدون کیف پول ذخیره شد، چون کیف پول خوانده نشد:",
+ "Choose a vault file": "یک فایل گاوصندوق انتخاب کنید",
+ "Choose another file": "انتخاب فایل دیگر",
+ "The one you chose when you saved it, not your PIN.": "همان رمزی که هنگام ذخیره انتخاب کردید، نه پین شما."
 }

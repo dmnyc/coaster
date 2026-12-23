@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "Il tuo PIN o la tua passphrase",
  "Export": "Esporta",
  "Keep the file and its password in different places.": "Conserva il file e la sua password in posti diversi.",
- "Vault file": "File della cassaforte",
  "From Coaster or Sidecar": "Da Coaster o Sidecar",
  "Restore": "Ripristina",
- "Choose a vault file.": "Scegli un file di cassaforte.",
  "Already here": "Già presenti",
  "Could not be restored": "Ripristino non riuscito",
  "Restored without its wallet. Connect it again.": "Ripristinati senza wallet. Collegalo di nuovo.",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "Appunti svuotati",
  "Clear clipboard": "Svuota appunti",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} copiato. Svuota gli appunti dopo aver incollato.",
- "Saved without its wallet, which could not be read:": "Salvato senza il wallet, che non è stato possibile leggere:"
+ "Saved without its wallet, which could not be read:": "Salvato senza il wallet, che non è stato possibile leggere:",
+ "Choose a vault file": "Scegli un file di cassaforte",
+ "Choose another file": "Scegli un altro file",
+ "The one you chose when you saved it, not your PIN.": "Quella scelta al momento del salvataggio, non il tuo PIN."
 }

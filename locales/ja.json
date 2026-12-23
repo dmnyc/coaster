@@ -309,10 +309,8 @@
  "Your PIN or passphrase": "現在のPINまたはパスフレーズ",
  "Export": "エクスポート",
  "Keep the file and its password in different places.": "ファイルとパスワードは別々の場所に保管してください。",
- "Vault file": "保管庫ファイル",
  "From Coaster or Sidecar": "CoasterまたはSidecarのもの",
  "Restore": "復元",
- "Choose a vault file.": "保管庫ファイルを選んでください。",
  "Already here": "すでにあるもの",
  "Could not be restored": "復元できなかったもの",
  "Restored without its wallet. Connect it again.": "ウォレットなしで復元されました。もう一度接続してください。",
@@ -691,5 +689,8 @@
  "Clipboard cleared": "クリップボードをクリアしました",
  "Clear clipboard": "クリップボードをクリア",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}}をコピーしました。貼り付けたらクリップボードをクリアしてください。",
- "Saved without its wallet, which could not be read:": "ウォレットを読み取れなかったため、ウォレットなしで保存しました："
+ "Saved without its wallet, which could not be read:": "ウォレットを読み取れなかったため、ウォレットなしで保存しました：",
+ "Choose a vault file": "保管庫ファイルを選んでください",
+ "Choose another file": "別のファイルを選ぶ",
+ "The one you chose when you saved it, not your PIN.": "保存時に決めたパスワードです。PINではありません。"
 }

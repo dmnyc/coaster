@@ -49,16 +49,22 @@
     return { version: VERSION, exportedAt, kdf, iv, ct };
   }
 
-  async function open(file, password) {
+  // Whether this is a vault this version can open. Needs no password, so a wrong file is turned
+  // away before one is asked for.
+  function check(file) {
     const k = file && file.kdf;
     if (!k || typeof k.salt !== 'string' || typeof file.iv !== 'string' || typeof file.ct !== 'string' ||
         !Number.isInteger(k.iterations) || k.iterations < 1 || k.iterations > MAX_ITERATIONS) {
       throw fail('not-a-vault', 'Not a valid vault file.');
     }
     if (file.version > VERSION) throw fail('too-new', 'This vault was made by a newer version. Update, then try again.');
+  }
+
+  async function open(file, password) {
+    check(file);
     let bundle;
     try {
-      const key = await root.SidecarCrypto.deriveKey(password, k);
+      const key = await root.SidecarCrypto.deriveKey(password, file.kdf);
       bundle = JSON.parse(await root.SidecarCrypto.decryptString(key, { iv: file.iv, ct: file.ct }));
     } catch (_) {
       throw fail('cannot-open', 'Incorrect password, or a corrupted file.');
@@ -100,5 +106,5 @@
     return out;
   }
 
-  root.AccountVault = { VERSION, MIN_PASSWORD, seal, open, restore };
+  root.AccountVault = { VERSION, MIN_PASSWORD, seal, check, open, restore };
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -339,10 +339,8 @@
  "Your PIN or passphrase": "رمز PIN أو عبارة المرور",
  "Export": "تصدير",
  "Keep the file and its password in different places.": "احتفظ بالملف وكلمة مروره في مكانين مختلفين.",
- "Vault file": "ملف الخزنة",
  "From Coaster or Sidecar": "من Coaster أو Sidecar",
  "Restore": "استرجاع",
- "Choose a vault file.": "اختر ملف خزنة.",
  "Already here": "موجودة هنا بالفعل",
  "Could not be restored": "تعذّر استرجاعها",
  "Restored without its wallet. Connect it again.": "تم الاسترجاع من دون المحفظة. اربط المحفظة مرة أخرى.",
@@ -816,5 +814,8 @@
  "Clipboard cleared": "تم مسح الحافظة",
  "Clear clipboard": "مسح الحافظة",
  "{{what}} copied. Clear your clipboard after pasting.": "تم نسخ {{what}}. امسح الحافظة بعد اللصق.",
- "Saved without its wallet, which could not be read:": "تم الحفظ من دون المحفظة، لأنه تعذّرت قراءتها:"
+ "Saved without its wallet, which could not be read:": "تم الحفظ من دون المحفظة، لأنه تعذّرت قراءتها:",
+ "Choose a vault file": "اختر ملف خزنة",
+ "Choose another file": "اختر ملفًا آخر",
+ "The one you chose when you saved it, not your PIN.": "كلمة المرور التي اخترتها عند حفظ الملف، وليست رمز PIN."
 }

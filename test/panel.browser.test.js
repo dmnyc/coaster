@@ -123,13 +123,29 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
     assert.equal(await x.evaluate(`document.querySelector('.top .mark') === null && !!document.querySelector('#view > .lockup:last-child')`), true);
     assert.equal(await x.evaluate(`[...document.querySelectorAll('.row-link')].every((r) => { const b = r.getBoundingClientRect(), v = document.querySelector('#view').getBoundingClientRect(); return b.left === v.left && b.right === v.left + document.querySelector('#view').clientWidth; })`), true);
     await row('Restore a vault');
-    await x.evaluate(`(() => { const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(vault)}], 'v.json')); document.querySelector('${TOP} input[type=file]').files = d.files; })()`);
+    const pick = (text) => x.evaluate(`(() => { const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(text)}], 'v.json')); const f = document.querySelector('${TOP} input[type=file]'); f.files = d.files; f.dispatchEvent(new Event('change')); })()`);
+    const shot = async (name) => { if (process.env.SHOTS) { await sleep(400); await x.screenshot(process.env.SHOTS + name + '.png', { width: 360, height: 640 }); } };
+    await shot('restore-1');
+    // A file that is not a vault is turned away before a password is asked for.
+    await pick('{"hello":1}');
+    await says('That is not a vault file.');
+    await shot('restore-wrong');
+    assert.equal(await x.evaluate(`!!document.querySelector('${TOP} input[type=password]')`), false);
+    await pick(vault);
+    await x.waitFor(`document.activeElement.matches('${TOP} input[type=password]')`);
+    await shot('restore-2');
+    // Another one can be chosen, or dropped on the box.
+    await x.evaluate(`document.querySelector('${TOP} [title="Choose another file"]').click()`);
+    await x.waitFor(`document.activeElement.matches('.drop input')`);
+    await x.evaluate(`(() => { const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(vault)}], 'v.json')); document.querySelector('.drop').dispatchEvent(new DragEvent('drop', { dataTransfer: d, bubbles: true, cancelable: true })); })()`);
+    await x.waitFor(`!!document.querySelector('${TOP} input[type=password]')`);
     await fill(TOP, 'not it at all');
     await x.press('Restore', TOP);
     await says('Incorrect password, or a damaged file.');
     await fill(TOP, 'vault password');
     await x.press('Restore', TOP);
     await says('2 accounts restored');
+    await shot('restore-3');
     const { accounts } = await state();
     assert.equal(accounts[0].name, drink);
     assert.equal(accounts[1].pubkey, x.cal);

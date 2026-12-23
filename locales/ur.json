@@ -315,10 +315,8 @@
  "Your PIN or passphrase": "آپ کا PIN یا پاس فریز",
  "Export": "برآمد کریں",
  "Keep the file and its password in different places.": "فائل اور اس کا پاس ورڈ الگ الگ جگہوں پر رکھیں۔",
- "Vault file": "تجوری کی فائل",
  "From Coaster or Sidecar": "Coaster یا Sidecar سے",
  "Restore": "بحال کریں",
- "Choose a vault file.": "تجوری کی فائل منتخب کریں۔",
  "Already here": "پہلے سے موجود",
  "Could not be restored": "بحال نہیں ہو سکے",
  "Restored without its wallet. Connect it again.": "بٹوے کے بغیر بحالی۔ بٹوہ دوبارہ جوڑیں۔",
@@ -716,5 +714,8 @@
  "Clipboard cleared": "کلپ بورڈ صاف ہو گیا",
  "Clear clipboard": "کلپ بورڈ صاف کریں",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} کاپی ہو گیا۔ پیسٹ کرنے کے بعد کلپ بورڈ صاف کریں۔",
- "Saved without its wallet, which could not be read:": "بٹوے کے بغیر محفوظ ہوا، کیونکہ اسے پڑھا نہیں جا سکا:"
+ "Saved without its wallet, which could not be read:": "بٹوے کے بغیر محفوظ ہوا، کیونکہ اسے پڑھا نہیں جا سکا:",
+ "Choose a vault file": "تجوری کی فائل منتخب کریں",
+ "Choose another file": "دوسری فائل منتخب کریں",
+ "The one you chose when you saved it, not your PIN.": "وہی جو آپ نے محفوظ کرتے وقت چنا تھا، آپ کا PIN نہیں۔"
 }

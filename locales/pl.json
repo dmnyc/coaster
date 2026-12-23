@@ -327,10 +327,8 @@
  "Your PIN or passphrase": "Twój PIN lub hasło",
  "Export": "Eksportuj",
  "Keep the file and its password in different places.": "Przechowuj plik i hasło do niego w różnych miejscach.",
- "Vault file": "Plik sejfu",
  "From Coaster or Sidecar": "Z Coaster lub Sidecar",
  "Restore": "Przywróć",
- "Choose a vault file.": "Wybierz plik sejfu.",
  "Already here": "Już tu są",
  "Could not be restored": "Nie udało się przywrócić",
  "Restored without its wallet. Connect it again.": "Przywrócono bez portfela. Połącz go ponownie.",
@@ -766,5 +764,8 @@
  "Clipboard cleared": "Schowek wyczyszczony",
  "Clear clipboard": "Wyczyść schowek",
  "{{what}} copied. Clear your clipboard after pasting.": "Skopiowano: {{what}}. Po wklejeniu wyczyść schowek.",
- "Saved without its wallet, which could not be read:": "Zapisano bez portfela, którego nie udało się odczytać:"
+ "Saved without its wallet, which could not be read:": "Zapisano bez portfela, którego nie udało się odczytać:",
+ "Choose a vault file": "Wybierz plik sejfu",
+ "Choose another file": "Wybierz inny plik",
+ "The one you chose when you saved it, not your PIN.": "Hasło wybrane przy zapisywaniu, nie Twój PIN."
 }

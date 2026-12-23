@@ -327,10 +327,8 @@
  "Your PIN or passphrase": "Ваш PIN или парольная фраза",
  "Export": "Экспорт",
  "Keep the file and its password in different places.": "Храните файл и пароль от него в разных местах.",
- "Vault file": "Файл сейфа",
  "From Coaster or Sidecar": "Из Coaster или Sidecar",
  "Restore": "Восстановить",
- "Choose a vault file.": "Выберите файл сейфа.",
  "Already here": "Уже здесь",
  "Could not be restored": "Не удалось восстановить",
  "Restored without its wallet. Connect it again.": "Восстановлено без кошелька. Подключите его снова.",
@@ -766,5 +764,8 @@
  "Clipboard cleared": "Буфер обмена очищен",
  "Clear clipboard": "Очистить буфер обмена",
  "{{what}} copied. Clear your clipboard after pasting.": "{{what}} скопирован. Очистите буфер обмена после вставки.",
- "Saved without its wallet, which could not be read:": "Сохранено без кошелька, который не удалось прочитать:"
+ "Saved without its wallet, which could not be read:": "Сохранено без кошелька, который не удалось прочитать:",
+ "Choose a vault file": "Выберите файл сейфа",
+ "Choose another file": "Выбрать другой файл",
+ "The one you chose when you saved it, not your PIN.": "Тот, что вы задали при сохранении, а не PIN-код."
 }
