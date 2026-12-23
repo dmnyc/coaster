@@ -87,7 +87,6 @@
  "Signing as": "التوقيع بصفة",
  "Pay from a different account": "الدفع من حساب مختلف",
  "Use a different account": "استخدام حساب آخر",
- "Keep this account": "الإبقاء على هذا الحساب",
  "Use {{name}} for all further payments on this site": "الدفع دائمًا من {{name}} على هذا الموقع",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "هذه الحسابات غير مسجّلة الدخول هنا. اختيار أحدها يلغي هذا الطلب ويجعله الحساب النشط. بعد ذلك سجّل الخروج من الموقع ثم الدخول مرة أخرى.",
  "Keep signing as {{name}} for 30 minutes.": "متابعة التوقيع بصفة {{name}} لمدة 30 دقيقة.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "أدخل ميزانية بوحدة sats، أو ألغِ تحديد المربع.",
  "Enter your PIN.": "أدخل رمز PIN.",
  "From a tab that isn’t in view.": "من علامة تبويب غير ظاهرة.",
- "Show it": "إظهارها",
+ "Show tab": "إظهار علامة التبويب",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "لا تحدد هذه الفاتورة مبلغًا، وCoaster لا يدفع إلا الفواتير التي تحدد مبلغها، لذا لم يُدفع شيء.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "لا يستطيع Coaster دفع أكثر من {{max}} sats دفعة واحدة، لذا لم يُدفع شيء.",
  "I understand": "أفهم ذلك",
@@ -275,7 +274,6 @@
  "kind {{kind}}": "النوع {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "كلمة المرور غير صحيحة، أو أن المفتاح ليس ncryptsec صالحًا.",
  "Add your first account": "أضف حسابك الأول",
- "Bring a key you already have, or make a new one.": "أحضر مفتاحًا لديك، أو أنشئ مفتاحًا جديدًا.",
  "Options for {{name}}": "خيارات {{name}}",
  "Back up {{name}}": "نسخ {{name}} احتياطيًا",
  "Its key is only in this browser.": "مفتاحه موجود في هذا المتصفح فقط.",
@@ -739,6 +737,8 @@
  "Message: {{message}}": "الرسالة: {{message}}",
  "Profile pictures on zaps": "صور الملفات الشخصية على Zap",
  "Loaded from sites those people chose.": "تُحمَّل من مواقع اختارها أصحابها.",
- "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "تعذّر الاتصال بأي من مرحّلاتك. حاول مجددًا بعد دقيقة، أو أعد تشغيل المتصفح."
+ "A fresh key, made on this device.": "مفتاح جديد يُنشأ على هذا الجهاز.",
+ "Accounts saved from Coaster or Sidecar.": "حسابات محفوظة من Coaster أو Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "تعذّر الاتصال بأي من مرحّلاتك. حاول مجددًا بعد دقيقة، أو أعد تشغيل المتصفح.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة."
 }

@@ -72,7 +72,7 @@
           UI.toast(tSec('PIN changed'));
         },
       });
-    });
+    }, { card: t('Cancel') });
   }
 
   function relays() {
@@ -109,7 +109,7 @@
   }
 
   function erase() {
-    sheet(tSec('Erase everything'), ({ close }) => eraseForm(close));
+    sheet(tSec('Erase everything'), ({ close }) => eraseForm(close), { card: t('Cancel') });
   }
   // Also what a forgotten PIN comes to, so it cannot ask for one.
   function eraseForm(cancel) {

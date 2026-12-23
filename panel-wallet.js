@@ -159,7 +159,7 @@
         },
       }),
       h('p.note.foot', null, before, h('a', { href: 'https://megalithic.me/', target: '_blank', rel: 'noreferrer' }, 'Megalith'), after),
-    ]);
+    ], { card: t('Cancel') });
   }
 
   // The wallet on screen asks again every minute, for wallets that never say when money moves.
@@ -359,7 +359,7 @@
   }
   // One question, asked before something is replaced or deleted.
   function sure(title, words, label, action) {
-    sheet(title, ({ close }) => [h('p', null, words), form({ fields: [], submit: label, danger: true, cancel: close, action: async () => { await action(); close(); } })]);
+    sheet(title, ({ close }) => [h('p', null, words), form({ fields: [], submit: label, danger: true, cancel: close, action: async () => { await action(); close(); } })], { card: t('Cancel') });
   }
 
   function disconnect(app, pubkey, meta, reload) {
@@ -367,7 +367,7 @@
       meta.relay ? h('p', null, tSec('Connected through {{relay}}', { relay: meta.relay })) : null,
       h('p', null, tSec('Coaster forgets the connection. To end it for good, delete it in your wallet too.')),
       form({ fields: [], submit: t('Disconnect'), danger: true, cancel: close, action: async () => { await send('COASTER_WALLET_DISCONNECT', { pubkey }); known.delete(pubkey); close(); await reload(); UI.toast(tSec('Wallet disconnected')); } }),
-    ].filter(Boolean));
+    ].filter(Boolean), { card: t('Cancel') });
   }
 
   // ---- sending: what to pay, then a look at what the invoice says, then pay ----

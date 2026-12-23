@@ -87,7 +87,6 @@
  "Signing as": "Подпись от имени",
  "Pay from a different account": "Платить другим аккаунтом",
  "Use a different account": "Использовать другой аккаунт",
- "Keep this account": "Оставить этот аккаунт",
  "Use {{name}} for all further payments on this site": "Использовать {{name}} для всех дальнейших платежей на этом сайте",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Эти аккаунты не входили на этот сайт. Если выбрать один из них, этот запрос будет отменён, а аккаунт станет активным. Затем выйдите с сайта и войдите снова.",
  "Keep signing as {{name}} for 30 minutes.": "Продолжать подписывать от имени {{name}} в течение 30 минут.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Введите бюджет в sats или снимите отметку.",
  "Enter your PIN.": "Введите PIN.",
  "From a tab that isn’t in view.": "Из вкладки, которую сейчас не видно.",
- "Show it": "Показать",
+ "Show tab": "Показать вкладку",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "В этом инвойсе нет суммы, а Coaster оплачивает только инвойсы с указанной суммой, поэтому ничего не оплачено.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster не может оплатить больше {{max}} sats за раз, поэтому ничего не оплачено.",
  "I understand": "Я понимаю",
@@ -263,7 +262,6 @@
  "kind {{kind}}": "тип {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Неверный пароль или недействительный ключ ncryptsec.",
  "Add your first account": "Добавьте первый аккаунт",
- "Bring a key you already have, or make a new one.": "Используйте уже имеющийся ключ или создайте новый.",
  "Options for {{name}}": "Параметры {{name}}",
  "Back up {{name}}": "Создать копию {{name}}",
  "Its key is only in this browser.": "Ключ есть только в этом браузере.",
@@ -689,6 +687,8 @@
  "Message: {{message}}": "Сообщение: {{message}}",
  "Profile pictures on zaps": "Фото профиля у Zap",
  "Loaded from sites those people chose.": "Загружаются с сайтов, которые выбрали эти люди.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Не удалось подключиться ни к одному из ваших релеев. Повторите попытку через минуту или перезапустите браузер."
+ "A fresh key, made on this device.": "Новый ключ, созданный на этом устройстве.",
+ "Accounts saved from Coaster or Sidecar.": "Аккаунты, сохранённые из Coaster или Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Не удалось подключиться ни к одному из ваших релеев. Повторите попытку через минуту или перезапустите браузер.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту."
 }

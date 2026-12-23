@@ -53,6 +53,8 @@
   }
 
   function siteSheet(app, host, onChange) {
+    const mark = h('span.here-icon');
+    UI.siteIcon(host).then((found) => mark.replaceWith(found)).catch(() => {});
     const s = sheet(host, () => {
       const box = h('div');
       const draw = async () => {
@@ -111,7 +113,7 @@
       };
       draw().catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
       return box;
-    }, { onClose: () => onChange && onChange() });
+    }, { onClose: () => onChange && onChange(), mark });
   }
 
   // ---- activity ----
@@ -171,7 +173,7 @@
         fields: [], submit: t('Clear activity'), danger: true, cancel: close,
         action: async () => { await send('COASTER_CLEAR_ACTIVITY', { pubkey }); close(); await load(PAGE); UI.toast(t('Activity cleared')); },
       }),
-    ]);
+    ], { card: t('Cancel') });
     load(PAGE).catch((e) => box.replaceChildren(h('p.error', null, UI.errorText(e))));
     return box;
   }

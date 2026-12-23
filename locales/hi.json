@@ -87,7 +87,6 @@
  "Signing as": "इस रूप में साइन कर रहे हैं",
  "Pay from a different account": "किसी दूसरे अकाउंट से भुगतान करें",
  "Use a different account": "दूसरा अकाउंट इस्तेमाल करें",
- "Keep this account": "यही अकाउंट रखें",
  "Use {{name}} for all further payments on this site": "इस साइट पर आगे के सभी भुगतानों के लिए {{name}} इस्तेमाल करें",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "ये यहाँ साइन इन नहीं हैं। इनमें से किसी को चुनने पर यह अनुरोध रद्द हो जाएगा और वह अकाउंट सक्रिय हो जाएगा। फिर साइट से साइन आउट करके दोबारा साइन इन करें।",
  "Keep signing as {{name}} for 30 minutes.": "30 मिनट तक {{name}} के रूप में साइन करते रहें।",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "sats में बजट दर्ज करें, या बॉक्स का निशान हटाएँ।",
  "Enter your PIN.": "अपना PIN दर्ज करें।",
  "From a tab that isn’t in view.": "एक ऐसे टैब से जो दिख नहीं रहा।",
- "Show it": "टैब दिखाएँ",
+ "Show tab": "टैब दिखाएँ",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "इस इनवॉइस में राशि नहीं है। Coaster केवल वही इनवॉइस चुकाता है जिसमें राशि लिखी हो, इसलिए कोई भुगतान नहीं हुआ।",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster एक बार में {{max}} sats से ज़्यादा का भुगतान नहीं कर सकता, इसलिए कोई भुगतान नहीं हुआ।",
  "I understand": "मैं समझता हूँ",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "प्रकार {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "पासवर्ड गलत है, या यह मान्य ncryptsec कुंजी नहीं है।",
  "Add your first account": "अपना पहला अकाउंट जोड़ें",
- "Bring a key you already have, or make a new one.": "अपनी मौजूदा कुंजी लाएँ, या नई बनाएँ।",
  "Options for {{name}}": "{{name}} के विकल्प",
  "Back up {{name}}": "{{name}} का बैकअप लें",
  "Its key is only in this browser.": "इसकी कुंजी केवल इसी ब्राउज़र में है।",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "संदेश: {{message}}",
  "Profile pictures on zaps": "ज़ैप पर प्रोफ़ाइल तस्वीरें",
  "Loaded from sites those people chose.": "उन लोगों की चुनी हुई साइटों से लोड होती हैं।",
- "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।",
- "None of your relays would open. Try again in a minute, or restart the browser.": "आपके किसी भी रिले से कनेक्ट नहीं हो सका। एक मिनट में फिर कोशिश करें, या ब्राउज़र रीस्टार्ट करें।"
+ "A fresh key, made on this device.": "इसी डिवाइस पर बनी एक नई कुंजी।",
+ "Accounts saved from Coaster or Sidecar.": "Coaster या Sidecar से सहेजे गए अकाउंट।",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "आपके किसी भी रिले से कनेक्ट नहीं हो सका। एक मिनट में फिर कोशिश करें, या ब्राउज़र रीस्टार्ट करें।",
+ "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।"
 }

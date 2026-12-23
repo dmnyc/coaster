@@ -87,7 +87,6 @@
  "Signing as": "İmzalayan hesap",
  "Pay from a different account": "Farklı bir hesaptan öde",
  "Use a different account": "Başka bir hesap kullan",
- "Keep this account": "Bu hesapta kal",
  "Use {{name}} for all further payments on this site": "Bu sitedeki sonraki tüm ödemeler için {{name}} hesabını kullan",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Bunlar burada oturum açmamış. Birini seçerseniz bu istek iptal edilir ve o hesap etkin olur. Ardından sitede oturumu kapatıp yeniden açın.",
  "Keep signing as {{name}} for 30 minutes.": "30 dakika boyunca {{name}} olarak imzalamaya devam et.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Sat cinsinden bir bütçe girin veya kutunun işaretini kaldırın.",
  "Enter your PIN.": "PIN’inizi girin.",
  "From a tab that isn’t in view.": "Görünmeyen bir sekmeden.",
- "Show it": "Sekmeyi göster",
+ "Show tab": "Sekmeyi göster",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Bu faturada tutar yok. Coaster yalnızca tutarı belirtilen faturaları öder, bu yüzden hiçbir ödeme yapılmadı.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster tek seferde {{max}} sattan fazlasını ödeyemez, bu yüzden hiçbir ödeme yapılmadı.",
  "I understand": "Anladım",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "tür {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Parola yanlış veya geçerli bir ncryptsec anahtarı değil.",
  "Add your first account": "İlk hesabınızı ekleyin",
- "Bring a key you already have, or make a new one.": "Mevcut bir anahtarınızı getirin veya yeni bir tane oluşturun.",
  "Options for {{name}}": "{{name}} için seçenekler",
  "Back up {{name}}": "{{name}} hesabını yedekle",
  "Its key is only in this browser.": "Anahtarı yalnızca bu tarayıcıda.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Mesaj: {{message}}",
  "Profile pictures on zaps": "Zap'lerde profil resimleri",
  "Loaded from sites those people chose.": "Bu kişilerin seçtiği sitelerden yüklenir.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Relay’lerinizin hiçbirine bağlanılamadı. Bir dakika sonra tekrar deneyin veya tarayıcıyı yeniden başlatın."
+ "A fresh key, made on this device.": "Bu cihazda oluşturulan yeni bir anahtar.",
+ "Accounts saved from Coaster or Sidecar.": "Coaster veya Sidecar’dan kaydedilen hesaplar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Relay’lerinizin hiçbirine bağlanılamadı. Bir dakika sonra tekrar deneyin veya tarayıcıyı yeniden başlatın.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin."
 }

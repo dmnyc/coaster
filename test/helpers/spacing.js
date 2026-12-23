@@ -17,7 +17,7 @@ const LOOK = `(() => {
     for (const q of r.getClientRects()) { if (!q.width) continue; const l = out.find((o) => q.top < o[1] - 2 && q.bottom > o[0] + 2); if (l) { l[0] = Math.min(l[0], q.top); l[1] = Math.max(l[1], q.bottom); l[2] = Math.min(l[2], q.left); l[3] = Math.max(l[3], q.right); } else out.push([q.top, q.bottom, q.left, q.right]); }
     return out.sort((a, b) => a[0] - b[0]);
   };
-  const controls = [...top.querySelectorAll('button:not(.link):not(.row-link):not(.item-main):not(.icon-btn), input:not([type=checkbox]):not([type=radio]), select, textarea, .choice, .joined, .block pre, .qr, .secret-text, .menu, .caution, .danger, .offer, .content, .bar, .wallet-line')].filter(seen);
+  const controls = [...top.querySelectorAll('button:not(.link):not(.row-link):not(.item-main):not(.icon-btn), input:not([type=checkbox]):not([type=radio]), select, textarea, .choice, .joined, .block pre, .qr, .secret-text, .menu, .panel-box, .caution, .danger, .offer, .content, .bar, .wallet-line')].filter(seen);
   const out = [];
   for (const e of top.querySelectorAll('p, h1, h2, .hint, .note, .label, .block-label, .link, .who-sub, .check > span, .toggle-label, .row-link-label')) {
     if (!seen(e) || !e.textContent.trim() || e.closest('.sr-only, .sheet-head, .tabs')) continue;
@@ -100,12 +100,12 @@ async function spacing(t, visit, { lang = 'en' } = {}) {
   };
   const TOP = '#sheets .sheet:last-child';
   const rowNamed = async (label, within = TOP) => {
-    const find = `[...document.querySelectorAll('${within} .row-link, ${within} .stack button')].find((b) => b.textContent.startsWith(${JSON.stringify(label)}))`;
+    const find = `[...document.querySelectorAll('${within} .row-link, ${within} .choices button, ${within} .stack button')].find((b) => b.textContent.startsWith(${JSON.stringify(label)}))`;
     await x.waitFor('!!' + find);
     await x.evaluate(find + '.click()');
   };
   const row = async (label, within) => rowNamed(await T(label), within);
-  const back = () => x.evaluate(`document.querySelector('${TOP} .sheet-head .icon-btn').click()`);
+  const back = () => x.evaluate(`document.querySelector('${TOP} :is(.sheet-head .icon-btn, .card-close)').click()`);
   const home = () => x.evaluate('CoasterUI.closeSheets()');
   const tap = async (find) => { await x.waitFor('!!' + find); await x.evaluate(find + '.click()'); };
   await x.size();

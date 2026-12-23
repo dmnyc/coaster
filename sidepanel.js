@@ -65,8 +65,7 @@
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
   // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
-  const { logo } = UI;
-  const lockup = () => h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, ...logo());
+  const { logo, lockup } = UI;
 
   // Behind the logo at the foot of every tab.
   const SITE = 'https://sidecar.top';
@@ -75,13 +74,14 @@
     const away = (href, ...inside) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, ...inside);
     const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version });
     const [before, after] = t('Created by {{creator}}').split('{{creator}}');
-    sheet(t('About'), () => h('div.about-page', null,
+    const s = sheet(t('About'), () => h('div.about-page', null,
       lockup(),
-      h('p', null, t('A simple multi-account Nostr signer with a Lightning wallet for each account. Your keys stay encrypted on this device.')),
+      h('p', null, UI.pitch()),
       h('p.note', null, before, away('https://njump.me/' + CREATOR, 'The Daniel'), after),
       h('div.about-version', null, h('span', null, v), UI.copyIcon(v, t('Copy version'))),
       h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/support', t('Support'))),
-      away(SITE, bySidecar())));
+      away(SITE, bySidecar())), { card: t('Close') });
+    s.el.querySelector('h1').classList.add('sr-only'); // the logo says it
   }
 
   function header() {
@@ -201,7 +201,7 @@
         },
       }),
       h('button.link', { onclick: () => sheet(tSec('Forgot your PIN?'), ({ close }) => [
-        h('p', null, tSec('Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.')), ...self.PanelSettings.eraseForm(close)]) }, tSec('Forgot your PIN?')));
+        h('p', null, tSec('Nobody can reset it. You can erase Coaster and bring your accounts back from their keys or a vault.')), ...self.PanelSettings.eraseForm(close)], { card: t('Cancel') }) }, tSec('Forgot your PIN?')));
   }
 
   // ---- signing without asking, and how to stop it ----
@@ -219,7 +219,7 @@
     await drawBar();
   }
   // The dot, whose timer it is, and where.
-  const timerWho = (g) => [h('span.timer-dot'), h('span.timer-who', null, h('bdi', { className: 'timer-name name' }, timerName(g)), h('span', null, '·'), h('bdi', { className: 'timer-host' }, g.host))];
+  const timerWho = (g) => [h('span.timer-dot'), h('span.timer-who', null, h('bdi', { className: 'timer-name name' }, timerName(g)), h('span', null, '·'), h('bdi', { className: 'timer-host', title: g.host }, g.host))];
 
   async function drawBar() {
     timers = app.state && app.state.initialized && !app.state.locked ? await send('COASTER_GET_RELAX').catch(() => []) : [];

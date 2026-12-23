@@ -4,7 +4,7 @@
   'use strict';
   const I18N = self.SidecarI18n;
   const { t } = I18N;
-  const { h, send, applyMode } = self.CoasterUI;
+  const { h, send, applyMode, lockup } = self.CoasterUI;
   const id = new URLSearchParams(location.search).get('id');
   const root = document.getElementById('root');
   let card = null;
@@ -18,7 +18,7 @@
       data = await send('COASTER_GET_PROMPT_DATA', { id });
     } catch (_) {
       root.replaceChildren(h('div.card', null,
-        h('div.card-body', null, h('p', null, t('This request has expired.'))),
+        h('div.card-body', null, lockup(), h('p', null, t('This request has expired.'))),
         h('div.card-foot', null, h('div.buttons', null, h('button', { onclick: () => window.close() }, t('Close'))))));
       return;
     }

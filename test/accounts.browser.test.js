@@ -78,6 +78,31 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
     assert.equal(await line(x.me, 'other'), 'one.testSigns as Bea');
     await x.waitFor(`!!document.querySelector('.here .here-icon img')`);
     assert.deepEqual(await x.evaluate(icons()), [true, true, false]);
+
+    // The site's own page carries the icon too, also when the site is not the tab in front.
+    await x.reload();
+    await x.press('Sites', '.tabs');
+    const open = async (host) => {
+      await x.waitFor(`[...document.querySelectorAll('#view .item-main')].some((b) => b.textContent.startsWith('${host}'))`);
+      await x.evaluate(`[...document.querySelectorAll('#view .item-main')].find((b) => b.textContent.startsWith('${host}')).click()`);
+    };
+    await open('one.test');
+    await x.waitFor(`!!document.querySelector('.sheet-head .here-icon img')`);
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'site-page.png', { width: 360, height: 480 });
+    await x.evaluate('CoasterUI.closeSheets()');
+    await open('two.test');
+    await x.waitFor(`!!document.querySelector('.sheet-head .here-icon .icon-globe')`);
+    // An address too long for the bar is cut off on one line, and whole in its tooltip.
+    const long = 'a-rather-long-subdomain.of-some-nostr-client.example.com';
+    const bar = JSON.parse(await x.evaluate(`(() => {
+      CoasterUI.closeSheets();
+      const s = CoasterUI.sheet('${long}', () => document.createElement('p'), { mark: document.createElement('span') });
+      const h1 = s.el.querySelector('h1'); const line = parseFloat(getComputedStyle(h1).lineHeight) || 26;
+      return JSON.stringify({ title: h1.title, cut: h1.scrollWidth > h1.clientWidth, lines: Math.round(h1.clientHeight / line) });
+    })()`));
+    assert.deepEqual(bar, { title: long, cut: true, lines: 1 });
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'site-long.png', { width: 360, height: 480 });
+    await x.evaluate('CoasterUI.closeSheets()');
   });
 
   await t.test('removing an account needs the PIN and leaves nothing of it behind', async () => {

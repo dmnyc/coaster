@@ -30,8 +30,8 @@ test('About', { timeout: 60000 }, async (t) => {
     ['sidecar.top/', '_blank', 'noopener noreferrer'],
   ]);
   assert.equal(await x.evaluate(`getComputedStyle(document.querySelector('.about-page')).borderTopWidth`), '0px', 'it took the approval card’s line');
-  // "by Sidecar" is at the foot, below everything else, and in view without scrolling.
-  const [by, links, body] = await x.evaluate(`['.about-page .byline', '.about-links', '.sheet-body'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; })`);
-  assert.ok(by.top > links.bottom && by.bottom <= body.bottom && body.bottom - by.bottom < 40, JSON.stringify([by, links, body]));
+  // "by Sidecar" is at the foot, below everything but Close, and in view without scrolling.
+  const [by, links, end] = await x.evaluate(`['.about-page .byline', '.about-links', '.card-close'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; })`);
+  assert.ok(by.top > links.bottom && by.bottom <= end.top && end.bottom < 640, JSON.stringify([by, links, end]));
   assert.deepEqual(x.errors, []);
 });

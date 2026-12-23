@@ -87,7 +87,6 @@
  "Signing as": "ลงนามในนาม",
  "Pay from a different account": "ชำระจากบัญชีอื่น",
  "Use a different account": "ใช้บัญชีอื่น",
- "Keep this account": "ใช้บัญชีนี้ต่อ",
  "Use {{name}} for all further payments on this site": "ใช้ {{name}} สำหรับการชำระเงินต่อไปทั้งหมดบนไซต์นี้",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "บัญชีเหล่านี้ยังไม่ได้ลงชื่อเข้าใช้ที่นี่ หากเลือกบัญชีใด คำขอนี้จะถูกยกเลิกและบัญชีนั้นจะเป็นบัญชีที่ใช้งานอยู่ จากนั้นให้ออกจากระบบของไซต์แล้วลงชื่อเข้าใช้ใหม่",
  "Keep signing as {{name}} for 30 minutes.": "ลงนามในนาม {{name}} ต่อไปเป็นเวลา 30 นาที",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "ใส่งบเป็น sats หรือยกเลิกการติ๊กช่อง",
  "Enter your PIN.": "ใส่ PIN",
  "From a tab that isn’t in view.": "จากแท็บที่ไม่ได้แสดงอยู่",
- "Show it": "แสดงแท็บ",
+ "Show tab": "แสดงแท็บ",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "ใบแจ้งหนี้นี้ไม่มีจำนวนเงิน และ Coaster ชำระเฉพาะใบแจ้งหนี้ที่ระบุจำนวนเงิน จึงยังไม่มีการชำระใด ๆ",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster ชำระครั้งละเกิน {{max}} sats ไม่ได้ จึงยังไม่มีการชำระใด ๆ",
  "I understand": "เข้าใจแล้ว",
@@ -245,7 +244,6 @@
  "kind {{kind}}": "kind {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "รหัสผ่านไม่ถูกต้อง หรือไม่ใช่คีย์ ncryptsec ที่ถูกต้อง",
  "Add your first account": "เพิ่มบัญชีแรกของคุณ",
- "Bring a key you already have, or make a new one.": "นำคีย์ที่มีอยู่แล้วมาใช้ หรือสร้างคีย์ใหม่",
  "Options for {{name}}": "ตัวเลือกสำหรับ {{name}}",
  "Back up {{name}}": "สำรองข้อมูล {{name}}",
  "Its key is only in this browser.": "คีย์ของบัญชีนี้อยู่ในเบราว์เซอร์นี้เท่านั้น",
@@ -614,6 +612,8 @@
  "Message: {{message}}": "ข้อความ: {{message}}",
  "Profile pictures on zaps": "รูปโปรไฟล์บน Zap",
  "Loaded from sites those people chose.": "โหลดจากเว็บไซต์ที่คนเหล่านั้นเลือก",
- "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที",
- "None of your relays would open. Try again in a minute, or restart the browser.": "เชื่อมต่อรีเลย์ของคุณไม่ได้เลย ลองอีกครั้งในหนึ่งนาที หรือรีสตาร์ทเบราว์เซอร์"
+ "A fresh key, made on this device.": "คีย์ใหม่ที่สร้างบนอุปกรณ์นี้",
+ "Accounts saved from Coaster or Sidecar.": "บัญชีที่บันทึกจาก Coaster หรือ Sidecar",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "เชื่อมต่อรีเลย์ของคุณไม่ได้เลย ลองอีกครั้งในหนึ่งนาที หรือรีสตาร์ทเบราว์เซอร์",
+ "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที"
 }

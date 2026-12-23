@@ -87,7 +87,6 @@
  "Signing as": "署名するアカウント",
  "Pay from a different account": "別のアカウントで支払う",
  "Use a different account": "別のアカウントを使う",
- "Keep this account": "このアカウントのまま",
  "Use {{name}} for all further payments on this site": "このサイトでの今後のすべての支払いに{{name}}を使用",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "ここにはサインインしていないアカウントです。選ぶとこのリクエストはキャンセルされ、そのアカウントが使用中になります。その後、サイトからサインアウトして、もう一度サインインしてください。",
  "Keep signing as {{name}} for 30 minutes.": "30分間、{{name}}として署名し続けます。",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "予算をsatsで入力するか、チェックを外してください。",
  "Enter your PIN.": "PINを入力してください。",
  "From a tab that isn’t in view.": "表示されていないタブからです。",
- "Show it": "タブを表示",
+ "Show tab": "タブを表示",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "このインボイスには金額がありません。Coasterは金額が記載されたインボイスにのみ支払うため、支払いは行われていません。",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coasterが一度に支払えるのは{{max}} satsまでのため、支払いは行われていません。",
  "I understand": "理解しました",
@@ -245,7 +244,6 @@
  "kind {{kind}}": "kind {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "パスワードが違うか、有効なncryptsecキーではありません。",
  "Add your first account": "最初のアカウントを追加",
- "Bring a key you already have, or make a new one.": "すでに持っている鍵を使うか、新しく作成します。",
  "Options for {{name}}": "{{name}}のオプション",
  "Back up {{name}}": "{{name}}をバックアップ",
  "Its key is only in this browser.": "このアカウントの鍵は、このブラウザにしかありません。",
@@ -614,6 +612,8 @@
  "Message: {{message}}": "メッセージ：{{message}}",
  "Profile pictures on zaps": "Zapにプロフィール画像を表示",
  "Loaded from sites those people chose.": "本人が選んだサイトから読み込まれます。",
- "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。",
- "None of your relays would open. Try again in a minute, or restart the browser.": "どのリレーにも接続できませんでした。1分後にもう一度試すか、ブラウザを再起動してください。"
+ "A fresh key, made on this device.": "このデバイスで作成する新しい鍵です。",
+ "Accounts saved from Coaster or Sidecar.": "CoasterまたはSidecarから保存したアカウントです。",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "どのリレーにも接続できませんでした。1分後にもう一度試すか、ブラウザを再起動してください。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。"
 }

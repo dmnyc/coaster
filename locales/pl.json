@@ -87,7 +87,6 @@
  "Signing as": "Podpisywanie jako",
  "Pay from a different account": "Zapłać z innego konta",
  "Use a different account": "Użyj innego konta",
- "Keep this account": "Zostaw to konto",
  "Use {{name}} for all further payments on this site": "Użyj {{name}} do wszystkich kolejnych płatności w tej witrynie",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Te konta nie są tu zalogowane. Wybranie jednego z nich anuluje to żądanie, a wybrane konto stanie się aktywne. Potem wyloguj się z witryny i zaloguj ponownie.",
  "Keep signing as {{name}} for 30 minutes.": "Podpisuj dalej jako {{name}} przez 30 minut.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Wpisz budżet w sats albo odznacz pole.",
  "Enter your PIN.": "Wpisz PIN.",
  "From a tab that isn’t in view.": "Z karty, której nie widać.",
- "Show it": "Pokaż",
+ "Show tab": "Pokaż kartę",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Ta faktura nie ma kwoty, a Coaster płaci tylko faktury z podaną kwotą, więc nic nie zapłacono.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster nie może zapłacić więcej niż {{max}} sats naraz, więc nic nie zapłacono.",
  "I understand": "Rozumiem",
@@ -263,7 +262,6 @@
  "kind {{kind}}": "rodzaj {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Nieprawidłowe hasło lub to nie jest prawidłowy klucz ncryptsec.",
  "Add your first account": "Dodaj pierwsze konto",
- "Bring a key you already have, or make a new one.": "Użyj klucza, który już masz, albo utwórz nowy.",
  "Options for {{name}}": "Opcje konta {{name}}",
  "Back up {{name}}": "Utwórz kopię konta {{name}}",
  "Its key is only in this browser.": "Klucz jest tylko w tej przeglądarce.",
@@ -689,6 +687,8 @@
  "Message: {{message}}": "Wiadomość: {{message}}",
  "Profile pictures on zaps": "Zdjęcia profilowe przy Zap",
  "Loaded from sites those people chose.": "Wczytywane ze stron wybranych przez te osoby.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Nie udało się połączyć z żadnym z twoich przekaźników. Spróbuj ponownie za minutę lub uruchom przeglądarkę ponownie."
+ "A fresh key, made on this device.": "Nowy klucz, utworzony na tym urządzeniu.",
+ "Accounts saved from Coaster or Sidecar.": "Konta zapisane z Coastera lub Sidecara.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Nie udało się połączyć z żadnym z twoich przekaźników. Spróbuj ponownie za minutę lub uruchom przeglądarkę ponownie.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę."
 }

@@ -87,7 +87,6 @@
  "Signing as": "簽署身分",
  "Pay from a different account": "改用其他帳號付款",
  "Use a different account": "使用其他帳號",
- "Keep this account": "維持此帳號",
  "Use {{name}} for all further payments on this site": "在此網站的後續付款都使用 {{name}}",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "這些帳號尚未在此登入。選擇其中一個會取消這項請求，並將該帳號設為使用中。接著請登出網站，再重新登入。",
  "Keep signing as {{name}} for 30 minutes.": "30 分鐘內繼續以 {{name}} 簽署。",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "請輸入以 sats 為單位的額度，或取消勾選。",
  "Enter your PIN.": "請輸入 PIN 碼。",
  "From a tab that isn’t in view.": "來自一個看不到的分頁。",
- "Show it": "顯示分頁",
+ "Show tab": "顯示分頁",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "此發票沒有金額，而 Coaster 只支付有載明金額的發票，因此沒有付出任何款項。",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster 單次最多只能支付 {{max}} sats，因此沒有付出任何款項。",
  "I understand": "我了解",
@@ -245,7 +244,6 @@
  "kind {{kind}}": "kind {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "密碼錯誤，或不是有效的 ncryptsec 金鑰。",
  "Add your first account": "新增您的第一個帳號",
- "Bring a key you already have, or make a new one.": "使用現有的金鑰，或建立新的金鑰。",
  "Options for {{name}}": "{{name}} 的選項",
  "Back up {{name}}": "備份 {{name}}",
  "Its key is only in this browser.": "它的金鑰只存在這個瀏覽器中。",
@@ -614,6 +612,8 @@
  "Message: {{message}}": "訊息：{{message}}",
  "Profile pictures on zaps": "在 Zap 上顯示頭像",
  "Loaded from sites those people chose.": "從這些人選擇的網站載入。",
- "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。",
- "None of your relays would open. Try again in a minute, or restart the browser.": "無法連線到您的任何中繼站。請一分鐘後再試，或重新啟動瀏覽器。"
+ "A fresh key, made on this device.": "在此裝置上產生的新金鑰。",
+ "Accounts saved from Coaster or Sidecar.": "從 Coaster 或 Sidecar 儲存的帳號。",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "無法連線到您的任何中繼站。請一分鐘後再試，或重新啟動瀏覽器。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。"
 }

@@ -87,7 +87,6 @@
  "Signing as": "A assinar como",
  "Pay from a different account": "Pagar com outra conta",
  "Use a different account": "Usar outra conta",
- "Keep this account": "Manter esta conta",
  "Use {{name}} for all further payments on this site": "Usar {{name}} para todos os pagamentos seguintes neste site",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Sem sessão iniciada neste site. Escolher uma destas contas cancela este pedido e torna-a ativa. Depois, termina a sessão no site e volta a iniciá-la.",
  "Keep signing as {{name}} for 30 minutes.": "Continuar a assinar como {{name}} durante 30 minutos.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Introduz um orçamento em sats ou desmarca a caixa.",
  "Enter your PIN.": "Introduz o PIN.",
  "From a tab that isn’t in view.": "De um separador que não está à vista.",
- "Show it": "Mostrar",
+ "Show tab": "Mostrar separador",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Esta fatura não tem montante e o Coaster só paga faturas que o indiquem. Nada foi pago.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "O Coaster não pode pagar mais de {{max}} sats de uma vez. Nada foi pago.",
  "I understand": "Compreendo",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "tipo {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Palavra-passe incorreta ou chave ncryptsec inválida.",
  "Add your first account": "Adiciona a tua primeira conta",
- "Bring a key you already have, or make a new one.": "Usa uma chave que já tenhas ou cria uma nova.",
  "Options for {{name}}": "Opções de {{name}}",
  "Back up {{name}}": "Cópia de segurança de {{name}}",
  "Its key is only in this browser.": "A chave só existe neste navegador.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Mensagem: {{message}}",
  "Profile pictures on zaps": "Fotografias de perfil nos zaps",
  "Loaded from sites those people chose.": "Carregadas de sites escolhidos por essas pessoas.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Não foi possível contactar o relay da carteira. Tenta novamente dentro de um minuto.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Não foi possível ligar a nenhum dos teus relays. Tenta novamente dentro de um minuto ou reinicia o navegador."
+ "A fresh key, made on this device.": "Uma chave nova, criada neste dispositivo.",
+ "Accounts saved from Coaster or Sidecar.": "Contas guardadas do Coaster ou do Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Não foi possível ligar a nenhum dos teus relays. Tenta novamente dentro de um minuto ou reinicia o navegador.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Não foi possível contactar o relay da carteira. Tenta novamente dentro de um minuto."
 }

@@ -10,7 +10,7 @@
   'use strict';
   const I18N = self.SidecarI18n;
   const { t, tn, tSec } = I18N;
-  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack } = self.CoasterUI;
+  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack, lockup } = self.CoasterUI;
   const Kinds = self.CoasterKinds;
   const RELAX_MS = 30 * 60000;
   const LARGE_WINDOW_MS = 15000; // how long the first press on a large payment stays armed
@@ -230,7 +230,7 @@
     const pinBox = h('div.field', { hidden: !data.needUnlock }, pin);
     const approve = h('button.primary', { onclick: () => decide('once') });
     const reject = h('button', { onclick: () => decide('reject') }, data.refused ? t('Close') : single ? t('Reject') : t('Reject all'));
-    const accountBox = h('div.block');
+    const accountBox = h('div.block.signer');
     const offerBox = h('div.offer', { hidden: true });
 
     // ---- payment only: a daily allowance ----
@@ -272,12 +272,21 @@
     const elsewhere = !payment && data.wrongAccountEscape ? data.allAccounts || [] : [];
     function paintAccount() {
       const picked = choices.find((a) => a.pubkey === (payment ? payer : signer)) || asked;
-      const line = h('div.account-line', null, avatar(picked),
-        h('span.who', null, h('span.who-name.name', { dir: 'auto' }, nameOf(picked)), h('span.who-sub', null, shortNpub(picked))));
-      accountBox.replaceChildren(h('div.block-label', null, payment ? tSec('Paying from') : tSec('Signing as')), line);
+      const inside = [avatar(picked), h('span.who', null, h('span.who-name.name', { dir: 'auto' }, nameOf(picked)), h('span.who-sub', null, shortNpub(picked)))];
+      // As in Sidecar: with another account to pick, the account itself opens the list.
+      const box = h('div.panel-box');
       if (choices.length || elsewhere.length) {
-        accountBox.append(disclosure(payment ? t('Pay from a different account') : tSec('Use a different account'), t('Keep this account'), () => accountMenu(picked)));
-      }
+        let menu = null;
+        const line = h('button.account-line', {
+          title: payment ? t('Pay from a different account') : tSec('Use a different account'), 'aria-expanded': 'false',
+          onclick: () => {
+            if (menu) { menu.remove(); menu = null; } else box.append(menu = accountMenu(picked));
+            line.setAttribute('aria-expanded', String(!!menu));
+          },
+        }, ...inside, icon('chevron'));
+        box.append(line);
+      } else box.append(h('div.account-line', null, ...inside));
+      accountBox.replaceChildren(h('div.block-label', null, payment ? tSec('Paying from') : tSec('Signing as')), box);
       bindBox.hidden = !(payment && payer);
       if (bindBox.hidden) bind.checked = false;
       else bindBox.lastChild.textContent = t('Use {{name}} for all further payments on this site', { name: nameOf(picked) });
@@ -291,6 +300,7 @@
           const other = a.pubkey === asked.pubkey ? null : a.pubkey;
           if (payment) payer = other; else signer = other;
           paintAccount();
+          accountBox.querySelector('button').focus();
           paintOffer();
         }, a.pubkey === picked.pubkey)));
       }
@@ -387,12 +397,14 @@
     pin.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !approve.disabled) approve.click(); });
 
     // ---- putting it together ----
+    // The logo first, as in Sidecar: the panel behind is blurred, so the card says whose question this is.
     const body = h('div.card-body');
-    body.append(h('h1.host', null, data.host), h('p.ask', null, askText(data, count)));
+    body.append(lockup(), h('h1.host', null, data.host));
     if (data.hiddenTabId != null) {
       body.append(h('p.note', null, t('From a tab that isn’t in view.'), ' ',
-        h('button.link', { onclick: () => send('COASTER_SHOW_TAB', { tabId: data.hiddenTabId }).catch(() => {}) }, t('Show it'))));
+        h('button.link', { onclick: () => send('COASTER_SHOW_TAB', { tabId: data.hiddenTabId }).catch(() => {}) }, t('Show tab'))));
     }
+    body.append(h('p.ask', null, askText(data, count)));
     if (data.refused) {
       body.append(h('p', null, data.refused === 'no-amount'
         ? tSec('This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.')
@@ -410,7 +422,7 @@
 
       const peer = () => (data.params && data.params.pubkey === data.activePubkey ? tSec('yourself')
         : data.peerNpub ? short(data.peerNpub, 10, 6) : '—');
-      const about = h('div.block.about');
+      const about = h('div.block.about.panel-box');
       if (payment) about.append(...paymentBody(data));
       else if (!single && members.length) about.append(...batchBody(members));
       else if (data.method === 'signEvent') about.append(...eventBody(data).filter(Boolean));

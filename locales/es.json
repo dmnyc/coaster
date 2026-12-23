@@ -87,7 +87,6 @@
  "Signing as": "Firmando como",
  "Pay from a different account": "Pagar desde otra cuenta",
  "Use a different account": "Usar otra cuenta",
- "Keep this account": "Mantener esta cuenta",
  "Use {{name}} for all further payments on this site": "Usar {{name}} para todos los pagos futuros en este sitio",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Sin sesión iniciada aquí. Al elegir una, se cancela esta solicitud y esa cuenta pasa a ser la activa. Después, cierra sesión en el sitio y vuelve a entrar.",
  "Keep signing as {{name}} for 30 minutes.": "Seguir firmando como {{name}} durante 30 minutos.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Introduce un presupuesto en sats o desmarca la casilla.",
  "Enter your PIN.": "Introduce tu PIN.",
  "From a tab that isn’t in view.": "Desde una pestaña que no está a la vista.",
- "Show it": "Mostrar",
+ "Show tab": "Mostrar pestaña",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Esta factura no indica un importe y Coaster solo paga las que lo indican, así que no se pagó nada.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster no puede pagar más de {{max}} sats de una vez, así que no se pagó nada.",
  "I understand": "Entiendo",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "tipo {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Contraseña incorrecta o clave ncryptsec no válida.",
  "Add your first account": "Añade tu primera cuenta",
- "Bring a key you already have, or make a new one.": "Usa una clave que ya tengas o crea una nueva.",
  "Options for {{name}}": "Opciones de {{name}}",
  "Back up {{name}}": "Respaldar {{name}}",
  "Its key is only in this browser.": "Su clave solo está en este navegador.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Mensaje: {{message}}",
  "Profile pictures on zaps": "Fotos de perfil en los zaps",
  "Loaded from sites those people chose.": "Se cargan desde sitios que eligieron esas personas.",
- "Could not reach the wallet’s relay. Try again in a minute.": "No se pudo contactar con el relay de la billetera. Inténtalo de nuevo en un minuto.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "No se pudo conectar con ninguno de tus relays. Inténtalo de nuevo en un minuto o reinicia el navegador."
+ "A fresh key, made on this device.": "Una clave nueva, creada en este dispositivo.",
+ "Accounts saved from Coaster or Sidecar.": "Cuentas guardadas desde Coaster o Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "No se pudo conectar con ninguno de tus relays. Inténtalo de nuevo en un minuto o reinicia el navegador.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "No se pudo contactar con el relay de la billetera. Inténtalo de nuevo en un minuto."
 }

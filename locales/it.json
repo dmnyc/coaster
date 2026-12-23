@@ -87,7 +87,6 @@
  "Signing as": "Firma come",
  "Pay from a different account": "Paga da un account diverso",
  "Use a different account": "Usa un altro account",
- "Keep this account": "Mantieni questo account",
  "Use {{name}} for all further payments on this site": "Usa {{name}} per tutti i prossimi pagamenti su questo sito",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Accesso non effettuato qui. Se ne scegli uno, questa richiesta viene annullata e quell’account diventa attivo. Poi esci dal sito e accedi di nuovo.",
  "Keep signing as {{name}} for 30 minutes.": "Continua a firmare come {{name}} per 30 minuti.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Inserisci un budget in sats, oppure deseleziona la casella.",
  "Enter your PIN.": "Inserisci il PIN.",
  "From a tab that isn’t in view.": "Da una scheda non visibile.",
- "Show it": "Mostra",
+ "Show tab": "Mostra scheda",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Questa fattura non indica un importo e Coaster paga solo quelle che lo indicano, quindi non è stato pagato nulla.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster non può pagare più di {{max}} sats alla volta, quindi non è stato pagato nulla.",
  "I understand": "Ho capito",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "tipo {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Password errata o chiave ncryptsec non valida.",
  "Add your first account": "Aggiungi il tuo primo account",
- "Bring a key you already have, or make a new one.": "Usa una chiave che hai già o creane una nuova.",
  "Options for {{name}}": "Opzioni per {{name}}",
  "Back up {{name}}": "Fai il backup di {{name}}",
  "Its key is only in this browser.": "La sua chiave è solo in questo browser.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Messaggio: {{message}}",
  "Profile pictures on zaps": "Immagini del profilo sugli zap",
  "Loaded from sites those people chose.": "Caricate da siti scelti da quelle persone.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Impossibile connettersi ai tuoi relay. Riprova tra un minuto o riavvia il browser."
+ "A fresh key, made on this device.": "Una nuova chiave, creata su questo dispositivo.",
+ "Accounts saved from Coaster or Sidecar.": "Account salvati da Coaster o Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Impossibile connettersi ai tuoi relay. Riprova tra un minuto o riavvia il browser.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto."
 }

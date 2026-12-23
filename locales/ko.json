@@ -87,7 +87,6 @@
  "Signing as": "서명 계정",
  "Pay from a different account": "다른 계정으로 결제",
  "Use a different account": "다른 계정 사용",
- "Keep this account": "이 계정 유지",
  "Use {{name}} for all further payments on this site": "이 사이트의 이후 모든 결제에 {{name}} 계정 사용",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "여기에 로그인되지 않은 계정이에요. 선택하면 이 요청이 취소되고 그 계정이 활성화돼요. 그런 다음 사이트에서 로그아웃했다가 다시 로그인하세요.",
  "Keep signing as {{name}} for 30 minutes.": "30분 동안 {{name}} 계정으로 계속 서명해요.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "예산을 sats로 입력하거나 체크박스를 해제하세요.",
  "Enter your PIN.": "PIN을 입력하세요.",
  "From a tab that isn’t in view.": "보이지 않는 탭에서 온 요청입니다.",
- "Show it": "탭 보기",
+ "Show tab": "탭 보기",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "이 인보이스에는 금액이 없어요. Coaster는 금액이 적힌 인보이스만 결제하므로 아무것도 결제되지 않았어요.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster는 한 번에 {{max}} sats보다 많이 결제할 수 없어서 아무것도 결제되지 않았어요.",
  "I understand": "이해했어요",
@@ -245,7 +244,6 @@
  "kind {{kind}}": "kind {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "비밀번호가 올바르지 않거나 올바른 ncryptsec 키가 아니에요.",
  "Add your first account": "첫 계정을 추가하세요",
- "Bring a key you already have, or make a new one.": "이미 있는 키를 가져오거나 새로 만드세요.",
  "Options for {{name}}": "{{name}} 옵션",
  "Back up {{name}}": "{{name}} 백업하기",
  "Its key is only in this browser.": "이 계정의 키는 이 브라우저에만 있어요.",
@@ -614,6 +612,8 @@
  "Message: {{message}}": "메시지: {{message}}",
  "Profile pictures on zaps": "Zap에 프로필 사진 표시",
  "Loaded from sites those people chose.": "해당 사용자가 선택한 사이트에서 불러옵니다.",
- "Could not reach the wallet’s relay. Try again in a minute.": "지갑의 릴레이에 연결하지 못했어요. 1분 후 다시 시도하세요.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "어떤 릴레이에도 연결하지 못했어요. 1분 후 다시 시도하거나 브라우저를 다시 시작하세요."
+ "A fresh key, made on this device.": "이 기기에서 만드는 새 키예요.",
+ "Accounts saved from Coaster or Sidecar.": "Coaster나 Sidecar에서 저장한 계정이에요.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "어떤 릴레이에도 연결하지 못했어요. 1분 후 다시 시도하거나 브라우저를 다시 시작하세요.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "지갑의 릴레이에 연결하지 못했어요. 1분 후 다시 시도하세요."
 }

@@ -25,7 +25,7 @@ test('the backup reminder', { timeout: 60000 }, async (t) => {
     await x.evaluate('CoasterUI.closeSheets()');
     const before = await unsaved();
     await x.press('Add account', '#view');
-    await x.evaluate(`[...document.querySelectorAll('${TOP} .stack button')].find((b) => b.textContent.startsWith('Create')).click()`);
+    await x.evaluate(`[...document.querySelectorAll('${TOP} .choices button')].find((b) => b.textContent.startsWith('Create')).click()`);
     await x.press('Create', TOP);
     await x.waitFor(`document.querySelector('${TOP} h1') && document.querySelector('${TOP} h1').textContent === 'Back up key'`);
     return (await unsaved()).find((pk) => !before.includes(pk));

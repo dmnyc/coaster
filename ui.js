@@ -44,7 +44,7 @@
     up: 'M12 19V5M6 11l6-6 6 6',
     down: 'M12 5v14M6 13l6 6 6-6',
     trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
-    refresh: 'M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6',
+    refresh: 'M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10', // Sidecar's: its arrowhead stays open when small and thick
     drag: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
     // What an activity row did: Sidecar's drawings, so the two lists read alike.
     feather: 'M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8L2 22M17.5 15L9 15',
@@ -239,15 +239,32 @@
   }
 
   // ---- sheets: a page over the panel, with a way back ----
+  // Or, with `card`, a small card over whatever is there, dimmed and out of focus behind it. Cards are for
+  // a short choice or a confirmation; what is read, scrolled or filled in at length is a page. `card`
+  // is the word on the button that closes it, left out when the card's form has a Cancel of its own.
   const open = [];
   // `foot` puts the logo below what is on the page, for pages with room to spare. It scrolls with them.
-  function sheet(title, build, { onClose, foot } = {}) {
+  function sheet(title, build, { onClose, foot, mark, card } = {}) {
     const back = document.activeElement;
-    const body = h(foot ? 'div.view-body' : 'div.sheet-body');
-    const head = h('h1', { tabIndex: -1 }, title);
-    const el = h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), head),
+    const body = h(card ? 'div.box-body' : foot ? 'div.view-body' : 'div.sheet-body');
+    // A site's address stays on one line, with all of it in the tooltip. Other titles are ours, and wrap.
+    const head = h('h1', mark ? { tabIndex: -1, className: 'one-line', title, dir: 'ltr' } : { tabIndex: -1 }, title);
+    const el = card ? h('section.sheet.card-sheet', { role: 'dialog', 'aria-label': title },
+      h('div.box', null, head, body, h('button.card-close', { onclick: () => close() }, card)))
+      : h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), mark, head),
       foot ? h('div.sheet-body.footed', null, body, h('div.lockup', { 'aria-hidden': 'true' }, ...logo())) : body);
-    const entry = { el, close };
+    const entry = { el, close, card };
+    if (card) {
+      // A click beside the card closes it and any card it came from, but not once something is typed or
+      // under way. It has to start there too: selecting text can end outside.
+      let from = null;
+      el.addEventListener('pointerdown', (e) => { from = e.target; });
+      el.addEventListener('click', (e) => {
+        if (e.target !== el || from !== el || el.querySelector('[aria-busy]') || [...el.querySelectorAll('input')].some((i) => i.value)) return;
+        close();
+        while (open.length && open[open.length - 1].card) open[open.length - 1].close();
+      });
+    }
     function close() {
       const i = open.indexOf(entry);
       if (i === -1) return;
@@ -262,7 +279,7 @@
       if (back && back.isConnected) back.focus();
     }
     // The next step of the same page starts at its top, however far down the last one was read.
-    const turn = (...nodes) => { body.replaceChildren(...nodes); (foot ? body.parentNode : body).scrollTop = 0; };
+    const turn = (...nodes) => { body.replaceChildren(...nodes); (card ? el : foot ? body.parentNode : body).scrollTop = 0; };
     const redraw = () => body.replaceChildren(...[build({ close, redraw, body, turn })].flat().filter(Boolean));
     entry.redraw = redraw;
     redraw();
@@ -273,8 +290,11 @@
     (first || head).focus();
     return entry;
   }
+  // What this is, in two sentences: on About, and where accounts are added.
+  const pitch = () => t('A simple multi-account Nostr signer with a Lightning wallet for each account. Your keys stay encrypted on this device.');
   // The horizontal logo.
   const logo = () => [h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')];
+  const lockup = () => h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, ...logo());
   // Only the topmost layer can be reached by keyboard or a screen reader.
   function cover() {
     const app = document.getElementById('app');
@@ -312,7 +332,7 @@
         go.removeAttribute('aria-busy');
       },
     }, ...(joined ? [h('div.joined', null, joined.input, go), error]
-      : [...fields, error, h('div.buttons', null, cancel ? h('button', { onclick: cancel }, t('Cancel')) : null, go)]));
+      : [...fields, error, h('div.buttons', null, cancel ? h('button', { onclick: cancel, 'data-cancel': '' }, t('Cancel')) : null, go)]));
     return f;
   }
   // A button that works on something by itself: busy until it is done, and a toast if it fails.
@@ -449,5 +469,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost, siteIcon });
 })();

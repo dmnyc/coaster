@@ -87,7 +87,6 @@
  "Signing as": "签名账户",
  "Pay from a different account": "用其他账户付款",
  "Use a different account": "使用其他账号",
- "Keep this account": "保留此账户",
  "Use {{name}} for all further payments on this site": "此网站之后的所有付款都使用 {{name}}",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "这些账户未在此处登录。选择其中一个会取消此请求，并将其设为当前账户。之后请退出该网站，再重新登录。",
  "Keep signing as {{name}} for 30 minutes.": "30 分钟内继续以 {{name}} 签名。",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "请输入以 sats 为单位的额度，或取消勾选。",
  "Enter your PIN.": "请输入 PIN。",
  "From a tab that isn’t in view.": "来自一个看不到的标签页。",
- "Show it": "显示标签页",
+ "Show tab": "显示标签页",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "此发票没有金额，而 Coaster 只支付写明金额的发票，因此未支付任何款项。",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster 单次最多支付 {{max}} sats，因此未支付任何款项。",
  "I understand": "我明白",
@@ -245,7 +244,6 @@
  "kind {{kind}}": "kind {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "密码错误，或不是有效的 ncryptsec 密钥。",
  "Add your first account": "添加你的第一个账户",
- "Bring a key you already have, or make a new one.": "使用已有的密钥，或创建新的密钥。",
  "Options for {{name}}": "{{name}} 的选项",
  "Back up {{name}}": "备份 {{name}}",
  "Its key is only in this browser.": "它的密钥只保存在此浏览器中。",
@@ -614,6 +612,8 @@
  "Message: {{message}}": "留言：{{message}}",
  "Profile pictures on zaps": "在 Zap 上显示头像",
  "Loaded from sites those people chose.": "从这些人选择的网站加载。",
- "Could not reach the wallet’s relay. Try again in a minute.": "无法连接钱包的 relay。请一分钟后重试。",
- "None of your relays would open. Try again in a minute, or restart the browser.": "无法连接你的任何 relay。请一分钟后重试，或重启浏览器。"
+ "A fresh key, made on this device.": "在此设备上生成的新密钥。",
+ "Accounts saved from Coaster or Sidecar.": "从 Coaster 或 Sidecar 保存的账户。",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "无法连接你的任何 relay。请一分钟后重试，或重启浏览器。",
+ "Could not reach the wallet’s relay. Try again in a minute.": "无法连接钱包的 relay。请一分钟后重试。"
 }

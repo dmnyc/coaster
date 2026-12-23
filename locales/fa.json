@@ -87,7 +87,6 @@
  "Signing as": "امضا با",
  "Pay from a different account": "پرداخت از حساب دیگر",
  "Use a different account": "استفاده از حساب دیگر",
- "Keep this account": "نگه‌داشتن همین حساب",
  "Use {{name}} for all further payments on this site": "استفاده از {{name}} برای همهٔ پرداخت‌های بعدی در این سایت",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "این حساب‌ها اینجا وارد نشده‌اند. انتخاب هر کدام این درخواست را لغو و آن حساب را فعال می‌کند. سپس از سایت خارج و دوباره وارد شوید.",
  "Keep signing as {{name}} for 30 minutes.": "ادامهٔ امضا با حساب {{name}} به‌مدت ۳۰ دقیقه.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "بودجه‌ای به sats وارد کنید یا علامت کادر را بردارید.",
  "Enter your PIN.": "PIN را وارد کنید.",
  "From a tab that isn’t in view.": "از برگه‌ای که در دید نیست.",
- "Show it": "نمایش آن",
+ "Show tab": "نمایش برگه",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "این فاکتور مبلغ ندارد و Coaster فقط فاکتوری را می‌پردازد که مبلغش مشخص باشد، بنابراین چیزی پرداخت نشد.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster نمی‌تواند یکجا بیش از {{max}} sats بپردازد، بنابراین چیزی پرداخت نشد.",
  "I understand": "متوجه‌ام",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "نوع {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "گذرواژه نادرست است یا کلید ncryptsec معتبر نیست.",
  "Add your first account": "اولین حساب خود را اضافه کنید",
- "Bring a key you already have, or make a new one.": "کلیدی را که دارید بیاورید یا یک کلید تازه بسازید.",
  "Options for {{name}}": "گزینه‌های {{name}}",
  "Back up {{name}}": "پشتیبان‌گیری از {{name}}",
  "Its key is only in this browser.": "کلید آن فقط در همین مرورگر است.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "پیام: {{message}}",
  "Profile pictures on zaps": "تصاویر نمایه روی Zapها",
  "Loaded from sites those people chose.": "از سایت‌هایی بارگیری می‌شوند که آن افراد انتخاب کرده‌اند.",
- "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "اتصال به هیچ‌یک از ریلی‌های شما برقرار نشد. یک دقیقه دیگر دوباره امتحان کنید یا مرورگر را دوباره راه‌اندازی کنید."
+ "A fresh key, made on this device.": "یک کلید تازه که روی همین دستگاه ساخته می‌شود.",
+ "Accounts saved from Coaster or Sidecar.": "حساب‌های ذخیره‌شده از Coaster یا Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "اتصال به هیچ‌یک از ریلی‌های شما برقرار نشد. یک دقیقه دیگر دوباره امتحان کنید یا مرورگر را دوباره راه‌اندازی کنید.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید."
 }

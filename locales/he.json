@@ -87,7 +87,6 @@
  "Signing as": "חתימה בתור",
  "Pay from a different account": "תשלום מחשבון אחר",
  "Use a different account": "שימוש בחשבון אחר",
- "Keep this account": "להישאר עם החשבון הזה",
  "Use {{name}} for all further payments on this site": "שימוש ב-{{name}} לכל התשלומים הבאים באתר הזה",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "החשבונות האלה לא מחוברים כאן. בחירה באחד מהם מבטלת את הבקשה הזו והופכת אותו לחשבון הפעיל. לאחר מכן התנתקו מהאתר והתחברו שוב.",
  "Keep signing as {{name}} for 30 minutes.": "להמשיך לחתום בתור {{name}} למשך 30 דקות.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "הזינו תקציב ב-sats, או בטלו את הסימון בתיבה.",
  "Enter your PIN.": "הזינו את קוד ה-PIN.",
  "From a tab that isn’t in view.": "מכרטיסייה שאינה מוצגת.",
- "Show it": "הצגת הכרטיסייה",
+ "Show tab": "הצגת הכרטיסייה",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "בחשבונית הזו לא מצוין סכום, ו-Coaster משלם רק חשבוניות שמצוין בהן סכום, ולכן לא שולם דבר.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Coaster לא יכול לשלם יותר מ-{{max}} sats בבת אחת, ולכן לא שולם דבר.",
  "I understand": "הבנתי",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "סוג {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "סיסמה שגויה, או שזה לא מפתח ncryptsec תקין.",
  "Add your first account": "הוסיפו את החשבון הראשון שלכם",
- "Bring a key you already have, or make a new one.": "הביאו מפתח שכבר יש לכם, או צרו מפתח חדש.",
  "Options for {{name}}": "אפשרויות עבור {{name}}",
  "Back up {{name}}": "גיבוי {{name}}",
  "Its key is only in this browser.": "המפתח שלו נמצא רק בדפדפן הזה.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "הודעה: {{message}}",
  "Profile pictures on zaps": "תמונות פרופיל ב-Zap",
  "Loaded from sites those people chose.": "נטענות מאתרים שאותם אנשים בחרו.",
- "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "לא ניתן היה להתחבר לאף אחד מהריליים שלכם. נסו שוב בעוד דקה, או הפעילו מחדש את הדפדפן."
+ "A fresh key, made on this device.": "מפתח חדש שנוצר במכשיר הזה.",
+ "Accounts saved from Coaster or Sidecar.": "חשבונות שנשמרו מ-Coaster או מ-Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "לא ניתן היה להתחבר לאף אחד מהריליים שלכם. נסו שוב בעוד דקה, או הפעילו מחדש את הדפדפן.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה."
 }

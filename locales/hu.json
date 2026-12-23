@@ -87,7 +87,6 @@
  "Signing as": "Aláírás mint",
  "Pay from a different account": "Fizetés másik fiókból",
  "Use a different account": "Másik fiók használata",
- "Keep this account": "Marad ez a fiók",
  "Use {{name}} for all further payments on this site": "{{name}} használata a webhelyen minden további fizetéshez",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Ezek a fiókok itt nincsenek bejelentkezve. Ha választ egyet, ez a kérés megszakad, és az a fiók lesz az aktív. Ezután jelentkezzen ki a webhelyről, majd be újra.",
  "Keep signing as {{name}} for 30 minutes.": "Aláírás folytatása {{name}} néven 30 percig.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Adjon meg keretet satban, vagy törölje a jelölőnégyzetet.",
  "Enter your PIN.": "Adja meg a PIN-kódot.",
  "From a tab that isn’t in view.": "Egy nem látható lapról.",
- "Show it": "Megjelenítés",
+ "Show tab": "Lap megjelenítése",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Ezen a számlán nincs összeg, a Coaster pedig csak olyan számlát fizet ki, amelyen van, ezért nem történt fizetés.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "A Coaster egyszerre legfeljebb {{max}} satot tud fizetni, ezért nem történt fizetés.",
  "I understand": "Megértettem",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "típus: {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Helytelen jelszó, vagy nem érvényes ncryptsec kulcs.",
  "Add your first account": "Adja hozzá az első fiókját",
- "Bring a key you already have, or make a new one.": "Használja meglévő kulcsát, vagy hozzon létre újat.",
  "Options for {{name}}": "{{name}} beállításai",
  "Back up {{name}}": "{{name}} biztonsági mentése",
  "Its key is only in this browser.": "A kulcsa csak ebben a böngészőben van meg.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Üzenet: {{message}}",
  "Profile pictures on zaps": "Profilképek a zapeknél",
  "Loaded from sites those people chose.": "Az adott személyek által választott oldalakról töltődnek be.",
- "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Egyik reléhez sem sikerült csatlakozni. Próbáld újra egy perc múlva, vagy indítsd újra a böngészőt."
+ "A fresh key, made on this device.": "Új kulcs, ezen az eszközön létrehozva.",
+ "Accounts saved from Coaster or Sidecar.": "A Coasterből vagy a Sidecarból mentett fiókok.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Egyik reléhez sem sikerült csatlakozni. Próbáld újra egy perc múlva, vagy indítsd újra a böngészőt.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva."
 }

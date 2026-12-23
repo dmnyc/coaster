@@ -55,7 +55,7 @@
   // ---- the tab ----
   function tab(app) {
     const { accounts, activePubkey } = app.state;
-    if (!accounts.length) return [h('div.empty', null, h('h2', null, t('Add your first account')), h('p.note', null, t('Bring a key you already have, or make a new one.'))), ...addChoices(app)];
+    if (!accounts.length) return [h('h2', null, t('Add your first account')), ...addChoices(app)];
     const list = h('ul.list');
     let dragged = null;
     const rows = accounts.map((a) => {
@@ -150,7 +150,7 @@
           },
         }),
       ];
-    });
+    }, { card: t('Cancel') });
   }
 
   // ---- backing up one key ----
@@ -246,13 +246,19 @@
   }
 
   // ---- adding ----
-  const addChoices = (app) => [UI.stack(
-    h('button', { onclick: () => importSheet(app) }, t('Import a key')),
-    h('button', { onclick: () => createSheet(app) }, t('Create a new account')),
-    h('button', { onclick: () => restoreSheet(app) }, t('Restore a vault')))];
+  // The first time, on a page that also says what this is. After that, a card with the same three.
+  const WAYS = () => [
+    ['key', t('Import a key'), t('nsec, ncryptsec or hex'), importSheet],
+    ['plus', t('Create a new account'), t('A fresh key, made on this device.'), createSheet],
+    ['fileText', t('Restore a vault'), t('Accounts saved from Coaster or Sidecar.'), restoreSheet],
+  ];
+  const addChoices = (app) => [h('p.note', null, UI.pitch()), h('ul.list.choices', null,
+    WAYS().map(([sign, name, detail, open]) => h('li.item', null, h('button.item-main', { onclick: () => open(app) },
+      h('span.way', null, icon(sign)), h('span.who', null, h('span.who-name', null, name), h('span.who-sub', null, detail)), icon('next')))))];
   // As in Sidecar: here and at the foot of the switcher.
   const addLabel = () => UI.footLabel('plus', t('Add account'));
-  const addSheet = (app) => sheet(t('Add account'), () => addChoices(app));
+  const addSheet = (app) => sheet(t('Add account'), () => h('div.buttons.stack.choices', null,
+    WAYS().map(([sign, name, , open]) => h('button.icon-label', { onclick: () => open(app) }, icon(sign), h('span', null, name)))), { card: t('Cancel') });
 
   function createSheet(app) {
     sheet(t('Create a new account'), () => [
@@ -268,7 +274,7 @@
           backupSheet(app, app.state.accounts.find((a) => a.pubkey === made.pubkey), true);
         },
       }),
-    ]);
+    ], { card: t('Cancel') });
   }
 
   function importSheet(app) {

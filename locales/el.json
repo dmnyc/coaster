@@ -87,7 +87,6 @@
  "Signing as": "Υπογραφή ως",
  "Pay from a different account": "Πληρωμή από διαφορετικό λογαριασμό",
  "Use a different account": "Χρήση άλλου λογαριασμού",
- "Keep this account": "Διατήρηση αυτού του λογαριασμού",
  "Use {{name}} for all further payments on this site": "Χρήση του {{name}} για όλες τις επόμενες πληρωμές σε αυτόν τον ιστότοπο",
  "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Αυτοί οι λογαριασμοί δεν έχουν συνδεθεί εδώ. Αν επιλέξετε έναν, αυτό το αίτημα ακυρώνεται και ο λογαριασμός γίνεται ενεργός. Έπειτα αποσυνδεθείτε από τον ιστότοπο και συνδεθείτε ξανά.",
  "Keep signing as {{name}} for 30 minutes.": "Συνέχιση υπογραφής ως {{name}} για 30 λεπτά.",
@@ -101,7 +100,7 @@
  "Enter a budget in sats, or uncheck the box.": "Εισαγάγετε έναν προϋπολογισμό σε sats ή καταργήστε την επιλογή του πλαισίου.",
  "Enter your PIN.": "Εισαγάγετε το PIN σας.",
  "From a tab that isn’t in view.": "Από καρτέλα που δεν φαίνεται.",
- "Show it": "Εμφάνιση καρτέλας",
+ "Show tab": "Εμφάνιση καρτέλας",
  "This invoice has no amount, and Coaster only pays an invoice that states one, so nothing was paid.": "Αυτό το τιμολόγιο δεν έχει ποσό και το Coaster πληρώνει μόνο τιμολόγια που το αναφέρουν, οπότε δεν πληρώθηκε τίποτα.",
  "Coaster can’t pay more than {{max}} sats at once, so nothing was paid.": "Το Coaster δεν μπορεί να πληρώσει πάνω από {{max}} sats τη φορά, οπότε δεν πληρώθηκε τίποτα.",
  "I understand": "Κατανοώ",
@@ -251,7 +250,6 @@
  "kind {{kind}}": "είδος {{kind}}",
  "Incorrect password, or not a valid ncryptsec key.": "Λάθος κωδικός πρόσβασης ή μη έγκυρο κλειδί ncryptsec.",
  "Add your first account": "Προσθέστε τον πρώτο σας λογαριασμό",
- "Bring a key you already have, or make a new one.": "Φέρτε ένα κλειδί που έχετε ήδη ή δημιουργήστε νέο.",
  "Options for {{name}}": "Επιλογές για {{name}}",
  "Back up {{name}}": "Αντίγραφο ασφαλείας για {{name}}",
  "Its key is only in this browser.": "Το κλειδί του υπάρχει μόνο σε αυτό το πρόγραμμα περιήγησης.",
@@ -639,6 +637,8 @@
  "Message: {{message}}": "Μήνυμα: {{message}}",
  "Profile pictures on zaps": "Εικόνες προφίλ στα zap",
  "Loaded from sites those people chose.": "Φορτώνονται από ιστότοπους που επέλεξαν αυτά τα άτομα.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό.",
- "None of your relays would open. Try again in a minute, or restart the browser.": "Δεν ήταν δυνατή η σύνδεση με κανένα από τα relay σας. Δοκιμάστε ξανά σε ένα λεπτό ή επανεκκινήστε το πρόγραμμα περιήγησης."
+ "A fresh key, made on this device.": "Ένα νέο κλειδί, φτιαγμένο σε αυτή τη συσκευή.",
+ "Accounts saved from Coaster or Sidecar.": "Λογαριασμοί αποθηκευμένοι από το Coaster ή το Sidecar.",
+ "None of your relays would open. Try again in a minute, or restart the browser.": "Δεν ήταν δυνατή η σύνδεση με κανένα από τα relay σας. Δοκιμάστε ξανά σε ένα λεπτό ή επανεκκινήστε το πρόγραμμα περιήγησης.",
+ "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό."
 }
