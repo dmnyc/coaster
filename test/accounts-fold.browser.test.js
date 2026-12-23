@@ -49,11 +49,6 @@ test('folding the accounts', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await rows(), [...all.slice(0, 4), all[6]]);
   });
 
-  await t.test('a folded list keeps its order under Alt and an arrow', async () => {
-    await x.evaluate(`document.querySelector('.item .item-main').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true }))`);
-    assert.deepEqual((await x.ok({ type: 'COASTER_GET_STATE' })).accounts.map((a) => a.pubkey), all);
-  });
-
   await t.test('leaving the tab folds it, and a new account opens it', async () => {
     await press();
     await x.press('Sites', '.tabs');

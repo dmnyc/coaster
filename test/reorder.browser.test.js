@@ -72,5 +72,42 @@ test('ordering accounts', { timeout: 60000 }, async (t) => {
     await x.reload();
     assert.deepEqual(await names(), [one, two, three]);
   });
+  await t.test('a folded list opens when a row is dragged, or moved with the keyboard', async () => {
+    for (const name of ['Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Ivy']) await x.ok({ type: 'COASTER_ADD_ACCOUNT', generate: true, name });
+    const all = await kept();
+    const last = all[8];
+    for (const [active, from] of [[all[0], 1], [last, 0], [last, 4]]) {
+      await x.ok({ type: 'COASTER_REORDER_ACCOUNTS', pubkeys: all });
+      await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: active });
+      await x.reload();
+      const shown = await x.evaluate(`[...document.querySelectorAll('.item')].map((e) => e.dataset.pubkey)`);
+      assert.equal(shown.length, 5);
+      // Down by two rows' worth from where it was, wherever opening the list put it.
+      const p = await at(from);
+      const row = (await tops())[from];
+      await mouse('mousePressed', p);
+      for (const by of [4, 10, 20, 30]) { await mouse('mouseMoved', [p[0], p[1] + by]); await sleep(20); }
+      await sleep(60);
+      const [count, top] = await x.evaluate(`[document.querySelectorAll('.item').length, Math.round(document.querySelector('.item.dragging').getBoundingClientRect().top)]`);
+      assert.equal(count, 9);
+      assert.ok(Math.abs(top - row - 30) <= 2, 'the row left the pointer: ' + [row, top]);
+      const end = await x.evaluate(`(() => { const r = document.querySelectorAll('.item:not(.dragging)')[5].getBoundingClientRect(); return [r.left + 60, r.bottom - 4]; })()`);
+      await mouse('mouseMoved', end);
+      await sleep(60);
+      if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'drag-folded.png', { width: 360, height: 640 });
+      await mouse('mouseReleased', end);
+      await sleep(350);
+      const rest = all.filter((pk) => pk !== shown[from]);
+      assert.deepEqual(await kept(), [...rest.slice(0, 6), shown[from], ...rest.slice(6)]);
+    }
+    await x.ok({ type: 'COASTER_REORDER_ACCOUNTS', pubkeys: all });
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: all[0] });
+    await x.reload();
+    await x.evaluate(`document.querySelectorAll('.item .item-main')[4].focus()`);
+    await x.cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40, modifiers: 1 });
+    await sleep(300);
+    assert.deepEqual(await kept(), [...all.slice(0, 4), all[5], all[4], ...all.slice(6)]);
+    assert.equal(await x.evaluate(`document.activeElement.closest('.item').dataset.pubkey`), all[4]);
+  });
   assert.deepEqual(x.errors, []);
 });

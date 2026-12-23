@@ -122,8 +122,8 @@
       h('span.who-sub', null, tSec('Its key is only in this browser.'))), icon('next'));
   }
   // Dragging a row, as in Sidecar: it lifts and follows the pointer, a line shows where it will land,
-  // and the others stay where they are until it is let go. Alt and an arrow key do the same. Not in a
-  // folded list, where the ones out of sight would have no place.
+  // and the others stay where they are until it is let go. Alt and an arrow key do the same. A
+  // folded list opens first, so every place in it can be reached.
   function sortable(app, list) {
     const START = 6; // less than this is a click
     const EDGE = 48; // this near the top or bottom, the page scrolls along
@@ -144,6 +144,7 @@
       app.state.accounts = order.map((pk) => was.find((a) => a.pubkey === pk));
       send('COASTER_REORDER_ACCOUNTS', { pubkeys: order }).catch((e) => { UI.fault(e); app.reload(); });
     };
+    const open = () => { if (list.matches('.folded')) { unfold(); paintList(); } };
     const clear = () => { for (const li of rows()) li.classList.remove('land-before', 'land-after'); };
     // The row that would come after the one held, or null at the end.
     const aim = (li, now) => {
@@ -185,7 +186,7 @@
     };
     list.addEventListener('pointerdown', (e) => {
       const li = e.target.closest('.item');
-      if (!li || list.matches('.folded') || e.button || e.pointerType === 'touch' || !e.target.closest('.item-main')) return; // a finger scrolls
+      if (!li || e.button || e.pointerType === 'touch' || !e.target.closest('.item-main')) return; // a finger scrolls
       const view = document.getElementById('view');
       held = { li, y: e.clientY, now: e.clientY, scroll: view.scrollTop, view, moving: false };
     });
@@ -194,6 +195,10 @@
       held.now = e.clientY;
       if (held.moving || Math.abs(e.clientY - held.y) < START) return;
       held.moving = true;
+      // The active row is shown early while folded, so opening the list can move the one held.
+      const top = held.li.getBoundingClientRect().top;
+      open();
+      held.y += held.li.getBoundingClientRect().top - top;
       list.setPointerCapture(e.pointerId);
       held.li.classList.add('dragging');
       list.classList.add('sorting');
@@ -205,10 +210,11 @@
     list.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && held && held.moving) { e.stopPropagation(); drop(false); return; }
       const li = e.target.closest('.item');
-      if (!li || list.matches('.folded') || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      if (!li || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
       e.preventDefault();
+      open();
       const by = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling;
-      if (!by) return;
+      if (!by) { e.target.focus(); return; }
       place(() => { if (e.key === 'ArrowUp') by.before(li); else by.after(li); });
       e.target.focus();
     });
