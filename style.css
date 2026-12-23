@@ -82,6 +82,15 @@
 body, .sheet { background: var(--room) var(--bg); background-size: auto, auto, auto, 19px 33px; }
 [data-mode="blackout"] :is(body, .sheet) { background-size: auto, 19px 33px; }
 body { margin: 0; min-height: 100vh; color: var(--text); font: 400 14px/1.45 Manrope, system-ui, sans-serif; overflow-wrap: anywhere; }
+
+/* As in Sidecar: the interface is not a page to select, and what you might want to copy is. When
+   adding something of that kind, list it here, or give it .selectable. */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, select, .selectable,
+.mono, .npub-row, .relay-url, .about-version, .error, .content, .tx-details .row-val,
+#approval :is(.host, .about) { -webkit-user-select: text; user-select: text; }
+#approval button { -webkit-user-select: none; user-select: none; }
+.mark { -webkit-user-drag: none; }
 h1, h2, p, ul { margin: 0; padding: 0; }
 h1 { font-size: 20px; font-weight: 600; line-height: 1.25; }
 h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
