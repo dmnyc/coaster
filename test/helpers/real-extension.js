@@ -438,6 +438,8 @@ async function startExtension({ relayDelayMs = 0, settings = {}, bare = false, c
       clearCalls: () => evaluate('window.__calls = []'),
       // The panel brought to the front, as it is when you use it: a hidden page's timers are held back.
       front: () => chrome.send('Page.bringToFront', {}, session.sessionId),
+      // Any DevTools call on the panel: real mouse and key input.
+      cdp: (method, params = {}) => chrome.send(method, params, session.sessionId),
       // The mouse, resting on something in the panel.
       hover: async (selector) => {
         const [px, py] = await evaluate(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);

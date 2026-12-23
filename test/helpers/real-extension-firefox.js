@@ -247,6 +247,17 @@ async function startExtension({ relayDelayMs = 0, settings = {}, relayOptions = 
           close: () => bd.send('browsingContext.close', { context }),
         };
       },
+      // A real mouse on the panel, down at the first point and up at the second. `points` is an expression
+      // for the two, read once the panel is in front: what it shows depends on the tab that is.
+      drag: async (points) => {
+        await selectTab(await browserIdOf(panel));
+        await sleep(500);
+        const [from, to] = await evaluate(points);
+        const move = ([px, py], duration) => ({ type: 'pointerMove', x: Math.round(px), y: Math.round(py), origin: 'viewport', duration });
+        await bd.send('input.performActions', { context: panel, actions: [{ type: 'pointer', id: 'mouse', parameters: { pointerType: 'mouse' }, actions: [
+          move(from, 0), { type: 'pointerDown', button: 0 }, move(to, 300), { type: 'pause', duration: 100 }, { type: 'pointerUp', button: 0 }] }] });
+        await bd.send('input.releaseActions', { context: panel });
+      },
       reload: async () => { await evaluate('void location.reload()'); await sleep(1500); await waitFor(`!!document.querySelector('.tabs')`, 15000); },
       close: cleanup,
     };

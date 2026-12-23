@@ -57,10 +57,9 @@
     const { accounts, activePubkey } = app.state;
     if (!accounts.length) return [h('h2', null, t('Add your first account')), ...addChoices(app)];
     const list = h('ul.list');
-    let dragged = null;
     const rows = accounts.map((a) => {
       const on = a.pubkey === activePubkey;
-      const li = h('li.item' + (on ? '.on' : ''), { draggable: accounts.length > 1 },
+      const li = h('li.item' + (on ? '.on' : ''), null,
         h('button.item-main', {
           'aria-pressed': String(on),
           onclick: () => app.activate(a.pubkey),
@@ -68,22 +67,10 @@
         h('div.item-actions', null, iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))),
         on ? self.PanelWallet.line(app) : null);
       li.dataset.pubkey = a.pubkey;
-      li.addEventListener('dragstart', (e) => { dragged = li; e.dataTransfer.effectAllowed = 'move'; li.classList.add('dragging'); });
-      li.addEventListener('dragover', (e) => {
-        if (!dragged || dragged === li) return;
-        e.preventDefault();
-        const box = li.getBoundingClientRect();
-        list.insertBefore(dragged, e.clientY < box.top + box.height / 2 ? li : li.nextSibling);
-      });
-      li.addEventListener('dragend', () => {
-        li.classList.remove('dragging');
-        dragged = null;
-        const order = [...list.children].map((x) => x.dataset.pubkey);
-        if (order.join() !== app.state.accounts.map((x) => x.pubkey).join()) reorder(app, order);
-      });
       return li;
     });
     list.append(...rows);
+    if (rows.length > 1) sortable(app, list);
     const here = h('div');
     app.siteHere(here);
     return [here, list, h('button.foot-btn', { onclick: () => addSheet(app) }, ...addLabel()), reminder(app)].filter(Boolean);
@@ -97,28 +84,103 @@
       h('span.who-name.name', { dir: 'auto' }, tSec('Back up {{name}}', { name: nameOf(a) })),
       h('span.who-sub', null, tSec('Its key is only in this browser.'))), icon('next'));
   }
-  async function reorder(app, pubkeys) {
-    await send('COASTER_REORDER_ACCOUNTS', { pubkeys }).catch(UI.fault);
-    await app.reload();
+  // Dragging a row, as in Sidecar: it lifts and follows the pointer, a line shows where it will land,
+  // and the others stay where they are until it is let go. Alt and an arrow key do the same.
+  function sortable(app, list) {
+    const START = 6; // less than this is a click
+    const EDGE = 48; // this near the top or bottom, the page scrolls along
+    const rows = () => [...list.children];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let held = null; // { li, y, now, scroll, view, moving }
+    // Everything slides from where it was seen to where it belongs.
+    const place = (change) => {
+      const before = new Map(rows().map((li) => [li, li.getBoundingClientRect().top]));
+      change();
+      for (const li of still ? [] : rows()) {
+        const by = before.get(li) - li.getBoundingClientRect().top;
+        if (by) li.animate({ transform: [`translateY(${by}px)`, 'none'] }, { duration: 180, easing: 'ease-out' });
+      }
+      const order = rows().map((li) => li.dataset.pubkey);
+      const was = app.state.accounts;
+      if (order.join() === was.map((a) => a.pubkey).join()) return;
+      app.state.accounts = order.map((pk) => was.find((a) => a.pubkey === pk));
+      send('COASTER_REORDER_ACCOUNTS', { pubkeys: order }).catch((e) => { UI.fault(e); app.reload(); });
+    };
+    const clear = () => { for (const li of rows()) li.classList.remove('land-before', 'land-after'); };
+    // The row that would come after the one held, or null at the end.
+    const aim = (li, now) => {
+      const others = rows().filter((o) => o !== li);
+      return { others, next: others.find((o) => { const r = o.getBoundingClientRect(); return now < r.top + r.height / 2; }) || null };
+    };
+    const follow = () => {
+      if (!held || !held.moving) return;
+      if (!list.isConnected) { held = null; return; }
+      const { li, view, now } = held;
+      const box = view.getBoundingClientRect();
+      if (now < box.top + EDGE) view.scrollTop -= 7;
+      else if (now > box.bottom - EDGE) view.scrollTop += 7;
+      li.style.transform = `translateY(${now - held.y + view.scrollTop - held.scroll}px)`;
+      const { others, next } = aim(li, now);
+      clear();
+      if (next !== li.nextElementSibling) { // else it lands where it was
+        if (next) next.classList.add('land-before'); else others[others.length - 1].classList.add('land-after');
+      }
+      requestAnimationFrame(follow);
+    };
+    const drop = (keep) => {
+      if (!held) return;
+      const { li, moving, now } = held;
+      held = null;
+      if (!moving) return;
+      const { next } = aim(li, now); // now, not at the last frame: a quick drag may have had none
+      clear();
+      place(() => {
+        li.classList.remove('dragging');
+        list.classList.remove('sorting');
+        li.style.transform = '';
+        if (keep) list.insertBefore(li, next);
+      });
+      // Letting go is not a click on the row.
+      const swallow = (e) => { e.stopPropagation(); e.preventDefault(); };
+      list.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => list.removeEventListener('click', swallow, true));
+    };
+    list.addEventListener('pointerdown', (e) => {
+      const li = e.target.closest('.item');
+      if (!li || e.button || e.pointerType === 'touch' || !e.target.closest('.item-main')) return; // a finger scrolls
+      const view = document.getElementById('view');
+      held = { li, y: e.clientY, now: e.clientY, scroll: view.scrollTop, view, moving: false };
+    });
+    list.addEventListener('pointermove', (e) => {
+      if (!held) return;
+      held.now = e.clientY;
+      if (held.moving || Math.abs(e.clientY - held.y) < START) return;
+      held.moving = true;
+      list.setPointerCapture(e.pointerId);
+      held.li.classList.add('dragging');
+      list.classList.add('sorting');
+      follow();
+    });
+    list.addEventListener('pointerup', () => drop(true));
+    list.addEventListener('pointercancel', () => drop(false));
+    list.addEventListener('pointerleave', () => { if (held && !held.moving) held = null; });
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && held && held.moving) { e.stopPropagation(); drop(false); return; }
+      const li = e.target.closest('.item');
+      if (!li || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      e.preventDefault();
+      const by = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling;
+      if (!by) return;
+      place(() => { if (e.key === 'ArrowUp') by.before(li); else by.after(li); });
+      e.target.focus();
+    });
   }
 
   // ---- one account ----
   function accountSheet(app, pubkey) {
-    sheet(t('Account'), ({ close, redraw }) => {
-      const all = app.state.accounts;
-      const a = all.find((x) => x.pubkey === pubkey);
+    sheet(t('Account'), ({ close }) => {
+      const a = app.state.accounts.find((x) => x.pubkey === pubkey);
       if (!a) return h('p', null, t('This account was removed.'));
-      const at = all.indexOf(a);
-      const move = (by) => async () => {
-        const order = all.map((x) => x.pubkey);
-        order.splice(at + by, 0, ...order.splice(at, 1));
-        await reorder(app, order);
-        redraw();
-      };
-      const up = iconButton('up', t('Move up'), move(-1));
-      const down = iconButton('down', t('Move down'), move(1));
-      up.disabled = at === 0;
-      down.disabled = at === all.length - 1;
       const npub = npubOf(a);
       return [
         h('h2.account-name.name', { dir: 'auto' }, nameOf(a)),
@@ -126,7 +188,6 @@
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
         h('div.rows', null,
           link(tSec('Back up private key'), () => backupSheet(app, a)),
-          all.length > 1 ? h('div.row-link.plain', null, h('span.row-link-label', null, t('Position')), h('div.item-actions', null, up, down)) : null,
           link(t('Remove account'), () => removeSheet(app, a, close))),
       ];
     });

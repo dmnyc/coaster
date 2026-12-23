@@ -45,7 +45,6 @@
     down: 'M12 5v14M6 13l6 6 6-6',
     trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
     refresh: 'M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10', // Sidecar's: its arrowhead stays open when small and thick
-    drag: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
     // What an activity row did: Sidecar's drawings, so the two lists read alike.
     feather: 'M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8L2 22M17.5 15L9 15',
     userCheck: 'M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M12.5 7a4 4 0 1 0 -8 0 4 4 0 0 0 8 0M17 11L19 13 23 9',
@@ -155,11 +154,11 @@
   function avatar(a, cls) {
     const box = h('span.avatar' + (cls ? '.' + cls : ''), { 'aria-hidden': 'true' });
     // The mark in eggshell: the brand's orange is for Coaster itself, not for whoever has no picture.
-    const none = () => box.replaceChildren(h('img.mark', { src: 'icons/person.svg', alt: '' }));
+    const none = () => box.replaceChildren(h('img.mark', { src: 'icons/person.svg', alt: '', draggable: false }));
     if (!/^https:\/\//i.test(a.picture || '')) none();
     else {
       const known = seen.has(a.picture);
-      const img = h(known ? 'img' : 'img.new', { alt: '', referrerPolicy: 'no-referrer', decoding: known ? 'sync' : 'async' });
+      const img = h(known ? 'img' : 'img.new', { alt: '', draggable: false, referrerPolicy: 'no-referrer', decoding: known ? 'sync' : 'async' });
       img.onload = () => { seen.add(a.picture); box.replaceChildren(img); };
       img.onerror = none;
       img.src = a.picture;

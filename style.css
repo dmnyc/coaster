@@ -286,7 +286,12 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px; border: 0; }
 button.item-main:hover { background: none; }
 :is(.item-main, .row-link):focus-visible { outline-offset: -3px; }
-.dragging { opacity: .4; }
+.item.dragging { z-index: 2; border-radius: 12px; background: var(--raised); box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+.item.dragging::after { content: none; }
+.sorting, .sorting * { cursor: grabbing; }
+/* Where a dragged row will land. */
+:is(.land-before, .land-after)::before { content: ''; position: absolute; z-index: 3; inset-inline: 16px; top: -2px; height: 3px; border-radius: 3px; background: var(--accent); pointer-events: none; }
+.land-after::before { top: auto; bottom: -2px; }
 .stack { display: flex; flex: none; }
 .stack .avatar + .avatar { margin-inline-start: -10px; box-shadow: 0 0 0 2px var(--bg); }
 .choices { margin-top: 12px; }

@@ -57,6 +57,17 @@ test('Firefox', { timeout: 120000 }, async (t) => {
     await x.waitFor(`document.querySelector('.balance') && document.querySelector('.balance').textContent.includes('50,000')`);
   });
 
+  await t.test('dragging puts the accounts in order', async () => {
+    await x.ok({ type: 'COASTER_ADD_ACCOUNT', generate: true, name: 'Cal' });
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.me });
+    await x.reload();
+    await x.drag(`[...document.querySelectorAll('.item')].map((li) => { const r = li.querySelector('.item-main').getBoundingClientRect(); return [r.left + 60, r.top + r.height * .8]; })`);
+    await x.waitFor(`[...document.querySelectorAll('.item')].findIndex((li) => li.dataset.pubkey === '${x.me}') === 1`);
+    await x.sleep(300);
+    const s = await x.ok({ type: 'COASTER_GET_STATE' });
+    assert.deepEqual([s.accounts[1].pubkey, s.activePubkey], [x.me, x.me]);
+  });
+
   await t.test('a vault opens again', async () => {
     const r = await x.evaluate(`(async () => { const v = await AccountVault.seal([{ pubkey: '${x.me}', npub: '', name: 'Tester', picture: '', nsec: 'nsec-stand-in', nwc: null }], '12345678'); return (await AccountVault.open(JSON.parse(JSON.stringify(v)), '12345678')).length; })()`);
     assert.equal(r, 1);
