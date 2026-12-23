@@ -1,12 +1,6 @@
 {
   "repo": "dmnyc/sidecar",
-  "commit": "c30c02683f5da14b043c34bd2d49ec7a182d724c",
-  "ahead": {
-    "nwc-client.js": "Tries again when the relay connection fails, instead of waiting 30 seconds for an answer to a request that was never sent. Sidecar has the same bug.",
-    "signing-policy.js": "The hourly limit on deletions from a trusted site. From Sidecar’s 1.21.2, not on its main branch yet.",
-    "private-host.js": "siteKey, the name a site’s permissions are kept under. From Sidecar’s 1.21.2, not on its main branch yet.",
-    "ws-guard.js": "tend(), which closes a relay connection once nothing uses it. From Sidecar’s 1.21.2, not on its main branch yet."
-  },
+  "commit": "3aef8ca5eb3f788b1c86095ce9079fab5b19a086",
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
     "keystore.js": "a8bd3bd75c3b9df3f049fb9f08362a2470f42b08484ef3936210c069e232516d",
