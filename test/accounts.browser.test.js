@@ -86,6 +86,14 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
       await x.waitFor(`[...document.querySelectorAll('#view .item-main')].some((b) => b.textContent.startsWith('${host}'))`);
       await x.evaluate(`[...document.querySelectorAll('#view .item-main')].find((b) => b.textContent.startsWith('${host}')).click()`);
     };
+    // One account or several, the addresses line up, and so do the faces at the far end.
+    await x.worker(`addAuthorizedAccount('single.test', '${x.me}').then(() => setSiteAccount('single.test', '${x.me}'))`);
+    await x.press('Accounts', '.tabs'); await x.press('Sites', '.tabs');
+    await x.waitFor(`[...document.querySelectorAll('#view .item-main .stack')].some((s) => s.children.length > 1)`);
+    const edges = await x.evaluate(`(() => { const at = (q, side) => new Set([...document.querySelectorAll('#view .item-main ' + q)].map((e) => Math.round(e.getBoundingClientRect()[side]))).size;
+      return [new Set([...document.querySelectorAll('#view .item-main .stack')].map((s) => s.children.length)).size > 1, at('.who-name', 'left'), at('.stack', 'right')]; })()`);
+    if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'sites.png', { width: 360, height: 420 });
+    assert.deepEqual(edges, [true, 1, 1]);
     await open('one.test');
     await x.waitFor(`!!document.querySelector('.sheet-head .here-icon img')`);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'site-page.png', { width: 360, height: 480 });

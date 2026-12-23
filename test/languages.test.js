@@ -46,7 +46,7 @@ test('names and amounts are where they belong, and nothing is markup', () => {
 });
 
 test('the store listing fits, in every language the stores take', () => {
-  const dirs = fs.readdirSync(path.join(ROOT, '_locales'));
+  const dirs = fs.readdirSync(path.join(ROOT, '_locales')).filter((d) => !d.startsWith('.')); // Finder leaves files behind
   assert.equal(dirs.length, 21); // Chrome has no Urdu, and en-GB reads the English
   for (const d of dirs) {
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales', d, 'messages.json'), 'utf8'));

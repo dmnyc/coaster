@@ -14,8 +14,9 @@
 
   function row(app, s, onChange) {
     return h('li.item', null, h('button.item-main', { onclick: () => siteSheet(app, s.host, onChange) },
-      h('span.stack', null, s.accounts.slice(0, 3).map((a) => UI.avatar(person(app, a.pubkey), 'small'))),
-      h('span.who', null, h('span.who-name', null, s.host), h('span.who-sub' + (s.accounts.length ? '.name' : ''), { dir: 'auto' }, usedBy(app, s))), icon('next')));
+      h('span.who', null, h('span.who-name', null, s.host), h('span.who-sub' + (s.accounts.length ? '.name' : ''), { dir: 'auto' }, usedBy(app, s))),
+      // At the end, so that one face or three, every address starts in the same place.
+      h('span.stack', null, s.accounts.slice(0, 3).map((a) => UI.avatar(person(app, a.pubkey), 'small'))), icon('next')));
   }
 
   const findApps = () => h('button.foot-btn', { onclick: () => UI.openList('apps') }, ...UI.footLabel('away', t('Find Nostr apps')));
