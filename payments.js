@@ -106,6 +106,11 @@ async function grantWeblnRead(host, pubkey) {
   m[host + '|' + pubkey] = 1;
   await ssetSession({ [WEBLN_READ_GRANT_KEY]: m });
 }
+async function revokeWeblnRead(host, pubkey) {
+  const m = (await sgetSession(WEBLN_READ_GRANT_KEY))[WEBLN_READ_GRANT_KEY] || {};
+  for (const k of Object.keys(m)) if (pubkey ? k === host + '|' + pubkey : k.startsWith(host + '|')) delete m[k];
+  await ssetSession({ [WEBLN_READ_GRANT_KEY]: m });
+}
 function hiddenTabIdFrom(origin) {
   return origin && origin.inView === false && origin.tabId != null ? origin.tabId : null;
 }
@@ -558,12 +563,16 @@ function payFromChoice(decision, offered) {
 }
 
 function payInvoiceCore(invoiceRaw, host, pubkey, memo, originWindowId, opts) {
+  const askedAt = Date.now(); // before the wait for any payment ahead of this one
   return withPayInFlight(() =>
-    withPayLock(pubkey, () => payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, opts))
+    withPayLock(pubkey, () => payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, { ...opts, askedAt }))
   );
 }
 async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, opts) {
   const origin = opts && opts.origin;
+  const askedAt = (opts && opts.askedAt) || Date.now();
+  // Too long in line: the page is about to give up, or has, and may ask again.
+  if (Date.now() - askedAt > REQUEST_TTL - 10000) throw rejectionError({ reason: 'timeout' });
   if (await isInvoicesDisabled(host)) throw new Error('Invoices are disabled for this site in Coaster');
   const invoice = String(invoiceRaw || '').replace(/^lightning:/i, '').trim();
   if (!invoice) throw new Error('No invoice provided');
@@ -665,12 +674,12 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
       invoice: invoice.length > 8192 ? invoice.slice(0, 8192) : invoice,
       needUnlock: KS.isLocked(),
       needApproval: true,
-    }, originWindowId);
+    }, originWindowId, askedAt);
     if (decision.action === 'disable_invoices') {
       await setInvoicesDisabled(host, true);
       throw new Error('Invoices are disabled for this site in Coaster');
     }
-    if (decision.action === 'reject') throw new Error('You rejected this payment');
+    if (decision.action === 'reject') throw decision.reason === 'timeout' ? rejectionError(decision) : new Error('You rejected this payment');
     if (KS.isLocked()) throw new Error('Keystore is locked');
     // Paying from another account. Chosen on Coaster's own card, so a page cannot ask for it,
     // and only from the accounts the card offered. Every later line, the budget below
@@ -701,7 +710,6 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
     }
   }
 
-  bumpAutoLock();
   let c;
   try {
     c = await walletClient(pubkey);

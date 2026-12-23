@@ -822,7 +822,8 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       relaxActive,
       status,
     });
-    const needApproval = autoPolicy.needApproval;
+    // Trust does not cover deletions: a request to vanish asks every relay to erase everything.
+    const needApproval = autoPolicy.needApproval || (method === 'signEvent' && POLICY.isDeletionKind(signKind));
 
     // THE GRADUATED OFFER. A sign card asks only "may this happen?"; "should it stop
     // asking?" is earned by repetition, per (host, account, kind). Only kinds that can carry
@@ -1052,7 +1053,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
         // depositing the user on the picked account after one signature breaks it — the
         // globally active account stays where the user left it. Login cards are the
         // exception: there the pick sets the client's identity up, and sticky is the point.
-        if (method === 'getPublicKey') await KS.setActive(activePubkey);
+        if (method === 'getPublicKey') await switchActive(activePubkey);
       }
 
       // "Wrong account" escape: detach this host from the account it's pinned to, make
@@ -1079,7 +1080,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
           throw new Error('This site is blocked in Coaster for that account');
         }
         await clearSiteAccount(host);
-        await KS.setActive(target);
+        await switchActive(target);
         // The relax window was earned by the identity we're leaving. Left standing it
         // would auto-approve the next request for the one arriving — a grant the user
         // never gave to that account.
@@ -1145,8 +1146,6 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       }
       // 'once' | 'trust' | 'relax' → proceed (after a successful unlock, if one was needed)
     }
-
-    bumpAutoLock();
 
     let result;
     if (method === 'getRelays') {

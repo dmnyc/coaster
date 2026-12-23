@@ -80,6 +80,9 @@ function isBatchableEntry(e) {
     if (isNip42AuthEvent(ev)) return false;
     if (globalThis.SidecarBaseline.isTracked(e.kind)) return false;
     if (policy ? !policy.isBatchableKind(e.kind) : e.kind === 9734) return false;
+    // Each is a login or an erasure whose meaning is in its tags, so each gets a card that says it.
+    if (e.kind === 27235 || e.kind === 24242 || (policy && policy.isDeletionKind(e.kind))) return false;
+    if (!ev || typeof ev.content !== 'string' || !ev.content.trim()) return false;
     if (policy && policy.isSensitiveAppDataEvent && policy.isSensitiveAppDataEvent(ev)) return false;
     if (policy && policy.checkSuspiciousSignEvent &&
         policy.checkSuspiciousSignEvent(ev, { activePubkey: e.data.activePubkey })) return false;
@@ -113,6 +116,7 @@ function memberViewOf(e) {
     const ev = p && (p.event || p);
     m.content = ev && typeof ev.content === 'string' ? ev.content : '';
     m.unreadable = !ev || ev.content == null;
+    m.event = ev;
   } else {
     m.plaintext = p && typeof p.plaintext === 'string' ? p.plaintext : '';
     m.peer = p && p.pubkey;
@@ -238,7 +242,8 @@ function waitForPanelPort(ms) {
 // ever join a batch. Answers "did the requests pile up, or arrive one at a time?" without
 
 // ---- T1: accept a request. Synchronous registration; never blocks. ----
-function openPrompt(data, originWindowId) {
+// `askedAt` is when the page asked, for a request that waited its turn before it got here.
+function openPrompt(data, originWindowId, askedAt) {
   // Security-flagged prompts and sensitive app-data (kind:30078 wallet/NWC) never
   // offer standing grants, relax shortcuts, or Trust nudges.
   if (data && (data.suspicious || data.secretWarning || data.sensitiveAppData)) {
@@ -259,13 +264,15 @@ function openPrompt(data, originWindowId) {
     const ev = data.method === 'signEvent' ? (data.params && (data.params.event || data.params)) : null;
     queue.push({
       id, host: data.host, method: data.method, scope: data.scope || 'nostr',
-      kind: ev ? ev.kind : null, data, ts: now, deadline: now + REQUEST_TTL,
+      kind: ev ? ev.kind : null, data, ts: now, deadline: (askedAt || now) + REQUEST_TTL,
       state: 'queued', display: 'none',
       // The window the requesting page lives in, so the approval surfaces on the
       // window the user is actually looking at (see driveOnce). undefined ⇒ unknown.
       originWindowId: originWindowId != null ? originWindowId : undefined,
     });
     callbacks.set(id, { resolve, settled: false });
+    // Take the card away the moment its time is up. The keepalive alarm is the fallback.
+    setTimeout(driveDisplay, Math.max(0, (askedAt || now) + REQUEST_TTL - now) + 50);
     ensureKeepalive();
     qPersist();
     broadcastQueue();
@@ -492,9 +499,16 @@ function kindGrantWanted(decision) {
   return !!decision && decision.action === 'once' && decision.alwaysKind === true;
 }
 
+const APPROVALS = new Set(['once', 'trust', 'relax', 'budget']);
 function settlePrompt(id, action, extra) {
   const cb = callbacks.get(id);
   if (!cb || cb.settled) return; // the `settled` guard makes any double-result a no-op → can't double-sign
+  // A yes after the deadline is no yes: the page has been told it timed out, may have asked
+  // again, and would be signed for or paid from twice.
+  if (APPROVALS.has(action)) {
+    const late = queue.find((e) => e.id === id);
+    if (late && Date.now() > late.deadline) { expireEntry(id, 'timeout'); qPersist(); broadcastQueue(); stopKeepaliveIfIdle(); driveDisplay(); return; }
+  }
   const entry = queue.find((e) => e.id === id); // capture before splicing, for decrypt coalescing
   cb.settled = true;
   callbacks.delete(id);

@@ -326,7 +326,13 @@
       const set = (next) => { memory.backup = next; changed(); redraw(); };
       const look = async () => set(await BACKUP.check(pubkey));
       if (!b) look();
-      const save = async () => { await BACKUP.save(pubkey); set({ state: 'current' }); UI.toast(t('Wallet backed up')); };
+      const save = async () => {
+        // Asked again now: another device may have saved a different wallet since the first look.
+        if (!risky) {
+          const now = await BACKUP.check(pubkey);
+          if (now.state === 'stale' || now.state === 'unknown') { set(now); return; }
+        }
+        await BACKUP.save(pubkey); set({ state: 'current' }); UI.toast(t('Wallet backed up')); };
       const restore = async () => { await BACKUP.restore(pubkey); known.delete(pubkey); close(); await reload(); UI.toast(t('Wallet restored')); };
       const remove = async () => {
         const left = await BACKUP.remove(pubkey);

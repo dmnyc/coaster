@@ -58,13 +58,7 @@ const CONTROL = {
   COASTER_REORDER_ACCOUNTS: ({ pubkeys }) => KS.reorderAccounts(pubkeys),
   COASTER_SET_PROFILE: ({ pubkey, name, picture }) => KS.setProfile(pubkey, { name: name || cocktailName(pubkey), picture }),
   async COASTER_SET_ACTIVE({ pubkey }) {
-    // Switching ends the 30-minute windows: with two accounts able to sign without asking, a
-    // mix-up goes out under the wrong name and nobody is asked.
-    const before = await KS.getActivePubkey();
-    const state = await KS.setActive(pubkey);
-    if (before && before !== pubkey) await RELAX.revokeAll();
-    syncRelaxBadge();
-    return state;
+    return switchActive(pubkey);
   },
   async COASTER_REMOVE_ACCOUNT({ pubkey, pin }) {
     // This may be the only copy of the key, so it takes the PIN here, where no caller can skip it.
@@ -201,6 +195,16 @@ const CONTROL = {
   async COASTER_SET_ALWAYS_ACTIVE({ host, on }) { await setAlwaysActiveHost(host, on === true); return true; },
   async COASTER_SET_INVOICES_DISABLED({ host, disabled }) { await setInvoicesDisabled(host, disabled === true); return true; },
   async COASTER_REMOVE_SITE_ACCOUNT({ host, pubkey }) {
+    // Everything it was allowed here goes with it, so signing in again starts from asking.
+    await PERMS.removeHost(pubkey, host);
+    await KINDS.revokeForHost(pubkey, host);
+    await BUDGETS.revoke(pubkey, host);
+    await RELAX.revoke(host, pubkey);
+    syncRelaxBadge();
+    await revokeWeblnRead(host, pubkey);
+    await clearApproveCount(host, pubkey);
+    await forgetSecretReleases(host, pubkey);
+    forgetStandingApprovals(host);
     await removeAuthorizedAccount(host, pubkey);
     if ((await getSiteAccount(host)) === pubkey) await clearSiteAccount(host);
     return true;
@@ -224,6 +228,7 @@ const CONTROL = {
     await clearAlwaysActiveHost(host);
     await clearInvoicesDisabled(host);
     forgetStandingApprovals(host);
+    await revokeWeblnRead(host);
     await clearApproveCountsForHost(host);
     await forgetSecretReleases(host);
     await RELAX.revokeForHost(host);
@@ -296,6 +301,9 @@ const CONTROL = {
   // counts toward "you approve this a lot".
   COASTER_PROMPT_RESULT({ ids, action, extra }) {
     (ids || []).forEach((id, i) => settlePrompt(id, action, i ? { ...extra, uncounted: true } : extra));
+    // Someone answered, so someone is here. Requests that need no answer do not count: a busy tab
+    // would keep Coaster unlocked all night.
+    bumpAutoLock();
     return true;
   },
   COASTER_REJECT_ALL_PENDING() {

@@ -124,6 +124,7 @@ test('locking, unlocking and restarting', { timeout: 60000 }, async (t) => {
         require('node:fs').writeFileSync(process.env.SHOTS + 'popup' + (mode && '-' + mode) + '.png', Buffer.from(shot.data, 'base64'));
       }
     }
+    await p.waitFor(`!document.querySelector('.card .primary').disabled`); // held for a moment, against a double-click
     await p.evaluate(`document.querySelector('.card .primary').click()`);
     assert.equal((await answer()).ok.pubkey, x.me);
   });

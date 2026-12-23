@@ -6,14 +6,16 @@ const { startExtension, sleep, _internals } = require('./real-extension.js');
 async function startWithSites(options = {}) {
   const server = await _internals.startRelay({
     tls: _internals.localCert(),
-    http: (q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); r.end('<!doctype html><title>site</title><h1>' + q.headers.host + '</h1>'); },
+    http: (q, r) => { r.writeHead(200, { 'content-type': 'text/html', ...(q.url === '/sandboxed' ? { 'content-security-policy': 'sandbox allow-scripts' } : {}) }); r.end('<!doctype html><title>site</title><h1>' + q.headers.host + '</h1>'); },
   });
+  // The same first site over plain http, and a page either can serve sandboxed.
+  const plain = await _internals.startRelay({ http: (q, r) => { r.writeHead(200, { 'content-type': 'text/html' }); r.end('<!doctype html><title>plain</title>'); } });
   const x = await startExtension({
     ...options,
-    chromeArgs: ['--host-resolver-rules=MAP one.test 127.0.0.1:' + server.port + ', MAP two.test 127.0.0.1:' + server.port + (options.hosts ? ', ' + options.hosts : ''), ...(options.chromeArgs || [])],
-  }).catch((e) => { server.close(); throw e; });
+    chromeArgs: ['--host-resolver-rules=MAP one.test:80 127.0.0.1:' + plain.port + ', MAP one.test 127.0.0.1:' + server.port + ', MAP two.test 127.0.0.1:' + server.port + (options.hosts ? ', ' + options.hosts : ''), ...(options.chromeArgs || [])],
+  }).catch((e) => { server.close(); plain.close(); throw e; });
   const close = x.close;
-  x.close = () => { close(); server.close(); };
+  x.close = () => { close(); server.close(); plain.close(); };
   x.ok = async (m) => {
     const r = await x.message(m);
     if (!r || !r.ok) throw new Error(m.type + ': ' + JSON.stringify(r));

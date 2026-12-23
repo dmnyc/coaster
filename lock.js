@@ -184,6 +184,16 @@ async function relaxPerAccount() {
   return ((await sget('sidecar_settings')).sidecar_settings || {}).relaxPerAccount === true;
 }
 
+// Switching ends the 30-minute windows, wherever it is done from: with two accounts able to sign
+// without asking, a mix-up goes out under the wrong name and nobody is asked.
+async function switchActive(pubkey) {
+  const before = await KS.getActivePubkey();
+  const state = await KS.setActive(pubkey);
+  if (before && before !== pubkey) await RELAX.revokeAll();
+  syncRelaxBadge();
+  return state;
+}
+
 function syncRelaxBadge() {
   RELAX.active().then(async (grants) => {
     chrome.runtime.sendMessage({ type: 'COASTER_EVENT', event: 'relaxChanged' }).catch(() => {});

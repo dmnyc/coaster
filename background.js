@@ -88,7 +88,10 @@ function fromPage(message, sender, sendResponse) {
   // page that could name its site could borrow another site's permissions.
   let url = null;
   try { url = new URL((sender && sender.url) || ''); } catch (_) {}
-  const host = url ? url.host : '';
+  const host = siteKey((sender && sender.url) || '');
+  // A sandboxed page has the address of its site and none of its standing. Hosts serve strangers'
+  // uploads that way.
+  if (sender && sender.origin === 'null') { sendResponse({ ok: false, error: 'Coaster does not work in a sandboxed page' }); return false; }
 
   if (message.type === 'COASTER_GET_PAGE_SETTINGS') {
     sget('sidecar_settings').then(({ sidecar_settings: s }) =>

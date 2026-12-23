@@ -349,6 +349,7 @@ async function reviewPayment({ to, amount, comment }) {
 // An invoice being paid from the panel right now. A second press, or a second panel, must not
 // send it again.
 const panelPaying = new Set();
+const PANEL_WAIT_MS = 30000; // this, plus the longest a payment takes, is under ui.js's SEND_TIMEOUT_MS
 async function payFromPanel(pubkey, raw) {
   const invoice = String(raw || '').trim().toLowerCase();
   if (panelPaying.has(invoice)) throw codedError('already-paying', 'This payment is already being sent');
@@ -356,8 +357,12 @@ async function payFromPanel(pubkey, raw) {
   await walletFor(pubkey);
   if (panelPaying.has(invoice)) throw codedError('already-paying', 'This payment is already being sent');
   panelPaying.add(invoice);
+  const askedAt = Date.now();
   try {
     return await withPayInFlight(() => withPayLock(pubkey, async () => {
+      // Behind a site's payment card for so long that the panel may give up before this is sent.
+      // It would then go out by itself later, perhaps after a second try.
+      if (Date.now() - askedAt > PANEL_WAIT_MS) throw codedError('waited', 'Coaster did not answer. Try again.');
       bumpAutoLock();
       const c = await walletFor(pubkey);
       const hash = bolt11PaymentHash(invoice);

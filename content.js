@@ -64,7 +64,10 @@
       clearTimeout(timer);
       post({ scope: d.scope, kind: 'response', id: d.id, response });
     };
-    const timer = setTimeout(() => reply({ ok: false, error: 'Coaster did not respond (timed out). Try again.' }), TIMEOUT_MS);
+    const money = d.scope === 'webln' && /^(send|keysend|lnurl)/i.test(String(d.method));
+    const timer = setTimeout(() => reply({ ok: false, error: money
+      ? 'Coaster did not respond in time. The payment may still have gone through. Check your wallet before trying again.'
+      : 'Coaster did not respond (timed out). Try again.' }), TIMEOUT_MS);
     const message = { type, method: d.method, params: d.params, visible: document.visibilityState === 'visible' };
 
     // Retried once, and only when Chrome says the message was never delivered. "Port closed"

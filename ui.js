@@ -87,11 +87,13 @@
   const SEND_TIMEOUT_MS = 90000; // longer than a payment may take to confirm
   function send(type, fields) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(t('Coaster did not answer. Try again.'))), SEND_TIMEOUT_MS);
+      // No answer about a payment is not a no.
+      const silence = () => (type === 'COASTER_WALLET_PAY' ? Object.assign(new Error('No answer'), { key: 'unknown-outcome' }) : new Error(t('Coaster did not answer. Try again.')));
+      const timer = setTimeout(() => reject(silence()), SEND_TIMEOUT_MS);
       chrome.runtime.sendMessage({ ...fields, type }, (r) => {
         clearTimeout(timer);
         const err = chrome.runtime.lastError;
-        if (err || !r) { reject(new Error(t('Coaster did not answer. Try again.'))); return; }
+        if (err || !r) { reject(silence()); return; }
         if (r.ok) { resolve(r.result); return; }
         reject(Object.assign(new Error(r.error || t('Something went wrong')), { key: r.errorKey, params: r.errorParams }));
       });
@@ -432,21 +434,20 @@
 
   // The site in the front tab of this window, or ''.
   const frontTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || {};
-  // That site's own icon, or a globe when it has none or it does not load. For the Accounts tab only:
-  // a site picks its icon, so on an approval it could dress as another.
-  async function siteIcon() {
+  const hostOf = (tab) => self.siteKey(tab.url);
+  // A site's own icon, from a tab it is open in, or a globe when there is none or it does not load.
+  // Never on an approval: a site picks its icon, so there it could dress as another.
+  async function siteIcon(host) {
     const box = h('span.here-icon', null, icon('globe'));
-    const url = (await frontTab()).favIconUrl || '';
+    const tabs = [await frontTab(), ...await chrome.tabs.query({})];
+    const url = (tabs.find((tab) => tab.favIconUrl && hostOf(tab) === host) || {}).favIconUrl || '';
     if (!/^(https?:|data:image\/)/i.test(url)) return box;
     const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'sync' });
     img.onload = () => box.replaceChildren(img);
     img.src = url;
     return box;
   }
-  async function currentHost() {
-    const tab = await frontTab();
-    try { const u = new URL(tab.url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.host : ''; } catch (_) { return ''; }
-  }
+  const currentHost = async () => hostOf(await frontTab());
 
   Object.assign(UI, { logo, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, currentHost, siteIcon });
 })();

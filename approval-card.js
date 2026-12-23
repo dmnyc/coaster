@@ -160,7 +160,8 @@
     return members.map((m) => {
       const text = m.method === 'signEvent' ? m.content : m.plaintext;
       const said = text ? describeSealed(text) : '';
-      return h('div.block', null, said ? h('div', null, said) : text ? textBlock(text) : h('div.note', null, tSec('No text')));
+      return h('div.block', null, said ? h('div', null, said) : text ? textBlock(text) : h('div.note', null, tSec('No text')),
+        m.event ? disclosure(tSec('Show event'), tSec('Hide event'), () => h('pre.content.mono', null, JSON.stringify(m.event, null, 2))) : null);
     });
   }
 
@@ -220,6 +221,8 @@
     let armTimer = null;
     let unread = 0;          // danger warnings not acknowledged yet
     let busy = false;
+    let settling = false;    // the card has only just appeared: see settle()
+    let settleTimer = null;
 
     const large = payment && data.amountSats >= data.largeSendSats;
     const error = h('p.error', { role: 'alert' });
@@ -239,8 +242,18 @@
     const bind = h('input', { type: 'checkbox' });
     const bindBox = h('label.check', { hidden: true }, bind, h('span'));
 
+    // A new card puts its button where the last card's was, so the second half of a double-click
+    // would answer a question nobody has read. Nothing but Reject works for a moment.
+    const SETTLE_MS = 600;
+    function settle() {
+      const held = document.activeElement === approve;
+      settling = true;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => { settling = false; paint(); if (held && document.activeElement === document.body) approve.focus(); }, SETTLE_MS);
+    }
+
     function paint() {
-      const held = unread > 0 || busy;
+      const held = unread > 0 || busy || settling;
       approve.disabled = held;
       reject.disabled = busy;
       if (trust) trust.disabled = held;
@@ -323,13 +336,14 @@
 
     // ---- the answer ----
     async function decide(action, extra) {
-      if (busy) return;
+      if (busy || (settling && action !== 'reject')) return;
       error.textContent = '';
       // The first press on a large payment only arms it, before any PIN is spent.
       if (action === 'once' && large && !armed) {
         armed = true;
         clearTimeout(armTimer);
         armTimer = setTimeout(() => { armed = false; paint(); }, LARGE_WINDOW_MS);
+        settle(); // two presses, not one double-click
         paint();
         return;
       }
@@ -387,7 +401,7 @@
       const list = dangers(data);
       unread = list.length;
       for (const [title, what, hint] of list) {
-        const ok = h('button', { onclick: () => { unread--; ok.remove(); paint(); } }, tSec('I understand'));
+        const ok = h('button', { onclick: () => { if (settling) return; unread--; ok.remove(); paint(); } }, tSec('I understand'));
         body.append(h('section.danger', null, h('h2', null, icon('warn'), h('span', null, title)), h('p', null, what), h('p.note', null, hint), ok));
       }
       if (data.sharedIdentity) body.append(h('p.note', null, tSec('Multiple accounts are signed in here.'), ' ', h('strong', null, tSec('Confirm who’s posting each time.'))));
@@ -436,7 +450,8 @@
     if (payment && !data.refused) {
       foot.append(stack(h('button', { onclick: () => decide('disable_invoices') }, tSec('Turn off payments here'))));
     }
-    if (!data.refused) paintOffer();
+    settle();
+    if (!data.refused) paintOffer(); // paints the buttons too
     root.replaceChildren(h('div.card', { role: 'dialog', 'aria-label': tSec('Approval') }, body, foot));
     if (data.needUnlock) pin.focus({ preventScroll: true });
 
@@ -448,7 +463,7 @@
         paint();
         pin.focus({ preventScroll: true });
       },
-      destroy() { clearTimeout(armTimer); pin.value = ''; },
+      destroy() { clearTimeout(armTimer); clearTimeout(settleTimer); pin.value = ''; },
     };
   }
 
