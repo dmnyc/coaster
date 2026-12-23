@@ -39,7 +39,7 @@
     url(textures/penny-tile.svg);
 }
 
-/* Blackout: black and dark grays, pictures included. The one color left is a muted red on the
+/* Blackout: black and dark grays, except people's pictures. The one color left is a muted red on the
    warnings that hold an approval. Everything else color says in Dimmed is also said by an icon,
    a border or words. */
 :root[data-mode="blackout"] {
@@ -71,7 +71,8 @@
 /* Blackout is for the interface: people keep their pictures, and their names stay easy to read, as in Sidecar's Film Noir. */
 [data-mode="blackout"] .name { color: #e0e0e0; }
 [data-mode="blackout"] .sidecar-logo::before { filter: grayscale(1) brightness(.48); }
-[data-mode="blackout"] .mark { filter: brightness(0) invert(0.48); }
+/* The logo as someone's picture is still their picture. */
+[data-mode="blackout"] .mark:not(.avatar > .mark) { filter: brightness(0) invert(0.48); }
 [data-mode="blackout"] .qr { filter: grayscale(1) brightness(.6); } /* still 7:1, which cameras read */
 
 *, *::before, *::after { box-sizing: border-box; }

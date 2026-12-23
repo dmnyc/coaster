@@ -154,7 +154,8 @@
   const seen = new Set();
   function avatar(a, cls) {
     const box = h('span.avatar' + (cls ? '.' + cls : ''), { 'aria-hidden': 'true' });
-    const none = () => box.replaceChildren(h('img.mark', { src: 'icons/icon.svg', alt: '' }));
+    // The mark in eggshell: the brand's orange is for Coaster itself, not for whoever has no picture.
+    const none = () => box.replaceChildren(h('img.mark', { src: 'icons/person.svg', alt: '' }));
     if (!/^https:\/\//i.test(a.picture || '')) none();
     else {
       const known = seen.has(a.picture);

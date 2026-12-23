@@ -34,7 +34,8 @@ and the logo's spacing comes from the mark. The numbers are in `scripts/icon.mjs
 **Filled:** the ring's inside is Ink (`#18181B`). A toolbar can be any color,
 and a hollow ring lets it through. On Coaster's own surfaces the ring stays hollow.
 
-An account without a profile picture wears the filled mark, gray in Blackout.
+**Default picture:** an account without one wears the mark in Eggshell (`#F0EAD6`) on Ink, in both modes
+(`../icons/person.svg`). Orange is for Coaster itself, so a person is never mistaken for the logo.
 
 **Clear space:** a quarter of the mark's width on every side.
 **Smallest size:** mark 16px, horizontal logo 100px wide, stacked logo 64px wide.

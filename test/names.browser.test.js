@@ -32,12 +32,12 @@ test('names and pictures', { timeout: 60000 }, async (t) => {
     await x.press('Continue', '.sheet:last-child');
     await x.waitFor(`/No profile found/.test((document.querySelector('.lookup') || {}).textContent)`, 15000);
     assert.equal(await x.evaluate(`document.querySelector('.person .name').textContent`), name);
-    assert.equal(await x.evaluate(`document.querySelector('.person .avatar img').getAttribute('src')`), 'icons/icon.svg');
+    assert.equal(await x.evaluate(`document.querySelector('.person .avatar img').getAttribute('src')`), 'icons/person.svg');
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'import.png', { width: 360, height: 640 });
     await x.press('Add this account', '.sheet:last-child');
     await x.waitFor(`!document.querySelector('.sheet')`);
     assert.equal(await named(x.bea), name);
-    assert.deepEqual((await shown())[1], [name, 'icons/icon.svg']);
+    assert.deepEqual((await shown())[1], [name, 'icons/person.svg']);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'list.png', { width: 360, height: 640 });
   });
 
@@ -66,7 +66,7 @@ test('names and pictures', { timeout: 60000 }, async (t) => {
     await refresh();
     assert.equal(await named(x.bea), await drink(x.bea));
     await x.reload();
-    await x.waitFor(`document.querySelectorAll('.item')[1] && (document.querySelectorAll('.item')[1].querySelector('.avatar img') || { getAttribute() {} }).getAttribute('src') === 'icons/icon.svg'`, 10000);
+    await x.waitFor(`document.querySelectorAll('.item')[1] && (document.querySelectorAll('.item')[1].querySelector('.avatar img') || { getAttribute() {} }).getAttribute('src') === 'icons/person.svg'`, 10000);
   });
   await sleep(100);
   assert.deepEqual(x.errors.filter((e) => !/404|Failed to load resource/.test(JSON.stringify(e))), []);

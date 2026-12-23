@@ -124,6 +124,10 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
   await shot('dark-about');
   await x.evaluate('CoasterUI.closeSheets()');
   assert.equal(await x.evaluate(`(() => { const i = document.createElement('img'); document.querySelector('.top .avatar').append(i); const f = getComputedStyle(i).filter; i.remove(); return f; })()`), 'none', 'a picture lost its color');
+  // The logo standing in for a missing picture belongs to the person; the app's own goes gray.
+  const mark = (where) => x.evaluate(`getComputedStyle(document.querySelector('${where} .mark')).filter`);
+  assert.equal(await mark('.top .avatar'), 'none', 'a default picture lost its color');
+  assert.notEqual(await mark('.lockup'), 'none', 'the logo kept its color');
   const now = Math.floor(Date.now() / 1000);
   for (const [name, ask] of [
     ['a warning', `window.nostr.signEvent({ kind: 1, created_at: ${now}, tags: [], content: '<script>alert(1)</script>' })`],

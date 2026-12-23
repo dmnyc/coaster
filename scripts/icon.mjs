@@ -1,4 +1,4 @@
-// The Coaster mark, built from circles.  node scripts/icon.mjs   writes the four SVGs.
+// The Coaster mark, built from circles.  node scripts/icon.mjs   writes the five SVGs.
 //
 // Upright, origin at the center, y down, outer radius 240:
 //
@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 export const OUTER = 240;
 export const COLOR = '#EA772F';
+export const EGGSHELL = '#F0EAD6';
 export const INK = '#18181B';
 export const TROUGH = { x: 60 * Math.sqrt(5), y: 40 };
 export const CREST = { x: 0, y: 195 };
@@ -62,6 +63,7 @@ export function svg(inset = 0, filled = false) {
 export const FILES = {
   'icons/icon.svg': svg(0),
   'icons/icon-small.svg': svg(30),
+  'icons/person.svg': svg(0).replace(' role="img" aria-label="Coaster"', '').replace(COLOR, EGGSHELL), // an account without a picture
   'brand/icon-filled.svg': svg(0, true), // icon32, icon48 and icon128.png
   'brand/icon-filled-small.svg': svg(30, true), // icon16.png
 };
