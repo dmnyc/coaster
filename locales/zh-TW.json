@@ -669,5 +669,6 @@
  "Preimage": "Preimage",
  "Invoice": "發票",
  "Copy preimage": "複製 Preimage",
- "Copy note ID": "複製貼文 ID"
+ "Copy note ID": "複製貼文 ID",
+ "Encrypt & show": "加密並顯示"
 }

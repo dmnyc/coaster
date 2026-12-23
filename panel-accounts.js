@@ -214,45 +214,63 @@
     }, { card: t('Cancel') });
   }
 
+  // ---- one password at a time, as in Sidecar ----
+  // The PIN has a step to itself, and a new password is asked for only after it. What the PIN opened
+  // is held while that password is typed, but not for good: then the PIN is asked for again.
+  const HOLD_MS = 5 * 60 * 1000;
+  const pinStep = (submit, opened, cancel) => {
+    const pin = secret({ 'data-first': '' });
+    return form({
+      fields: [field(tSec('Your PIN or passphrase'), pin)], submit, cancel,
+      action: async () => { const typed = pin.value; await opened(typed); pin.value = ''; },
+    });
+  };
+  const newPassword = (label, hint, submit, { redraw, close }, action) => {
+    const pass = secret({ autocomplete: 'new-password' });
+    const again = secret({ autocomplete: 'new-password' });
+    const el = form({
+      fields: [field(label, pass, hint), field(tSec('Password again'), again)], submit, cancel: close,
+      action: async () => {
+        if (pass.value.length < MIN_KEY_PASSWORD) return tSec('Use a password of at least 8 characters.');
+        if (pass.value !== again.value) return tSec('The passwords do not match.');
+        const problem = await action(pass.value);
+        if (!problem) pass.value = again.value = '';
+        return problem;
+      },
+    });
+    setTimeout(() => { if (el.isConnected) redraw(); }, HOLD_MS);
+    return el;
+  };
+
   // ---- backing up one key ----
-  // Which form is asked for first, so someone who wants the encrypted key never has the plain
-  // one on screen.
   function backupSheet(app, a, fresh) {
     sheet(tSec('Back up private key'), ({ body, close, redraw }) => {
-      let locked = false;
-      const pin = secret({ 'data-first': '' });
-      const pass = secret();
-      const again = secret();
-      const passwords = [field(tSec('Password for the key'), pass, tSec('At least 8 characters. Without it the key is useless.')), field(tSec('Password again'), again)];
-      const about = h('p.note');
-      const pick = (kind) => {
-        locked = kind === 'ncryptsec';
-        about.textContent = locked ? tSec('Encrypted with a password you choose. Only some apps can open it.') : tSec('The plain key. It works in every Nostr app.');
-        for (const f of passwords) f.hidden = !locked;
-        if (!locked) pass.value = again.value = '';
+      const show = (key) => {
+        const view = h('div');
+        const about = h('p.note');
+        const reveal = (value, locked) => view.replaceChildren(...keyView(app, a, value, locked, redraw), h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
+        const pick = (kind) => {
+          if (kind === 'nsec') {
+            about.textContent = tSec('The plain key. It works in every Nostr app.');
+            reveal(key, false);
+            return;
+          }
+          about.textContent = tSec('Encrypted with a password you choose. Only some apps can open it.');
+          view.replaceChildren(newPassword(tSec('Password for the key'), tSec('At least 8 characters. Without it the key is useless.'), tSec('Encrypt & show'), { redraw, close }, async (password) => {
+            const at = view.firstChild;
+            const sealed = await nip49('encrypt', [NT.nip19.decode(key).data, password]);
+            if (view.firstChild === at) reveal(sealed, true); // else the other kind was picked meanwhile
+          }));
+        };
+        pick('nsec');
+        body.replaceChildren(h('div.person-line', null, ...who(a)),
+          UI.choice(tSec('Kind of key'), [['nsec', 'nsec'], ['ncryptsec', 'ncryptsec']], 'nsec', pick), about, view);
+        body.querySelector('.choice input').focus();
       };
-      pick('nsec');
       return [
         h('div.person-line', null, ...who(a)),
         h('p', null, tSec('Whoever has this key has the account, and nobody can reset it. Save it in a password manager.')),
-        UI.choice(tSec('Kind of key'), [['nsec', 'nsec'], ['ncryptsec', 'ncryptsec']], 'nsec', pick),
-        about,
-        form({
-          fields: [...passwords, field(tSec('PIN or passphrase'), pin)],
-          submit: tSec('Show key'), cancel: fresh ? null : close,
-          action: async () => {
-            if (locked && pass.value.length < MIN_KEY_PASSWORD) return tSec('Use a password of at least 8 characters.');
-            if (locked && pass.value !== again.value) return tSec('The passwords do not match.');
-            const encrypt = locked; // what was asked for when the button was pressed
-            const password = pass.value;
-            let { nsec: key } = await send('COASTER_REVEAL_KEY', { pubkey: a.pubkey, pin: pin.value });
-            pin.value = '';
-            if (encrypt) key = await nip49('encrypt', [NT.nip19.decode(key).data, password]);
-            pass.value = again.value = '';
-            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(app, a, key, encrypt, redraw),
-              h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
-          },
-        }),
+        pinStep(tSec('Show key'), async (pin) => show((await send('COASTER_REVEAL_KEY', { pubkey: a.pubkey, pin })).nsec), fresh ? null : close),
         fresh ? UI.stack(h('button', { onclick: close }, t('Later'))) : null,
       ];
     }, {
@@ -401,30 +419,24 @@
   }
 
   function exportSheet(app) {
-    sheet(t('Export a vault'), ({ body, close }) => {
-      const pass = secret({ 'data-first': '' });
-      const again = secret();
-      const pin = secret();
+    sheet(t('Export a vault'), ({ body, close, redraw }) => {
+      const seal = (accounts) => {
+        body.replaceChildren(newPassword(tSec('Password for the file'), tSec('At least 8 characters. Without it the file is useless.'), t('Export'), { redraw, close }, async (password) => {
+          let file;
+          try { file = await self.AccountVault.seal(accounts, password); } catch (e) { return vaultProblem(e); }
+          const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
+          h('a', { href: url, download: 'coaster-vault-' + today() + '.json' }).click();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          app.keysSaved(accounts.map((a) => a.pubkey)).catch(UI.fault);
+          body.replaceChildren(h('p', null, tn('Your vault has {{count}} account.', 'Your vault has {{count}} accounts.', accounts.length)),
+            h('p.note', null, tSec('Keep the file and its password in different places.')),
+            h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
+        }));
+        body.querySelector('input').focus();
+      };
       return [
         h('p', null, tSec('One encrypted file with every account’s key and wallet connection. It opens in Coaster and in Sidecar.')),
-        form({
-          fields: [field(tSec('Password for the file'), pass, tSec('At least 8 characters. Without it the file is useless.')), field(tSec('Password again'), again), field(tSec('Your PIN or passphrase'), pin)],
-          submit: t('Export'),
-          action: async () => {
-            if (pass.value.length < self.AccountVault.MIN_PASSWORD) return tSec('Use a password of at least 8 characters.');
-            if (pass.value !== again.value) return tSec('The passwords do not match.');
-            const accounts = await send('COASTER_EXPORT_ALL', { pin: pin.value });
-            let file;
-            try { file = await self.AccountVault.seal(accounts, pass.value); } catch (e) { return vaultProblem(e); }
-            const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
-            h('a', { href: url, download: 'coaster-vault-' + today() + '.json' }).click();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-            app.keysSaved(accounts.map((a) => a.pubkey)).catch(UI.fault);
-            body.replaceChildren(h('p', null, tn('Your vault has {{count}} account.', 'Your vault has {{count}} accounts.', accounts.length)),
-              h('p.note', null, tSec('Keep the file and its password in different places.')),
-              h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
-          },
-        }),
+        pinStep(t('Continue'), async (pin) => seal(await send('COASTER_EXPORT_ALL', { pin }))),
       ];
     });
   }

@@ -694,5 +694,6 @@
  "Preimage": "Preimagen",
  "Invoice": "Factura",
  "Copy preimage": "Copiar preimagen",
- "Copy note ID": "Copiar ID de la nota"
+ "Copy note ID": "Copiar ID de la nota",
+ "Encrypt & show": "Cifrar y mostrar"
 }

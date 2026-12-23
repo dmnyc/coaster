@@ -669,5 +669,6 @@
  "Preimage": "Preimage",
  "Invoice": "인보이스",
  "Copy preimage": "Preimage 복사",
- "Copy note ID": "노트 ID 복사"
+ "Copy note ID": "노트 ID 복사",
+ "Encrypt & show": "암호화하고 표시"
 }

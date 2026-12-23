@@ -58,6 +58,7 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
   });
 
   await t.test('the site line shows the site’s own icon, and a face only when it signs as someone else', async () => {
+    await x.size();
     const icons = () => `[!!document.querySelector('.here .avatar'), !!document.querySelector('.here .here-icon img'), !!document.querySelector('.here .here-icon .icon-globe')]`;
     const PNG = `(() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#7c5cff'; g.fillRect(0, 0, 32, 32); const l = document.createElement('link'); l.rel = 'icon'; l.href = c.toDataURL(); document.head.append(l); })()`;
     const line = async (active, name) => {

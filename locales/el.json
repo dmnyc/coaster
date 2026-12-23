@@ -694,5 +694,6 @@
  "Preimage": "Preimage",
  "Invoice": "Τιμολόγιο",
  "Copy preimage": "Αντιγραφή preimage",
- "Copy note ID": "Αντιγραφή ID σημείωσης"
+ "Copy note ID": "Αντιγραφή ID σημείωσης",
+ "Encrypt & show": "Κρυπτογράφηση και εμφάνιση"
 }

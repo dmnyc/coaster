@@ -89,7 +89,10 @@ test('first run to erased', { timeout: 60000 }, async (t) => {
   await t.test('a vault leaves as a file', async () => {
     await x.evaluate(`document.querySelector('.icon-btn[title="Settings"]').click()`);
     await row('Export a vault');
-    await fill(TOP, 'vault password', 'vault password', PIN);
+    await fill(TOP, PIN);
+    await x.press('Continue', TOP);
+    await says('Password for the file');
+    await fill(TOP, 'vault password', 'vault password');
     await x.press('Export', TOP);
     await says('Your vault has 2 accounts.');
     for (let i = 0; i < 40 && !vault; i++) { await sleep(100); const f = fs.readdirSync(downloads).find((n) => n.endsWith('.json')); if (f) vault = fs.readFileSync(path.join(downloads, f), 'utf8'); }

@@ -93,7 +93,10 @@ test('the backup reminder', { timeout: 60000 }, async (t) => {
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'remind.png', { width: 360, height: 640 });
     await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
     await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((r) => r.textContent.startsWith('Export a vault')).click()`);
-    await x.evaluate(`['long password', 'long password', '${PIN}'].forEach((v, i) => { document.querySelectorAll('${TOP} form input')[i].value = v; })`);
+    await x.evaluate(`document.querySelector('${TOP} form input').value = '${PIN}'`);
+    await x.press('Continue', TOP);
+    await x.waitFor(`document.querySelectorAll('${TOP} form input').length === 2`);
+    await x.evaluate(`['long password', 'long password'].forEach((v, i) => { document.querySelectorAll('${TOP} form input')[i].value = v; })`);
     await x.press('Export', TOP);
     await savedSoon(a);
     await savedSoon(b);

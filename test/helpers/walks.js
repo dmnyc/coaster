@@ -43,17 +43,22 @@ async function first({ x, look, T, TOP, row, rowNamed, back, home, tap }) {
   await look('an account');
   const rows = await x.evaluate(`[...document.querySelectorAll('${TOP} button.row-link')].map((b) => b.querySelector('.row-link-label').textContent)`);
   for (const label of rows) { await rowNamed(label); await look('an account, ' + label); await back(); }
+  await row('Back up private key');
+  await look('back up');
+  await x.evaluate(`document.querySelector('${TOP} form input').value = '${PIN}'`);
+  await x.press('Show key', TOP);
   for (const kind of ['nsec', 'ncryptsec']) {
-    await row('Back up private key');
+    await x.waitFor(`!!document.querySelector('${TOP} .choice')`, 20000);
     await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].find((l) => l.textContent === '${kind}').click()`);
-    await look('back up, ' + kind);
-    await x.evaluate(`document.querySelectorAll('${TOP} form input').forEach((i, n) => { i.value = n === 2 ? '${PIN}' : 'long password'; })`);
-    await x.press('Show key', TOP);
+    if (kind === 'ncryptsec') {
+      await look('back up, ncryptsec');
+      await x.evaluate(`document.querySelectorAll('${TOP} form input').forEach((i) => { i.value = 'long password'; })`);
+      await x.press('Encrypt & show', TOP);
+    }
     await x.waitFor(`!!document.querySelector('${TOP} .secret-text')`, 20000);
     await look('back up, shown, ' + kind);
     await x.press('Show QR code', TOP);
     await look('back up, code, ' + kind);
-    await back();
   }
   await home();
 }
@@ -76,6 +81,12 @@ async function second({ x, w, one, look, T, TOP, row, back, home }) {
   await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
   await look('settings');
   for (const label of ['Change PIN', 'Export a vault', 'Restore a vault', 'Relays', 'Erase everything']) { await row(label); await look('settings, ' + label); await back(); }
+  await row('Export a vault');
+  await x.evaluate(`document.querySelector('${TOP} form input').value = '${PIN}'`);
+  await x.press('Continue', TOP);
+  await x.waitFor(`document.querySelectorAll('${TOP} form input').length === 2`);
+  await look('settings, Export a vault, password');
+  await back();
   await home();
   await x.evaluate(`document.querySelector('#view > .lockup').click()`);
   await look('about');

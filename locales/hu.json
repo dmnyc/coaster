@@ -694,5 +694,6 @@
  "Preimage": "Preimage",
  "Invoice": "Számla",
  "Copy preimage": "Preimage másolása",
- "Copy note ID": "Bejegyzésazonosító másolása"
+ "Copy note ID": "Bejegyzésazonosító másolása",
+ "Encrypt & show": "Titkosítás és megjelenítés"
 }

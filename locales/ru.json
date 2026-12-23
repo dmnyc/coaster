@@ -744,5 +744,6 @@
  "Preimage": "Preimage",
  "Invoice": "Инвойс",
  "Copy preimage": "Копировать preimage",
- "Copy note ID": "Копировать ID заметки"
+ "Copy note ID": "Копировать ID заметки",
+ "Encrypt & show": "Зашифровать и показать"
 }

@@ -669,5 +669,6 @@
  "Preimage": "Preimage",
  "Invoice": "发票",
  "Copy preimage": "复制 Preimage",
- "Copy note ID": "复制帖子 ID"
+ "Copy note ID": "复制帖子 ID",
+ "Encrypt & show": "加密并显示"
 }

@@ -669,5 +669,6 @@
  "Preimage": "Preimage",
  "Invoice": "ใบแจ้งหนี้",
  "Copy preimage": "คัดลอก Preimage",
- "Copy note ID": "คัดลอก ID โน้ต"
+ "Copy note ID": "คัดลอก ID โน้ต",
+ "Encrypt & show": "เข้ารหัสและแสดง"
 }

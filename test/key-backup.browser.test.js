@@ -20,11 +20,11 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
   await x.size();
   const TOP = '#sheets .sheet:last-child';
   const npub = await x.evaluate(`NostrTools.nip19.npubEncode('${x.me}')`);
-  const open = async (kind) => {
+  const pick = (kind) => x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].find((l) => l.textContent === '${kind}').click()`);
+  const open = async () => {
     await x.evaluate('CoasterUI.closeSheets()');
     await x.evaluate(`document.querySelector('.item .item-actions .icon-btn').click()`);
     await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((b) => b.textContent.startsWith('Back up private key')).click()`);
-    if (kind) await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].find((l) => l.textContent === '${kind}').click()`);
   };
   const fill = (...values) => x.evaluate(`(() => { const f = [...document.querySelectorAll('${TOP} form input')].filter((i) => i.offsetParent); if (f.length !== ${values.length}) throw new Error(f.length + ' fields'); ${JSON.stringify(values)}.forEach((v, i) => { f[i].value = v; }); })()`);
   const shown = () => x.waitFor(`document.querySelector('${TOP} .secret-text') && document.querySelector('${TOP} .secret-text').textContent`, 20000);
@@ -35,10 +35,14 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
   };
   const opens = (key) => x.evaluate(`(() => { const s = NostrTools.nip19.decode('${key}'); return NostrTools.getPublicKey(s.data); })()`);
 
-  await t.test('both forms are offered before the PIN is typed', async () => {
+  await t.test('the PIN is asked for by itself', async () => {
     await open();
-    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].map((l) => l.textContent)`), ['nsec', 'ncryptsec']);
+    assert.equal(await x.evaluate(`document.querySelectorAll('${TOP} input').length`), 1);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'ask.png', { width: 360, height: 640 });
+    await fill('00000000000');
+    await x.press('Show key', TOP);
+    await x.waitFor(`!!document.querySelector('${TOP} .error').textContent`);
+    assert.equal(await x.evaluate(`document.querySelectorAll('${TOP} .secret-text, ${TOP} .choice').length`), 0);
   });
 
   let nsec;
@@ -47,6 +51,7 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     await x.press('Show key', TOP);
     nsec = await shown();
     assert.equal(await opens(nsec), x.me);
+    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].map((l) => l.textContent)`), ['nsec', 'ncryptsec']);
     await x.evaluate('window.showSaveFilePicker = undefined');
     await x.press('Download as a text file', TOP);
     const text = await file('coaster-key-' + npub.slice(0, 12) + '.txt');
@@ -56,17 +61,18 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     assert.ok(lines.includes('Account: Eve Private key: nsec1fake'), 'a name added lines of its own');
   });
 
-  await t.test('the encrypted key needs a good password, and the plain one never shows', async () => {
-    await open('ncryptsec');
-    await fill('short', 'short', PIN);
-    await x.press('Show key', TOP);
+  await t.test('the encrypted key asks only for its new password, and takes the plain one away', async () => {
+    await pick('ncryptsec');
+    assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false);
+    await fill('short', 'short');
+    await x.press('Encrypt & show', TOP);
     await says('Use a password of at least 8 characters.');
-    await fill('long password', 'long passwird', PIN);
-    await x.press('Show key', TOP);
+    await fill('long password', 'long passwird');
+    await x.press('Encrypt & show', TOP);
     await says('The passwords do not match.');
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'ask2.png', { width: 360, height: 640 });
-    await fill('long password', 'long password', PIN);
-    await x.press('Show key', TOP);
+    await fill('long password', 'long password');
+    await x.press('Encrypt & show', TOP);
     const locked = await shown();
     assert.match(locked, /^ncryptsec1/);
     assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false);
@@ -100,10 +106,10 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     await fill(PIN);
     await x.press('Show key', TOP);
     assert.equal(await shown(), nsec);
-    await open('ncryptsec');
-    await fill('long password', 'long password', PIN);
-    await x.press('Show key', TOP);
-    await shown();
+    await pick('ncryptsec');
+    await fill('long password', 'long password');
+    await x.press('Encrypt & show', TOP);
+    await x.waitFor(`/^ncryptsec1/.test((document.querySelector('${TOP} .secret-text') || {}).textContent)`, 20000);
   });
 
   await t.test('where the browser asks for a place, a change of mind saves nothing', async () => {
@@ -120,11 +126,28 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     assert.match(await x.waitFor('window.__wrote'), /ncryptsec1/);
   });
 
-  await t.test('switching back to nsec drops the passwords', async () => {
-    await open('ncryptsec');
-    await fill('long password', 'long password', '');
-    await x.evaluate(`document.querySelector('${TOP} .choice label').click()`);
-    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('${TOP} form input')].map((i) => i.value)`), ['', '', '']);
+  await t.test('switching back to nsec drops the passwords, even while they are being used', async () => {
+    await pick('nsec');
+    await shown();
+    await pick('ncryptsec');
+    await fill('long password', 'long password');
+    await x.press('Encrypt & show', TOP);
+    await pick('nsec');
+    assert.equal(await shown(), nsec);
+    await sleep(3000);
+    assert.equal(await shown(), nsec, 'the encrypted key arrived under the wrong name');
+    await pick('ncryptsec');
+    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('${TOP} form input')].map((i) => i.value)`), ['', '']);
+  });
+
+  await t.test('a password form left open goes back to the PIN', async () => {
+    await open();
+    await fill(PIN);
+    await x.press('Show key', TOP);
+    await shown();
+    await x.evaluate(`{ const real = window.setTimeout; window.setTimeout = (f, ms) => real(f, ms === 300000 ? 500 : ms); } 0`);
+    await pick('ncryptsec');
+    await x.waitFor(`!document.querySelector('${TOP} .choice') && document.querySelectorAll('${TOP} form input').length === 1`);
   });
   assert.deepEqual(x.errors, []);
 });
