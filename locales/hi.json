@@ -401,7 +401,6 @@
  "Stop paying without asking": "बिना पूछे भुगतान बंद करें",
  "Budget updated": "बजट अपडेट हो गया",
  "Requests from {{host}} as {{name}}": "{{name}} के रूप में {{host}} के अनुरोध",
- "Signs without asking. Payments, deletions and secrets still ask.": "बिना पूछे साइन करता है। भुगतान, हटाने और गुप्त जानकारी के लिए अब भी पूछता है।",
  "Always signs “{{d}}” ({{kind}})": "हमेशा साइन करता है: “{{d}}” ({{kind}})",
  "Always signs: {{kind}}": "हमेशा साइन करता है: {{kind}}",
  "Ask again for this": "इसके लिए फिर से पूछें",
@@ -708,5 +707,10 @@
  "Not expecting this?": "इसकी उम्मीद नहीं थी?",
  "Disable invoices on this site.": "इस साइट पर इनवॉइस बंद करें।",
  "Zap for": "ज़ैप किसके लिए",
- "The invoice doesn’t say who it pays.": "इनवॉइस नहीं बताता कि भुगतान किसे होगा।"
+ "The invoice doesn’t say who it pays.": "इनवॉइस नहीं बताता कि भुगतान किसे होगा।",
+ "Items to delete": "हटाए जाने वाले आइटम",
+ "All relays": "सभी रिले",
+ "This can’t be undone.": "इसे वापस नहीं लिया जा सकता।",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "यह साइट बहुत कुछ हटा रही है। अगर आप साइन करते हैं, तो Coaster के दोबारा पूछने से पहले यह {{max}} और आइटम हटा सकती है।",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "बिना पूछे साइन करता है। भुगतान, गुप्त जानकारी और ज़्यादा चीज़ें हटाने के लिए अब भी पूछता है।"
 }

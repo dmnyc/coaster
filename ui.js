@@ -497,7 +497,7 @@
 
   // The site in the front tab of this window, or ''.
   const frontTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || {};
-  const hostOf = (tab) => self.siteKey(tab.url);
+  const hostOf = (tab) => self.SidecarPrivateHost.siteKey(tab.url);
   // A site's own icon, from a tab it is open in, or a globe when there is none or it does not load.
   // Never on an approval: a site picks its icon, so there it could dress as another.
   async function siteIcon(host) {

@@ -391,7 +391,6 @@
  "Stop paying without asking": "確認なしの支払いをやめる",
  "Budget updated": "予算を更新しました",
  "Requests from {{host}} as {{name}}": "{{name}}としての{{host}}からのリクエスト",
- "Signs without asking. Payments, deletions and secrets still ask.": "確認なしで署名します。支払い、削除、機密情報については引き続き確認します。",
  "Always signs “{{d}}” ({{kind}})": "「{{d}}」（{{kind}}）に常に署名",
  "Always signs: {{kind}}": "常に署名：{{kind}}",
  "Ask again for this": "今後は確認する",
@@ -683,5 +682,10 @@
  "Not expecting this?": "心当たりがありませんか？",
  "Disable invoices on this site.": "このサイトでの請求書を無効にする。",
  "Zap for": "Zapの宛先",
- "The invoice doesn’t say who it pays.": "インボイスには支払先が記載されていません。"
+ "The invoice doesn’t say who it pays.": "インボイスには支払先が記載されていません。",
+ "Items to delete": "削除する項目",
+ "All relays": "すべてのリレー",
+ "This can’t be undone.": "この操作は取り消せません。",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "このサイトは多くの項目を削除しています。署名すると、Coasterが次に確認するまでに、さらに{{max}}件を削除できます。",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "確認なしで署名します。支払い、機密情報、大量の削除については引き続き確認します。"
 }

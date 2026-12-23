@@ -11,7 +11,7 @@
   const MAX_RELAYS = 8;
   const WAIT_MS = 5000;
   let shared = null;
-  const pool = () => shared || (shared = new NT.SimplePool({ websocketImplementation: self.SidecarWsGuard.impl() }));
+  const pool = () => shared || (shared = self.SidecarWsGuard.tend(new NT.SimplePool({ websocketImplementation: self.SidecarWsGuard.impl() })));
 
   const newest = (events, kind) => events.filter((e) => e.kind === kind).sort((a, b) => b.created_at - a.created_at)[0] || null;
 

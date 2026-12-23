@@ -401,7 +401,6 @@
  "Stop paying without asking": "להפסיק לשלם בלי לשאול",
  "Budget updated": "התקציב עודכן",
  "Requests from {{host}} as {{name}}": "בקשות מ-{{host}} בתור {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "חותם בלי לשאול. תשלומים, מחיקות וסודות עדיין דורשים אישור.",
  "Always signs “{{d}}” ({{kind}})": "תמיד חותם על “{{d}}” ({{kind}})",
  "Always signs: {{kind}}": "תמיד חותם על: {{kind}}",
  "Ask again for this": "לשאול שוב על זה",
@@ -708,5 +707,10 @@
  "Not expecting this?": "לא ציפית לזה?",
  "Disable invoices on this site.": "השבת חשבוניות באתר זה.",
  "Zap for": "זאפ עבור",
- "The invoice doesn’t say who it pays.": "החשבונית לא מציינת למי היא משלמת."
+ "The invoice doesn’t say who it pays.": "החשבונית לא מציינת למי היא משלמת.",
+ "Items to delete": "פריטים למחיקה",
+ "All relays": "כל הריליים",
+ "This can’t be undone.": "אי אפשר לבטל את הפעולה.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "האתר הזה מוחק הרבה. אם תחתמו, הוא יוכל למחוק עוד {{max}} פריטים לפני ש-Coaster ישאל שוב.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "חותם בלי לשאול. תשלומים, סודות ומחיקות גדולות עדיין דורשים אישור."
 }

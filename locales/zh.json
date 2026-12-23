@@ -391,7 +391,6 @@
  "Stop paying without asking": "停止免询问付款",
  "Budget updated": "额度已更新",
  "Requests from {{host}} as {{name}}": "{{host}} 以 {{name}} 提出的请求",
- "Signs without asking. Payments, deletions and secrets still ask.": "签名时不再询问。付款、删除和机密信息仍会询问。",
  "Always signs “{{d}}” ({{kind}})": "始终签名“{{d}}”（{{kind}}）",
  "Always signs: {{kind}}": "始终签名：{{kind}}",
  "Ask again for this": "对此重新询问",
@@ -683,5 +682,10 @@
  "Not expecting this?": "未曾预期此请求？",
  "Disable invoices on this site.": "停用此网站的发票。",
  "Zap for": "Zap 对象",
- "The invoice doesn’t say who it pays.": "发票未注明付款给谁。"
+ "The invoice doesn’t say who it pays.": "发票未注明付款给谁。",
+ "Items to delete": "要删除的项目",
+ "All relays": "所有 relay",
+ "This can’t be undone.": "此操作无法撤销。",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "此网站正在删除大量内容。如果你签名，在 Coaster 再次询问之前，它还能再删除 {{max}} 项。",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "签名时不再询问。付款、机密信息和大量删除仍会询问。"
 }

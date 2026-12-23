@@ -391,7 +391,6 @@
  "Stop paying without asking": "เลิกชำระโดยไม่ถาม",
  "Budget updated": "อัปเดตงบประมาณแล้ว",
  "Requests from {{host}} as {{name}}": "คำขอจาก {{host}} ในนาม {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "ลงนามโดยไม่ถาม แต่ยังถามเมื่อเป็นการชำระเงิน การลบ และความลับ",
  "Always signs “{{d}}” ({{kind}})": "ลงนาม “{{d}}” เสมอ ({{kind}})",
  "Always signs: {{kind}}": "ลงนามเสมอ: {{kind}}",
  "Ask again for this": "กลับมาถามสำหรับรายการนี้",
@@ -683,5 +682,10 @@
  "Not expecting this?": "ไม่ได้คาดคิดมาก่อน?",
  "Disable invoices on this site.": "ปิดใบแจ้งหนี้บนไซต์นี้",
  "Zap for": "แซปให้",
- "The invoice doesn’t say who it pays.": "ใบแจ้งหนี้ไม่ได้ระบุว่าจ่ายให้ใคร"
+ "The invoice doesn’t say who it pays.": "ใบแจ้งหนี้ไม่ได้ระบุว่าจ่ายให้ใคร",
+ "Items to delete": "รายการที่จะลบ",
+ "All relays": "รีเลย์ทั้งหมด",
+ "This can’t be undone.": "การดำเนินการนี้ย้อนกลับไม่ได้",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "เว็บไซต์นี้กำลังลบรายการจำนวนมาก หากคุณลงนาม เว็บไซต์จะลบได้อีก {{max}} รายการก่อนที่ Coaster จะถามอีกครั้ง",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "ลงนามโดยไม่ถาม แต่ยังถามเมื่อเป็นการชำระเงิน ความลับ และการลบจำนวนมาก"
 }

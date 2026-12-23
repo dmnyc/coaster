@@ -103,7 +103,7 @@
         return h('section.block.site-account', null,
           h('div.person-line', null, ...who(acct)),
           UI.choice(tSec('Requests from {{host}} as {{name}}', { host, name: nameOf(acct) }), levels, a.level, (level) => change('COASTER_SET_LEVEL', { pubkey: a.pubkey, level })),
-          a.level === 'trusted' ? h('p.note', null, tSec('Signs without asking. Payments, deletions and secrets still ask.')) : null,
+          a.level === 'trusted' ? h('p.note', null, tSec('Signs without asking. Payments, secrets and larger deletions still ask.')) : null,
           a.grants.map((g) => h('div.row-link.plain', null,
             h('span.row-link-label', null, g.d != null
               ? tSec('Always signs “{{d}}” ({{kind}})', { d: g.d, kind: self.CoasterKinds.name(g.kind) })

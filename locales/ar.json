@@ -441,7 +441,6 @@
  "Stop paying without asking": "إيقاف الدفع دون سؤال",
  "Budget updated": "تم تحديث الميزانية",
  "Requests from {{host}} as {{name}}": "الطلبات من {{host}} بصفة {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "يوقّع دون سؤال. المدفوعات وعمليات الحذف والأسرار تتطلب موافقتك دائمًا.",
  "Always signs “{{d}}” ({{kind}})": "يوقّع دائمًا «{{d}}» ({{kind}})",
  "Always signs: {{kind}}": "يوقّع دائمًا: {{kind}}",
  "Ask again for this": "السؤال عن هذا من جديد",
@@ -808,5 +807,10 @@
  "Not expecting this?": "لم تكن تتوقع هذا؟",
  "Disable invoices on this site.": "عطّل الفواتير على هذا الموقع.",
  "Zap for": "زاب إلى",
- "The invoice doesn’t say who it pays.": "لا تذكر الفاتورة لمن تُدفع."
+ "The invoice doesn’t say who it pays.": "لا تذكر الفاتورة لمن تُدفع.",
+ "Items to delete": "العناصر المطلوب حذفها",
+ "All relays": "جميع المرحّلات",
+ "This can’t be undone.": "لا يمكن التراجع عن هذا.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "يحذف هذا الموقع الكثير. إذا وقّعت، فسيمكنه حذف {{max}} عناصر أخرى قبل أن يسأل Coaster مجددًا.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "يوقّع دون سؤال. المدفوعات والأسرار وعمليات الحذف الكبيرة تتطلب موافقتك دائمًا."
 }

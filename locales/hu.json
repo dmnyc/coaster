@@ -401,7 +401,6 @@
  "Stop paying without asking": "Ne fizessen kérdezés nélkül",
  "Budget updated": "Keret frissítve",
  "Requests from {{host}} as {{name}}": "{{host}} kérései {{name}} néven",
- "Signs without asking. Payments, deletions and secrets still ask.": "Kérdezés nélkül aláír. Fizetés, törlés és titkok esetén továbbra is kérdez.",
  "Always signs “{{d}}” ({{kind}})": "Mindig aláírja: „{{d}}” ({{kind}})",
  "Always signs: {{kind}}": "Mindig aláírja: {{kind}}",
  "Ask again for this": "Kérdezzen rá újra",
@@ -708,5 +707,10 @@
  "Not expecting this?": "Nem erre számítottál?",
  "Disable invoices on this site.": "Számlák letiltása ezen a webhelyen.",
  "Zap for": "Zap neki",
- "The invoice doesn’t say who it pays.": "A számla nem mondja meg, kinek fizet."
+ "The invoice doesn’t say who it pays.": "A számla nem mondja meg, kinek fizet.",
+ "Items to delete": "Törlendő elemek",
+ "All relays": "Minden relé",
+ "This can’t be undone.": "Ez nem vonható vissza.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Ez a webhely sok mindent töröl. Ha aláírja, további {{max}} elemet törölhet, mielőtt a Coaster újra kérdez.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Kérdezés nélkül aláír. Fizetés, titkok és nagyobb törlések esetén továbbra is kérdez."
 }

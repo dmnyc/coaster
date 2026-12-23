@@ -421,7 +421,6 @@
  "Stop paying without asking": "Не платить без запроса",
  "Budget updated": "Бюджет обновлён",
  "Requests from {{host}} as {{name}}": "Запросы от {{host}} для {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "Подписывает без запроса. Для платежей, удалений и секретов разрешение всё равно требуется.",
  "Always signs “{{d}}” ({{kind}})": "Всегда подписывает «{{d}}» ({{kind}})",
  "Always signs: {{kind}}": "Всегда подписывает: {{kind}}",
  "Ask again for this": "Снова спрашивать",
@@ -758,5 +757,10 @@
  "Not expecting this?": "Не ожидали этого?",
  "Disable invoices on this site.": "Отключить счета на этом сайте.",
  "Zap for": "Зап для",
- "The invoice doesn’t say who it pays.": "В счёте не указано, кому он платит."
+ "The invoice doesn’t say who it pays.": "В счёте не указано, кому он платит.",
+ "Items to delete": "Удаляемые элементы",
+ "All relays": "Все релеи",
+ "This can’t be undone.": "Это нельзя отменить.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Этот сайт удаляет очень много. Если вы подпишете, он сможет удалить ещё {{max}} элементов, прежде чем Coaster спросит снова.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Подписывает без запроса. Для платежей, секретов и крупных удалений разрешение всё равно требуется."
 }

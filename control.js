@@ -241,8 +241,7 @@ const CONTROL = {
     return true;
   },
   async COASTER_FORGET_ALL_SITES() {
-    const { accounts } = await KS.getState();
-    for (const { pubkey } of accounts) await BUDGETS.clearAccount(pubkey);
+    await BUDGETS.clearAll();
     await PERMS.clearAll();
     await KINDS.clearAll();
     await sset({ [SITE_ACCTS_KEY]: {}, [SITE_AUTHZ_KEY]: {}, [SITE_ALWAYS_ACTIVE_KEY]: {}, [SITE_INVOICES_DISABLED_KEY]: {}, [SECRET_RELEASE_KEY]: {}, [ACTIVITY_KEY]: [] });

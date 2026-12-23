@@ -401,7 +401,6 @@
  "Stop paying without asking": "Να μην πληρώνει πια χωρίς ερώτηση",
  "Budget updated": "Ο προϋπολογισμός ενημερώθηκε",
  "Requests from {{host}} as {{name}}": "Αιτήματα από {{host}} ως {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "Υπογράφει χωρίς ερώτηση. Για πληρωμές, διαγραφές και μυστικά εξακολουθεί να ρωτά.",
  "Always signs “{{d}}” ({{kind}})": "Υπογράφει πάντα «{{d}}» ({{kind}})",
  "Always signs: {{kind}}": "Υπογράφει πάντα: {{kind}}",
  "Ask again for this": "Να ρωτά ξανά για αυτό",
@@ -708,5 +707,10 @@
  "Not expecting this?": "Δεν το περιμένατε;",
  "Disable invoices on this site.": "Απενεργοποίηση τιμολογίων σε αυτόν τον ιστότοπο.",
  "Zap for": "Zap για",
- "The invoice doesn’t say who it pays.": "Το τιμολόγιο δεν λέει ποιον πληρώνει."
+ "The invoice doesn’t say who it pays.": "Το τιμολόγιο δεν λέει ποιον πληρώνει.",
+ "Items to delete": "Στοιχεία προς διαγραφή",
+ "All relays": "Όλα τα relay",
+ "This can’t be undone.": "Αυτό δεν μπορεί να αναιρεθεί.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Αυτός ο ιστότοπος διαγράφει πολλά. Αν υπογράψετε, μπορεί να διαγράψει άλλα {{max}} στοιχεία προτού το Coaster ρωτήσει ξανά.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Υπογράφει χωρίς ερώτηση. Για πληρωμές, μυστικά και μεγάλες διαγραφές εξακολουθεί να ρωτά."
 }

@@ -391,7 +391,6 @@
  "Stop paying without asking": "묻지 않고 결제 중지",
  "Budget updated": "예산을 업데이트했어요",
  "Requests from {{host}} as {{name}}": "{{host}}에서 {{name}} 계정으로 보낸 요청",
- "Signs without asking. Payments, deletions and secrets still ask.": "묻지 않고 서명해요. 결제, 삭제, 비밀 정보는 계속 확인해요.",
  "Always signs “{{d}}” ({{kind}})": "항상 서명: “{{d}}” ({{kind}})",
  "Always signs: {{kind}}": "항상 서명: {{kind}}",
  "Ask again for this": "다시 확인받기",
@@ -683,5 +682,10 @@
  "Not expecting this?": "예상치 못한 요청인가요?",
  "Disable invoices on this site.": "이 사이트의 인보이스 끄기.",
  "Zap for": "잽 대상",
- "The invoice doesn’t say who it pays.": "인보이스에는 받는 사람이 나와 있지 않습니다."
+ "The invoice doesn’t say who it pays.": "인보이스에는 받는 사람이 나와 있지 않습니다.",
+ "Items to delete": "삭제할 항목",
+ "All relays": "모든 릴레이",
+ "This can’t be undone.": "되돌릴 수 없어요.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "이 사이트가 많은 항목을 삭제하고 있어요. 서명하면 Coaster가 다시 묻기 전까지 {{max}}개를 더 삭제할 수 있어요.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "묻지 않고 서명해요. 결제, 비밀 정보, 대량 삭제는 계속 확인해요."
 }

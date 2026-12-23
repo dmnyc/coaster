@@ -28,6 +28,7 @@ test('Firefox', { timeout: 120000 }, async (t) => {
   const press = async (label, within = '#approval') => {
     const find = `[...document.querySelectorAll('${within} button')].find((b) => b.offsetParent && !b.disabled && b.textContent.trim() === ${JSON.stringify(label)})`;
     await x.waitFor('!!' + find);
+    if (within === '#approval') await x.sleep(700); // a card takes no press for its first moments
     await x.evaluate(`void ${find}.click()`);
   };
 

@@ -37,7 +37,7 @@
       p(t('A warning means it could erase something or give a secret away. If you did not expect it, reject it.')),
       h('h3', null, t('Being asked less')),
       list(
-        [t('Trust this site'), tSec('Signs without asking. Payments, deletions and secrets still ask.')],
+        [t('Trust this site'), tSec('Signs without asking. Payments, secrets and larger deletions still ask.')],
         [t('Always sign'), t('Stops asking about one kind of event on that site. It is offered once you have signed a few.')],
         [t('Sign for 30 min'), t('Signs without asking until the timer at the foot of the panel runs out. You can end it early. Payments and deletions still ask.')]),
       p(t('To change your mind, open {{sites}} and pick the site.'))],

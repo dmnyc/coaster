@@ -401,7 +401,6 @@
  "Stop paying without asking": "توقف پرداخت بدون پرسش",
  "Budget updated": "بودجه به‌روزرسانی شد",
  "Requests from {{host}} as {{name}}": "درخواست‌های {{host}} با حساب {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "بدون پرسش امضا می‌کند. برای پرداخت‌ها، حذف‌ها و رازها همچنان می‌پرسد.",
  "Always signs “{{d}}” ({{kind}})": "همیشه «{{d}}» را امضا می‌کند ({{kind}})",
  "Always signs: {{kind}}": "همیشه امضا می‌کند: {{kind}}",
  "Ask again for this": "برای این دوباره بپرسد",
@@ -708,5 +707,10 @@
  "Not expecting this?": "انتظارش را نداشتید؟",
  "Disable invoices on this site.": "فاکتورها را در این سایت غیرفعال کنید.",
  "Zap for": "زپ برای",
- "The invoice doesn’t say who it pays.": "فاکتور نمی‌گوید به چه کسی پرداخت می‌شود."
+ "The invoice doesn’t say who it pays.": "فاکتور نمی‌گوید به چه کسی پرداخت می‌شود.",
+ "Items to delete": "موارد برای حذف",
+ "All relays": "همهٔ ریلی‌ها",
+ "This can’t be undone.": "این کار قابل بازگشت نیست.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "این سایت در حال حذف موارد زیادی است. اگر امضا کنید، می‌تواند {{max}} مورد دیگر را پیش از پرسش دوبارهٔ Coaster حذف کند.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "بدون پرسش امضا می‌کند. برای پرداخت‌ها، رازها و حذف‌های بزرگ همچنان می‌پرسد."
 }

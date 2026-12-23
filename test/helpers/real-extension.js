@@ -166,6 +166,8 @@ process.on('exit', () => { for (const p of liveChromes) { try { p.kill('SIGKILL'
 
 function launchChrome(userDataDir, extraArgs = []) {
   const proc = spawn(CHROME, [
+    // A site's tab is behind the panel's here, and a busy computer starves a background tab for seconds.
+    '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
     '--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${userDataDir}`,
     '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', ...extraArgs, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });

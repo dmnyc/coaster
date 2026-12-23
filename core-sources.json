@@ -2,21 +2,24 @@
   "repo": "dmnyc/sidecar",
   "commit": "c30c02683f5da14b043c34bd2d49ec7a182d724c",
   "ahead": {
-    "nwc-client.js": "Tries again when the relay connection fails, instead of waiting 30 seconds for an answer to a request that was never sent. Sidecar has the same bug."
+    "nwc-client.js": "Tries again when the relay connection fails, instead of waiting 30 seconds for an answer to a request that was never sent. Sidecar has the same bug.",
+    "signing-policy.js": "The hourly limit on deletions from a trusted site. From Sidecar’s 1.21.2, not on its main branch yet.",
+    "private-host.js": "siteKey, the name a site’s permissions are kept under. From Sidecar’s 1.21.2, not on its main branch yet.",
+    "ws-guard.js": "tend(), which closes a relay connection once nothing uses it. From Sidecar’s 1.21.2, not on its main branch yet."
   },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
     "keystore.js": "a8bd3bd75c3b9df3f049fb9f08362a2470f42b08484ef3936210c069e232516d",
     "permissions.js": "6c7c5e0490e70812c36dc68d5167dfa2aefeb1fd712a4fb8cde9071ac3ca6543",
     "signer.js": "bd86a1cbd967b09b4fab31bd988ef5ca78e3726430d5d28c1805391db64c5b8a",
-    "signing-policy.js": "b3939a577fbfcb526e8f05aedeb6346a0b2b7cec56d19fd5939645dc722d92d9",
+    "signing-policy.js": "aaee9aa7c9fcdf8fba413371395a1057d4e2f97bee5f2d72940b3eed4b5b9a26",
     "kind-grants.js": "1ac26ffb28e351e115570fdc5bbd7319e9c04ce0bf5db8d6f3fb184b930c5d93",
     "relax-grants.js": "1cde1fb052c0edd90296b546dca9c268ae64c97d9cd891b4e8a150905975b019",
     "replaceable-baseline.js": "0795fb314a082dc2b8126150c63595d933b6564e89bdf0d0346904a45758eea9",
     "event-summary.js": "5bd5f68b4a25aa93d323faf0d98b71fa5f4453ddb91ebee84e29c4548fcd58cd",
     "sealed-summary.js": "b19b488a7bcbfcf6da2d71b794651c37cbae8d96f8a691cdfda7f054392b7790",
-    "private-host.js": "405975f1d6b4da28666eb89a824fe926b860932f216ce55ee2f1ef091282f093",
-    "ws-guard.js": "dc7a9c8ff78afb58c08276dcff2a7efa52ef34f16d0b8e81f18bc7857822d97a",
+    "private-host.js": "75549687ea26174fd2471769d8c0ad3d689bb44a92de1eba858a0f138c65649a",
+    "ws-guard.js": "c83632c913667adff05a965458f88e056ad6e761cd11ec7614b87c201f7d9759",
     "relay-policy.js": "d166a48b31a305a45a7c1e269b2466d2274c65c41390817fa633d725924588f1",
     "i18n.js": "6ef61b0590dbf2bd86ebad009398a07287fa7bc3f18320cf21a26e54dd3e3b06",
     "nip49.js": "bf2f461cfc78120933e1a745697f7a5cc735d535353b38fbba2dbeb96231fd6a",
@@ -25,7 +28,7 @@
     "qr.js": "7c0bf4419349afbb755f620efba216301dfea31412558725e2e4f244c18a13a3",
     "qrcode-generator.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
     "nwc-client.js": "746f1a10bc82a537efd36c88e66bd3883d3c4cff7c23a574510776f7bef67981",
-    "wallet-budgets.js": "42add5f16f3766a6fe81915201661afa7799469b308a714f046029ab1f34bcb1",
+    "wallet-budgets.js": "2326fb20f4cd6510ccbef0c73fb2fb94a5685960a2f8fe2870e8d63f374da1a9",
     "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48"
   }
 }

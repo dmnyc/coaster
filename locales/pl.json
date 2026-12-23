@@ -421,7 +421,6 @@
  "Stop paying without asking": "Nie płać już bez pytania",
  "Budget updated": "Budżet zaktualizowany",
  "Requests from {{host}} as {{name}}": "Żądania z {{host}} jako {{name}}",
- "Signs without asking. Payments, deletions and secrets still ask.": "Podpisuje bez pytania. Płatności, usunięcia i sekrety nadal wymagają zgody.",
  "Always signs “{{d}}” ({{kind}})": "Zawsze podpisuje „{{d}}” ({{kind}})",
  "Always signs: {{kind}}": "Zawsze podpisuje: {{kind}}",
  "Ask again for this": "Pytaj o to ponownie",
@@ -758,5 +757,10 @@
  "Not expecting this?": "Nie spodziewałeś się tego?",
  "Disable invoices on this site.": "Wyłącz faktury w tej witrynie.",
  "Zap for": "Zap dla",
- "The invoice doesn’t say who it pays.": "Faktura nie mówi, komu płaci."
+ "The invoice doesn’t say who it pays.": "Faktura nie mówi, komu płaci.",
+ "Items to delete": "Elementy do usunięcia",
+ "All relays": "Wszystkie przekaźniki",
+ "This can’t be undone.": "Tego nie można cofnąć.",
+ "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Ta strona usuwa dużo elementów. Jeśli podpiszesz, będzie mogła usunąć jeszcze {{max}}, zanim Coaster znów zapyta.",
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Podpisuje bez pytania. Płatności, sekrety i większe usunięcia nadal wymagają zgody."
 }

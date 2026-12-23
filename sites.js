@@ -85,6 +85,14 @@ async function setSiteAccount(host, pubkey) {
   all[host] = pubkey;
   await sset({ [SITE_ACCTS_KEY]: all });
 }
+// A payment or a wallet read pairs a site that has no account yet, and never moves one that
+// has. Its account was worked out when it began, and the person may have picked another for the
+// site since: on this payment's own card, on another one, or in the panel.
+async function pairSiteIfUnpaired(host, pubkey) {
+  const bound = await getSiteAccount(host);
+  if (bound && (await KS.hasAccount(bound))) return;
+  await setSiteAccount(host, pubkey);
+}
 async function clearSiteAccount(host) {
   const all = (await sget(SITE_ACCTS_KEY))[SITE_ACCTS_KEY] || {};
   delete all[host];

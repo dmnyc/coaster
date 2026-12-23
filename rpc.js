@@ -2,6 +2,46 @@
 //
 // Extracted from Sidecar's background.js, not rewritten.
 
+// ---- deletions on a trusted site (signing-policy.js, chargeDeletions) ----
+// In session storage, so the count outlives this worker's naps.
+const DELETE_LOG_KEY = 'sidecar_deletion_log'; // `host|pubkey` -> [{ t, n }]
+// One at a time: a page firing fifty at once must not have each one read the same count.
+let deletionTurn = Promise.resolve();
+function withDeletionLog(fn) {
+  const run = deletionTurn.then(async () => {
+    const all = (await sgetSession(DELETE_LOG_KEY))[DELETE_LOG_KEY] || {};
+    const out = fn(all);
+    await ssetSession({ [DELETE_LOG_KEY]: all });
+    return out;
+  });
+  deletionTurn = run.catch(() => {});
+  return run;
+}
+// True when these deletions need a card. Counted here when they do not.
+function deletionsNeedCard(host, pubkey, count) {
+  return withDeletionLog((all) => {
+    const key = host + '|' + pubkey;
+    const r = globalThis.SidecarSigningPolicy.chargeDeletions(all[key], count, Date.now());
+    all[key] = r.log;
+    return r.ask;
+  });
+}
+// The card was answered. A yes starts the count over, and the ones waiting behind it go
+// through until it runs out again, as the card said. A no covers everything waiting.
+async function settleDeletionCard(action, host, pubkey) {
+  const waiting = () => queue.filter((e) => e.state !== 'interrupted' && e.data &&
+    e.data.manyDeletions && e.host === host && e.data.activePubkey === pubkey);
+  if (action === 'reject') {
+    for (const e of waiting()) settlePrompt(e.id, 'reject', { swept: true });
+    return;
+  }
+  await withDeletionLog((all) => { delete all[host + '|' + pubkey]; });
+  for (const e of waiting()) {
+    if (await deletionsNeedCard(host, pubkey, e.data.manyDeletions.count)) continue;
+    settlePrompt(e.id, 'once', { uncounted: true, swept: true });
+  }
+}
+
 // ---- app-data burst coalescing ----
 // Clients like Primal fire a SERIES of app-data (NIP-78, kind:30078) signs on
 // load/account-switch — sync settings, home feeds, membership — each awaited, so
@@ -444,15 +484,16 @@ function recallSealed(host, pubkey, ciphertext) {
 // which secrets each site has held, per account: one it encrypted itself, or one the user
 // allowed once. Only a fingerprint is kept, a SHA-256 of host, account and the decrypted
 // text, never the text; for the account's own wallet on a site it logged into, the mark
-// SECRET_RELEASE_WALLET covers all of them (see walletHere). A different secret, another
+// SECRET_RELEASE_WALLET covers all of them, and only the user's Allow sets it (see walletHere):
+// a site that encrypted one wallet holds that one, not the others. A different secret, another
 // site or another account still asks, and forgetting the site, blocking it or removing
 // the account forgets these too.
 const SECRET_RELEASE_KEY = 'sidecar_secret_releases';
 const SECRET_RELEASE_PER_PAIR = 16;
 const SECRET_RELEASE_PAIRS = 256;
 // Stored in a pair's list in place of a fingerprint: the site may read this account's own
-// wallet connections (the calm card's Allow, or a wallet it saved itself).
-const SECRET_RELEASE_WALLET = 'wallet';
+// wallet connections, by the calm card's Allow.
+const SECRET_RELEASE_WALLET = 'own-wallets';
 // The cards already on screen, so reads made at the same moment wait on one answer.
 const secretReleasesAsking = new Map();
 
@@ -475,7 +516,10 @@ async function rememberSecretRelease(host, pubkey, fp) {
   const list = (Array.isArray(m[k]) ? m[k] : []).filter((x) => x !== fp);
   list.push(fp);
   delete m[k]; // re-added last, so the oldest pair is the first key
-  m[k] = list.slice(-SECRET_RELEASE_PER_PAIR);
+  // The user's Allow for the account's wallets is never pushed out by what a site encrypts.
+  const kept = list.slice(-SECRET_RELEASE_PER_PAIR);
+  if (list.includes(SECRET_RELEASE_WALLET) && !kept.includes(SECRET_RELEASE_WALLET)) kept[0] = SECRET_RELEASE_WALLET;
+  m[k] = kept;
   const keys = Object.keys(m);
   for (const old of keys.slice(0, Math.max(0, keys.length - SECRET_RELEASE_PAIRS))) delete m[old];
   await sset({ [SECRET_RELEASE_KEY]: m });
@@ -806,7 +850,18 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
     const kindGrantHas = kindGrantEligible && !destructive && !sensitiveAppData && !hasSecurityWarning &&
       (await KINDS.has(host, activePubkey, signKind, signDTag));
 
+    // A trusted site deletes without a card, up to a limit: past it, one card for the run. A
+    // Request to Vanish always gets one, since nothing brings the account's events back.
+    const vanish = method === 'signEvent' && signKind === 62;
+    let manyDeletions = null;
+    const deletionCount = method === 'signEvent' && signKind === 5 ? POLICY.deletionCount(signEvent) : null;
+    if (deletionCount && status === 'allow' && !sharedIdentity &&
+        await deletionsNeedCard(host, activePubkey, deletionCount)) {
+      manyDeletions = { count: deletionCount, max: POLICY.DELETE_LIMIT };
+    }
+
     const autoPolicy = POLICY.evaluateAutoAllow({
+      alwaysAsk: vanish || !!manyDeletions,
       hostAuthorized,
       destructive,
       suspicious: hasSecurityWarning,
@@ -822,8 +877,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       relaxActive,
       status,
     });
-    // Trust does not cover deletions: a request to vanish asks every relay to erase everything.
-    const needApproval = autoPolicy.needApproval || (method === 'signEvent' && POLICY.isDeletionKind(signKind));
+    const needApproval = autoPolicy.needApproval;
 
     // THE GRADUATED OFFER. A sign card asks only "may this happen?"; "should it stop
     // asking?" is earned by repetition, per (host, account, kind). Only kinds that can carry
@@ -1008,6 +1062,8 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
         // than an idle timeout. The UI says so — otherwise "Never" looks broken to
         // someone who set it and is then asked for a PIN the next morning.
         autoLockNever: resolveSettings(promptSettings).autoLockMinutes === 0,
+        manyDeletions, // null, or { count, max }
+        deletionCount, // how many things a kind 5 names, for the card's row
         destructive, // null, or { kind, type, from, to, lost, fields, message }
         suspicious, // null, or { type: 'script-injection' | 'secret-leak', secretKind? }
         secretWarning, // null, or { direction: 'encrypt' | 'decrypt', kind }
@@ -1015,6 +1071,10 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
         level: await PERMS.getLevel(activePubkey, host),
         otherAccounts: otherAccounts && otherAccounts.length ? otherAccounts : null,
       }, originWindowId);
+      if (manyDeletions && !decision.swept && !decision.reason &&
+          (decision.action === 'reject' || decision.action === 'once')) {
+        await settleDeletionCard(decision.action, host, activePubkey);
+      }
       if (decision.action === 'reject') {
         // A rejection counts for nothing, but "Not now" then Reject still turned the
         // offer down, so recordApprovalTally starts that kind's count over.
@@ -1173,13 +1233,15 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       // and any secret on a site this account never logged into.
       const walletHere = !!decryptedSecret && decryptedSecret.kind === 'wallet' &&
         isSelfPeer && hostAuthorized;
-      const releaseFp = !decryptedSecret ? ''
-        : walletHere ? SECRET_RELEASE_WALLET
-        : await secretFingerprint(host, activePubkey, result);
+      const ownFp = decryptedSecret ? await secretFingerprint(host, activePubkey, result) : '';
+      const releaseFp = walletHere ? SECRET_RELEASE_WALLET : ownFp;
+      // This very text, held before, or covered by the Allow for the account's wallets.
+      const released = !!decryptedSecret &&
+        ((await hasSecretRelease(host, activePubkey, ownFp)) || (walletHere && (await hasSecretRelease(host, activePubkey, releaseFp))));
       const releaseKey = host + '|' + activePubkey + '|' + releaseFp;
       // A read of the same secret already on a card waits on that card's answer.
-      let asking = decryptedSecret ? secretReleasesAsking.get(releaseKey) : null;
-      if (decryptedSecret && !asking && !(await hasSecretRelease(host, activePubkey, releaseFp))) {
+      let asking = decryptedSecret && !released ? secretReleasesAsking.get(releaseKey) : null;
+      if (decryptedSecret && !released && !asking && !(await hasSecretRelease(host, activePubkey, releaseFp))) {
         // Looked again after the await: another read may have put the card up meanwhile.
         asking = secretReleasesAsking.get(releaseKey);
         if (!asking) {
@@ -1245,16 +1307,13 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       }
     }
     // A secret the site just encrypted is one it already holds: reading it back later is
-    // not asked about (see SECRET_RELEASE_KEY). A wallet it saved for this account marks the
-    // site as one that uses your wallet, so the calm card has nothing to ask either.
+    // not asked about (see SECRET_RELEASE_KEY). That is this text alone: a trusted site
+    // encrypts without a card, so it must not earn a read of anything it did not supply.
     const sealedSecretKind = SEAL_METHODS.has(method) && typeof result === 'string' && params &&
       typeof params.plaintext === 'string' ? POLICY.findEmbeddedSecret(params.plaintext) : null;
     if (sealedSecretKind) {
       try {
         await rememberSecretRelease(host, activePubkey, await secretFingerprint(host, activePubkey, params.plaintext));
-        if (sealedSecretKind.kind === 'wallet' && isSelfPeer) {
-          await rememberSecretRelease(host, activePubkey, SECRET_RELEASE_WALLET);
-        }
       } catch (_) {}
     }
     // An app that encrypts something is usually about to ask us to sign the event

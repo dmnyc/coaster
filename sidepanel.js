@@ -65,7 +65,7 @@
   async function offerReload() {
     endOffer();
     const tab = await UI.frontTab();
-    const host = self.siteKey(tab.url);
+    const host = self.SidecarPrivateHost.siteKey(tab.url);
     if (!host || !(await send('COASTER_GET_SITES')).some((s) => s.host === host && s.pinned)) return;
     offered = tab.id;
     offer.replaceChildren(

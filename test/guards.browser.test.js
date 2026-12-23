@@ -40,8 +40,8 @@ test('guards', { timeout: 90000 }, async (t) => {
     await one.evaluate(`window.__two = [];
       window.nostr.nip44.encrypt('${x.bea}', 'hello').then(() => __two.push('sealed'), () => __two.push('not sealed'));
       setTimeout(() => window.webln.enable().then(() => window.webln.sendPayment('${invoice(4999)}')).then(() => __two.push('PAID'), () => __two.push('not paid')), 200); 0`);
-    await x.waitFor(`[...document.querySelectorAll('#approval .primary')].some((b) => !b.disabled)`);
-    await sleep(500);
+    await x.card();
+    await sleep(1200);
     const at = await x.evaluate(`(() => { const b = document.querySelector('#approval .primary').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()`);
     await click(at, 1);
     await x.waitFor(`document.querySelector('#approval').innerText.includes('4,999')`);
@@ -56,10 +56,11 @@ test('guards', { timeout: 90000 }, async (t) => {
     await x.gone();
   });
 
-  await t.test('trust does not cover deletions or a request to vanish', async () => {
+  await t.test('trust covers a few deletions, and never a request to vanish', async () => {
     await trust();
     assert.equal(await silently(one, sign(1, 'hello')), 'silent');
-    assert.equal(await silently(one, sign(5, '', [['e', '0'.repeat(64)]])), 'asked');
+    assert.equal(await silently(one, sign(5, '', [['e', '0'.repeat(64)]])), 'silent');
+    assert.equal(await silently(one, sign(5, '', Array.from({ length: 11 }, (_, i) => ['e', String(i).padStart(64, '0')]))), 'asked');
     assert.equal(await silently(one, sign(62, 'all of it', [['relay', 'ALL_RELAYS']])), 'asked');
   });
 

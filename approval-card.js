@@ -128,11 +128,22 @@
     const raw = String(ev.content == null ? '' : ev.content);
     const out = [row(tSec('Kind'), Kinds.label(ev.kind))];
     const tags = Array.isArray(ev.tags) ? ev.tags : [];
+    // What a deletion reaches: how many things it names, or which relays a Request to Vanish is for.
+    if (data.deletionCount) out.push(row(tSec('Items to delete'), num(data.deletionCount)));
+    const relays = ev.kind === 62 ? tags.filter((x) => Array.isArray(x) && x[0] === 'relay' && x[1]).map((x) => String(x[1])) : [];
+    if (relays.length) {
+      out.push(row(tSec('Relays'), relays.includes('ALL_RELAYS') ? tSec('All relays')
+        : [...new Set(relays.map((r) => r.replace(/^wss?:\/\//i, '').replace(/\/$/, '')))].join(', ').slice(0, 120)));
+    }
     if (tags.length) out.push(row(tSec('Tags'), tSec('{{count}} ({{names}})', { count: num(tags.length), names: S.tagNames(tags) })));
     const rpc = S.jsonRpc(raw);
     if (rpc) out.push(row(tSec('Method'), String(rpc.method).slice(0, 60)));
     out.push(...httpAuth(ev, data));
-    const warning = Kinds.warning(ev.kind);
+    // A Request to Vanish says so in a box of its own (dangers), and a trusted site past its limit
+    // needs to hear that, not what a deletion is.
+    const warning = data.manyDeletions
+      ? tSec('This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.', { max: num(data.manyDeletions.max) })
+      : ev.kind === 62 ? '' : Kinds.warning(ev.kind);
     if (warning) out.push(Kinds.isNote(ev.kind) ? h('p.note', null, warning) : caution(warning));
     if (data.sealed) out.push(sealed(tSec('Sealed content'), data.sealed));
 
@@ -204,6 +215,9 @@
     const secret = (kind) => (kind === 'wallet' ? tSec('a wallet connection') : kind === 'signer' ? tSec('a remote signer connection')
       : kind === 'private-key' ? tSec('a private key') : tSec('a secret'));
     const out = [];
+    if (data.method === 'signEvent' && eventOf(data).kind === 62) {
+      out.push([tSec('This action erases data'), Kinds.warning(62), tSec('This can’t be undone.')]);
+    }
     const s = data.suspicious;
     if (s && s.type === 'script-injection') {
       out.push([tSec('Suspicious script detected'), tSec('This event contains script or JavaScript code that looks like a malicious payload or worm.'),
@@ -241,8 +255,7 @@
     let armTimer = null;
     let unread = 0;          // danger warnings not acknowledged yet
     let busy = false;
-    let settling = false;    // the card has only just appeared: see settle()
-    let settleTimer = null;
+    let readyAt = 0;         // the card has only just appeared: see settle()
 
     const large = payment && data.amountSats >= data.largeSendSats;
     const error = h('p.error', { role: 'alert' });
@@ -268,19 +281,23 @@
 
     // A new card puts its button where the last card's was, so the second half of a double-click
     // would answer a question nobody has read. Nothing works for a moment, Reject included: on a
-    // payment it sits where the last card had its main button.
+    // payment it sits where the last card had its main button. The same after the first press on a
+    // large payment and after "I understand". A press during the wait starts a shorter one, so a
+    // held-down Enter never gets through. As in Sidecar, the buttons keep their look meanwhile:
+    // graying them for 0.6 s on every card reads as a fault.
     const SETTLE_MS = 600;
-    function settle() {
-      const held = document.activeElement === approve;
-      settling = true;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => { settling = false; paint(); if (held && document.activeElement === document.body) approve.focus(); }, SETTLE_MS);
+    const settle = () => { readyAt = Date.now() + SETTLE_MS; };
+    function tooSoon() {
+      const now = Date.now();
+      if (now >= readyAt) return false;
+      readyAt = Math.max(readyAt, now + SETTLE_MS / 2);
+      return true;
     }
 
     function paint() {
-      const held = unread > 0 || busy || settling;
+      const held = unread > 0 || busy;
       approve.disabled = held;
-      reject.disabled = busy || (settling && !data.refused);
+      reject.disabled = busy;
       if (trust) trust.disabled = held;
       off.disabled = reject.disabled;
       for (const b of offerBox.querySelectorAll('button')) b.disabled = held;
@@ -354,7 +371,7 @@
             : data.kindDTag != null ? tSec('Keep signing future versions of “{{d}}” without asking.', { d: data.kindDTag })
               : tSec('Keep signing future {{kind}} events without asking.', { kind })),
           h('div.buttons', null,
-            h('button', { onclick: () => { declined = true; paintOffer(); } }, t('Not now')),
+            h('button', { onclick: () => { if (tooSoon()) return; declined = true; paintOffer(); } }, t('Not now')),
             h('button', { onclick: () => (always ? decide('once', { alwaysKind: true }) : decide('relax', { relaxMs: RELAX_MS })) },
               always ? t('Always sign') : t('Sign for 30 min'))));
       } else if (shown && !o && data.relaxHint) {
@@ -372,7 +389,7 @@
 
     // ---- the answer ----
     async function decide(action, extra) {
-      if (busy || (settling && !data.refused)) return;
+      if (busy || (!data.refused && tooSoon())) return;
       error.textContent = '';
       // The first press on a large payment only arms it, before any PIN is spent.
       if (action === 'once' && large && !armed) {
@@ -439,7 +456,7 @@
       const list = dangers(data);
       unread = list.length;
       for (const [title, what, hint] of list) {
-        const ok = h('button', { onclick: () => { if (settling) return; unread--; ok.remove(); paint(); } }, tSec('I understand'));
+        const ok = h('button', { onclick: () => { if (tooSoon()) return; settle(); unread--; ok.remove(); paint(); } }, tSec('I understand'));
         body.append(h('section.danger', null, h('h2', null, icon('warn'), h('span', null, title)), h('p', null, what), h('p.note', null, hint), ok));
       }
       if (data.sharedIdentity) body.append(h('p.note', null, tSec('Multiple accounts are signed in here.'), ' ', h('strong', null, tSec('Confirm who’s posting each time.'))));
@@ -503,7 +520,7 @@
         paint();
         pin.focus({ preventScroll: true });
       },
-      destroy() { clearTimeout(armTimer); clearTimeout(settleTimer); pin.value = ''; },
+      destroy() { clearTimeout(armTimer); pin.value = ''; },
     };
   }
 

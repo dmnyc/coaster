@@ -34,6 +34,7 @@ async function startWithSites(options = {}) {
   };
   // Start a request in a page without waiting for it, then read what came back.
   x.ask = async (page, expression) => {
+    asked = page;
     await page.evaluate(`window.__r = null; (async () => { try { __r = { ok: await (${expression}) }; } catch (e) { __r = { error: String(e && e.message || e) }; } })(); 0`);
     return async (ms = 10000) => {
       for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) {
@@ -43,9 +44,20 @@ async function startWithSites(options = {}) {
       throw new Error('the page got no answer to ' + expression);
     };
   };
+  // A wait that ran out also says where the queue was: a card the panel is slow to draw goes to the popup.
+  let asked = null;
+  const wait = x.waitFor;
+  x.waitFor = (...args) => wait(...args).catch(async (e) => {
+    const why = await x.worker(`JSON.stringify({ queue: queue.map((q) => [q.method, q.state, q.display, q.acked, q.panelFailed, Date.now() - q.ts]), panel: !!panelPort, panelWindowId, popupWindowId, locked: KS.isLocked() })`).catch((err) => err.message);
+    const open = await x.targets().then((all) => all.map((g) => g.type + ' ' + g.url.slice(0, 60)).join(' | '), (err) => err.message);
+    const said = asked ? await asked.evaluate(`JSON.stringify([window.__r, document.visibilityState])`).catch((err) => err.message) : '';
+    e.message += '\n' + said + '\n' + why + '\n' + open;
+    throw e;
+  });
   // Press a button on the approval card by its words.
   x.card = (ms) => x.waitFor(`document.querySelector('#approval .card') && document.querySelector('#approval').innerText`, ms);
   x.press = async (label, within = '#approval') => {
+    if (within === '#approval') { await x.card(); await sleep(700); } // a card takes no press for its first moments
     await x.waitFor(`[...document.querySelectorAll('${within} button')].some((b) => b.offsetParent && !b.disabled && b.textContent.trim() === ${JSON.stringify(label)})`);
     await x.evaluate(`[...document.querySelectorAll('${within} button')].find((b) => b.offsetParent && !b.disabled && b.textContent.trim() === ${JSON.stringify(label)}).click()`);
   };

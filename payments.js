@@ -218,7 +218,8 @@ async function handleWeblnRpc(method, params, host, sendResponse, originWindowId
     sendResponse({ ok: true, result });
     // Fire-and-forget: the binding is useful but must never be able to cost the page
     // its answer. A failure here is invisible and self-heals on the next request.
-    setSiteAccount(host, pubkey).catch(() => {});
+    // Not for a payment, which does its own pairing: only it knows what was picked on the card.
+    if (method !== 'sendPayment') pairSiteIfUnpaired(host, pubkey).catch(() => {});
   } catch (e) {
     sendResponse({ ok: false, error: e.message });
   }
@@ -352,7 +353,10 @@ function withPayLock(pubkey, fn) {
 // reason the response was missed), so poll briefly rather than taking one "not yet"
 // as a no. An explicit 'failed' is authoritative and stops early.
 const naptime = (ms) => new Promise((r) => setTimeout(r, ms));
-const invSettled = (inv) => !!(inv && (inv.settled_at || inv.preimage || inv.state === 'settled'));
+// Money in needs the wallet to say so: some give the preimage of an invoice they made before
+// anyone has paid it. For money out, holding the preimage is itself the proof.
+const invReceived = (inv) => !!(inv && (inv.settled_at || inv.state === 'settled'));
+const invSettled = (inv) => invReceived(inv) || !!(inv && inv.preimage && inv.type !== 'incoming');
 const invFailed = (inv) => !!(inv && (inv.state === 'failed' || inv.state === 'expired'));
 
 // The unix second a BOLT11 invoice stops being payable: its 35-bit timestamp plus its expiry tag
@@ -780,7 +784,7 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
     // A pick made on the card was dealt with when it was approved: a one-time pick leaves the
     // site paired with the account it had, and "all further payments" paired it then. Only a
     // payment the card did not change binds here, as it always did.
-    if (!switchedPayer && !(opts && opts.bind === false)) await setSiteAccount(host, pubkey);
+    if (!switchedPayer && !(opts && opts.bind === false)) await pairSiteIfUnpaired(host, pubkey);
   });
   logActivity({ ts: Date.now(), host, method: 'webln.sendPayment', amountSats: sats, pubkey });
   // Tell an open side panel to refresh its balance/history, and retire the payment

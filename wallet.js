@@ -213,7 +213,7 @@ async function walletReceive(pubkey, amount, memo) {
 async function walletInvoicePaid(pubkey, invoice) {
   const hash = bolt11PaymentHash(invoice);
   try {
-    return invSettled(await (await walletFor(pubkey)).lookupInvoice(hash ? { payment_hash: hash } : { invoice }));
+    return invReceived(await (await walletFor(pubkey)).lookupInvoice(hash ? { payment_hash: hash } : { invoice }));
   } catch (_) { return false; } // not yet, or it cannot say: the panel asks again
 }
 
