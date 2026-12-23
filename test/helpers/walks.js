@@ -15,7 +15,7 @@ async function first({ x, look, T, TOP, row, rowNamed, back, home, tap }) {
   await tap(`[...document.querySelectorAll('#view .item-main')].find((b) => b.textContent.includes('one.test'))`);
   await x.waitFor(`!!document.querySelector('.site-account')`);
   await look('a site, trusted');
-  for (const level of [await T('Ask each time'), await T('Block')]) {
+  for (const level of [await T('Ask every time'), await T('Blocked')]) {
     await tap(`[...document.querySelectorAll('.site-account .choice label')].find((l) => l.textContent === '${level}')`);
     await look('a site, ' + level);
   }

@@ -32,6 +32,7 @@
     sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4M8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
     chevron: 'M6 9l6 6 6-6',
     next: 'M9 6l6 6-6 6',
+    more: 'M5 12h.01M12 12h.01M19 12h.01',
     back: 'M15 6l-6 6 6 6',
     check: 'M20 6L9 17l-5-5',
     plus: 'M12 5v14M5 12h14',
@@ -242,16 +243,18 @@
   // Or, with `card`, a small card over whatever is there, dimmed and out of focus behind it. As in
   // Sidecar, anything done to an account or a wallet is a card; Settings, relays and a site are pages.
   // `card` is the word on the button that closes it, left out when what is on the card has a Cancel
-  // or Done of its own.
+  // or Done of its own. `top` is a page opened from the header, with an X at its end as in Sidecar; a
+  // page opened from another one goes back.
   const open = [];
-  function sheet(title, build, { onClose, mark, card } = {}) {
+  function sheet(title, build, { onClose, mark, card, top } = {}) {
     const back = document.activeElement;
     const body = h(card ? 'div.box-body' : 'div.sheet-body');
     // A site's address stays on one line, with all of it in the tooltip. Other titles are ours, and wrap.
     const head = h('h1', mark ? { tabIndex: -1, className: 'one-line', title, dir: 'ltr' } : { tabIndex: -1, dir: 'auto' }, title);
     const el = card ? h('section.sheet.card-sheet', { role: 'dialog', 'aria-label': title },
       h('div.box', null, head, body, h('button.card-close', { onclick: () => close() }, card)))
-      : h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), mark, head), body);
+      : h('section.sheet', { role: 'dialog', 'aria-label': title }, top ? h('header.sheet-head.top-level', null, head, iconButton('close', t('Close'), () => close()))
+        : h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), mark, head), body);
     const entry = { el, close, card };
     if (card) {
       // A click beside the card closes it and any card it came from, but not once something is typed or
@@ -527,6 +530,32 @@
     }));
   }
 
+  // Switching accounts takes two taps, as in Sidecar: the first one asks, on the row itself, and puts
+  // a way out at its end. `end` is what that takes the place of, if anything. Asking on one row
+  // stops asking on any other.
+  let asked = null;
+  function twoTaps(row, press, end, question, go) {
+    const [name, sub] = [press.querySelector('.who-name'), press.querySelector('.who-sub')];
+    const was = [name.textContent, sub.textContent];
+    const no = iconButton('close', t('Cancel'), () => { stop(); press.focus(); });
+    const stop = () => {
+      row.classList.remove('asking');
+      [name.textContent, sub.textContent] = was;
+      if (end) no.replaceWith(end); else no.remove();
+      asked = null;
+    };
+    press.addEventListener('click', () => {
+      if (asked && asked.row === row) { asked = null; go(); return; }
+      if (asked) asked.stop();
+      asked = { row, stop };
+      row.classList.add('asking');
+      name.textContent = question;
+      sub.textContent = t('Tap again to confirm');
+      if (end) end.replaceWith(no); else row.append(no);
+      say(question + ' ' + sub.textContent);
+    });
+  }
+
   // The site in the front tab of this window, or ''.
   const frontTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || {};
   const hostOf = (tab) => self.SidecarPrivateHost.siteKey(tab.url);
@@ -544,5 +573,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, choice, frontTab, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, twoTaps, choice, frontTab, currentHost, siteIcon });
 })();

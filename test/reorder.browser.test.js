@@ -66,9 +66,9 @@ test('ordering accounts', { timeout: 60000 }, async (t) => {
     assert.deepEqual(await kept(), keys);
   });
 
-  await t.test('a plain click still switches', async () => {
+  await t.test('two plain clicks still switch', async () => {
     const p = await at(1);
-    await mouse('mousePressed', p); await mouse('mouseReleased', p);
+    for (let i = 0; i < 2; i++) { await mouse('mousePressed', p); await mouse('mouseReleased', p); }
     await x.waitFor(`document.querySelector('.item.on .who-name').textContent === ${JSON.stringify(two)}`);
     await x.reload();
     await x.press('1 more account', '#view');

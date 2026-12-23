@@ -6,7 +6,7 @@ The first version.
 
 - Several accounts: import an nsec, ncryptsec or hex key, or create one. Each site stays with the
   account it signed in with.
-- Approval cards that show what will be signed or paid, and by whom. Ask each time, trust or block
+- Approval cards that show what will be signed or paid, and by whom. Ask every time, trust or block
   a site, or let it sign for 30 minutes.
 - A Lightning wallet for each account over Nostr Wallet Connect: send, receive, history, zaps with
   names, and daily amounts a site may spend without asking. Its connection can be taken to another

@@ -136,6 +136,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
     assert.deepEqual(await copies(2), [['Copy payment hash'], [hash('a3')]]);
     await click(2);
     await x.evaluate(`document.querySelector('#view').scrollTop = 200`);
+    await x.waitFor(`!${row(0)}.querySelector('.item-main > .icon').getAnimations().length`); // turning, the arrow measures wider
     // The details take the row's whole width: labels under its picture, copy buttons under its arrow, each value on one line.
     const edges = await x.evaluate(`(() => { const li = ${row(0)}, at = (e) => e.getBoundingClientRect(), arrow = at(li.querySelector('.item-main > .icon')).right;
       return { left: at(li.querySelector('.row-key')).left - at(li.querySelector('.way')).left, right: [...li.querySelectorAll('.tx-details button .icon')].map((e) => Math.round(at(e).right - arrow)), tall: [...li.querySelectorAll('.tx-details .mono, .tx-details .row-key')].map((e) => Math.round(at(e).height)).filter((n) => n > 22) }; })()`);

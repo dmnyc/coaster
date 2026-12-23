@@ -21,7 +21,7 @@ test('toasts', { timeout: 60000 }, async (t) => {
   const unlock = async () => { await x.ok({ type: 'COASTER_UNLOCK', pin: PIN }); await x.waitFor(`!!document.querySelector('#view')`); };
 
   await t.test('switching accounts', async () => {
-    await x.evaluate(`[...document.querySelectorAll('.item-main')].find((b) => b.textContent.startsWith('BBea') || /Bea/.test(b.textContent)).click()`);
+    await x.evaluate(`{ const b = [...document.querySelectorAll('.item-main')].find((e) => /Bea/.test(e.textContent)); b.click(); b.click(); } 0`);
     await says('Switched to Bea');
     await shot('switched');
     await clear(); // and a tap puts one away

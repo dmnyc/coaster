@@ -12,8 +12,8 @@
 
   const TABS = [
     ['accounts', () => t('Accounts'), () => self.PanelAccounts.tab(app)],
-    ['sites', () => t('Sites'), () => self.PanelSites.tab(app)],
     ['activity', () => t('Activity'), () => self.PanelSites.activityTab(app)],
+    ['sites', () => t('Sites'), () => self.PanelSites.tab(app)],
     ['wallet', () => t('Wallet'), () => self.PanelWallet.tab(app)],
   ];
 
@@ -139,7 +139,10 @@
     if (old) { old.close(); return; }
     const menu = h('div.menu.switcher', null, app.state.accounts.map((a) => {
       const on = a.pubkey === app.state.activePubkey;
-      return h('button.option' + (on ? '.on' : ''), { 'aria-pressed': String(on), onclick: () => { menu.close(); app.activate(a.pubkey); } }, ...UI.who(a), on ? icon('check') : null);
+      const press = h('button.option' + (on ? '.on' : ''), { 'aria-pressed': String(on), onclick: on ? () => menu.close() : null }, ...UI.who(a), on ? icon('check') : null);
+      const row = h('div.option-row', null, press);
+      if (!on) UI.twoTaps(row, press, null, t('Switch to {{name}}?', { name: nameOf(a) }), () => { menu.close(); app.activate(a.pubkey); });
+      return row;
     }), h('button.option.foot-btn', { onclick: () => { menu.close(); self.PanelAccounts.addSheet(app); } }, ...self.PanelAccounts.addLabel()));
     const outside = (e) => { if (!menu.contains(e.target) && !pill.contains(e.target)) menu.close(); };
     const key = (e) => { if (e.key === 'Escape') { menu.close(); pill.focus(); } };

@@ -7,7 +7,7 @@
   const { h, icon, send, nameOf, sheet, link, toggle, text, who } = UI;
 
   const person = (app, pubkey) => app.state.accounts.find((a) => a.pubkey === pubkey) || { pubkey, name: '' };
-  const levelName = (level) => ({ trusted: tSec('Trusted'), blocked: tSec('Blocked'), readonly: tSec('Read only') }[level] || tSec('Asks each time'));
+  const levelName = (level) => ({ trusted: tSec('Trusted'), blocked: tSec('Blocked'), readonly: tSec('Read only') }[level] || tSec('Ask every time'));
 
   // Which account a site uses, in one line.
   const usedBy = (app, s) => (s.accounts.length ? s.accounts.map((a) => nameOf(person(app, a.pubkey))).join(', ') : t('No account'));
@@ -95,7 +95,7 @@
       };
       const accountBlock = (site, a, change) => {
         const acct = person(app, a.pubkey);
-        const levels = [['ask', tSec('Ask each time')], ['trusted', tSec('Trust')], ['blocked', tSec('Block')]];
+        const levels = [['ask', tSec('Ask every time')], ['trusted', tSec('Trusted')], ['blocked', tSec('Blocked')]];
         if (a.level === 'readonly') levels.push(['readonly', levelName('readonly')]);
         const spend = a.budget ? h('div.row-link.plain', null, h('span.row-link-label', null,
           tSec('Pays without asking: {{left}} of {{total}} sats left today', { left: UI.num(a.budget.remainingSats), total: UI.num(a.budget.budgetSats) })),

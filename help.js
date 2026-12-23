@@ -49,7 +49,7 @@
     ['backup', t('Backing up'),
       p(t('Your keys are only in this browser. Without a backup, losing it means losing your accounts.')),
       list(
-        [t('Back up private key'), t('One account, as text, a file, or a QR code for signing in on a phone. It is on the account’s own page.')],
+        [t('Back up private key'), t('One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.')],
         [t('Export a vault'), t('Every account and wallet in one encrypted file, for Coaster or Sidecar. It is in {{settings}}.')]),
       p(t('Nobody can reset your PIN. After {{count}} wrong tries in a row, Coaster erases itself, and only a backup brings your accounts back.', { count: num(PIN_TRIES) }))],
     ['wallet', t('Wallet'), picture('wallet', 360, 545),

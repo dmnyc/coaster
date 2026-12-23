@@ -8,6 +8,7 @@
   const { h, icon, iconButton, send, sheet, form, field, text, secret, num, link, errorText } = UI;
   const PAID_POLL_MS = 3000;
   const LARGE_WINDOW_MS = 15000;
+  const DOUBLE_CLICK_MS = 600;
 
   const BACKUP = self.WalletBackup;
 
@@ -413,14 +414,16 @@
     ].filter(Boolean), { card: t('Cancel') });
   }
 
-  // ---- sending: what to pay, then a look at what the invoice says, then pay ----
+  // ---- sending ----
+  // One step, as in Sidecar: paste, see what it asks for, and press the button that names the amount.
+  const READ_MS = 200;
   function sendSheet(app, pubkey, refresh) {
-    sheet(t('Send'), ({ close, redraw, turn }) => {
+    sheet(t('Send'), ({ close, turn }) => {
       const to = text({ 'data-first': '', placeholder: 'name@example.com' });
       const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric' });
       const comment = text({ maxLength: 200 });
-      const forAddress = h('div', { hidden: true }, field(t('Amount in sats'), amount), field(t('Message (optional)'), comment));
-      to.addEventListener('input', () => { forAddress.hidden = !/@/.test(to.value); });
+      const forAddress = h('div', { hidden: true }, field(t('Amount in sats'), amount), field(t('Comment (optional)'), comment));
+      const asks = h('div.asks', { role: 'status' }); // what a pasted invoice says
       // What there is to send, unless it is hidden or the wallet does not say.
       const memory = remember(pubkey);
       const have = h('p.note.have', { role: 'status' });
@@ -428,45 +431,85 @@
       const say = () => { have.replaceChildren(...(memory.sats == null || app.settings.hideBalance === true ? [] : [before, h('strong', null, num(memory.sats)), after])); };
       say();
       if (memory.asked) memory.asked.then(say, () => {});
-      return [have, form({
-        fields: [field(t('Lightning address or invoice'), to), forAddress],
-        submit: t('Review'),
+
+      const toAddress = () => /@/.test(to.value);
+      const now = () => [to.value.trim(), ...(toAddress() ? [amount.value, comment.value] : [])].join('\n');
+      // What the form comes to, and for which words in it. Kept, so that trying again sends the same
+      // invoice and can never pay twice.
+      let read = null;
+      let armed = null; // a large amount takes a second press, a moment later: { sats, at, timer }
+      const disarm = () => { if (armed) clearTimeout(armed.timer); armed = null; };
+      const due = () => (toAddress() ? Math.floor(Number(amount.value)) || 0 : read && read.at === now() ? read.sats : 0);
+      const paint = () => {
+        const n = due();
+        const ask = n >= app.settings.largeSendSats && !(armed && armed.sats === n);
+        pay.textContent = ask ? tSec('Confirm amount above') : n > 0 ? tSec('Pay {{amount}} sats', { amount: num(n) }) : tSec('Pay');
+      };
+      const look = async () => {
+        const at = now();
+        if (read && read.at === at) return read;
+        const r = { at, ...await send('COASTER_WALLET_REVIEW', { to: to.value, amount: amount.value, comment: comment.value }) };
+        if (now() !== at) return null; // changed meanwhile
+        read = r;
+        if (!r.address) {
+          const [front, back] = tSec('{{amount}} sats').split('{{amount}}');
+          asks.replaceChildren(h('div.amount', null, front, h('strong', null, num(r.sats)), back), ...(r.memo ? [h('p.note', { dir: 'auto' }, r.memo)] : []));
+        }
+        paint();
+        return r;
+      };
+      let soon = null;
+      const changed = () => {
+        clearTimeout(soon);
+        disarm();
+        problem.textContent = '';
+        forAddress.hidden = !toAddress();
+        if (!read || read.at !== now()) asks.replaceChildren();
+        paint();
+        // An invoice says it all itself. An address is asked for one only when paying.
+        if (/^\s*(lightning:)?ln(bc|tb)[0-9]/i.test(to.value)) soon = setTimeout(() => look().catch((e) => { if (to.isConnected) problem.textContent = UI.errorText(e); }), READ_MS);
+      };
+
+      const f = form({
+        fields: [field(t('Lightning address or invoice'), to), asks, forAddress],
+        submit: tSec('Pay'),
         action: async () => {
-          const r = await send('COASTER_WALLET_REVIEW', { to: to.value, amount: amount.value, comment: comment.value });
-          review(app, pubkey, r, { close, redraw, turn, refresh });
+          clearTimeout(soon);
+          const n = due();
+          // Pressed before the invoice was read: nothing is paid that the button did not name.
+          if (!toAddress() && !n) { await look(); return; }
+          if (n >= app.settings.largeSendSats) {
+            if (!armed || armed.sats !== n) {
+              disarm();
+              armed = { sats: n, at: Date.now(), timer: setTimeout(() => { armed = null; if (f.isConnected) paint(); }, LARGE_WINDOW_MS) };
+              paint();
+              return;
+            }
+            if (Date.now() - armed.at < DOUBLE_CLICK_MS) return; // two presses, not one double-click
+          }
+          const r = await look();
+          if (!r || r.sats !== n) { paint(); return; }
+          disarm();
+          const paid = tSec('Paid {{amount}} sats', { amount: num(r.sats) });
+          // Closing this does not stop a payment on its way, so the end of it is said wherever they are.
+          try { await send('COASTER_WALLET_PAY', { pubkey, invoice: r.invoice }); } catch (e) {
+            if (e.key === 'expired') read = null;
+            if (!f.isConnected) { UI.fault(e); return; }
+            paint();
+            throw e;
+          }
+          refresh();
+          if (!f.isConnected) { UI.toast(paid); return; }
+          turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
+            h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
+          UI.say(paid);
         },
-      })];
+      });
+      const pay = f.querySelector('.primary');
+      const problem = f.querySelector('.error');
+      for (const e of [to, amount, comment]) e.addEventListener('input', changed);
+      return [have, f];
     }, { card: t('Cancel') });
-  }
-  function review(app, pubkey, r, { close, redraw, turn, refresh }) {
-    let armed = 0;
-    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-    const me = app.state.accounts.find((a) => a.pubkey === pubkey);
-    const label = tSec('Pay {{amount}} sats', { amount: num(r.sats) });
-    const f = form({
-      fields: [], submit: r.large ? tSec('Confirm amount above') : label, cancel: redraw,
-      action: async () => {
-        // A large amount takes a second press, a moment later.
-        if (r.large && Date.now() - armed > LARGE_WINDOW_MS) { armed = Date.now(); pay.textContent = label; return; }
-        const paid = tSec('Paid {{amount}} sats', { amount: num(r.sats) });
-        // Going back does not stop a payment on its way, so the end of it is said wherever they are.
-        try { await send('COASTER_WALLET_PAY', { pubkey, invoice: r.invoice }); } catch (e) { if (f.isConnected) throw e; UI.fault(e); return; }
-        refresh();
-        if (!f.isConnected) { UI.toast(paid); return; }
-        turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
-          h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
-        UI.say(paid);
-      },
-    });
-    const pay = f.querySelector('.primary');
-    turn(...[
-      h('div.amount', null, before, h('strong', null, num(r.sats)), after),
-      r.address ? h('div.row', null, h('span.row-key', null, t('To')), h('span.row-val', null, r.address)) : null,
-      r.memo ? h('div.row', null, h('span.row-key', null, t('Memo')), h('span.row-val', { dir: 'auto' }, r.memo)) : null,
-      h('div.block', null, h('div.block-label', null, tSec('Paying from')), h('div.person-line', null, ...UI.who(me))),
-      f,
-    ].filter(Boolean));
-    pay.focus();
   }
 
   // ---- receiving ----
@@ -481,56 +524,56 @@
       return light;
     }));
   }
-  const PRESETS = [21, 100, 1000, 10000];
+  const PRESETS = [100, 1000, 5000, 10000]; // Sidecar's
   function receiveSheet(pubkey, meta, refresh) {
     let timer = null;
     let over = false;
     sheet(t('Receive'), ({ close, turn }) => {
-      // With an address the code comes first, so the panel opens on it and not in the amount.
-      const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', ...(meta.lud16 ? {} : { 'data-first': '' }) });
+      const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', 'data-first': '' });
       const memo = text({ maxLength: 200 });
-      const presets = PRESETS.map((n) => h('button', { onclick: () => { amount.value = n; mark(); }, 'aria-label': t('{{amount}} sats', { amount: num(n) }) }, num(n)));
+      const presets = PRESETS.map((n) => h('button', { onclick: () => { amount.value = n; mark(); }, 'aria-label': t('{{amount}} sats', { amount: num(n) }) }, n >= 1000 ? num(n / 1000) + 'K' : num(n)));
       const mark = () => presets.forEach((b, i) => b.setAttribute('aria-pressed', String(Number(amount.value) === PRESETS[i])));
       amount.addEventListener('input', mark);
       mark();
-      return [
-        meta.lud16 ? h('div.address', null, h('div.block-label', null, t('Lightning address')),
-          UI.qr('lightning:' + meta.lud16, t('QR code of your Lightning address'), 'logo'),
-          h('div.npub-row', null, h('span', null, meta.lud16), UI.copyIcon(meta.lud16, t('Copy address')))) : null,
-        form({
-          fields: [field(t('Amount in sats'), amount), h('div.presets', null, presets), field(t('Memo (optional)'), memo)],
-          submit: t('Create invoice'),
-          action: async () => {
-            if (!(Math.floor(Number(amount.value)) >= 1)) return t('Enter an amount in sats.');
-            const { invoice, sats } = await send('COASTER_WALLET_RECEIVE', { pubkey, sats: amount.value, memo: memo.value });
-            if (over) return;
-            const status = h('p.note', { role: 'status' }, t('Waiting for payment…'));
-            const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-            turn(h('div.amount', null, before, h('strong', null, num(sats)), after),
-              UI.qr(invoice.toUpperCase(), t('QR code of this invoice')), status,
-              h('div.invoice-text.mono', { dir: 'ltr' }, invoice),
-              h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
-            let paid = false;
-            const check = async () => {
-              const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
-              if (over || paid || !yes) return paid || !!yes;
-              paid = true;
-              clearTimeout(timer);
-              const words = tSec('Received {{amount}} sats', { amount: num(sats) });
-              const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
-              turn(glow(), h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
-              done.focus();
-              UI.say(words);
-              timer = setTimeout(close, BACK_MS); // it is in the list there
-              refresh();
-              return true;
-            };
-            const poll = async () => { if (!(await check()) && !over) timer = setTimeout(poll, PAID_POLL_MS); };
-            expecting = check;
-            poll();
-          },
-        }),
-      ].filter(Boolean);
+      // As in Sidecar: an invoice first, and the address, when the wallet has one, a tab away.
+      const address = meta.lud16 ? h('div.address', { hidden: true },
+        UI.qr('lightning:' + meta.lud16, t('QR code of your Lightning address'), 'logo'),
+        h('div.npub-row', null, h('span', null, meta.lud16), UI.copyIcon(meta.lud16, t('Copy address')))) : null;
+      const make = form({
+        fields: [field(t('Amount in sats'), amount), h('div.presets', null, presets), field(t('Note (optional)'), memo)],
+        submit: t('Create invoice'),
+        action: async () => {
+          if (!(Math.floor(Number(amount.value)) >= 1)) return t('Enter an amount in sats.');
+          const { invoice, sats } = await send('COASTER_WALLET_RECEIVE', { pubkey, sats: amount.value, memo: memo.value });
+          if (over) return;
+          const status = h('p.note', { role: 'status' }, t('Waiting for payment…'));
+          const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
+          turn(h('div.amount', null, before, h('strong', null, num(sats)), after),
+            UI.qr(invoice.toUpperCase(), t('QR code of this invoice')), status,
+            h('div.invoice-text.mono', { dir: 'ltr' }, invoice),
+            h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
+          let paid = false;
+          const check = async () => {
+            const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
+            if (over || paid || !yes) return paid || !!yes;
+            paid = true;
+            clearTimeout(timer);
+            const words = tSec('Received {{amount}} sats', { amount: num(sats) });
+            const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
+            turn(glow(), h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
+            done.focus();
+            UI.say(words);
+            timer = setTimeout(close, BACK_MS); // it is in the list there
+            refresh();
+            return true;
+          };
+          const poll = async () => { if (!(await check()) && !over) timer = setTimeout(poll, PAID_POLL_MS); };
+          expecting = check;
+          poll();
+        },
+      });
+      if (!address) return make;
+      return [UI.choice(t('Receive'), [['invoice', t('Invoice')], ['address', t('Lightning address')]], 'invoice', (v) => { make.hidden = v !== 'invoice'; address.hidden = v !== 'address'; }), make, address];
     }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, card: t('Close') });
   }
 

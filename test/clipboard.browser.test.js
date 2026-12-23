@@ -89,8 +89,8 @@ test('copying a secret, and forms that must not lose their place', { timeout: 90
       w.behave = () => new Promise((r) => { release = () => r(end); });
       await x.press('Send', '#view');
       await x.waitFor(`!!document.querySelector('${TOP} input')`);
-      await x.evaluate(`document.querySelector('${TOP} input').value = '${invoice(sats)}'`);
-      await x.press('Review', TOP);
+      await x.evaluate(`document.querySelector('${TOP} input').value = '${invoice(sats)}'; document.querySelector('${TOP} input').dispatchEvent(new Event('input'))`);
+      await x.waitFor(`document.querySelector('${TOP} .primary').textContent === 'Pay ${sats} sats'`);
       await x.press('Pay ' + sats + ' sats', TOP);
       for (let i = 0; i < 100 && !release; i++) await sleep(50);
       await x.evaluate(`document.querySelector('${TOP} .card-close').click()`);

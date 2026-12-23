@@ -20,7 +20,7 @@ test('reloading the site after a switch', { timeout: 60000 }, async (t) => {
   const offered = `!document.querySelector('.offer-reload').hidden`;
   const switchTo = async (name) => {
     await x.evaluate(`document.querySelector('.pill').click()`);
-    await x.evaluate(`[...document.querySelectorAll('.switcher .option')].find((b) => b.textContent.includes('${name}')).click()`);
+    await x.evaluate(`{ const b = [...document.querySelectorAll('.switcher .option')].find((e) => e.textContent.includes('${name}')); b.click(); b.click(); } 0`);
     await x.waitFor(`document.querySelector('.pill-name').textContent === '${name}'`);
   };
 

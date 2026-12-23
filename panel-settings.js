@@ -54,7 +54,7 @@
         h('p.note.foot', null, t('Coaster by Sidecar')),
         h('p.note', null, t('Want the works?'), ' ', h('a', { href: SIDECAR_URL, target: '_blank', rel: 'noopener' }, t('Get Sidecar'))),
       ];
-    });
+    }, { top: true });
   }
 
   function changePin() {

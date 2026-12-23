@@ -10,6 +10,9 @@ async function keysSaved(pubkeys) {
   return left;
 }
 
+// With what a large payment is, so that the Send card and the approvals go by one number.
+const panelSettings = (stored) => ({ ...resolveSettings(stored), largeSendSats: largeSendLimit(stored) });
+
 const CONTROL = {
   // ---- state, PIN, lock ----
   COASTER_GET_STATE: () => KS.getState(),
@@ -148,7 +151,7 @@ const CONTROL = {
   },
 
   // ---- settings ----
-  async COASTER_GET_SETTINGS() { return resolveSettings((await sget('sidecar_settings')).sidecar_settings); },
+  async COASTER_GET_SETTINGS() { return panelSettings((await sget('sidecar_settings')).sidecar_settings); },
   async COASTER_SET_SETTINGS({ settings }) {
     const prev = (await sget('sidecar_settings')).sidecar_settings || {};
     const next = { ...prev, ...settings };
@@ -156,7 +159,7 @@ const CONTROL = {
     if (next.language !== prev.language) await self.SidecarI18n.reload();
     if ('autoLockMinutes' in settings) { await chrome.alarms.clear(AUTO_LOCK_ALARM); bumpAutoLock(); }
     if (next.weblnTakeover !== prev.weblnTakeover) tellTabs({ type: 'COASTER_EVENT', event: 'settings', weblnTakeover: next.weblnTakeover === true });
-    return resolveSettings(next);
+    return panelSettings(next);
   },
 
   // ---- sites ----

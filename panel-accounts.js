@@ -82,13 +82,10 @@
     const list = h('ul.list');
     const rows = accounts.map((a) => {
       const on = a.pubkey === activePubkey;
-      const li = h('li.item' + (on ? '.on' : ''), null,
-        h('button.item-main', {
-          'aria-pressed': String(on),
-          onclick: () => app.activate(a.pubkey),
-        }, ...who(a), on ? icon('check') : null),
-        h('div.item-actions', null, iconButton('next', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))),
-        on ? self.PanelWallet.line(app) : null);
+      const press = h('button.item-main', { 'aria-pressed': String(on) }, ...who(a), on ? icon('check') : null);
+      const options = iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey));
+      const li = h('li.item' + (on ? '.on' : ''), null, press, h('div.item-actions', null, options), on ? self.PanelWallet.line(app) : null);
+      if (!on) UI.twoTaps(li, press, options, t('Set as active?'), () => app.activate(a.pubkey));
       li.dataset.pubkey = a.pubkey;
       return li;
     });

@@ -24,6 +24,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
   };
   const press = (n) => x.evaluate(`document.querySelectorAll('.presets button')[${n}].click()`);
   const state = () => x.evaluate(`[document.querySelector('.sheet input[type=number]').value, [...document.querySelectorAll('.presets button')].map((b) => b.getAttribute('aria-pressed') === 'true')]`);
+  const tab = (n) => x.evaluate(`document.querySelectorAll('.sheet .choice input')[${n}].click()`);
   const scan = await scanner(t, x);
 
   await t.test('no address, no code; the amount is ready to type', async () => {
@@ -39,6 +40,9 @@ test('receiving', { timeout: 60000 }, async (t) => {
     await t.test('the code reads with the logo on it: ' + address.length + ' characters', async () => {
       await connect('&lud16=' + encodeURIComponent(address));
       await open();
+      assert.equal(await x.evaluate(`document.querySelector('.address').hidden`), true, 'it opens on the invoice, as in Sidecar');
+      assert.equal(await x.evaluate(`document.querySelector('.sheet .card-close').getBoundingClientRect().bottom <= 640`), true, 'Close is out of view');
+      await tab(1);
       assert.equal(await scan(String(address.length)), 'lightning:' + address);
       await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
       assert.equal(await scan('blackout-' + address.length), 'lightning:' + address, 'in Blackout');
@@ -46,7 +50,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
       const [r, g, b] = await x.evaluate(`(() => { const c = document.querySelector('.sheet .qr'); return [...c.getContext('2d').getImageData(250, 250, 1, 1).data]; })()`);
       assert.deepEqual([r, g, b], [0, 0, 0], 'the logo is not in the middle');
       assert.equal(await x.evaluate(`document.documentElement.scrollWidth <= 360 && document.querySelector('.card-sheet').scrollWidth <= 360`), true, 'wider than the panel');
-      assert.equal(await x.evaluate(`document.querySelector('.sheet button.primary').getBoundingClientRect().bottom <= 640`), true, 'Create invoice is out of view');
+      await tab(0);
       if (address.length < 20) await x.evaluate('CoasterUI.closeSheets()');
     });
   }
@@ -66,12 +70,12 @@ test('receiving', { timeout: 60000 }, async (t) => {
   await t.test('a tapped amount fills the field, and the invoice is for it', async () => {
     assert.deepEqual(await state(), ['', [false, false, false, false]]);
     await press(2);
-    assert.deepEqual(await state(), ['1000', [false, false, true, false]]);
+    assert.deepEqual(await state(), ['5000', [false, false, true, false]]);
     await press(1);
-    assert.deepEqual(await state(), ['100', [false, true, false, false]]);
+    assert.deepEqual(await state(), ['1000', [false, true, false, false]]);
     await x.evaluate(`(() => { const i = document.querySelector('.sheet input[type=number]'); i.value = 150; i.dispatchEvent(new Event('input')); })()`);
     assert.deepEqual(await state(), ['150', [false, false, false, false]]);
-    await press(2);
+    await press(1);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'picked.png', { width: 360, height: 640 });
     await x.size();
     await x.evaluate(`document.querySelector('.card-sheet').scrollTop = 9999`);
