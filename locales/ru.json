@@ -690,5 +690,7 @@
  "A fresh key, made on this device.": "Новый ключ, созданный на этом устройстве.",
  "Accounts saved from Coaster or Sidecar.": "Аккаунты, сохранённые из Coaster или Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Не удалось подключиться ни к одному из ваших релеев. Повторите попытку через минуту или перезапустите браузер.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту.",
+ "Reload client window": "Перезагрузить окно клиента",
+ "Reload {{host}}": "Перезагрузить {{host}}"
 }

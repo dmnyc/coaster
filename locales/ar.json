@@ -740,5 +740,7 @@
  "A fresh key, made on this device.": "مفتاح جديد يُنشأ على هذا الجهاز.",
  "Accounts saved from Coaster or Sidecar.": "حسابات محفوظة من Coaster أو Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "تعذّر الاتصال بأي من مرحّلاتك. حاول مجددًا بعد دقيقة، أو أعد تشغيل المتصفح.",
- "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة."
+ "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة.",
+ "Reload client window": "إعادة تحميل نافذة التطبيق",
+ "Reload {{host}}": "إعادة تحميل {{host}}"
 }

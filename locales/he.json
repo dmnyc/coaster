@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "מפתח חדש שנוצר במכשיר הזה.",
  "Accounts saved from Coaster or Sidecar.": "חשבונות שנשמרו מ-Coaster או מ-Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "לא ניתן היה להתחבר לאף אחד מהריליים שלכם. נסו שוב בעוד דקה, או הפעילו מחדש את הדפדפן.",
- "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה."
+ "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה.",
+ "Reload client window": "טעינה מחדש של חלון הלקוח",
+ "Reload {{host}}": "טעינה מחדש של {{host}}"
 }

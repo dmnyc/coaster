@@ -615,5 +615,7 @@
  "A fresh key, made on this device.": "คีย์ใหม่ที่สร้างบนอุปกรณ์นี้",
  "Accounts saved from Coaster or Sidecar.": "บัญชีที่บันทึกจาก Coaster หรือ Sidecar",
  "None of your relays would open. Try again in a minute, or restart the browser.": "เชื่อมต่อรีเลย์ของคุณไม่ได้เลย ลองอีกครั้งในหนึ่งนาที หรือรีสตาร์ทเบราว์เซอร์",
- "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที"
+ "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที",
+ "Reload client window": "โหลดหน้าต่างไคลเอนต์ใหม่",
+ "Reload {{host}}": "โหลด {{host}} ใหม่"
 }

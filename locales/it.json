@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "Una nuova chiave, creata su questo dispositivo.",
  "Accounts saved from Coaster or Sidecar.": "Account salvati da Coaster o Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Impossibile connettersi ai tuoi relay. Riprova tra un minuto o riavvia il browser.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Impossibile raggiungere il relay del wallet. Riprova tra un minuto.",
+ "Reload client window": "Ricarica la finestra del client",
+ "Reload {{host}}": "Ricarica {{host}}"
 }

@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "Ένα νέο κλειδί, φτιαγμένο σε αυτή τη συσκευή.",
  "Accounts saved from Coaster or Sidecar.": "Λογαριασμοί αποθηκευμένοι από το Coaster ή το Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Δεν ήταν δυνατή η σύνδεση με κανένα από τα relay σας. Δοκιμάστε ξανά σε ένα λεπτό ή επανεκκινήστε το πρόγραμμα περιήγησης.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό.",
+ "Reload client window": "Επαναφόρτωση παραθύρου εφαρμογής-πελάτη",
+ "Reload {{host}}": "Επαναφόρτωση του {{host}}"
 }

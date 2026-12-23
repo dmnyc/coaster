@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "Bu cihazda oluşturulan yeni bir anahtar.",
  "Accounts saved from Coaster or Sidecar.": "Coaster veya Sidecar’dan kaydedilen hesaplar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Relay’lerinizin hiçbirine bağlanılamadı. Bir dakika sonra tekrar deneyin veya tarayıcıyı yeniden başlatın.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin.",
+ "Reload client window": "İstemci penceresini yeniden yükle",
+ "Reload {{host}}": "{{host}} sitesini yeniden yükle"
 }

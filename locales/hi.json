@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "इसी डिवाइस पर बनी एक नई कुंजी।",
  "Accounts saved from Coaster or Sidecar.": "Coaster या Sidecar से सहेजे गए अकाउंट।",
  "None of your relays would open. Try again in a minute, or restart the browser.": "आपके किसी भी रिले से कनेक्ट नहीं हो सका। एक मिनट में फिर कोशिश करें, या ब्राउज़र रीस्टार्ट करें।",
- "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।"
+ "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।",
+ "Reload client window": "क्लाइंट विंडो रीलोड करें",
+ "Reload {{host}}": "{{host}} रीलोड करें"
 }

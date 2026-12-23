@@ -615,5 +615,7 @@
  "A fresh key, made on this device.": "이 기기에서 만드는 새 키예요.",
  "Accounts saved from Coaster or Sidecar.": "Coaster나 Sidecar에서 저장한 계정이에요.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "어떤 릴레이에도 연결하지 못했어요. 1분 후 다시 시도하거나 브라우저를 다시 시작하세요.",
- "Could not reach the wallet’s relay. Try again in a minute.": "지갑의 릴레이에 연결하지 못했어요. 1분 후 다시 시도하세요."
+ "Could not reach the wallet’s relay. Try again in a minute.": "지갑의 릴레이에 연결하지 못했어요. 1분 후 다시 시도하세요.",
+ "Reload client window": "클라이언트 창 새로고침",
+ "Reload {{host}}": "새로고침: {{host}}"
 }

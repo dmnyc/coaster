@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "Új kulcs, ezen az eszközön létrehozva.",
  "Accounts saved from Coaster or Sidecar.": "A Coasterből vagy a Sidecarból mentett fiókok.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Egyik reléhez sem sikerült csatlakozni. Próbáld újra egy perc múlva, vagy indítsd újra a böngészőt.",
- "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva."
+ "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva.",
+ "Reload client window": "Kliensablak újratöltése",
+ "Reload {{host}}": "{{host}} újratöltése"
 }

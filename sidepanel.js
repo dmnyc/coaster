@@ -36,6 +36,7 @@
       app.state = await send('COASTER_SET_ACTIVE', { pubkey });
       draw();
       UI.toast(t('Switched to {{name}}', { name: nameOf(app.state.accounts.find((a) => a.pubkey === pubkey)) }));
+      offerReload().catch(() => {});
     },
     async refreshProfile(pubkey) {
       try { if (await self.CoasterProfiles.refresh(pubkey)) await app.reload(); } catch (_) { /* the next open tries again */ }
@@ -49,11 +50,31 @@
     drawBar();
     const s = app.state;
     if (!s.initialized) { UI.closeSheets(); root.replaceChildren(setup(), byline()); return; }
-    if (s.locked) { UI.closeSheets(); if (!root.querySelector('.unlock')) root.replaceChildren(unlock(), byline()); focusFirst(); return; }
-    root.replaceChildren(header(), h('div', { id: 'notices' }), tabs(), h('main', { id: 'view' }));
+    if (s.locked) { endOffer(); UI.closeSheets(); if (!root.querySelector('.unlock')) root.replaceChildren(unlock(), byline()); focusFirst(); return; }
+    root.replaceChildren(header(), h('div', { id: 'notices' }), tabs(), offer, h('main', { id: 'view' }));
     drawTab();
     drawNotices();
   }
+  // As in Sidecar: a site goes on as the account it signed in with until it asks again, and most ask
+  // when they load. After a switch, one tap reloads the site in front.
+  const OFFER_MS = 30000;
+  const offer = h('div.offer-reload', { hidden: true });
+  let offerTimer = null;
+  let offered = null; // the tab it is about
+  function endOffer() { clearTimeout(offerTimer); offer.hidden = true; offered = null; }
+  async function offerReload() {
+    endOffer();
+    const tab = await UI.frontTab();
+    const host = self.siteKey(tab.url);
+    if (!host || !(await send('COASTER_GET_SITES')).some((s) => s.host === host && s.pinned)) return;
+    offered = tab.id;
+    offer.replaceChildren(
+      h('button.primary.icon-label', { title: t('Reload {{host}}', { host }), onclick: () => { chrome.tabs.reload(tab.id).catch(() => {}); endOffer(); } }, icon('refresh'), h('span', null, t('Reload client window'))),
+      iconButton('close', t('Dismiss'), endOffer));
+    offer.hidden = false;
+    offerTimer = setTimeout(endOffer, OFFER_MS);
+  }
+
   // Only what is under the tabs, so changing tab leaves the header and its picture alone.
   function drawTab() {
     app.onWallet = null;
@@ -374,7 +395,10 @@
     const slot = document.querySelector('.view-body > div:first-child');
     if (app.tab === 'accounts' && app.state.accounts.length && slot) app.siteHere(slot);
   };
-  chrome.tabs.onActivated.addListener(siteChanged);
+  chrome.tabs.onActivated.addListener(({ tabId }) => {
+    if (offered !== null && tabId !== offered) UI.frontTab().then((tab) => { if (tab.id !== offered) endOffer(); }); // it speaks of the site in front
+    siteChanged();
+  });
   chrome.tabs.onUpdated.addListener((id, info) => { if (info.url || info.favIconUrl || info.status === 'complete') siteChanged(); });
 
   // Using the panel counts as being here, at most once every 20 seconds.

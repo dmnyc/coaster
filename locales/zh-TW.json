@@ -615,5 +615,7 @@
  "A fresh key, made on this device.": "在此裝置上產生的新金鑰。",
  "Accounts saved from Coaster or Sidecar.": "從 Coaster 或 Sidecar 儲存的帳號。",
  "None of your relays would open. Try again in a minute, or restart the browser.": "無法連線到您的任何中繼站。請一分鐘後再試，或重新啟動瀏覽器。",
- "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。"
+ "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。",
+ "Reload client window": "重新載入用戶端視窗",
+ "Reload {{host}}": "重新載入 {{host}}"
 }

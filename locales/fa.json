@@ -640,5 +640,7 @@
  "A fresh key, made on this device.": "یک کلید تازه که روی همین دستگاه ساخته می‌شود.",
  "Accounts saved from Coaster or Sidecar.": "حساب‌های ذخیره‌شده از Coaster یا Sidecar.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "اتصال به هیچ‌یک از ریلی‌های شما برقرار نشد. یک دقیقه دیگر دوباره امتحان کنید یا مرورگر را دوباره راه‌اندازی کنید.",
- "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید."
+ "Could not reach the wallet’s relay. Try again in a minute.": "دسترسی به ریلی کیف پول ممکن نشد. یک دقیقه دیگر دوباره امتحان کنید.",
+ "Reload client window": "بارگیری مجدد پنجرهٔ کلاینت",
+ "Reload {{host}}": "بارگیری مجدد {{host}}"
 }

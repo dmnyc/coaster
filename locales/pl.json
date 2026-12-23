@@ -690,5 +690,7 @@
  "A fresh key, made on this device.": "Nowy klucz, utworzony na tym urządzeniu.",
  "Accounts saved from Coaster or Sidecar.": "Konta zapisane z Coastera lub Sidecara.",
  "None of your relays would open. Try again in a minute, or restart the browser.": "Nie udało się połączyć z żadnym z twoich przekaźników. Spróbuj ponownie za minutę lub uruchom przeglądarkę ponownie.",
- "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę."
+ "Could not reach the wallet’s relay. Try again in a minute.": "Nie udało się połączyć z przekaźnikiem portfela. Spróbuj ponownie za minutę.",
+ "Reload client window": "Przeładuj okno klienta",
+ "Reload {{host}}": "Przeładuj {{host}}"
 }

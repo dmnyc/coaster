@@ -615,5 +615,7 @@
  "A fresh key, made on this device.": "このデバイスで作成する新しい鍵です。",
  "Accounts saved from Coaster or Sidecar.": "CoasterまたはSidecarから保存したアカウントです。",
  "None of your relays would open. Try again in a minute, or restart the browser.": "どのリレーにも接続できませんでした。1分後にもう一度試すか、ブラウザを再起動してください。",
- "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。"
+ "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。",
+ "Reload client window": "クライアントのウィンドウを再読み込み",
+ "Reload {{host}}": "{{host}}を再読み込み"
 }
