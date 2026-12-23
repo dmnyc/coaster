@@ -219,9 +219,7 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
     assert.equal(await have(), 'Balance: 49,000 sats');
     // As easy to read here as on the Accounts tab.
     assert.equal(await x.evaluate(`getComputedStyle(document.querySelector('${TOP} .have strong')).fontSize`), '18px');
-    // The logo is at the foot, where the tab behind it has it, so opening the page does not move it.
-    const [here, tab] = await x.evaluate(`['${TOP} .lockup', '#view > .lockup'].map((q) => { const r = document.querySelector(q + ' .mark').getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round); })`);
-    assert.deepEqual(here, tab);
+    assert.equal(await x.evaluate(`document.querySelector('${TOP}').matches('.card-sheet')`), true, 'not a card');
     await shot('send');
     await x.evaluate('CoasterUI.closeSheets()');
     await x.evaluate(`document.querySelector('.balance .icon-btn').click()`);

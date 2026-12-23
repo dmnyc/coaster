@@ -245,7 +245,6 @@
  "Options for {{name}}": "{{name}} 옵션",
  "Back up {{name}}": "{{name}} 백업하기",
  "Its key is only in this browser.": "이 계정의 키는 이 브라우저에만 있어요.",
- "Account": "계정",
  "This account was removed.": "이 계정은 제거되었어요.",
  "QR code of this npub": "이 npub의 QR 코드",
  "Copy npub": "npub 복사",

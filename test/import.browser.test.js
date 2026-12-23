@@ -36,7 +36,9 @@ test('looking up the profile of a pasted key', { timeout: 60000 }, async (t) => 
     await paste(SK.bea);
     assert.deepEqual(await waiting(), [true, true]);
     assert.equal(await says(), 'Looking for its profile…');
+    await x.size();
     const place = () => x.evaluate(`(() => { const r = document.querySelector('.halo').getBoundingClientRect(); return [r.width === r.height, document.querySelector('.sheet:last-child .primary').getBoundingClientRect().top]; })()`);
+    await x.waitFor(`document.querySelector('.sheet:last-child .box').getAnimations().every((a) => a.playState === 'finished')`);
     const before = await place();
     assert.equal(before[0], true, 'the ring is not round');
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'wait.png', { width: 360, height: 640 });
@@ -44,7 +46,9 @@ test('looking up the profile of a pasted key', { timeout: 60000 }, async (t) => 
     assert.ok(Date.now() - start < 3500, 'it waited for the slow relay list');
     assert.deepEqual(await waiting(), [false, false]);
     assert.equal(await says(), '');
-    assert.ok(Math.abs((await place())[1] - before[1]) < 1, 'the button moved when the profile arrived');
+    await x.size();
+    const after = await place();
+    assert.ok(Math.abs(after[1] - before[1]) < 1, 'the button moved when the profile arrived: ' + before[1] + ' to ' + after[1]);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'found.png', { width: 360, height: 640 });
     await x.press('Add this account', '.sheet:last-child');
     await x.waitFor(`!document.querySelector('.sheet')`);

@@ -381,7 +381,7 @@
         ].filter(Boolean)) : null,
         h('div.rows.block', null, link(tSec('Export wallet connection'), () => exportSheet(pubkey)), link(t('Disconnect wallet'), () => disconnect(pubkey, meta, reload))),
       ].filter(Boolean);
-    });
+    }, { card: t('Close') });
   }
   // One question, asked before something is replaced or deleted.
   function sure(title, words, label, action) {
@@ -436,7 +436,7 @@
           review(app, pubkey, r, { close, redraw, turn, refresh });
         },
       })];
-    }, { foot: true });
+    }, { card: t('Cancel') });
   }
   function review(app, pubkey, r, { close, redraw, turn, refresh }) {
     let armed = 0;
@@ -454,7 +454,7 @@
         refresh();
         if (!f.isConnected) { UI.toast(paid); return; }
         turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
-          h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
+          h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
         UI.say(paid);
       },
     });
@@ -509,7 +509,7 @@
             turn(h('div.amount', null, before, h('strong', null, num(sats)), after),
               UI.qr(invoice.toUpperCase(), t('QR code of this invoice')), status,
               h('div.invoice-text.mono', { dir: 'ltr' }, invoice),
-              h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close }, t('Done'))));
+              h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
             let paid = false;
             const check = async () => {
               const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
@@ -517,7 +517,7 @@
               paid = true;
               clearTimeout(timer);
               const words = tSec('Received {{amount}} sats', { amount: num(sats) });
-              const done = h('button.primary', { onclick: close }, t('Done'));
+              const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
               turn(glow(), h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
               done.focus();
               UI.say(words);
@@ -531,7 +531,7 @@
           },
         }),
       ].filter(Boolean);
-    }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, foot: true });
+    }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, card: t('Close') });
   }
 
   self.PanelWallet = { tab, line, changed, notice };

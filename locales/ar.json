@@ -275,7 +275,6 @@
  "Options for {{name}}": "خيارات {{name}}",
  "Back up {{name}}": "نسخ {{name}} احتياطيًا",
  "Its key is only in this browser.": "مفتاحه موجود في هذا المتصفح فقط.",
- "Account": "الحساب",
  "This account was removed.": "تمت إزالة هذا الحساب.",
  "QR code of this npub": "رمز QR لمفتاح npub هذا",
  "Copy npub": "نسخ npub",

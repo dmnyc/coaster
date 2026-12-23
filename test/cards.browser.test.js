@@ -33,10 +33,26 @@ test('cards', { timeout: 60000 }, async (t) => {
     assert.deepEqual(await shown(), ['card: Add account']);
     assert.equal(await x.evaluate('document.activeElement.textContent'), 'Create a new account', 'focus did not come back');
     await x.press('Import a key', TOP);
-    assert.equal((await shown()).pop(), 'page: Import a key');
+    assert.deepEqual(await shown(), ['card: Import a key']);
     await escape();
     await x.press('Cancel', TOP);
     assert.deepEqual(await shown(), []);
+  });
+
+  await t.test('as in Sidecar, what is done to an account is a card, and Settings and relays are pages', async () => {
+    await x.evaluate(`document.querySelector('#view .item .item-actions button').click()`);
+    assert.match((await shown()).join(), /^card: /);
+    await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((b) => b.textContent.startsWith('Back up')).click()`);
+    assert.deepEqual(await shown(), ['card: Back up private key']);
+    await x.evaluate('CoasterUI.closeSheets()');
+    for (const label of ['Export a vault', 'Restore a vault']) {
+      await settings(label);
+      assert.deepEqual(await shown(), ['page: Settings', 'card: ' + label]);
+      await x.evaluate('CoasterUI.closeSheets()');
+    }
+    await settings('Relays');
+    assert.equal((await shown()).pop(), 'page: Relays');
+    await x.evaluate('CoasterUI.closeSheets()');
   });
 
   await t.test('a click beside it closes it, unless something is typed', async () => {

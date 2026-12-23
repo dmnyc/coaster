@@ -197,7 +197,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 @media (prefers-reduced-motion: reduce) { .tab-line.slides { transition: none; } }
 #app > #view { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; }
 .view-body { flex: 1 0 auto; }
-:is(#view, .footed) > .lockup { --mark: 32px; flex: none; margin: 34px auto 0; padding: 6px 10px; border: 0; }
+#view > .lockup { --mark: 32px; flex: none; margin: 34px auto 0; padding: 6px 10px; border: 0; }
 /* About: the logo and what there is to know, with "by Sidecar" at the very foot. */
 .about-page { min-height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .about-page > .lockup { margin: 32px auto 24px; }
@@ -357,7 +357,8 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .halo.looking::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); border-inline-end-color: var(--accent); animation: turn 1.1s linear infinite; }
 .placeholder { width: 150px; height: 1.3em; /* the height of the name */ border-radius: 6px; background: linear-gradient(100deg, var(--line) 35%, var(--edge) 50%, var(--line) 65%) 0 0 / 300% 100%; animation: sweep 1.6s linear infinite; }
 .arrived, .avatar img.new { animation: arrive .35s ease-out; }
-.lookup { min-height: 1.45em; text-align: center; }
+/* Room for its longest words, so a card, which sits in the middle, does not move as they change. */
+.lookup { min-height: 2.9em; text-align: center; }
 /* The same ring, by itself, beside words. */
 .spinner { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent); border-inline-end-color: var(--accent); animation: turn 1.1s linear infinite; }
 /* A button at work: its label gives way to the ring, unless the work is done almost at once. */
@@ -382,7 +383,6 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .qr-face { position: relative; width: fit-content; margin: 12px auto 6px; }
 .qr-face .qr { margin: 0; }
 .qr-face .avatar { position: absolute; inset: 50% auto auto 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); }
-.account-name { text-align: center; }
 .address { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .address .qr { width: 176px; margin-block: 8px 6px; }
 /* No small arrows: amounts are typed or tapped. */
@@ -416,15 +416,15 @@ h2 + p { margin-top: 6px; }
 .sheet-head h1 { min-width: 0; font-size: 17px; outline: 0; overflow-wrap: anywhere; }
 .sheet-head h1.one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px max(16px, 50% - 264px); }
-:is(.sheet-body, .box-body, .footed > .view-body) > form:first-child .field:first-child { margin-top: 0; }
-/* A card: a short choice or a confirmation, over what it is about. One at a time, however many led here. */
+:is(.sheet-body, .box-body) > form:first-child .field:first-child { margin-top: 0; }
+/* A card, over what it is about. One at a time, however many led here. */
 .card-sheet { padding: 16px; overflow-y: auto; background: var(--scrim); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); animation: arrive .18s ease-out; }
 .card-sheet:has(+ .card-sheet) { visibility: hidden; }
 .card-sheet + .card-sheet { animation: none; }
 .box { width: 100%; max-width: 340px; margin: auto; padding: 22px 20px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); box-shadow: 0 18px 50px rgb(0 0 0 / .5); animation: pop .2s cubic-bezier(.22, 1, .36, 1); }
 @keyframes pop { from { transform: scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .card-sheet, .box { animation: none; } }
-.box > h1 { margin-bottom: 14px; font-size: 19px; outline: 0; }
+.box > h1 { margin-bottom: 14px; font-size: 19px; outline: 0; overflow-wrap: anywhere; }
 .box > h1 + .box-body > .stack:first-child { margin-top: 0; }
 /* On a raised surface, a button under the pointer has to be lighter still. */
 .box button:where(:not(:disabled, .primary, .danger-btn)):hover, .panel-box button:where(:not(:disabled)):hover { background: var(--wash); }
@@ -440,7 +440,6 @@ h2 + p { margin-top: 6px; }
 .box .about-page { min-height: 0; }
 .box .about-page > .lockup { margin: 8px auto 20px; }
 .box .about-links { margin-bottom: 20px; }
-.footed { display: flex; flex-direction: column; }
 .foot { margin-top: 24px; }
 details { margin-top: 20px; }
 summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
@@ -519,7 +518,8 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 [data-mode="blackout"] .received { color: #a0a0a0; }
 @keyframes glow { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: var(--bright); } 60% { opacity: var(--bright); } 100% { opacity: 0; transform: translateY(var(--rise)) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .glow i { animation: none; opacity: calc(var(--bright) * .5); } }
-.received { padding-top: 22vh; }
+/* The lights show through the card as well as around it. */
+.box:has(.glow) { background: color-mix(in srgb, var(--raised) 62%, transparent); }
 
 /* ---- approvals ---- */
 /* A card over the panel, like the others: as tall as what is on it, so the answers are right under the

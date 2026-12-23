@@ -202,7 +202,7 @@
   'use strict';
   const { t, tSec } = self.SidecarI18n;
   const UI = self.CoasterUI;
-  const { h, icon, iconButton, errorText, num } = UI;
+  const { h, icon, iconButton, errorText, num, stack } = UI;
 
   const say = (text) => { const live = document.getElementById('live'); if (live) live.textContent = text; };
 
@@ -239,20 +239,19 @@
   }
 
   // ---- sheets: a page over the panel, with a way back ----
-  // Or, with `card`, a small card over whatever is there, dimmed and out of focus behind it. Cards are for
-  // a short choice or a confirmation; what is read, scrolled or filled in at length is a page. `card`
-  // is the word on the button that closes it, left out when the card's form has a Cancel of its own.
+  // Or, with `card`, a small card over whatever is there, dimmed and out of focus behind it. As in
+  // Sidecar, anything done to an account or a wallet is a card; Settings, relays and a site are pages.
+  // `card` is the word on the button that closes it, left out when what is on the card has a Cancel
+  // or Done of its own.
   const open = [];
-  // `foot` puts the logo below what is on the page, for pages with room to spare. It scrolls with them.
-  function sheet(title, build, { onClose, foot, mark, card } = {}) {
+  function sheet(title, build, { onClose, mark, card } = {}) {
     const back = document.activeElement;
-    const body = h(card ? 'div.box-body' : foot ? 'div.view-body' : 'div.sheet-body');
+    const body = h(card ? 'div.box-body' : 'div.sheet-body');
     // A site's address stays on one line, with all of it in the tooltip. Other titles are ours, and wrap.
-    const head = h('h1', mark ? { tabIndex: -1, className: 'one-line', title, dir: 'ltr' } : { tabIndex: -1 }, title);
+    const head = h('h1', mark ? { tabIndex: -1, className: 'one-line', title, dir: 'ltr' } : { tabIndex: -1, dir: 'auto' }, title);
     const el = card ? h('section.sheet.card-sheet', { role: 'dialog', 'aria-label': title },
       h('div.box', null, head, body, h('button.card-close', { onclick: () => close() }, card)))
-      : h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), mark, head),
-      foot ? h('div.sheet-body.footed', null, body, h('div.lockup', { 'aria-hidden': 'true' }, ...logo())) : body);
+      : h('section.sheet', { role: 'dialog', 'aria-label': title }, h('header.sheet-head', null, iconButton('back', t('Back'), () => close()), mark, head), body);
     const entry = { el, close, card };
     if (card) {
       // A click beside the card closes it and any card it came from, but not once something is typed or
@@ -279,7 +278,7 @@
       if (back && back.isConnected) back.focus();
     }
     // The next step of the same page starts at its top, however far down the last one was read.
-    const turn = (...nodes) => { body.replaceChildren(...nodes); (card ? el : foot ? body.parentNode : body).scrollTop = 0; };
+    const turn = (...nodes) => { body.replaceChildren(...nodes); (card ? el : body).scrollTop = 0; };
     const redraw = () => body.replaceChildren(...[build({ close, redraw, body, turn })].flat().filter(Boolean));
     entry.redraw = redraw;
     redraw();
@@ -338,7 +337,7 @@
         go.removeAttribute('aria-busy');
       },
     }, ...(joined ? [h('div.joined', null, joined.input, go), error]
-      : [...fields, error, h('div.buttons', null, cancel ? h('button', { onclick: cancel, 'data-cancel': '' }, t('Cancel')) : null, go)]));
+      : [...fields, error, cancel ? stack(go, h('button.quiet', { onclick: cancel, 'data-cancel': '' }, t('Cancel'))) : h('div.buttons', null, go)]));
     return f;
   }
   // A button that works on something by itself: busy until it is done, and a toast if it fails.

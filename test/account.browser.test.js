@@ -42,7 +42,7 @@ test('the account page', { timeout: 60000 }, async (t) => {
   await x.waitFor(`!!document.querySelector('.qr-face .avatar img')`, 10000);
   await sleep(400);
   await reads('picture');
-  const [name, code, face, row, rows, wide] = await x.evaluate(`[...['.account-name', '.qr-face .qr', '.qr-face .avatar', '.npub-row', '.rows'].map((q) => { const r = document.querySelector('.sheet ' + q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }), document.querySelector('.sheet-body').scrollWidth]`);
+  const [name, code, face, row, rows, wide] = await x.evaluate(`[...['.box > h1', '.qr-face .qr', '.qr-face .avatar', '.npub-row', '.rows'].map((q) => { const r = document.querySelector('.sheet ' + q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }), document.querySelector('.box-body').scrollWidth]`);
   assert.ok(name.bottom < code.top && code.bottom < row.top && row.bottom <= rows.top, JSON.stringify([name, code, row, rows]));
   assert.ok(Math.abs(face.x - code.x) < 0.6 && Math.abs(face.y - code.y) < 0.6, 'the picture is not in the middle');
   assert.ok(wide <= 360);

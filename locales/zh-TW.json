@@ -245,7 +245,6 @@
  "Options for {{name}}": "{{name}} 的選項",
  "Back up {{name}}": "備份 {{name}}",
  "Its key is only in this browser.": "它的金鑰只存在這個瀏覽器中。",
- "Account": "帳號",
  "This account was removed.": "此帳號已移除。",
  "QR code of this npub": "此 npub 的 QR 碼",
  "Copy npub": "複製 npub",

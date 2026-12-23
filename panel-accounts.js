@@ -217,19 +217,18 @@
 
   // ---- one account ----
   function accountSheet(app, pubkey) {
-    sheet(t('Account'), ({ close }) => {
+    sheet(nameOf(app.state.accounts.find((x) => x.pubkey === pubkey)), ({ close }) => {
       const a = app.state.accounts.find((x) => x.pubkey === pubkey);
       if (!a) return h('p', null, t('This account was removed.'));
       const npub = npubOf(a);
       return [
-        h('h2.account-name.name', { dir: 'auto' }, nameOf(a)),
         h('div.qr-face', null, UI.qr(npub, t('QR code of this npub'), 'face'), UI.avatar(a)),
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
         h('div.rows', null,
           link(tSec('Back up private key'), () => backupSheet(app, a)),
           link(t('Remove account'), () => removeSheet(app, a, close))),
       ];
-    });
+    }, { card: t('Close') });
   }
 
   function removeSheet(app, a, closeAccount) {
@@ -287,7 +286,7 @@
       const show = (key) => {
         const view = h('div');
         const about = h('p.note');
-        const reveal = (value, locked) => view.replaceChildren(...keyView(app, a, value, locked, redraw), h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
+        const reveal = (value, locked) => view.replaceChildren(...keyView(app, a, value, locked, redraw), h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
         const pick = (kind) => {
           if (kind === 'nsec') {
             about.textContent = tSec('The plain key. It works in every Nostr app.');
@@ -310,9 +309,10 @@
         h('div.person-line', null, ...who(a)),
         h('p', null, tSec('Whoever has this key has the account, and nobody can reset it. Save it in a password manager.')),
         pinStep(tSec('Show key'), async (pin) => show((await send('COASTER_REVEAL_KEY', { pubkey: a.pubkey, pin })).nsec), fresh ? null : close),
-        fresh ? UI.stack(h('button', { onclick: close }, t('Later'))) : null,
+        fresh ? UI.stack(h('button', { onclick: close, 'data-done': '' }, t('Later'))) : null,
       ];
     }, {
+      card: t('Cancel'),
       // Saving the key takes away the reminder that opened this, and focus needs a place to go. When
       // the opener is still there, the sheet gives focus back to it after this.
       onClose: () => { const at = document.querySelector('.tabs [aria-current]'); if (at) at.focus(); },
@@ -413,7 +413,7 @@
           confirm(app, body, value, pubkey);
         },
       });
-    });
+    }, { card: t('Cancel') });
   }
   // Whose key it is, before it is added.
   function confirm(app, body, value, pubkey) {
@@ -471,7 +471,7 @@
           body.replaceChildren(h('p', null, tn('Your vault has {{count}} account.', 'Your vault has {{count}} accounts.', accounts.length)),
             lost.length ? h('div.block', null, h('p.caution', null, icon('warn'), h('span', null, tSec('Saved without its wallet, which could not be read:'))), h('ul.people.panel-box', null, lost.map((a) => h('li', null, h('div.person-line', null, ...who(a)))))) : '',
             h('p.note', null, tSec('Keep the file and its password in different places.')),
-            h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
+            h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
         }));
         body.querySelector('input').focus();
       };
@@ -479,7 +479,7 @@
         h('p', null, tSec('One encrypted file with every account’s key and wallet connection. It opens in Coaster and in Sidecar.')),
         pinStep(t('Continue'), async (pin) => seal(await send('COASTER_EXPORT_ALL', { pin }))),
       ];
-    });
+    }, { card: t('Cancel') });
   }
 
   // A file dropped anywhere else on the panel would open in its place.

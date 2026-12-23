@@ -263,7 +263,6 @@
  "Options for {{name}}": "Параметры {{name}}",
  "Back up {{name}}": "Создать копию {{name}}",
  "Its key is only in this browser.": "Ключ есть только в этом браузере.",
- "Account": "Аккаунт",
  "This account was removed.": "Этот аккаунт удалён.",
  "QR code of this npub": "QR-код этого npub",
  "Copy npub": "Копировать npub",

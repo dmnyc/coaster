@@ -45,7 +45,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
       await x.evaluate(`document.documentElement.dataset.mode = 'dimmed'`);
       const [r, g, b] = await x.evaluate(`(() => { const c = document.querySelector('.sheet .qr'); return [...c.getContext('2d').getImageData(250, 250, 1, 1).data]; })()`);
       assert.deepEqual([r, g, b], [0, 0, 0], 'the logo is not in the middle');
-      assert.equal(await x.evaluate(`document.documentElement.scrollWidth <= 360 && document.querySelector('.sheet-body').scrollWidth <= 360`), true, 'wider than the panel');
+      assert.equal(await x.evaluate(`document.documentElement.scrollWidth <= 360 && document.querySelector('.card-sheet').scrollWidth <= 360`), true, 'wider than the panel');
       assert.equal(await x.evaluate(`document.querySelector('.sheet button.primary').getBoundingClientRect().bottom <= 640`), true, 'Create invoice is out of view');
       if (address.length < 20) await x.evaluate('CoasterUI.closeSheets()');
     });
@@ -74,12 +74,12 @@ test('receiving', { timeout: 60000 }, async (t) => {
     await press(2);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'picked.png', { width: 360, height: 640 });
     await x.size();
-    await x.evaluate(`document.querySelector('.sheet-body').scrollTop = 9999`);
+    await x.evaluate(`document.querySelector('.card-sheet').scrollTop = 9999`);
     await x.press('Create invoice', '.sheet');
     await x.waitFor(`document.querySelector('.sheet .amount') && document.querySelector('.sheet .amount').textContent.includes('1,000')`);
     const code = await scan('invoice') || '';
     assert.match(code, /^LNBC10000N1/);
-    assert.equal(await x.evaluate(`document.querySelector('.sheet-body').scrollTop`), 0, 'the amount is out of sight');
+    assert.equal(await x.evaluate(`document.querySelector('.card-sheet').scrollTop`), 0, 'the amount is out of sight');
     // The same invoice in full as text, and a real one's length still leaves the buttons in view.
     assert.equal(await x.evaluate(`document.querySelector('.invoice-text').textContent.toUpperCase()`), code);
     await x.evaluate(`(() => { const e = document.querySelector('.invoice-text'); e.textContent = e.textContent.padEnd(330, 'q'); })()`);

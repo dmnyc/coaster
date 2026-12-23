@@ -60,7 +60,7 @@ test('copying a secret, and forms that must not lose their place', { timeout: 90
     await x.evaluate(`document.querySelector('${TOP} .npub-row .icon-btn').click()`);
     await x.waitFor(`!document.querySelector('.clip-card')`);
     assert.match((await clip()).at(-1), /^npub1/);
-    await x.evaluate(`document.querySelector('${TOP} .sheet-head .icon-btn').click()`);
+    await x.evaluate(`document.querySelector('${TOP} .card-close').click()`);
   });
 
   const field = `document.querySelector('#view input[type=password]')`;
@@ -93,7 +93,7 @@ test('copying a secret, and forms that must not lose their place', { timeout: 90
       await x.press('Review', TOP);
       await x.press('Pay ' + sats + ' sats', TOP);
       for (let i = 0; i < 100 && !release; i++) await sleep(50);
-      await x.evaluate(`document.querySelector('${TOP} .sheet-head .icon-btn').click()`);
+      await x.evaluate(`document.querySelector('${TOP} .card-close').click()`);
       release();
       await x.waitFor(`[...document.querySelectorAll('.toast.shown')].some((e) => e.textContent.includes('${says}'))`, 15000);
     }

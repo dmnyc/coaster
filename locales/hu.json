@@ -251,7 +251,6 @@
  "Options for {{name}}": "{{name}} beállításai",
  "Back up {{name}}": "{{name}} biztonsági mentése",
  "Its key is only in this browser.": "A kulcsa csak ebben a böngészőben van meg.",
- "Account": "Fiók",
  "This account was removed.": "Ez a fiók el lett távolítva.",
  "QR code of this npub": "Az npub QR-kódja",
  "Copy npub": "npub másolása",
