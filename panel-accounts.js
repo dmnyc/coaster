@@ -64,7 +64,7 @@
           'aria-pressed': String(on),
           onclick: () => app.activate(a.pubkey),
         }, ...who(a), on ? icon('check') : null),
-        h('div.item-actions', null, iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))),
+        h('div.item-actions', null, iconButton('next', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey))),
         on ? self.PanelWallet.line(app) : null);
       li.dataset.pubkey = a.pubkey;
       return li;
