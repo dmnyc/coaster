@@ -253,7 +253,6 @@
  "Move down": "下へ移動",
  "QR code of this npub": "このnpubのQRコード",
  "Copy npub": "npubをコピー",
- "Back up key": "鍵をバックアップ",
  "Position": "並び順",
  "Remove account": "アカウントを削除",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "このアカウントの鍵とウォレット接続をCoasterから削除します。バックアップがないと、アカウントは二度と取り戻せません。",
@@ -617,5 +616,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "どのリレーにも接続できませんでした。1分後にもう一度試すか、ブラウザを再起動してください。",
  "Could not reach the wallet’s relay. Try again in a minute.": "ウォレットのリレーに接続できませんでした。1分後にもう一度お試しください。",
  "Reload client window": "クライアントのウィンドウを再読み込み",
- "Reload {{host}}": "{{host}}を再読み込み"
+ "Reload {{host}}": "{{host}}を再読み込み",
+ "Show QR code": "QRコードを表示",
+ "Hide QR code": "QRコードを非表示",
+ "Back up private key": "秘密鍵をバックアップ",
+ "Scan to sign in on a mobile client that supports QR login.": "スキャンして、QRログイン対応のモバイルクライアントでサインインします。",
+ "QR code hiding in {{seconds}}s.": "QRコードは{{seconds}}秒後に非表示になります。",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}秒後に非表示になります。再表示するにはPINが必要です。"
 }

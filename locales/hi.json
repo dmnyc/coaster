@@ -259,7 +259,6 @@
  "Move down": "नीचे ले जाएँ",
  "QR code of this npub": "इस npub का QR कोड",
  "Copy npub": "npub कॉपी करें",
- "Back up key": "कुंजी का बैकअप लें",
  "Position": "क्रम",
  "Remove account": "अकाउंट हटाएँ",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "इससे अकाउंट की कुंजी और वॉलेट कनेक्शन Coaster से मिट जाएँगे। बैकअप न होने पर अकाउंट हमेशा के लिए खो जाएगा।",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "आपके किसी भी रिले से कनेक्ट नहीं हो सका। एक मिनट में फिर कोशिश करें, या ब्राउज़र रीस्टार्ट करें।",
  "Could not reach the wallet’s relay. Try again in a minute.": "वॉलेट के रिले तक पहुँचा नहीं जा सका। एक मिनट में फिर कोशिश करें।",
  "Reload client window": "क्लाइंट विंडो रीलोड करें",
- "Reload {{host}}": "{{host}} रीलोड करें"
+ "Reload {{host}}": "{{host}} रीलोड करें",
+ "Show QR code": "QR कोड दिखाएँ",
+ "Hide QR code": "QR कोड छिपाएँ",
+ "Back up private key": "निजी कुंजी का बैकअप लें",
+ "Scan to sign in on a mobile client that supports QR login.": "QR लॉगिन समर्थित मोबाइल क्लाइंट पर साइन इन करने के लिए स्कैन करें।",
+ "QR code hiding in {{seconds}}s.": "QR कोड {{seconds}} सेकंड में छिप जाएगा।",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} सेकंड में छिप जाएगी। फिर से दिखाने के लिए अपना PIN इस्तेमाल करें।"
 }

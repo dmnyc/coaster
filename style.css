@@ -401,6 +401,11 @@ h2 + p { margin-top: 6px; }
 .icon-label .icon { width: 18px; height: 18px; }
 .card-close { display: block; width: 100%; margin-top: 8px; border: 0; color: var(--muted); }
 .box:has([data-cancel]) .card-close { display: none; }
+.box-body > .note + .reveal { margin-top: 12px; }
+.reveal > .note { margin-top: 10px; }
+.reveal > .qr { margin-block: 0; }
+.reveal > .qr ~ .note { text-align: center; }
+.countdown { font-variant-numeric: tabular-nums; }
 .box .about-page { min-height: 0; }
 .box .about-page > .lockup { margin: 8px auto 20px; }
 .box .about-links { margin-bottom: 20px; }

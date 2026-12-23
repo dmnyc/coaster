@@ -253,7 +253,6 @@
  "Move down": "아래로 이동",
  "QR code of this npub": "이 npub의 QR 코드",
  "Copy npub": "npub 복사",
- "Back up key": "키 백업하기",
  "Position": "순서",
  "Remove account": "계정 제거",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "이 계정의 키와 지갑 연결을 Coaster에서 삭제해요. 백업이 없으면 계정을 영영 되찾을 수 없어요.",
@@ -617,5 +616,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "어떤 릴레이에도 연결하지 못했어요. 1분 후 다시 시도하거나 브라우저를 다시 시작하세요.",
  "Could not reach the wallet’s relay. Try again in a minute.": "지갑의 릴레이에 연결하지 못했어요. 1분 후 다시 시도하세요.",
  "Reload client window": "클라이언트 창 새로고침",
- "Reload {{host}}": "새로고침: {{host}}"
+ "Reload {{host}}": "새로고침: {{host}}",
+ "Show QR code": "QR 코드 표시",
+ "Hide QR code": "QR 코드 숨기기",
+ "Back up private key": "개인 키 백업",
+ "Scan to sign in on a mobile client that supports QR login.": "QR 로그인을 지원하는 모바일 클라이언트에서 스캔해 로그인하세요.",
+ "QR code hiding in {{seconds}}s.": "QR 코드가 {{seconds}}초 후에 숨겨져요.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}초 후에 숨겨져요. PIN으로 다시 표시할 수 있어요."
 }

@@ -259,7 +259,6 @@
  "Move down": "Μετακίνηση κάτω",
  "QR code of this npub": "Κωδικός QR αυτού του npub",
  "Copy npub": "Αντιγραφή npub",
- "Back up key": "Αντίγραφο ασφαλείας κλειδιού",
  "Position": "Θέση",
  "Remove account": "Αφαίρεση λογαριασμού",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "Το κλειδί και η σύνδεση πορτοφολιού του διαγράφονται από το Coaster. Χωρίς αντίγραφο ασφαλείας, ο λογαριασμός χάνεται οριστικά.",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "Δεν ήταν δυνατή η σύνδεση με κανένα από τα relay σας. Δοκιμάστε ξανά σε ένα λεπτό ή επανεκκινήστε το πρόγραμμα περιήγησης.",
  "Could not reach the wallet’s relay. Try again in a minute.": "Δεν ήταν δυνατή η επικοινωνία με το relay του πορτοφολιού. Δοκιμάστε ξανά σε ένα λεπτό.",
  "Reload client window": "Επαναφόρτωση παραθύρου εφαρμογής-πελάτη",
- "Reload {{host}}": "Επαναφόρτωση του {{host}}"
+ "Reload {{host}}": "Επαναφόρτωση του {{host}}",
+ "Show QR code": "Εμφάνιση κωδικού QR",
+ "Hide QR code": "Απόκρυψη κωδικού QR",
+ "Back up private key": "Αντίγραφο ασφαλείας ιδιωτικού κλειδιού",
+ "Scan to sign in on a mobile client that supports QR login.": "Σαρώστε για σύνδεση σε εφαρμογή κινητού που υποστηρίζει σύνδεση με QR.",
+ "QR code hiding in {{seconds}}s.": "Ο κωδικός QR θα κρυφτεί σε {{seconds}} δ.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Απόκρυψη σε {{seconds}} δ. Για να το δείτε ξανά, χρησιμοποιήστε το PIN σας."
 }

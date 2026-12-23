@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { scanner } = require('./helpers/scan.js');
 const { startWithSites, sleep, PIN } = require('./helpers/sites.js');
 
 test('backing up a key', { timeout: 60000 }, async (t) => {
@@ -22,7 +23,7 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
   const open = async (kind) => {
     await x.evaluate('CoasterUI.closeSheets()');
     await x.evaluate(`document.querySelector('.item .item-actions .icon-btn').click()`);
-    await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((b) => b.textContent.startsWith('Back up key')).click()`);
+    await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((b) => b.textContent.startsWith('Back up private key')).click()`);
     if (kind) await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].find((l) => l.textContent === '${kind}').click()`);
   };
   const fill = (...values) => x.evaluate(`(() => { const f = [...document.querySelectorAll('${TOP} form input')].filter((i) => i.offsetParent); if (f.length !== ${values.length}) throw new Error(f.length + ' fields'); ${JSON.stringify(values)}.forEach((v, i) => { f[i].value = v; }); })()`);
@@ -75,6 +76,34 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     const text = await file('coaster-encrypted-key-' + npub.slice(0, 12) + '.txt');
     assert.ok(text.split('\n').includes(locked) && !text.includes(nsec) && !text.includes('long password'));
     if (process.env.SHOTS) { await sleep(3500); await x.screenshot(process.env.SHOTS + 'ncryptsec.png', { width: 360, height: 640 }); }
+  });
+
+  await t.test('a code to scan, and neither stays on screen', async () => {
+    const later = (ms) => x.evaluate(`{ const now = Date.now.bind(Date); Date.now = () => now() + ${ms}; } 0`);
+    const scan = await scanner(t, x);
+    await open();
+    await fill(PIN);
+    await x.press('Show key', TOP);
+    await shown();
+    await says('Hiding in ');
+    await x.press('Show QR code', TOP);
+    await x.evaluate(`document.querySelector('${TOP} .qr').scrollIntoView({ block: 'center' })`);
+    await sleep(300);
+    assert.equal(await scan('qr'), nsec);
+    assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false, 'the text stayed beside its code');
+    // The code goes first, then the text, then the PIN is asked for again.
+    await later(31000);
+    await x.waitFor(`!document.querySelector('${TOP} .qr') && !!document.querySelector('${TOP} .secret-text')`);
+    await later(31000);
+    await x.waitFor(`!document.querySelector('${TOP} .secret-text') && !!document.querySelector('${TOP} form')`);
+    assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false, 'the key is still in the page');
+    await fill(PIN);
+    await x.press('Show key', TOP);
+    assert.equal(await shown(), nsec);
+    await open('ncryptsec');
+    await fill('long password', 'long password', PIN);
+    await x.press('Show key', TOP);
+    await shown();
   });
 
   await t.test('where the browser asks for a place, a change of mind saves nothing', async () => {

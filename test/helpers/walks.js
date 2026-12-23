@@ -44,13 +44,15 @@ async function first({ x, look, T, TOP, row, rowNamed, back, home, tap }) {
   const rows = await x.evaluate(`[...document.querySelectorAll('${TOP} button.row-link')].map((b) => b.querySelector('.row-link-label').textContent)`);
   for (const label of rows) { await rowNamed(label); await look('an account, ' + label); await back(); }
   for (const kind of ['nsec', 'ncryptsec']) {
-    await row('Back up key');
+    await row('Back up private key');
     await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].find((l) => l.textContent === '${kind}').click()`);
     await look('back up, ' + kind);
     await x.evaluate(`document.querySelectorAll('${TOP} form input').forEach((i, n) => { i.value = n === 2 ? '${PIN}' : 'long password'; })`);
     await x.press('Show key', TOP);
     await x.waitFor(`!!document.querySelector('${TOP} .secret-text')`, 20000);
     await look('back up, shown, ' + kind);
+    await x.press('Show QR code', TOP);
+    await look('back up, code, ' + kind);
     await back();
   }
   await home();

@@ -259,7 +259,6 @@
  "Move down": "הזזה למטה",
  "QR code of this npub": "קוד QR של ה-npub הזה",
  "Copy npub": "העתקת npub",
- "Back up key": "גיבוי המפתח",
  "Position": "מיקום",
  "Remove account": "הסרת החשבון",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "הפעולה הזו מוחקת מ-Coaster את המפתח ואת חיבור הארנק של החשבון. בלי גיבוי, החשבון אבוד לתמיד.",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "לא ניתן היה להתחבר לאף אחד מהריליים שלכם. נסו שוב בעוד דקה, או הפעילו מחדש את הדפדפן.",
  "Could not reach the wallet’s relay. Try again in a minute.": "לא ניתן היה להגיע לריליי של הארנק. נסו שוב בעוד דקה.",
  "Reload client window": "טעינה מחדש של חלון הלקוח",
- "Reload {{host}}": "טעינה מחדש של {{host}}"
+ "Reload {{host}}": "טעינה מחדש של {{host}}",
+ "Show QR code": "הצגת קוד QR",
+ "Hide QR code": "הסתרת קוד QR",
+ "Back up private key": "גיבוי המפתח הפרטי",
+ "Scan to sign in on a mobile client that supports QR login.": "סרקו כדי להתחבר בלקוח לנייד שתומך בהתחברות באמצעות QR.",
+ "QR code hiding in {{seconds}}s.": "קוד ה-QR יוסתר בעוד {{seconds}} שנ׳.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "יוסתר בעוד {{seconds}} שנ׳. להצגה חוזרת הזינו את קוד ה-PIN."
 }

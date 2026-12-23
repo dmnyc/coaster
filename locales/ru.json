@@ -271,7 +271,6 @@
  "Move down": "Ниже",
  "QR code of this npub": "QR-код этого npub",
  "Copy npub": "Копировать npub",
- "Back up key": "Резервная копия ключа",
  "Position": "Положение",
  "Remove account": "Удалить аккаунт",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "Ключ этого аккаунта и подключение кошелька будут удалены из Coaster. Без резервной копии аккаунт будет потерян навсегда.",
@@ -692,5 +691,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "Не удалось подключиться ни к одному из ваших релеев. Повторите попытку через минуту или перезапустите браузер.",
  "Could not reach the wallet’s relay. Try again in a minute.": "Не удалось связаться с релеем кошелька. Повторите попытку через минуту.",
  "Reload client window": "Перезагрузить окно клиента",
- "Reload {{host}}": "Перезагрузить {{host}}"
+ "Reload {{host}}": "Перезагрузить {{host}}",
+ "Show QR code": "Показать QR-код",
+ "Hide QR code": "Скрыть QR-код",
+ "Back up private key": "Резервная копия закрытого ключа",
+ "Scan to sign in on a mobile client that supports QR login.": "Отсканируйте, чтобы войти в мобильном клиенте с поддержкой входа по QR-коду.",
+ "QR code hiding in {{seconds}}s.": "QR-код скроется через {{seconds}} с.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Скрытие через {{seconds}} с. Чтобы показать снова, введите PIN."
 }

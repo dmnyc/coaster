@@ -259,7 +259,6 @@
  "Move down": "Nach unten",
  "QR code of this npub": "QR-Code dieses npub",
  "Copy npub": "npub kopieren",
- "Back up key": "Schlüssel sichern",
  "Position": "Position",
  "Remove account": "Konto entfernen",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "Damit werden der Schlüssel und die Wallet-Verbindung dieses Kontos aus Coaster gelöscht. Ohne Sicherung ist das Konto endgültig verloren.",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "Keines deiner Relays war erreichbar. Versuche es in einer Minute erneut oder starte den Browser neu.",
  "Could not reach the wallet’s relay. Try again in a minute.": "Das Relay der Wallet war nicht erreichbar. Versuche es in einer Minute erneut.",
  "Reload client window": "Client-Fenster neu laden",
- "Reload {{host}}": "{{host}} neu laden"
+ "Reload {{host}}": "{{host}} neu laden",
+ "Show QR code": "QR-Code anzeigen",
+ "Hide QR code": "QR-Code ausblenden",
+ "Back up private key": "Privaten Schlüssel sichern",
+ "Scan to sign in on a mobile client that supports QR login.": "Scannen, um dich bei einem mobilen Client mit QR-Anmeldung anzumelden.",
+ "QR code hiding in {{seconds}}s.": "QR-Code wird in {{seconds}} s ausgeblendet.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Wird in {{seconds}} s ausgeblendet. Mit deiner PIN erneut anzeigen."
 }

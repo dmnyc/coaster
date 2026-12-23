@@ -283,7 +283,6 @@
  "Move down": "نقل لأسفل",
  "QR code of this npub": "رمز QR لمفتاح npub هذا",
  "Copy npub": "نسخ npub",
- "Back up key": "نسخ المفتاح احتياطيًا",
  "Position": "الترتيب",
  "Remove account": "إزالة الحساب",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "يحذف هذا مفتاح الحساب واتصال محفظته من Coaster. من دون نسخة احتياطية يضيع الحساب نهائيًا.",
@@ -742,5 +741,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "تعذّر الاتصال بأي من مرحّلاتك. حاول مجددًا بعد دقيقة، أو أعد تشغيل المتصفح.",
  "Could not reach the wallet’s relay. Try again in a minute.": "تعذّر الوصول إلى مرحّل المحفظة. حاول مجددًا بعد دقيقة.",
  "Reload client window": "إعادة تحميل نافذة التطبيق",
- "Reload {{host}}": "إعادة تحميل {{host}}"
+ "Reload {{host}}": "إعادة تحميل {{host}}",
+ "Show QR code": "عرض رمز QR",
+ "Hide QR code": "إخفاء رمز QR",
+ "Back up private key": "نسخ احتياطي للمفتاح الخاص",
+ "Scan to sign in on a mobile client that supports QR login.": "امسح الرمز لتسجيل الدخول في تطبيق جوال يدعم تسجيل الدخول برمز QR.",
+ "QR code hiding in {{seconds}}s.": "سيُخفى رمز QR خلال {{seconds}} ث.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "سيُخفى خلال {{seconds}} ث، استخدم رمز PIN لإظهاره مجددًا."
 }

@@ -259,7 +259,6 @@
  "Move down": "Aşağı taşı",
  "QR code of this npub": "Bu npub’un QR kodu",
  "Copy npub": "npub’u kopyala",
- "Back up key": "Anahtarı yedekle",
  "Position": "Konum",
  "Remove account": "Hesabı kaldır",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "Hesabın anahtarını ve cüzdan bağlantısını Coaster’dan siler. Yedeği yoksa hesap kalıcı olarak kaybolur.",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "Relay’lerinizin hiçbirine bağlanılamadı. Bir dakika sonra tekrar deneyin veya tarayıcıyı yeniden başlatın.",
  "Could not reach the wallet’s relay. Try again in a minute.": "Cüzdanın relay’ine ulaşılamadı. Bir dakika sonra tekrar deneyin.",
  "Reload client window": "İstemci penceresini yeniden yükle",
- "Reload {{host}}": "{{host}} sitesini yeniden yükle"
+ "Reload {{host}}": "{{host}} sitesini yeniden yükle",
+ "Show QR code": "QR kodunu göster",
+ "Hide QR code": "QR kodunu gizle",
+ "Back up private key": "Özel anahtarı yedekle",
+ "Scan to sign in on a mobile client that supports QR login.": "QR ile giriş destekleyen bir mobil istemcide oturum açmak için tarayın.",
+ "QR code hiding in {{seconds}}s.": "QR kodu {{seconds}} sn içinde gizlenecek.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} sn içinde gizlenecek. PIN’inizle yeniden gösterin."
 }

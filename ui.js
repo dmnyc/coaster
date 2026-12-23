@@ -203,7 +203,7 @@
   'use strict';
   const { t, tSec } = self.SidecarI18n;
   const UI = self.CoasterUI;
-  const { h, icon, iconButton, errorText } = UI;
+  const { h, icon, iconButton, errorText, num } = UI;
 
   const say = (text) => { const live = document.getElementById('live'); if (live) live.textContent = text; };
 
@@ -433,6 +433,43 @@
     }
     return c;
   };
+  // A secret on screen, as in Sidecar: to read, copy or scan, and not for long. After 30 seconds
+  // `expired` puts the PIN form back. The QR code takes the place of the text and has 30 seconds of its
+  // own, so it does not vanish while someone is still aiming at it.
+  const REVEAL_MS = 30000;
+  function reveal(value, { label, copyLabel, hint, plain, onCopied, extra, expired }) {
+    const words = h('div.secret-text.mono', { oncopy: onCopied || null }, value);
+    const about = h('p.note', { hidden: true }, hint);
+    const left = h('p.note.countdown', { role: 'timer' });
+    let code = null;
+    let end = Date.now() + REVEAL_MS;
+    let rest = 0; // what the text had left when the code took its place
+    const paint = () => {
+      const seconds = num(Math.max(1, Math.ceil((end - Date.now()) / 1000)));
+      left.textContent = code ? tSec('QR code hiding in {{seconds}}s.', { seconds }) : tSec('Hiding in {{seconds}}s. Reveal again with your PIN.', { seconds });
+    };
+    const flip = () => {
+      if (code) { code.replaceWith(words); code = null; end = Date.now() + rest; } else {
+        rest = end - Date.now();
+        words.replaceWith(code = qr(value, label));
+        end = Date.now() + REVEAL_MS;
+      }
+      about.hidden = !code;
+      turn.textContent = code ? tSec('Hide QR code') : tSec('Show QR code');
+      paint();
+    };
+    const turn = h('button', { onclick: flip }, tSec('Show QR code'));
+    const box = h('div.reveal', null, words, about, left, UI.stack(...[copyButton(value, copyLabel, !plain, onCopied), turn, extra].filter(Boolean)));
+    const clock = setInterval(() => {
+      if (!box.isConnected) { clearInterval(clock); return; }
+      if (Date.now() < end) { paint(); return; }
+      if (code) { flip(); return; }
+      clearInterval(clock);
+      expired();
+    }, 1000);
+    paint();
+    return box;
+  }
   // A dropdown with our own arrow: the browser draws its arrow against the edge.
   const dropdown = (select) => h('span.dropdown', null, select, icon('chevron'));
   // A row that opens something.
@@ -470,5 +507,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, lockup, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, dropdown, link, openList, footLabel, choice, frontTab, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, choice, frontTab, currentHost, siteIcon });
 })();

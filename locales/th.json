@@ -253,7 +253,6 @@
  "Move down": "เลื่อนลง",
  "QR code of this npub": "QR code ของ npub นี้",
  "Copy npub": "คัดลอก npub",
- "Back up key": "สำรองคีย์",
  "Position": "ลำดับ",
  "Remove account": "ลบบัญชี",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "การดำเนินการนี้จะลบคีย์และการเชื่อมต่อกระเป๋าเงินของบัญชีออกจาก Coaster หากไม่มีข้อมูลสำรอง บัญชีจะหายไปอย่างถาวร",
@@ -617,5 +616,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "เชื่อมต่อรีเลย์ของคุณไม่ได้เลย ลองอีกครั้งในหนึ่งนาที หรือรีสตาร์ทเบราว์เซอร์",
  "Could not reach the wallet’s relay. Try again in a minute.": "เชื่อมต่อรีเลย์ของกระเป๋าเงินไม่ได้ ลองอีกครั้งในหนึ่งนาที",
  "Reload client window": "โหลดหน้าต่างไคลเอนต์ใหม่",
- "Reload {{host}}": "โหลด {{host}} ใหม่"
+ "Reload {{host}}": "โหลด {{host}} ใหม่",
+ "Show QR code": "แสดง QR code",
+ "Hide QR code": "ซ่อน QR code",
+ "Back up private key": "สำรองคีย์ส่วนตัว",
+ "Scan to sign in on a mobile client that supports QR login.": "สแกนเพื่อลงชื่อเข้าใช้บนไคลเอนต์มือถือที่รองรับการล็อกอินด้วย QR",
+ "QR code hiding in {{seconds}}s.": "QR code จะซ่อนใน {{seconds}} วินาที",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "จะซ่อนใน {{seconds}} วินาที แสดงอีกครั้งได้ด้วย PIN"
 }

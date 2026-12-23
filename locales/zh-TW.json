@@ -253,7 +253,6 @@
  "Move down": "下移",
  "QR code of this npub": "此 npub 的 QR 碼",
  "Copy npub": "複製 npub",
- "Back up key": "備份金鑰",
  "Position": "順序",
  "Remove account": "移除帳號",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "這會從 Coaster 刪除該帳號的金鑰和錢包連線。若沒有備份，帳號將永遠無法找回。",
@@ -617,5 +616,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "無法連線到您的任何中繼站。請一分鐘後再試，或重新啟動瀏覽器。",
  "Could not reach the wallet’s relay. Try again in a minute.": "無法連線到錢包的中繼站。請一分鐘後再試。",
  "Reload client window": "重新載入用戶端視窗",
- "Reload {{host}}": "重新載入 {{host}}"
+ "Reload {{host}}": "重新載入 {{host}}",
+ "Show QR code": "顯示 QR 碼",
+ "Hide QR code": "隱藏 QR 碼",
+ "Back up private key": "備份私密金鑰",
+ "Scan to sign in on a mobile client that supports QR login.": "掃描即可在支援 QR 碼登入的行動用戶端登入。",
+ "QR code hiding in {{seconds}}s.": "QR 碼將於 {{seconds}} 秒後隱藏。",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} 秒後隱藏。請輸入 PIN 碼再次顯示。"
 }

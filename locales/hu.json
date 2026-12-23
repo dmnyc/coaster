@@ -259,7 +259,6 @@
  "Move down": "Lejjebb",
  "QR code of this npub": "Az npub QR-kódja",
  "Copy npub": "npub másolása",
- "Back up key": "Kulcs biztonsági mentése",
  "Position": "Sorrend",
  "Remove account": "Fiók eltávolítása",
  "This deletes its key and wallet connection from Coaster. Without a backup the account is lost for good.": "Ez törli a fiók kulcsát és tárcakapcsolatát a Coasterből. Biztonsági mentés nélkül a fiók végleg elvész.",
@@ -642,5 +641,11 @@
  "None of your relays would open. Try again in a minute, or restart the browser.": "Egyik reléhez sem sikerült csatlakozni. Próbáld újra egy perc múlva, vagy indítsd újra a böngészőt.",
  "Could not reach the wallet’s relay. Try again in a minute.": "A tárca reléje nem érhető el. Próbáld újra egy perc múlva.",
  "Reload client window": "Kliensablak újratöltése",
- "Reload {{host}}": "{{host}} újratöltése"
+ "Reload {{host}}": "{{host}} újratöltése",
+ "Show QR code": "QR-kód megjelenítése",
+ "Hide QR code": "QR-kód elrejtése",
+ "Back up private key": "Privát kulcs mentése",
+ "Scan to sign in on a mobile client that supports QR login.": "Olvassa be a QR-bejelentkezést támogató mobilkliensen való bejelentkezéshez.",
+ "QR code hiding in {{seconds}}s.": "A QR-kód {{seconds}} mp múlva elrejtődik.",
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Elrejtés {{seconds}} mp múlva. A PIN-kóddal újra megjeleníthető."
 }

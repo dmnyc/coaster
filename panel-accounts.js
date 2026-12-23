@@ -3,7 +3,7 @@
   'use strict';
   const { t, tn, tSec } = self.SidecarI18n;
   const UI = self.CoasterUI;
-  const { h, icon, iconButton, send, nameOf, who, npubOf, sheet, form, field, secret, copyIcon, copyButton, link } = UI;
+  const { h, icon, iconButton, send, nameOf, who, npubOf, sheet, form, field, secret, copyIcon, link } = UI;
   const NT = self.NostrTools;
   const MIN_KEY_PASSWORD = 8;
   const SLOW_MS = 4000;
@@ -125,7 +125,7 @@
         h('div.qr-face', null, UI.qr(npub, t('QR code of this npub'), 'face'), UI.avatar(a)),
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
         h('div.rows', null,
-          link(tSec('Back up key'), () => backupSheet(app, a)),
+          link(tSec('Back up private key'), () => backupSheet(app, a)),
           all.length > 1 ? h('div.row-link.plain', null, h('span.row-link-label', null, t('Position')), h('div.item-actions', null, up, down)) : null,
           link(t('Remove account'), () => removeSheet(app, a, close))),
       ];
@@ -157,7 +157,7 @@
   // Which form is asked for first, so someone who wants the encrypted key never has the plain
   // one on screen.
   function backupSheet(app, a, fresh) {
-    sheet(tSec('Back up key'), ({ body, close }) => {
+    sheet(tSec('Back up private key'), ({ body, close, redraw }) => {
       let locked = false;
       const pin = secret({ 'data-first': '' });
       const pass = secret();
@@ -188,7 +188,7 @@
             pin.value = '';
             if (encrypt) key = await nip49('encrypt', [NT.nip19.decode(key).data, password]);
             pass.value = again.value = '';
-            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(app, a, key, encrypt),
+            body.replaceChildren(h('div.person-line', null, ...who(a)), ...keyView(app, a, key, encrypt, redraw),
               h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
           },
         }),
@@ -200,7 +200,7 @@
       onClose: () => { const at = document.querySelector('.tabs [aria-current]'); if (at) at.focus(); },
     });
   }
-  function keyView(app, a, key, locked) {
+  function keyView(app, a, key, locked, expired) {
     const saved = () => app.keysSaved([a.pubkey]).catch(UI.fault);
     const save = h('button', {
       onclick: async () => {
@@ -210,8 +210,7 @@
     }, tSec('Download as a text file'));
     return [
       h('div.block', null, h('div.block-label', null, locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)')),
-        h('div.secret-text.mono', { oncopy: saved }, key),
-        UI.stack(copyButton(key, tSec('Copy key'), !locked, saved), save)),
+        UI.reveal(key, { label: locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)'), copyLabel: tSec('Copy key'), plain: locked, hint: tSec('Scan to sign in on a mobile client that supports QR login.'), onCopied: saved, extra: save, expired })),
       h('p.note', null, locked ? tSec('Keep the key and its password in different places.') : tSec('Never send the key or its file to anyone, not even by email to yourself.')),
     ];
   }
