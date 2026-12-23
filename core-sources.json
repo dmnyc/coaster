@@ -4,6 +4,8 @@
   "ahead": {
     "signing-policy.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
     "sealed-summary.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
+    "docs/approval-flows.md": "Written here first. Sidecar’s copy is waiting to be merged.",
+    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged.",
     "seed-words.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet."
   },
   "files": {
@@ -29,6 +31,8 @@
     "nwc-client.js": "746f1a10bc82a537efd36c88e66bd3883d3c4cff7c23a574510776f7bef67981",
     "wallet-budgets.js": "2326fb20f4cd6510ccbef0c73fb2fb94a5685960a2f8fe2870e8d63f374da1a9",
     "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48",
+    "docs/approval-flows.md": "32bb1430e4e661b81fed17c016ffdfc21e388858e3ed61c746ccb1fc459b9caa",
+    "test/approval-flows.test.js": "6793f9b293d0e49c9349ad19a39925d2bdb9194a5d58b4453ffcb13111665822",
     "seed-words.js": "3f9518d133109a785b0f2926bb3c53389fdb188c5787fbee04a81d585a9f18c5"
   }
 }

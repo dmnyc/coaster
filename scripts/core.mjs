@@ -37,7 +37,11 @@ if (!['compare', 'update'].includes(mode) || !repo) {
 
 const commit = git(repo, 'rev-parse', '--verify', ref + '^{commit}').toString().trim();
 // Read every file before writing any, so a missing one cannot leave a half-updated set.
-const theirs = new Map(names.map((f) => [f, git(repo, 'show', commit + ':' + f)]));
+// Only a file marked "ahead" may be missing there: one written here first.
+const theirs = new Map(names.map((f) => {
+  const there = git(repo, 'ls-tree', '--name-only', commit, '--', f).length > 0;
+  return [f, there || !ahead[f] ? git(repo, 'show', commit + ':' + f) : Buffer.alloc(0)];
+}));
 if (mode === 'compare') {
   const differ = names.filter((f) => sha(theirs.get(f)) !== sha(readFileSync(join(ROOT, f))));
   for (const f of differ) console.log('differs: ' + f + (ahead[f] ? ' (ahead of Sidecar: ' + ahead[f] + ')' : ''));
