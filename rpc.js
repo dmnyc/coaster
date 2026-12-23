@@ -483,7 +483,7 @@ function recallSealed(host, pubkey, ciphertext) {
 // Handing the page a secret it already holds tells it nothing new, so the gate remembers
 // which secrets each site has held, per account: one it encrypted itself, or one the user
 // allowed once. Only a fingerprint is kept, a SHA-256 of host, account and the decrypted
-// text, never the text; for the account's own wallet on a site it logged into, the mark
+// text, never the text; for the account's own wallets, the mark
 // SECRET_RELEASE_WALLET covers all of them, and only the user's Allow sets it (see walletHere):
 // a site that encrypted one wallet holds that one, not the others. A different secret, another
 // site or another account still asks, and forgetting the site, blocking it or removing
@@ -1219,7 +1219,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
     // require explicit user acknowledgement (overriding Trusted, decrypt coalescing,
     // and relax) without ever displaying the raw secret on the card. Asked once per
     // secret, site and account (see SECRET_RELEASE_KEY), and for an account's own wallet
-    // on a site it logged into, once per site on a calm card (walletHere).
+    // once per site, on a calm card (walletHere).
     if (DECRYPT_METHODS.has(method) && typeof result === 'string') {
       const decryptedSecret = POLICY.findEmbeddedSecret(result);
       // YOUR OWN WALLET, ON A SITE THIS ACCOUNT LOGGED INTO, GETS A CALM CARD, ONCE PER SITE.
@@ -1228,11 +1228,13 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       // expected, so the card only asks whether it was: one card covers every wallet the site
       // reads (a login checks several backups), and an Allow covers the site from then on.
       // It is still a card, past Trusted and Auto-sign, because a compromised client that
-      // never used your wallet reads it the same way. The red warning stays, asked once per
-      // secret, for a private key or signer link, a secret someone else encrypted to you,
-      // and any secret on a site this account never logged into.
+      // never used your wallet reads it the same way. A page can also be signed in from before
+      // Coaster was here, so its first request is this read: the card just allowed for it, or
+      // Trust, counts as a login does, as it will below when the site is recorded. The red
+      // warning stays, asked once per secret, for a private key or signer link, and for a
+      // secret someone else encrypted to you.
       const walletHere = !!decryptedSecret && decryptedSecret.kind === 'wallet' &&
-        isSelfPeer && hostAuthorized;
+        isSelfPeer && (hostAuthorized || needApproval || status === 'allow');
       const ownFp = decryptedSecret ? await secretFingerprint(host, activePubkey, result) : '';
       const releaseFp = walletHere ? SECRET_RELEASE_WALLET : ownFp;
       // This very text, held before, or covered by the Allow for the account's wallets.
