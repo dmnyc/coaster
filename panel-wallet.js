@@ -211,7 +211,7 @@
       big,
       note,
       h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
-      h('div.rows.wallet-rows', null, saved, link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
+      h('div.rows.wallet-rows', null, saved, link(tSec('Export wallet connection'), () => exportSheet(pubkey)), link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
       list,
     ];
   }
@@ -360,6 +360,23 @@
   // One question, asked before something is replaced or deleted.
   function sure(title, words, label, action) {
     sheet(title, ({ close }) => [h('p', null, words), form({ fields: [], submit: label, danger: true, cancel: close, action: async () => { await action(); close(); } })], { card: t('Cancel') });
+  }
+
+  // The connection itself, to use the same wallet in another app.
+  function exportSheet(pubkey) {
+    sheet(tSec('Export wallet connection'), ({ body, close, redraw }) => {
+      const pin = UI.secret({ 'data-first': '' });
+      return form({
+        fields: [field(tSec('PIN or passphrase'), pin)], submit: tSec('Reveal'), cancel: close,
+        action: async () => {
+          const { connection } = await send('COASTER_REVEAL_WALLET', { pubkey, pin: pin.value });
+          pin.value = '';
+          body.replaceChildren(h('p.note', null, tSec('This string can spend from your wallet up to its limits. Store it safely and never share it.')),
+            UI.reveal(connection, { label: tSec('Wallet connection'), copyLabel: tSec('Copy'), hint: tSec('Scan in an NWC-compatible app to connect the same wallet.'), expired: redraw }));
+          body.querySelector('button').focus();
+        },
+      });
+    }, { card: t('Close') });
   }
 
   function disconnect(app, pubkey, meta, reload) {

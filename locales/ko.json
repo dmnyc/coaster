@@ -622,5 +622,10 @@
  "Back up private key": "개인 키 백업",
  "Scan to sign in on a mobile client that supports QR login.": "QR 로그인을 지원하는 모바일 클라이언트에서 스캔해 로그인하세요.",
  "QR code hiding in {{seconds}}s.": "QR 코드가 {{seconds}}초 후에 숨겨져요.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}초 후에 숨겨져요. PIN으로 다시 표시할 수 있어요."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}초 후에 숨겨져요. PIN으로 다시 표시할 수 있어요.",
+ "Export wallet connection": "지갑 연결 내보내기",
+ "Reveal": "표시",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "이 문자열로 한도 내에서 내 지갑의 자금을 쓸 수 있어요. 안전하게 보관하고 절대 공유하지 마세요.",
+ "Copy": "복사",
+ "Scan in an NWC-compatible app to connect the same wallet.": "NWC를 지원하는 앱에서 스캔해 같은 지갑을 연결하세요."
 }

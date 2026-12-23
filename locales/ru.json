@@ -697,5 +697,10 @@
  "Back up private key": "Резервная копия закрытого ключа",
  "Scan to sign in on a mobile client that supports QR login.": "Отсканируйте, чтобы войти в мобильном клиенте с поддержкой входа по QR-коду.",
  "QR code hiding in {{seconds}}s.": "QR-код скроется через {{seconds}} с.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "Скрытие через {{seconds}} с. Чтобы показать снова, введите PIN."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Скрытие через {{seconds}} с. Чтобы показать снова, введите PIN.",
+ "Export wallet connection": "Экспорт подключения кошелька",
+ "Reveal": "Показать",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "С помощью этой строки можно тратить средства из вашего кошелька в пределах его лимитов. Храните её в надёжном месте и никому не передавайте.",
+ "Copy": "Копировать",
+ "Scan in an NWC-compatible app to connect the same wallet.": "Отсканируйте в приложении с поддержкой NWC, чтобы подключить тот же кошелёк."
 }

@@ -647,5 +647,10 @@
  "Back up private key": "Privát kulcs mentése",
  "Scan to sign in on a mobile client that supports QR login.": "Olvassa be a QR-bejelentkezést támogató mobilkliensen való bejelentkezéshez.",
  "QR code hiding in {{seconds}}s.": "A QR-kód {{seconds}} mp múlva elrejtődik.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "Elrejtés {{seconds}} mp múlva. A PIN-kóddal újra megjeleníthető."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Elrejtés {{seconds}} mp múlva. A PIN-kóddal újra megjeleníthető.",
+ "Export wallet connection": "Tárcakapcsolat exportálása",
+ "Reveal": "Megjelenítés",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "Ezzel a karakterlánccal a tárca korlátain belül költeni lehet a tárca egyenlegéből. Tárolja biztonságosan, és soha ne ossza meg.",
+ "Copy": "Másolás",
+ "Scan in an NWC-compatible app to connect the same wallet.": "Olvassa be NWC-kompatibilis alkalmazásban ugyanannak a tárcának a csatlakoztatásához."
 }

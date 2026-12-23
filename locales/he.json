@@ -647,5 +647,10 @@
  "Back up private key": "גיבוי המפתח הפרטי",
  "Scan to sign in on a mobile client that supports QR login.": "סרקו כדי להתחבר בלקוח לנייד שתומך בהתחברות באמצעות QR.",
  "QR code hiding in {{seconds}}s.": "קוד ה-QR יוסתר בעוד {{seconds}} שנ׳.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "יוסתר בעוד {{seconds}} שנ׳. להצגה חוזרת הזינו את קוד ה-PIN."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "יוסתר בעוד {{seconds}} שנ׳. להצגה חוזרת הזינו את קוד ה-PIN.",
+ "Export wallet connection": "ייצוא חיבור הארנק",
+ "Reveal": "הצגה",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "המחרוזת הזו יכולה להוציא כסף מהארנק שלכם עד למגבלותיו. שמרו אותה בבטחה ולעולם אל תשתפו אותה.",
+ "Copy": "העתקה",
+ "Scan in an NWC-compatible app to connect the same wallet.": "סרקו באפליקציה התואמת ל-NWC כדי לחבר את אותו ארנק."
 }

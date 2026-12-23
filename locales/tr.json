@@ -647,5 +647,10 @@
  "Back up private key": "Özel anahtarı yedekle",
  "Scan to sign in on a mobile client that supports QR login.": "QR ile giriş destekleyen bir mobil istemcide oturum açmak için tarayın.",
  "QR code hiding in {{seconds}}s.": "QR kodu {{seconds}} sn içinde gizlenecek.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} sn içinde gizlenecek. PIN’inizle yeniden gösterin."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} sn içinde gizlenecek. PIN’inizle yeniden gösterin.",
+ "Export wallet connection": "Cüzdan bağlantısını dışa aktar",
+ "Reveal": "Göster",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "Bu dize, cüzdanınızdan limitlerine kadar harcama yapabilir. Güvenle saklayın ve asla paylaşmayın.",
+ "Copy": "Kopyala",
+ "Scan in an NWC-compatible app to connect the same wallet.": "Aynı cüzdanı bağlamak için NWC uyumlu bir uygulamada tarayın."
 }

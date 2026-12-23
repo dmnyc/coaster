@@ -647,5 +647,10 @@
  "Back up private key": "Fazer backup da chave privada",
  "Scan to sign in on a mobile client that supports QR login.": "Escaneie para entrar em um cliente móvel compatível com login por QR.",
  "QR code hiding in {{seconds}}s.": "O código QR será ocultado em {{seconds}} s.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "Será ocultado em {{seconds}} s. Exiba novamente com seu PIN."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Será ocultado em {{seconds}} s. Exiba novamente com seu PIN.",
+ "Export wallet connection": "Exportar conexão da carteira",
+ "Reveal": "Revelar",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "Esta string permite gastar da sua carteira até os limites definidos. Guarde-a com segurança e nunca a compartilhe.",
+ "Copy": "Copiar",
+ "Scan in an NWC-compatible app to connect the same wallet.": "Escaneie em um aplicativo compatível com NWC para conectar a mesma carteira."
 }

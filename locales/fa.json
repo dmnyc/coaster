@@ -647,5 +647,10 @@
  "Back up private key": "پشتیبان‌گیری از کلید خصوصی",
  "Scan to sign in on a mobile client that supports QR login.": "برای ورود در یک کلاینت موبایل که ورود با QR را پشتیبانی می‌کند، اسکن کنید.",
  "QR code hiding in {{seconds}}s.": "کد QR تا {{seconds}} ثانیهٔ دیگر پنهان می‌شود.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "پنهان شدن تا {{seconds}} ثانیهٔ دیگر. برای نمایش دوباره، PIN را وارد کنید."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "پنهان شدن تا {{seconds}} ثانیهٔ دیگر. برای نمایش دوباره، PIN را وارد کنید.",
+ "Export wallet connection": "خروجی گرفتن از اتصال کیف پول",
+ "Reveal": "نمایش",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "این رشته تا سقف محدودیت‌هایش می‌تواند از کیف پول شما خرج کند. آن را امن نگه دارید و هرگز به اشتراک نگذارید.",
+ "Copy": "کپی",
+ "Scan in an NWC-compatible app to connect the same wallet.": "برای اتصال همین کیف پول، در برنامه‌ای سازگار با NWC اسکن کنید."
 }

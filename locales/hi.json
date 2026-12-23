@@ -647,5 +647,10 @@
  "Back up private key": "निजी कुंजी का बैकअप लें",
  "Scan to sign in on a mobile client that supports QR login.": "QR लॉगिन समर्थित मोबाइल क्लाइंट पर साइन इन करने के लिए स्कैन करें।",
  "QR code hiding in {{seconds}}s.": "QR कोड {{seconds}} सेकंड में छिप जाएगा।",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} सेकंड में छिप जाएगी। फिर से दिखाने के लिए अपना PIN इस्तेमाल करें।"
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} सेकंड में छिप जाएगी। फिर से दिखाने के लिए अपना PIN इस्तेमाल करें।",
+ "Export wallet connection": "वॉलेट कनेक्शन एक्सपोर्ट करें",
+ "Reveal": "दिखाएँ",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "यह स्ट्रिंग आपके वॉलेट से उसकी सीमाओं तक खर्च कर सकती है। इसे सुरक्षित रखें और कभी किसी से साझा न करें।",
+ "Copy": "कॉपी करें",
+ "Scan in an NWC-compatible app to connect the same wallet.": "उसी वॉलेट को कनेक्ट करने के लिए NWC-संगत ऐप में स्कैन करें।"
 }

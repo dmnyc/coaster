@@ -747,5 +747,10 @@
  "Back up private key": "نسخ احتياطي للمفتاح الخاص",
  "Scan to sign in on a mobile client that supports QR login.": "امسح الرمز لتسجيل الدخول في تطبيق جوال يدعم تسجيل الدخول برمز QR.",
  "QR code hiding in {{seconds}}s.": "سيُخفى رمز QR خلال {{seconds}} ث.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "سيُخفى خلال {{seconds}} ث، استخدم رمز PIN لإظهاره مجددًا."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "سيُخفى خلال {{seconds}} ث، استخدم رمز PIN لإظهاره مجددًا.",
+ "Export wallet connection": "تصدير اتصال المحفظة",
+ "Reveal": "عرض",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "تستطيع هذه السلسلة الإنفاق من محفظتك ضمن حدودها. احفظها بأمان ولا تشاركها أبدًا.",
+ "Copy": "نسخ",
+ "Scan in an NWC-compatible app to connect the same wallet.": "امسح الرمز في تطبيق متوافق مع NWC لربط المحفظة نفسها."
 }

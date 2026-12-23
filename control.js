@@ -84,6 +84,11 @@ const CONTROL = {
     return { nsec: self.NostrTools.nip19.nsecEncode(await KS.getPrivkey(pubkey)) };
   },
   // Every account's key and wallet connection, for the vault file the panel is about to encrypt.
+  // It can spend, so it is shown like a key: for the PIN, even while unlocked.
+  async COASTER_REVEAL_WALLET({ pubkey, pin }) {
+    await stepUpPin(pin);
+    return { connection: await KS.getNwc(pubkey) };
+  },
   async COASTER_EXPORT_ALL({ pin }) {
     await stepUpPin(pin);
     const { accounts } = await KS.getState();

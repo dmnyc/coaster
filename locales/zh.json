@@ -622,5 +622,10 @@
  "Back up private key": "备份私钥",
  "Scan to sign in on a mobile client that supports QR login.": "扫描二维码，即可在支持二维码登录的移动客户端中登录。",
  "QR code hiding in {{seconds}}s.": "二维码将在 {{seconds}} 秒后隐藏。",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "将在 {{seconds}} 秒后隐藏。再次显示需输入 PIN。"
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "将在 {{seconds}} 秒后隐藏。再次显示需输入 PIN。",
+ "Export wallet connection": "导出钱包连接",
+ "Reveal": "显示",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "此字符串可在额度范围内动用你钱包中的资金。请妥善保管，切勿分享。",
+ "Copy": "复制",
+ "Scan in an NWC-compatible app to connect the same wallet.": "在兼容 NWC 的应用中扫描，即可连接同一个钱包。"
 }

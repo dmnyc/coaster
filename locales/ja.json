@@ -622,5 +622,10 @@
  "Back up private key": "秘密鍵をバックアップ",
  "Scan to sign in on a mobile client that supports QR login.": "スキャンして、QRログイン対応のモバイルクライアントでサインインします。",
  "QR code hiding in {{seconds}}s.": "QRコードは{{seconds}}秒後に非表示になります。",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}秒後に非表示になります。再表示するにはPINが必要です。"
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}}秒後に非表示になります。再表示するにはPINが必要です。",
+ "Export wallet connection": "ウォレット接続をエクスポート",
+ "Reveal": "表示",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "この文字列を持つ人は、上限の範囲内でウォレットから支払いができます。安全に保管し、絶対に共有しないでください。",
+ "Copy": "コピー",
+ "Scan in an NWC-compatible app to connect the same wallet.": "NWC対応アプリでスキャンして、同じウォレットを接続します。"
 }

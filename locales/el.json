@@ -647,5 +647,10 @@
  "Back up private key": "Αντίγραφο ασφαλείας ιδιωτικού κλειδιού",
  "Scan to sign in on a mobile client that supports QR login.": "Σαρώστε για σύνδεση σε εφαρμογή κινητού που υποστηρίζει σύνδεση με QR.",
  "QR code hiding in {{seconds}}s.": "Ο κωδικός QR θα κρυφτεί σε {{seconds}} δ.",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "Απόκρυψη σε {{seconds}} δ. Για να το δείτε ξανά, χρησιμοποιήστε το PIN σας."
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "Απόκρυψη σε {{seconds}} δ. Για να το δείτε ξανά, χρησιμοποιήστε το PIN σας.",
+ "Export wallet connection": "Εξαγωγή σύνδεσης πορτοφολιού",
+ "Reveal": "Αποκάλυψη",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "Αυτή η συμβολοσειρά μπορεί να ξοδέψει από το πορτοφόλι σας μέχρι τα όριά της. Φυλάξτε την με ασφάλεια και μην την μοιραστείτε ποτέ.",
+ "Copy": "Αντιγραφή",
+ "Scan in an NWC-compatible app to connect the same wallet.": "Σαρώστε σε εφαρμογή συμβατή με NWC για να συνδέσετε το ίδιο πορτοφόλι."
 }

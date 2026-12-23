@@ -647,5 +647,10 @@
  "Back up private key": "نجی کلید کا بیک اپ لیں",
  "Scan to sign in on a mobile client that supports QR login.": "QR لاگ اِن کو سپورٹ کرنے والے موبائل کلائنٹ میں سائن اِن کرنے کے لیے اسکین کریں۔",
  "QR code hiding in {{seconds}}s.": "QR کوڈ {{seconds}} سیکنڈ میں چھپ جائے گا۔",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} سیکنڈ میں چھپ جائے گی۔ اپنے PIN سے دوبارہ ظاہر کریں۔"
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "{{seconds}} سیکنڈ میں چھپ جائے گی۔ اپنے PIN سے دوبارہ ظاہر کریں۔",
+ "Export wallet connection": "بٹوہ کنکشن برآمد کریں",
+ "Reveal": "ظاہر کریں",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "یہ اسٹرنگ آپ کے بٹوے سے اس کی حدوں تک رقم خرچ کر سکتی ہے۔ اسے محفوظ رکھیں اور کبھی شیئر نہ کریں۔",
+ "Copy": "کاپی کریں",
+ "Scan in an NWC-compatible app to connect the same wallet.": "اسی بٹوے کو جوڑنے کے لیے NWC سے ہم آہنگ ایپ میں اسکین کریں۔"
 }

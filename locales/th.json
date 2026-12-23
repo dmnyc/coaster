@@ -622,5 +622,10 @@
  "Back up private key": "สำรองคีย์ส่วนตัว",
  "Scan to sign in on a mobile client that supports QR login.": "สแกนเพื่อลงชื่อเข้าใช้บนไคลเอนต์มือถือที่รองรับการล็อกอินด้วย QR",
  "QR code hiding in {{seconds}}s.": "QR code จะซ่อนใน {{seconds}} วินาที",
- "Hiding in {{seconds}}s. Reveal again with your PIN.": "จะซ่อนใน {{seconds}} วินาที แสดงอีกครั้งได้ด้วย PIN"
+ "Hiding in {{seconds}}s. Reveal again with your PIN.": "จะซ่อนใน {{seconds}} วินาที แสดงอีกครั้งได้ด้วย PIN",
+ "Export wallet connection": "ส่งออกการเชื่อมต่อกระเป๋าเงิน",
+ "Reveal": "แสดง",
+ "This string can spend from your wallet up to its limits. Store it safely and never share it.": "สตริงนี้ใช้จ่ายจากกระเป๋าเงินของคุณได้ตามวงเงินที่กำหนด เก็บไว้ในที่ปลอดภัยและอย่าแชร์ให้ใคร",
+ "Copy": "คัดลอก",
+ "Scan in an NWC-compatible app to connect the same wallet.": "สแกนในแอปที่รองรับ NWC เพื่อเชื่อมต่อกระเป๋าเงินเดียวกัน"
 }
