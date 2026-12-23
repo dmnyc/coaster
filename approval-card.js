@@ -10,7 +10,7 @@
   'use strict';
   const I18N = self.SidecarI18n;
   const { t, tn, tSec } = I18N;
-  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack, lockup } = self.CoasterUI;
+  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack, lockup, amountInput } = self.CoasterUI;
   const Kinds = self.CoasterKinds;
   const RELAX_MS = 30 * 60000;
   const LARGE_WINDOW_MS = 15000; // how long the first press on a large payment stays armed
@@ -270,7 +270,7 @@
 
     // ---- payment only: a daily allowance ----
     const budgetOn = h('input', { type: 'checkbox' });
-    const budget = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', 'aria-label': tSec('Daily budget in sats') });
+    const budget = amountInput({ 'aria-label': tSec('Daily budget in sats') });
     budget.value = String(Math.max((data.amountSats || 0) * 5, 5000));
     budget.disabled = true;
     const budgetBox = h('div.allowance', null,

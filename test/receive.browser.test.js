@@ -23,7 +23,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
     await x.waitFor(`!!document.querySelector('.presets')`);
   };
   const press = (n) => x.evaluate(`document.querySelectorAll('.presets button')[${n}].click()`);
-  const state = () => x.evaluate(`[document.querySelector('.sheet input[type=number]').value, [...document.querySelectorAll('.presets button')].map((b) => b.getAttribute('aria-pressed') === 'true')]`);
+  const state = () => x.evaluate(`[document.querySelector('.sheet input[inputmode=numeric]').value, [...document.querySelectorAll('.presets button')].map((b) => b.getAttribute('aria-pressed') === 'true')]`);
   const tab = (n) => x.evaluate(`document.querySelectorAll('.sheet .choice input')[${n}].click()`);
   const scan = await scanner(t, x);
 
@@ -31,7 +31,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
     await connect();
     await open();
     assert.equal(await x.evaluate(`document.querySelectorAll('.sheet .qr').length`), 0);
-    assert.equal(await x.evaluate(`document.activeElement.type`), 'number');
+    assert.equal(await x.evaluate(`document.activeElement.inputMode`), 'numeric');
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'none.png', { width: 360, height: 640 });
     await x.evaluate('CoasterUI.closeSheets()');
   });
@@ -73,7 +73,7 @@ test('receiving', { timeout: 60000 }, async (t) => {
     assert.deepEqual(await state(), ['5000', [false, false, true, false]]);
     await press(1);
     assert.deepEqual(await state(), ['1000', [false, true, false, false]]);
-    await x.evaluate(`(() => { const i = document.querySelector('.sheet input[type=number]'); i.value = 150; i.dispatchEvent(new Event('input')); })()`);
+    await x.evaluate(`(() => { const i = document.querySelector('.sheet input[inputmode=numeric]'); i.value = 150; i.dispatchEvent(new Event('input')); })()`);
     assert.deepEqual(await state(), ['150', [false, false, false, false]]);
     await press(1);
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'picked.png', { width: 360, height: 640 });

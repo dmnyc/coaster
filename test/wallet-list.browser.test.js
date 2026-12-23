@@ -226,7 +226,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
 
   await t.test('the invoice on screen turns to Received at once, without a toast as well, and the panel goes back by itself', async () => {
     await x.press('Receive', '#view');
-    await x.evaluate(`document.querySelector('.sheet input[type=number]').value = 5`);
+    await x.evaluate(`document.querySelector('.sheet input[inputmode=numeric]').value = 5`);
     await x.press('Create invoice', '.sheet');
     await x.waitFor(`/Waiting for payment/.test(document.querySelector('.sheet').innerText)`);
     mine.settled = true;
@@ -240,7 +240,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
     if (process.env.SHOTS) {
       await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
       await x.press('Receive', '#view');
-      await x.evaluate(`document.querySelector('.sheet input[type=number]').value = 5`);
+      await x.evaluate(`document.querySelector('.sheet input[inputmode=numeric]').value = 5`);
       await x.press('Create invoice', '.sheet');
       await x.waitFor(`!!document.querySelector('.glow')`);
       await sleep(1400);

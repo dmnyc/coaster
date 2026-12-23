@@ -96,7 +96,7 @@ test('payment card', { timeout: 90000 }, async (t) => {
     const [go, no, off] = [await box('Pay 25 sats'), await box('Reject'), await box('Disable invoices on this site.')];
     assert.ok(no.top >= go.bottom && off.top >= no.bottom, 'one under another');
     assert.ok(go.width > 280, 'as wide as the card');
-    const field = `document.querySelector('.allowance input[type=number]')`;
+    const field = `document.querySelector('.allowance input[inputmode=numeric]')`;
     assert.equal(await x.evaluate(`${field}.disabled`), true);
     await x.evaluate(`document.querySelector('.allowance input[type=checkbox]').click()`);
     assert.equal(await x.evaluate(`!${field}.disabled && document.activeElement === ${field}`), true);

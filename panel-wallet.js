@@ -420,7 +420,7 @@
   function sendSheet(app, pubkey, refresh) {
     sheet(t('Send'), ({ close, turn }) => {
       const to = text({ 'data-first': '', placeholder: 'name@example.com' });
-      const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric' });
+      const amount = UI.amountInput();
       const comment = text({ maxLength: 200 });
       const forAddress = h('div', { hidden: true }, field(t('Amount in sats'), amount), field(t('Comment (optional)'), comment));
       const asks = h('div.asks', { role: 'status' }); // what a pasted invoice says
@@ -529,7 +529,7 @@
     let timer = null;
     let over = false;
     sheet(t('Receive'), ({ close, turn }) => {
-      const amount = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', 'data-first': '' });
+      const amount = UI.amountInput({ 'data-first': '' });
       const memo = text({ maxLength: 200 });
       const presets = PRESETS.map((n) => h('button', { onclick: () => { amount.value = n; mark(); }, 'aria-label': t('{{amount}} sats', { amount: num(n) }) }, n >= 1000 ? num(n / 1000) + 'K' : num(n)));
       const mark = () => presets.forEach((b, i) => b.setAttribute('aria-pressed', String(Number(amount.value) === PRESETS[i])));

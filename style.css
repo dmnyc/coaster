@@ -392,9 +392,6 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .address .qr { margin-block: 16px 6px; }
 .asks:not(:empty) { margin-top: 12px; }
 .asks .note { overflow-wrap: anywhere; }
-/* No small arrows: amounts are typed or tapped. */
-input[type=number] { appearance: textfield; }
-input[type=number]::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 .presets button { padding-inline: 4px; font-variant-numeric: tabular-nums; }
 .presets [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }

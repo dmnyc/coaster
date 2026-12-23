@@ -195,7 +195,21 @@
   }
   try { setMode(localStorage.getItem(MODE_KEY)); } catch (_) {}
 
-  self.CoasterUI = { h, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, stack, applyMode };
+  // An amount in sats: text with the number keypad, as in Sidecar. A real number field changes under
+  // the scroll wheel and the arrow keys, which money never may. It keeps whole numbers only, in any
+  // digits, and drops the cents of a pasted "12.50" instead of reading it as 1250.
+  const DIGITS = [0x660, 0x6f0, 0x966, 0xe50]; // where Arabic, Persian, Hindi and Thai zero are
+  function amountInput(props) {
+    const el = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', ...props });
+    el.addEventListener('input', () => {
+      const plain = el.value.replace(/\p{Nd}/gu, (d) => { const from = DIGITS.find((z) => d.charCodeAt(0) >= z && d.charCodeAt(0) < z + 10); return from ? String(d.charCodeAt(0) - from) : d; })
+        .trim().replace(/[.,]\d{1,2}$/, '').replace(/[^0-9]/g, '');
+      if (plain !== el.value) el.value = plain;
+    });
+    return el;
+  }
+
+  self.CoasterUI = { h, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, stack, applyMode, amountInput };
 })();
 
 // ---- pieces only the panel uses: sheets, forms, copying, secrets ----
