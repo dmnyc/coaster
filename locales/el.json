@@ -718,5 +718,9 @@
  "Note (optional)": "Σημείωση (προαιρετικά)",
  "Comment (optional)": "Σχόλιο (προαιρετικό)",
  "Pay": "Πληρωμή",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Ένας λογαριασμός, ως κείμενο, αρχείο ή κωδικός QR για σύνδεση σε τηλέφωνο. Θα το βρείτε στο … δίπλα στον λογαριασμό."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Ένας λογαριασμός, ως κείμενο, αρχείο ή κωδικός QR για σύνδεση σε τηλέφωνο. Θα το βρείτε στο … δίπλα στον λογαριασμό.",
+ "wants to read your wallet’s recovery phrase": "θέλει να διαβάσει τη φράση ανάκτησης του πορτοφολιού σας",
+ "a recovery phrase": "μια φράση ανάκτησης",
+ "A recovery phrase": "Μια φράση ανάκτησης",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Όποιος έχει αυτή τη φράση ελέγχει ολόκληρο το πορτοφόλι. Επιτρέψτε το μόνο αν μόλις συνδεθήκατε ή επαναφέρατε αυτό το πορτοφόλι εδώ. Αυτός ο ιστότοπος δεν θα ρωτήσει ξανά."
 }

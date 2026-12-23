@@ -718,5 +718,9 @@
  "Note (optional)": "Megjegyzés (nem kötelező)",
  "Comment (optional)": "Megjegyzés (nem kötelező)",
  "Pay": "Fizetés",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Egy fiók szövegként, fájlként vagy QR-kódként, telefonos bejelentkezéshez. A fiók melletti … gomb alatt található."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Egy fiók szövegként, fájlként vagy QR-kódként, telefonos bejelentkezéshez. A fiók melletti … gomb alatt található.",
+ "wants to read your wallet’s recovery phrase": "szeretné elolvasni a tárcád helyreállító kifejezését",
+ "a recovery phrase": "egy helyreállító kifejezés",
+ "A recovery phrase": "Egy helyreállító kifejezés",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Akinél ez a kifejezés megvan, az egész tárcát irányítja. Csak akkor engedélyezd, ha most jelentkeztél be vagy állítottad vissza itt ezt a tárcát. Ez az oldal nem kérdez többet."
 }

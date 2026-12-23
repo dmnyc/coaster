@@ -65,6 +65,7 @@
     if (EMBEDDED_PRIVKEY_RE.test(text)) return { kind: 'private-key' };
     if (EMBEDDED_SIGNER_RE.test(text)) return { kind: 'signer' };
     if (EMBEDDED_WALLET_RE.test(text)) return { kind: 'wallet' };
+    if (globalThis.SidecarSeedPhrase && globalThis.SidecarSeedPhrase.has(text)) return { kind: 'seed' }; // seed-phrase.js
     return null;
   }
 

@@ -25,7 +25,9 @@
     if (data.refused) return tSec('asked for a payment Coaster can’t make');
     if (m === 'sendPayment') return tSec('wants to send a Lightning payment');
     if (data.secretWarning && data.secretWarning.direction === 'decrypt') return tSec('decrypted a sensitive secret and wants to read it');
-    if (data.secretWarning && data.secretWarning.direction === 'read-wallet') return tSec('wants to read your wallet connection');
+    if (data.secretWarning && data.secretWarning.direction === 'read-wallet') {
+      return data.secretWarning.kind === 'seed' ? tSec('wants to read your wallet’s recovery phrase') : tSec('wants to read your wallet connection');
+    }
     if (m === 'signEvent') {
       const kind = eventOf(data).kind;
       return count > 1
@@ -92,6 +94,7 @@
       case 'wallet': return hosts ? tSec('A wallet connection through {{hosts}}', { hosts }) : tSec('A wallet connection');
       case 'signer': return hosts ? tSec('A remote signer connection through {{hosts}}', { hosts }) : tSec('A remote signer connection');
       case 'private-key': return tSec('A private key');
+      case 'seed': return tSec('A recovery phrase');
       case 'sealed': return tSec('A sealed message');
       case 'link': return tSec('A link to {{host}}', { host: d.host });
       case 'list': return tn('A list of {{count}} item', 'A list of {{count}} items', d.count);
@@ -213,7 +216,7 @@
   // Warnings that hold the approve buttons until each is acknowledged.
   function dangers(data) {
     const secret = (kind) => (kind === 'wallet' ? tSec('a wallet connection') : kind === 'signer' ? tSec('a remote signer connection')
-      : kind === 'private-key' ? tSec('a private key') : tSec('a secret'));
+      : kind === 'private-key' ? tSec('a private key') : kind === 'seed' ? tSec('a recovery phrase') : tSec('a secret'));
     const out = [];
     if (data.method === 'signEvent' && eventOf(data).kind === 62) {
       out.push([tSec('This action erases data'), Kinds.warning(62), tSec('This can’t be undone.')]);
@@ -480,7 +483,9 @@
         body.append(h('p.note', null, tSec('Allowing lets {{host}} decrypt your messages for about a minute, enough to load a conversation or inbox without asking for each one.', { host: data.host })));
       }
       if (data.secretWarning && data.secretWarning.direction === 'read-wallet') {
-        body.append(h('p.note', null, tSec('Apps read this to connect your wallet, as when you log in or restore one. Allow it only if you just did that here. This site won’t ask again.')));
+        body.append(h('p.note', null, data.secretWarning.kind === 'seed'
+          ? tSec('Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.')
+          : tSec('Apps read this to connect your wallet, as when you log in or restore one. Allow it only if you just did that here. This site won’t ask again.')));
       }
       if (data.scope === 'webln' && !payment) {
         body.append(h('p.note', null, tSec('Allowing lets {{host}} read wallet info from Coaster for the rest of this session.', { host: data.host })));

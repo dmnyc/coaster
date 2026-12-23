@@ -718,5 +718,9 @@
  "Note (optional)": "Note (facultative)",
  "Comment (optional)": "Commentaire (facultatif)",
  "Pay": "Payer",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Un compte, sous forme de texte, de fichier ou de QR code pour se connecter sur un téléphone. Il se trouve derrière … à côté du compte."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Un compte, sous forme de texte, de fichier ou de QR code pour se connecter sur un téléphone. Il se trouve derrière … à côté du compte.",
+ "wants to read your wallet’s recovery phrase": "veut lire la phrase de récupération de votre portefeuille",
+ "a recovery phrase": "une phrase de récupération",
+ "A recovery phrase": "Une phrase de récupération",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Quiconque possède cette phrase contrôle tout le portefeuille. Autorisez-le seulement si vous venez de vous connecter ou de restaurer ce portefeuille ici. Ce site ne vous le redemandera pas."
 }

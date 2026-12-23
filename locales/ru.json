@@ -770,5 +770,9 @@
  "Note (optional)": "Заметка (необязательно)",
  "Comment (optional)": "Комментарий (необязательно)",
  "Pay": "Оплатить",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Один аккаунт в виде текста, файла или QR-кода для входа на телефоне. Находится за кнопкой … рядом с аккаунтом."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Один аккаунт в виде текста, файла или QR-кода для входа на телефоне. Находится за кнопкой … рядом с аккаунтом.",
+ "wants to read your wallet’s recovery phrase": "хочет прочитать фразу восстановления вашего кошелька",
+ "a recovery phrase": "фразу восстановления",
+ "A recovery phrase": "Фраза восстановления",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Тот, у кого есть эта фраза, управляет всем кошельком. Разрешайте, только если вы только что вошли или восстановили этот кошелёк здесь. Этот сайт больше не спросит."
 }

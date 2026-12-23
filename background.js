@@ -19,7 +19,7 @@
 
 if (typeof importScripts === 'function') {
   importScripts('i18n.js', 'private-host.js', 'nostr-tools.js', 'ws-guard.js', 'crypto.js', 'keystore.js',
-    'permissions.js', 'signer.js', 'wallet-budgets.js', 'nwc-client.js', 'signing-policy.js', 'relax-grants.js',
+    'permissions.js', 'signer.js', 'wallet-budgets.js', 'nwc-client.js', 'seed-phrase.js', 'signing-policy.js', 'relax-grants.js',
     'kind-grants.js', 'replaceable-baseline.js', 'zap-requests.js', 'relay-policy.js', 'vault.js',
     'names.js', 'core.js', 'sites.js', 'queue.js', 'rpc.js', 'payments.js', 'page-pay.js', 'wallet.js', 'lock.js', 'control.js');
 }

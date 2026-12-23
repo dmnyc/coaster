@@ -692,5 +692,9 @@
  "Note (optional)": "備註（選填）",
  "Comment (optional)": "留言（選填）",
  "Pay": "付款",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "單一帳號，可存為文字、檔案，或用於在手機上登入的 QR 碼。位於帳號旁的「…」中。"
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "單一帳號，可存為文字、檔案，或用於在手機上登入的 QR 碼。位於帳號旁的「…」中。",
+ "wants to read your wallet’s recovery phrase": "想要讀取您錢包的復原短語",
+ "a recovery phrase": "復原短語",
+ "A recovery phrase": "復原短語",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "擁有此短語的人即可控制整個錢包。只有在您剛在這裡登入或還原該錢包時才允許。此網站不會再詢問。"
 }

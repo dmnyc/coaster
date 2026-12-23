@@ -35,6 +35,24 @@ test('reading your own wallet', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await again(), { ok: OTHER });
   });
 
+  await t.test('a recovery phrase asks in its own words, even on a trusted site that may read wallets', async () => {
+    const PHRASE = 'legal winner thank year wave sausage worth useful legal winner thank yellow';
+    await x.ok({ type: 'COASTER_SET_LEVEL', host: 'one.test', pubkey: x.me, level: 'trusted' });
+    const answer = await read(one, await seal(PHRASE));
+    const card = await says('wants to read your wallet’s recovery phrase');
+    assert.match(card, /controls the whole wallet/);
+    assert.doesNotMatch(card, /legal winner|I understand/);
+    if (process.env.SHOTS) { await sleep(400); await x.screenshot(process.env.SHOTS + 'seed-read.png', { width: 360, height: 640 }); await x.size(); }
+    await x.press('Allow');
+    assert.deepEqual(await answer(), { ok: PHRASE });
+    const again = await read(one, await seal(JSON.stringify({ mnemonic: PHRASE }))); // no card
+    assert.deepEqual(await again(), { ok: JSON.stringify({ mnemonic: PHRASE }) });
+    assert.equal(await x.evaluate(`document.querySelector('#approval').hidden`), true);
+    const wallet = await read(one, await seal(WALLET)); // and the wallets allowed before still are
+    assert.deepEqual(await wallet(), { ok: WALLET });
+    await x.ok({ type: 'COASTER_SET_LEVEL', host: 'one.test', pubkey: x.me, level: 'ask' });
+  });
+
   await t.test('turning it down keeps it from the page', async () => {
     const two = await x.openPage('https://two.test/');
     const answer = await read(two, await seal(WALLET));

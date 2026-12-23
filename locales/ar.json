@@ -822,5 +822,9 @@
  "Note (optional)": "ملاحظة (اختياري)",
  "Comment (optional)": "تعليق (اختياري)",
  "Pay": "دفع",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "حساب واحد، كنص أو ملف أو رمز QR لتسجيل الدخول على الهاتف. تجده خلف زر … بجانب الحساب."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "حساب واحد، كنص أو ملف أو رمز QR لتسجيل الدخول على الهاتف. تجده خلف زر … بجانب الحساب.",
+ "wants to read your wallet’s recovery phrase": "يريد قراءة عبارة استرداد محفظتك",
+ "a recovery phrase": "عبارة استرداد",
+ "A recovery phrase": "عبارة استرداد",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "من يملك هذه العبارة يتحكم في المحفظة بأكملها. اسمح به فقط إذا كنت قد سجّلت الدخول أو استعدت تلك المحفظة هنا للتو. لن يسألك هذا الموقع مرة أخرى."
 }

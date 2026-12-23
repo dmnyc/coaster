@@ -718,5 +718,9 @@
  "Note (optional)": "Not (isteğe bağlı)",
  "Comment (optional)": "Yorum (isteğe bağlı)",
  "Pay": "Öde",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Tek bir hesap; metin, dosya veya telefonda oturum açmak için QR kodu olarak. Hesabın yanındaki … altındadır."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Tek bir hesap; metin, dosya veya telefonda oturum açmak için QR kodu olarak. Hesabın yanındaki … altındadır.",
+ "wants to read your wallet’s recovery phrase": "cüzdanınızın kurtarma ifadesini okumak istiyor",
+ "a recovery phrase": "bir kurtarma ifadesi",
+ "A recovery phrase": "Bir kurtarma ifadesi",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Bu ifadeye sahip olan kişi cüzdanın tamamını kontrol eder. Yalnızca az önce burada giriş yaptıysanız veya o cüzdanı geri yüklediyseniz izin verin. Bu site bir daha sormayacak."
 }

@@ -692,5 +692,9 @@
  "Note (optional)": "메모 (선택)",
  "Comment (optional)": "코멘트 (선택)",
  "Pay": "결제",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "계정 하나를 텍스트, 파일 또는 휴대폰 로그인용 QR 코드로 저장해요. 계정 옆의 …에 있어요."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "계정 하나를 텍스트, 파일 또는 휴대폰 로그인용 QR 코드로 저장해요. 계정 옆의 …에 있어요.",
+ "wants to read your wallet’s recovery phrase": "지갑의 복구 문구를 읽으려고 합니다",
+ "a recovery phrase": "복구 문구",
+ "A recovery phrase": "복구 문구",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "이 문구를 가진 사람은 지갑 전체를 제어할 수 있습니다. 방금 여기서 로그인했거나 그 지갑을 복원했을 때만 허용하세요. 이 사이트는 다시 묻지 않습니다."
 }

@@ -718,5 +718,9 @@
  "Note (optional)": "نوٹ (اختیاری)",
  "Comment (optional)": "تبصرہ (اختیاری)",
  "Pay": "ادائیگی کریں",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "ایک اکاؤنٹ، متن، فائل یا فون پر سائن اِن کرنے کے لیے QR کوڈ کی صورت میں۔ یہ اکاؤنٹ کے ساتھ … میں ہے۔"
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "ایک اکاؤنٹ، متن، فائل یا فون پر سائن اِن کرنے کے لیے QR کوڈ کی صورت میں۔ یہ اکاؤنٹ کے ساتھ … میں ہے۔",
+ "wants to read your wallet’s recovery phrase": "آپ کے والٹ کا ریکوری فقرہ پڑھنا چاہتی ہے",
+ "a recovery phrase": "ریکوری فقرہ",
+ "A recovery phrase": "ریکوری فقرہ",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "جس کے پاس یہ فقرہ ہو وہ پورے والٹ کو کنٹرول کرتا ہے۔ اجازت صرف تب دیں جب آپ نے ابھی یہاں لاگ ان کیا ہو یا وہ والٹ بحال کیا ہو۔ یہ سائٹ دوبارہ نہیں پوچھے گی۔"
 }

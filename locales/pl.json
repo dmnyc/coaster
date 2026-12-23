@@ -770,5 +770,9 @@
  "Note (optional)": "Notatka (opcjonalnie)",
  "Comment (optional)": "Komentarz (opcjonalnie)",
  "Pay": "Zapłać",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Jedno konto jako tekst, plik lub kod QR do logowania na telefonie. Znajdziesz to pod … obok konta."
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "Jedno konto jako tekst, plik lub kod QR do logowania na telefonie. Znajdziesz to pod … obok konta.",
+ "wants to read your wallet’s recovery phrase": "chce odczytać frazę odzyskiwania Twojego portfela",
+ "a recovery phrase": "frazę odzyskiwania",
+ "A recovery phrase": "Fraza odzyskiwania",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "Kto ma tę frazę, kontroluje cały portfel. Zezwól tylko wtedy, gdy właśnie nastąpiło tu logowanie lub przywrócenie tego portfela. Ta strona nie zapyta ponownie."
 }

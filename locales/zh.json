@@ -692,5 +692,9 @@
  "Note (optional)": "备注（可选）",
  "Comment (optional)": "附言（可选）",
  "Pay": "支付",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "单个账户，可存为文本、文件，或用于在手机上登录的二维码。位于账户旁的“…”中。"
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "单个账户，可存为文本、文件，或用于在手机上登录的二维码。位于账户旁的“…”中。",
+ "wants to read your wallet’s recovery phrase": "想要读取您钱包的恢复短语",
+ "a recovery phrase": "恢复短语",
+ "A recovery phrase": "恢复短语",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "拥有此短语的人即可控制整个钱包。只有在您刚在这里登录或恢复该钱包时才允许。此网站不会再询问。"
 }

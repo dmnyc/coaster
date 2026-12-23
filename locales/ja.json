@@ -692,5 +692,9 @@
  "Note (optional)": "メモ（任意）",
  "Comment (optional)": "コメント（任意）",
  "Pay": "支払う",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "1つのアカウントを、テキスト、ファイル、またはスマートフォンでのサインイン用QRコードとして保存します。アカウントの横の「…」にあります。"
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "1つのアカウントを、テキスト、ファイル、またはスマートフォンでのサインイン用QRコードとして保存します。アカウントの横の「…」にあります。",
+ "wants to read your wallet’s recovery phrase": "ウォレットのリカバリーフレーズを読み取ろうとしています",
+ "a recovery phrase": "リカバリーフレーズ",
+ "A recovery phrase": "リカバリーフレーズ",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "このフレーズを持つ人は、ウォレット全体を操作できます。ここで今ログインしたか、そのウォレットを復元した場合のみ許可してください。このサイトは今後確認しません。"
 }

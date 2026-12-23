@@ -692,5 +692,9 @@
  "Note (optional)": "บันทึก (ไม่บังคับ)",
  "Comment (optional)": "ความคิดเห็น (ไม่บังคับ)",
  "Pay": "ชำระเงิน",
- "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "หนึ่งบัญชี ในรูปแบบข้อความ ไฟล์ หรือคิวอาร์โค้ดสำหรับลงชื่อเข้าใช้บนโทรศัพท์ อยู่ในปุ่ม … ข้างบัญชี"
+ "One account, as text, a file, or a QR code for signing in on a phone. It is behind the … beside the account.": "หนึ่งบัญชี ในรูปแบบข้อความ ไฟล์ หรือคิวอาร์โค้ดสำหรับลงชื่อเข้าใช้บนโทรศัพท์ อยู่ในปุ่ม … ข้างบัญชี",
+ "wants to read your wallet’s recovery phrase": "ต้องการอ่านวลีกู้คืนของกระเป๋าเงินของคุณ",
+ "a recovery phrase": "วลีกู้คืน",
+ "A recovery phrase": "วลีกู้คืน",
+ "Whoever has this phrase controls the whole wallet. Allow it only if you just logged in or restored that wallet here. This site won’t ask again.": "ใครก็ตามที่มีวลีนี้จะควบคุมกระเป๋าเงินได้ทั้งหมด อนุญาตเฉพาะเมื่อคุณเพิ่งเข้าสู่ระบบหรือกู้คืนกระเป๋าเงินนั้นที่นี่ เว็บไซต์นี้จะไม่ถามอีก"
 }

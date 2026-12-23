@@ -494,6 +494,9 @@ const SECRET_RELEASE_PAIRS = 256;
 // Stored in a pair's list in place of a fingerprint: the site may read this account's own
 // wallet connections, by the calm card's Allow.
 const SECRET_RELEASE_WALLET = 'own-wallets';
+// The same for recovery phrases, on their own card: a connection can be cut off, a phrase cannot,
+// so a yes to one is never a yes to the other.
+const SECRET_RELEASE_SEED = 'own-seeds';
 // The cards already on screen, so reads made at the same moment wait on one answer.
 const secretReleasesAsking = new Map();
 
@@ -517,9 +520,8 @@ async function rememberSecretRelease(host, pubkey, fp) {
   list.push(fp);
   delete m[k]; // re-added last, so the oldest pair is the first key
   // The user's Allow for the account's wallets is never pushed out by what a site encrypts.
-  const kept = list.slice(-SECRET_RELEASE_PER_PAIR);
-  if (list.includes(SECRET_RELEASE_WALLET) && !kept.includes(SECRET_RELEASE_WALLET)) kept[0] = SECRET_RELEASE_WALLET;
-  m[k] = kept;
+  const allowed = [SECRET_RELEASE_WALLET, SECRET_RELEASE_SEED].filter((x) => list.includes(x));
+  m[k] = [...allowed, ...list.filter((x) => !allowed.includes(x)).slice(allowed.length - SECRET_RELEASE_PER_PAIR)];
   const keys = Object.keys(m);
   for (const old of keys.slice(0, Math.max(0, keys.length - SECRET_RELEASE_PAIRS))) delete m[old];
   await sset({ [SECRET_RELEASE_KEY]: m });
@@ -1215,7 +1217,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       result = await SIGNER.perform(method, params, privBytes, activePubkey);
     }
     // Post-decrypt secret gate: inspect the decrypted plaintext BEFORE returning it
-    // to the page. If it contains a wallet connection, remote signer, or private key,
+    // to the page. If it contains a wallet connection, recovery phrase, remote signer, or private key,
     // require explicit user acknowledgement (overriding Trusted, decrypt coalescing,
     // and relax) without ever displaying the raw secret on the card. Asked once per
     // secret, site and account (see SECRET_RELEASE_KEY), and for an account's own wallet
@@ -1233,10 +1235,11 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       // Trust, counts as a login does, as it will below when the site is recorded. The red
       // warning stays, asked once per secret, for a private key or signer link, and for a
       // secret someone else encrypted to you.
-      const walletHere = !!decryptedSecret && decryptedSecret.kind === 'wallet' &&
+      // A recovery phrase of your own gets the same card in its own words, with an Allow of its own.
+      const walletHere = !!decryptedSecret && (decryptedSecret.kind === 'wallet' || decryptedSecret.kind === 'seed') &&
         isSelfPeer && (hostAuthorized || needApproval || status === 'allow');
       const ownFp = decryptedSecret ? await secretFingerprint(host, activePubkey, result) : '';
-      const releaseFp = walletHere ? SECRET_RELEASE_WALLET : ownFp;
+      const releaseFp = !walletHere ? ownFp : decryptedSecret.kind === 'seed' ? SECRET_RELEASE_SEED : SECRET_RELEASE_WALLET;
       // This very text, held before, or covered by the Allow for the account's wallets.
       const released = !!decryptedSecret &&
         ((await hasSecretRelease(host, activePubkey, ownFp)) || (walletHere && (await hasSecretRelease(host, activePubkey, releaseFp))));
