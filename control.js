@@ -27,6 +27,7 @@ const CONTROL = {
     if (waitMs > 0) return { status: 'throttled', waitMs, remaining: MAX_UNLOCK_FAILS - guard.fails };
     try {
       const state = await KS.unlock(pin);
+      await chrome.storage.session.remove(AWAY_SINCE_KEY); // you are here: nothing older counts
       await clearUnlockGuard();
       bumpAutoLock();
       announce('unlocked');
@@ -40,7 +41,19 @@ const CONTROL = {
     }
   },
   async COASTER_LOCK() { await lockKeystore(); return KS.getState(); },
-  async COASTER_CHANGE_PIN({ oldPin, newPin }) { await guardPinAttempt(() => KS.changePin(oldPin, newPin)); return true; },
+  async COASTER_CHANGE_PIN({ oldPin, newPin }) {
+    await guardPinAttempt(async () => {
+      const wasLocked = KS.isLocked(); // it can lock while the form is open
+      await KS.changePin(oldPin, newPin);
+      if (!wasLocked) return;
+      // changePin opens the keystore without loading the accounts, which would count as
+      // unlocked and sign nothing. Unlock it properly.
+      await KS.unlock(newPin);
+      bumpAutoLock();
+      announce('unlocked');
+    });
+    return true;
+  },
   async COASTER_RESET_ALL() { await eraseEverything(); return true; },
 
   // ---- accounts ----
@@ -76,7 +89,8 @@ const CONTROL = {
     await keysSaved([pubkey]);
     const lists = { ...((await sget(NIP65_STORE))[NIP65_STORE] || {}) };
     delete lists[pubkey];
-    await sset({ [NIP65_STORE]: lists, [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey !== pubkey) });
+    await sset({ [NIP65_STORE]: lists });
+    await changeActivity((all) => all.filter((e) => e.pubkey !== pubkey));
     return state;
   },
   async COASTER_REVEAL_KEY({ pubkey, pin }) {
@@ -95,7 +109,8 @@ const CONTROL = {
     return Promise.all(accounts.map(async (a) => ({
       pubkey: a.pubkey, npub: self.NostrTools.nip19.npubEncode(a.pubkey), name: a.name || '', picture: a.picture || '',
       nsec: self.NostrTools.nip19.nsecEncode(await KS.getPrivkey(a.pubkey)),
-      nwc: await KS.getNwc(a.pubkey),
+      // One wallet that cannot be read must not keep every key out of the backup. The panel says which.
+      ...(await KS.getNwc(a.pubkey).then((nwc) => ({ nwc }), () => ({ nwc: '', walletLost: true }))),
     })));
   },
   async COASTER_RESTORE({ accounts }) {
@@ -244,7 +259,8 @@ const CONTROL = {
     await BUDGETS.clearAll();
     await PERMS.clearAll();
     await KINDS.clearAll();
-    await sset({ [SITE_ACCTS_KEY]: {}, [SITE_AUTHZ_KEY]: {}, [SITE_ALWAYS_ACTIVE_KEY]: {}, [SITE_INVOICES_DISABLED_KEY]: {}, [SECRET_RELEASE_KEY]: {}, [ACTIVITY_KEY]: [] });
+    await sset({ [SITE_ACCTS_KEY]: {}, [SITE_AUTHZ_KEY]: {}, [SITE_ALWAYS_ACTIVE_KEY]: {}, [SITE_INVOICES_DISABLED_KEY]: {}, [SECRET_RELEASE_KEY]: {} });
+    await changeActivity(() => []);
     contentGrants.clear();
     decryptGrants.clear();
     pubkeyGrants.clear();
@@ -266,7 +282,7 @@ const CONTROL = {
   // ---- activity ----
   async COASTER_GET_ACTIVITY({ pubkey }) { return (await allActivity()).filter((e) => !pubkey || e.pubkey === pubkey || !e.pubkey); },
   async COASTER_CLEAR_ACTIVITY({ pubkey }) {
-    await sset({ [ACTIVITY_KEY]: (await allActivity()).filter((e) => e.pubkey && e.pubkey !== pubkey) });
+    await changeActivity((all) => all.filter((e) => e.pubkey && e.pubkey !== pubkey));
     return true;
   },
 

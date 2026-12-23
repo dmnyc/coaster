@@ -289,7 +289,7 @@
     }, tSec('Download as a text file'));
     return [
       h('div.block', null, h('div.block-label', null, locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)')),
-        UI.reveal(key, { label: locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)'), copyLabel: tSec('Copy key'), plain: locked, hint: tSec('Scan to sign in on a mobile client that supports QR login.'), onCopied: saved, extra: save, expired })),
+        UI.reveal(key, { label: locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)'), secretName: locked ? '' : tSec('Private key'), copyLabel: tSec('Copy key'), hint: tSec('Scan to sign in on a mobile client that supports QR login.'), onCopied: saved, extra: save, expired })),
       h('p.note', null, locked ? tSec('Keep the key and its password in different places.') : tSec('Never send the key or its file to anyone, not even by email to yourself.')),
     ];
   }
@@ -428,7 +428,9 @@
           h('a', { href: url, download: 'coaster-vault-' + today() + '.json' }).click();
           setTimeout(() => URL.revokeObjectURL(url), 60000);
           app.keysSaved(accounts.map((a) => a.pubkey)).catch(UI.fault);
+          const lost = accounts.filter((a) => a.walletLost);
           body.replaceChildren(h('p', null, tn('Your vault has {{count}} account.', 'Your vault has {{count}} accounts.', accounts.length)),
+            lost.length ? h('div.block', null, h('p.caution', null, icon('warn'), h('span', null, tSec('Saved without its wallet, which could not be read:'))), h('ul.people.panel-box', null, lost.map((a) => h('li', null, h('div.person-line', null, ...who(a)))))) : '',
             h('p.note', null, tSec('Keep the file and its password in different places.')),
             h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
         }));

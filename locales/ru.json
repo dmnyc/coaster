@@ -653,7 +653,6 @@
  "Cancel": "Отмена",
  "Couldn’t copy": "Не удалось скопировать",
  "Copied": "Скопировано",
- "Copied. Clears in a minute.": "Скопировано. Сотрётся через минуту.",
  "That is a private key, so it was not pasted here.": "Это закрытый ключ, поэтому он не был сюда вставлен.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._few": "Неверный PIN. Осталось {{count}} попытки до стирания всех данных.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._many": "Неверный PIN. Осталось {{count}} попыток до стирания всех данных.",
@@ -762,5 +761,10 @@
  "All relays": "Все релеи",
  "This can’t be undone.": "Это нельзя отменить.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Этот сайт удаляет очень много. Если вы подпишете, он сможет удалить ещё {{max}} элементов, прежде чем Coaster спросит снова.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Подписывает без запроса. Для платежей, секретов и крупных удалений разрешение всё равно требуется."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Подписывает без запроса. Для платежей, секретов и крупных удалений разрешение всё равно требуется.",
+ "Couldn’t clear the clipboard. Try again.": "Не удалось очистить буфер обмена. Попробуйте ещё раз.",
+ "Clipboard cleared": "Буфер обмена очищен",
+ "Clear clipboard": "Очистить буфер обмена",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} скопирован. Очистите буфер обмена после вставки.",
+ "Saved without its wallet, which could not be read:": "Сохранено без кошелька, который не удалось прочитать:"
 }

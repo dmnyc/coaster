@@ -371,15 +371,45 @@
   }
 
   // ---- copying ----
-  // A secret is cleared from the clipboard after a minute. The clear is blind, because reading
-  // the clipboard needs a permission Coaster does not ask for, so any later copy cancels it.
-  const CLEAR_MS = 60000;
-  let clearTimer = null;
-  document.addEventListener('copy', () => clearTimeout(clearTimer), true);
-  async function copy(value, isSecret) {
+  // A copied secret stays on the clipboard until something replaces it. As in Sidecar, clearing it
+  // is the person's own press, on a card that stays until they answer it: a page may only write the
+  // clipboard while it has the focus, so a timer fails for anyone who has gone to paste it
+  // somewhere, and one that works can wipe something copied since. Another copy made here has
+  // already replaced the secret, so it takes the card away.
+  let clipCard = null;
+  function closeClipCard() {
+    const card = clipCard;
+    clipCard = null;
+    if (!card) return;
+    card.classList.remove('shown');
+    setTimeout(() => card.remove(), 250);
+  }
+  function showClipCard(what) {
+    closeClipCard();
+    const clear = h('button', {
+      onclick: async () => {
+        // On a failure the card stays: the secret does too.
+        try { await navigator.clipboard.writeText(''); } catch (_) { toast(t('Couldn’t clear the clipboard. Try again.'), 'error'); return; }
+        closeClipCard();
+        toast(t('Clipboard cleared'));
+      },
+    }, t('Clear clipboard'));
+    const card = h('div.toast.clip-card', { role: 'status' }, h('p', null, t('{{what}} copied. Clear your clipboard after pasting.', { what })),
+      h('div.buttons', null, h('button', { onclick: closeClipCard }, t('Dismiss')), clear));
+    document.getElementById('toasts').append(card);
+    requestAnimationFrame(() => card.classList.add('shown'));
+    clipCard = card;
+  }
+  // Selecting the secret on screen and copying that is still the secret.
+  document.addEventListener('copy', (e) => {
+    const at = getSelection().anchorNode;
+    const from = at && (at.nodeType === 1 ? at : at.parentElement);
+    if (from && from.closest('.secret-text') && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) return;
+    closeClipCard();
+  }, true);
+  async function copy(value, secretName) {
     await navigator.clipboard.writeText(value);
-    clearTimeout(clearTimer);
-    if (isSecret) clearTimer = setTimeout(() => navigator.clipboard.writeText('').catch(() => {}), CLEAR_MS);
+    if (secretName) showClipCard(secretName); else closeClipCard();
   }
   // Confirms on the button itself.
   function copyIcon(value, label) {
@@ -391,12 +421,13 @@
     });
     return b;
   }
-  function copyButton(value, label, isSecret, onCopied) {
+  // `secretName` is what the clipboard card calls it, for a secret.
+  function copyButton(value, label, secretName, onCopied) {
     const b = h('button', {
       onclick: async () => {
-        try { await copy(value, isSecret); } catch (_) { b.textContent = t('Couldn’t copy'); return; }
+        try { await copy(value, secretName); } catch (_) { b.textContent = t('Couldn’t copy'); return; }
         if (onCopied) onCopied();
-        b.textContent = isSecret ? tSec('Copied. Clears in a minute.') : t('Copied');
+        b.textContent = t('Copied');
         say(b.textContent);
         setTimeout(() => { b.textContent = label; }, 2500);
       },
@@ -442,7 +473,7 @@
   // `expired` puts the PIN form back. The QR code takes the place of the text and has 30 seconds of its
   // own, so it does not vanish while someone is still aiming at it.
   const REVEAL_MS = 30000;
-  function reveal(value, { label, copyLabel, hint, plain, onCopied, extra, expired }) {
+  function reveal(value, { label, secretName, copyLabel, hint, onCopied, extra, expired }) {
     const words = h('div.secret-text.mono', { oncopy: onCopied || null }, value);
     const about = h('p.note', { hidden: true }, hint);
     const left = h('p.note.countdown', { role: 'timer' });
@@ -464,7 +495,7 @@
       paint();
     };
     const turn = h('button', { onclick: flip }, tSec('Show QR code'));
-    const box = h('div.reveal', null, words, about, left, UI.stack(...[copyButton(value, copyLabel, !plain, onCopied), turn, extra].filter(Boolean)));
+    const box = h('div.reveal', null, words, about, left, UI.stack(...[copyButton(value, copyLabel, secretName, onCopied), turn, extra].filter(Boolean)));
     const clock = setInterval(() => {
       if (!box.isConnected) { clearInterval(clock); return; }
       if (Date.now() < end) { paint(); return; }
@@ -486,10 +517,12 @@
   // The one quiet thing at the foot of a list: a disc with a sign in it, and a few words.
   const footLabel = (sign, words) => [h('span.disc', null, icon(sign)), words];
 
-  // One of a few, as radio buttons.
+  // One of a few, as radio buttons. Each group is its own, even for two accounts of the same name.
+  let groups = 0;
   function choice(name, options, value, onchange) {
+    const group = 'choice-' + ++groups;
     return h('div.choice', { role: 'radiogroup', 'aria-label': name }, options.map(([v, label]) => {
-      const r = h('input', { type: 'radio', name: name, checked: v === value });
+      const r = h('input', { type: 'radio', name: group, checked: v === value });
       r.addEventListener('change', () => { if (r.checked) onchange(v); });
       return h('label', null, r, h('span', null, label));
     }));

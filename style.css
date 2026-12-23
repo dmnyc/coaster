@@ -117,6 +117,8 @@ button { cursor: pointer; min-height: 40px; padding: 8px 16px; border: 1px solid
 button:where(:not(:disabled)):hover { background: var(--raised); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* A heading takes focus so that it is read out, not to be pressed. */
+:is(h1, h2):focus-visible { outline: none; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .primary:hover:not(:disabled) { background: var(--accent-press); }
 .danger-btn { border-color: var(--red); color: var(--red); }
@@ -323,6 +325,13 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .toast .icon { width: 14px; height: 14px; stroke-width: 2.4; }
 .toast span { min-width: 0; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* A copied secret, until it is dealt with: a card, not a pill, since it has something to answer. */
+.toast.clip-card { display: block; width: 100%; padding: 14px; border-color: var(--edge); border-radius: 12px; background: var(--raised); color: var(--text); font-size: 13.5px; font-weight: 500; cursor: default; }
+.clip-card .buttons { margin-top: 12px; }
+
+.people .person-line { margin: 0; }
+.people li + li { margin-top: 12px; }
 
 /* ---- waiting ---- */
 /* The ring a glass leaves, turning while something is on its way. */

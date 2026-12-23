@@ -697,7 +697,6 @@
  "Cancel": "إلغاء",
  "Couldn’t copy": "تعذّر النسخ",
  "Copied": "تم النسخ",
- "Copied. Clears in a minute.": "تم النسخ. سيُمسح بعد دقيقة.",
  "That is a private key, so it was not pasted here.": "هذا مفتاح خاص، لذا لم يُلصق هنا.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._few": "رمز PIN غير صحيح. تبقّت {{count}} محاولات قبل مسح جميع البيانات.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._many": "رمز PIN غير صحيح. تبقّت {{count}} محاولة قبل مسح جميع البيانات.",
@@ -812,5 +811,10 @@
  "All relays": "جميع المرحّلات",
  "This can’t be undone.": "لا يمكن التراجع عن هذا.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "يحذف هذا الموقع الكثير. إذا وقّعت، فسيمكنه حذف {{max}} عناصر أخرى قبل أن يسأل Coaster مجددًا.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "يوقّع دون سؤال. المدفوعات والأسرار وعمليات الحذف الكبيرة تتطلب موافقتك دائمًا."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "يوقّع دون سؤال. المدفوعات والأسرار وعمليات الحذف الكبيرة تتطلب موافقتك دائمًا.",
+ "Couldn’t clear the clipboard. Try again.": "تعذّر مسح الحافظة. حاول مرة أخرى.",
+ "Clipboard cleared": "تم مسح الحافظة",
+ "Clear clipboard": "مسح الحافظة",
+ "{{what}} copied. Clear your clipboard after pasting.": "تم نسخ {{what}}. امسح الحافظة بعد اللصق.",
+ "Saved without its wallet, which could not be read:": "تم الحفظ من دون المحفظة، لأنه تعذّرت قراءتها:"
 }

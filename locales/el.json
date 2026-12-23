@@ -609,7 +609,6 @@
  "Cancel": "Ακύρωση",
  "Couldn’t copy": "Η αντιγραφή δεν έγινε",
  "Copied": "Αντιγράφηκε",
- "Copied. Clears in a minute.": "Αντιγράφηκε. Θα σβηστεί σε ένα λεπτό.",
  "That is a private key, so it was not pasted here.": "Αυτό είναι ιδιωτικό κλειδί, οπότε δεν επικολλήθηκε εδώ.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "Λάθος PIN. Απομένει {{count}} προσπάθεια πριν διαγραφούν όλα τα δεδομένα.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "Λάθος PIN. Απομένουν {{count}} προσπάθειες πριν διαγραφούν όλα τα δεδομένα.",
@@ -712,5 +711,10 @@
  "All relays": "Όλα τα relay",
  "This can’t be undone.": "Αυτό δεν μπορεί να αναιρεθεί.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Αυτός ο ιστότοπος διαγράφει πολλά. Αν υπογράψετε, μπορεί να διαγράψει άλλα {{max}} στοιχεία προτού το Coaster ρωτήσει ξανά.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Υπογράφει χωρίς ερώτηση. Για πληρωμές, μυστικά και μεγάλες διαγραφές εξακολουθεί να ρωτά."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Υπογράφει χωρίς ερώτηση. Για πληρωμές, μυστικά και μεγάλες διαγραφές εξακολουθεί να ρωτά.",
+ "Couldn’t clear the clipboard. Try again.": "Δεν ήταν δυνατή η εκκαθάριση του προχείρου. Δοκίμασε ξανά.",
+ "Clipboard cleared": "Το πρόχειρο καθαρίστηκε",
+ "Clear clipboard": "Εκκαθάριση προχείρου",
+ "{{what}} copied. Clear your clipboard after pasting.": "Αντιγράφηκε: {{what}}. Καθάρισε το πρόχειρο μετά την επικόλληση.",
+ "Saved without its wallet, which could not be read:": "Αποθηκεύτηκε χωρίς το πορτοφόλι, που δεν ήταν δυνατό να διαβαστεί:"
 }

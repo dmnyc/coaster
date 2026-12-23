@@ -587,7 +587,6 @@
  "Cancel": "取消",
  "Couldn’t copy": "无法复制",
  "Copied": "已复制",
- "Copied. Clears in a minute.": "已复制，一分钟后清除。",
  "That is a private key, so it was not pasted here.": "这是私钥，因此未粘贴到这里。",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN 错误。抹除所有数据前还剩 {{count}} 次尝试。",
  "{{count}} sat_other": "{{count}} sats",
@@ -687,5 +686,10 @@
  "All relays": "所有 relay",
  "This can’t be undone.": "此操作无法撤销。",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "此网站正在删除大量内容。如果你签名，在 Coaster 再次询问之前，它还能再删除 {{max}} 项。",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "签名时不再询问。付款、机密信息和大量删除仍会询问。"
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "签名时不再询问。付款、机密信息和大量删除仍会询问。",
+ "Couldn’t clear the clipboard. Try again.": "无法清空剪贴板。请重试。",
+ "Clipboard cleared": "剪贴板已清空",
+ "Clear clipboard": "清空剪贴板",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} 已复制。粘贴后请清空剪贴板。",
+ "Saved without its wallet, which could not be read:": "已保存，但不含钱包，因为无法读取："
 }

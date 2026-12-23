@@ -587,7 +587,6 @@
  "Cancel": "ยกเลิก",
  "Couldn’t copy": "คัดลอกไม่ได้",
  "Copied": "คัดลอกแล้ว",
- "Copied. Clears in a minute.": "คัดลอกแล้ว จะล้างออกใน 1 นาที",
  "That is a private key, so it was not pasted here.": "นั่นคือคีย์ส่วนตัว จึงไม่ได้วางลงที่นี่",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN ไม่ถูกต้อง เหลืออีก {{count}} ครั้งก่อนข้อมูลทั้งหมดจะถูกลบ",
  "{{count}} sat_other": "{{count}} sats",
@@ -687,5 +686,10 @@
  "All relays": "รีเลย์ทั้งหมด",
  "This can’t be undone.": "การดำเนินการนี้ย้อนกลับไม่ได้",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "เว็บไซต์นี้กำลังลบรายการจำนวนมาก หากคุณลงนาม เว็บไซต์จะลบได้อีก {{max}} รายการก่อนที่ Coaster จะถามอีกครั้ง",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "ลงนามโดยไม่ถาม แต่ยังถามเมื่อเป็นการชำระเงิน ความลับ และการลบจำนวนมาก"
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "ลงนามโดยไม่ถาม แต่ยังถามเมื่อเป็นการชำระเงิน ความลับ และการลบจำนวนมาก",
+ "Couldn’t clear the clipboard. Try again.": "ล้างคลิปบอร์ดไม่สำเร็จ ลองอีกครั้ง",
+ "Clipboard cleared": "ล้างคลิปบอร์ดแล้ว",
+ "Clear clipboard": "ล้างคลิปบอร์ด",
+ "{{what}} copied. Clear your clipboard after pasting.": "คัดลอก {{what}} แล้ว ล้างคลิปบอร์ดหลังจากวาง",
+ "Saved without its wallet, which could not be read:": "บันทึกโดยไม่มีกระเป๋าเงิน เพราะอ่านไม่ได้:"
 }

@@ -587,7 +587,6 @@
  "Cancel": "취소",
  "Couldn’t copy": "복사하지 못했어요",
  "Copied": "복사됨",
- "Copied. Clears in a minute.": "복사됨. 1분 후에 지워져요.",
  "That is a private key, so it was not pasted here.": "개인 키라서 여기에 붙여넣지 않았어요.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN이 올바르지 않아요. 모든 데이터가 지워지기 전까지 {{count}}번 남았어요.",
  "{{count}} sat_other": "{{count}} sats",
@@ -687,5 +686,10 @@
  "All relays": "모든 릴레이",
  "This can’t be undone.": "되돌릴 수 없어요.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "이 사이트가 많은 항목을 삭제하고 있어요. 서명하면 Coaster가 다시 묻기 전까지 {{max}}개를 더 삭제할 수 있어요.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "묻지 않고 서명해요. 결제, 비밀 정보, 대량 삭제는 계속 확인해요."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "묻지 않고 서명해요. 결제, 비밀 정보, 대량 삭제는 계속 확인해요.",
+ "Couldn’t clear the clipboard. Try again.": "클립보드를 지우지 못했어요. 다시 시도하세요.",
+ "Clipboard cleared": "클립보드를 지웠어요",
+ "Clear clipboard": "클립보드 지우기",
+ "{{what}} copied. Clear your clipboard after pasting.": "복사됨: {{what}}. 붙여넣은 후 클립보드를 지우세요.",
+ "Saved without its wallet, which could not be read:": "지갑을 읽을 수 없어 지갑 없이 저장했어요:"
 }

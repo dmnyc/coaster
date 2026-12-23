@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { startWithSites, sleep, SK } = require('./helpers/sites.js');
+const { startWithSites, sleep, SK, PIN } = require('./helpers/sites.js');
 const { pretendWallet, invoice } = require('./helpers/wallet.js');
 
 // Sealed outside Coaster, as a backup on the relays is.
@@ -103,5 +103,32 @@ test('“use this account for all further payments” holds, and a one-time pick
   await pay(12);
   assert.deepEqual([mine.paid.length, other.paid.length], [0, 3], 'the next payment came from the wrong wallet');
   assert.equal(await site(), x.bea);
+  assert.deepEqual(x.errors, []);
+});
+
+test('a wallet that cannot be read does not keep the keys out of the vault', { timeout: 60000 }, async (t) => {
+  let x;
+  try { x = await startWithSites(); } catch (e) { if (e.skip) return t.skip(e.message); throw e; }
+  t.after(() => x.close());
+  await x.ok({ type: 'COASTER_ADD_ACCOUNT', secret: SK.bea, name: 'Bea' });
+  await x.worker(`(() => { const real = KS.getNwc; KS.getNwc = async (pk) => { if (pk === '${x.bea}') throw new Error('unreadable'); return real(pk); }; })()`);
+  await x.reload();
+  await x.front();
+  const TOP = '#sheets .sheet:last-child';
+  await x.evaluate(`HTMLAnchorElement.prototype.click = function () { window.__file = this.download; }; document.querySelector('.top [title="Settings"]').click()`);
+  await x.waitFor(`!!document.querySelector('${TOP} button.row-link')`);
+  await x.evaluate(`[...document.querySelectorAll('${TOP} button.row-link')].find((b) => /Export a vault/.test(b.textContent)).click()`);
+  await x.waitFor(`!!document.querySelector('${TOP} form input')`);
+  await x.evaluate(`document.querySelector('${TOP} form input').value = '${PIN}'`);
+  await x.press('Continue', TOP);
+  await x.waitFor(`document.querySelectorAll('${TOP} form input').length === 2`);
+  await x.evaluate(`document.querySelectorAll('${TOP} form input').forEach((i) => { i.value = 'vault password'; })`);
+  await x.press('Export', TOP);
+  const said = await x.waitFor(`/could not be read/.test(document.querySelector('${TOP}').innerText) && document.querySelector('${TOP}').innerText`);
+  assert.match(said, /Your vault has 2 accounts/);
+  assert.match(said, /Bea/);
+  assert.doesNotMatch(said, /Tester/);
+  assert.match(await x.evaluate('window.__file'), /^coaster-vault-/);
+  if (process.env.SHOTS) { await sleep(400); await x.screenshot(process.env.SHOTS + 'lost.png', { width: 360, height: 640 }); }
   assert.deepEqual(x.errors, []);
 });

@@ -609,7 +609,6 @@
  "Cancel": "Annuler",
  "Couldn’t copy": "Copie impossible",
  "Copied": "Copié",
- "Copied. Clears in a minute.": "Copié. Effacé dans une minute.",
  "That is a private key, so it was not pasted here.": "C’est une clé privée, elle n’a donc pas été collée ici.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "Code PIN incorrect. Il reste {{count}} tentative avant l’effacement de toutes les données.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "Code PIN incorrect. Il reste {{count}} tentatives avant l’effacement de toutes les données.",
@@ -712,5 +711,10 @@
  "All relays": "Tous les relais",
  "This can’t be undone.": "Cette action est irréversible.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Ce site supprime beaucoup d’éléments. Si vous signez, il pourra en supprimer {{max}} de plus avant que Coaster ne redemande.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Signe sans confirmation. Les paiements, les secrets et les suppressions importantes en demandent toujours une."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Signe sans confirmation. Les paiements, les secrets et les suppressions importantes en demandent toujours une.",
+ "Couldn’t clear the clipboard. Try again.": "Impossible de vider le presse-papiers. Réessayez.",
+ "Clipboard cleared": "Presse-papiers vidé",
+ "Clear clipboard": "Vider le presse-papiers",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} copié. Videz le presse-papiers après avoir collé.",
+ "Saved without its wallet, which could not be read:": "Enregistré sans son portefeuille, qui n’a pas pu être lu :"
 }

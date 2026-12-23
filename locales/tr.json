@@ -609,7 +609,6 @@
  "Cancel": "İptal",
  "Couldn’t copy": "Kopyalanamadı",
  "Copied": "Kopyalandı",
- "Copied. Clears in a minute.": "Kopyalandı. Bir dakika içinde silinir.",
  "That is a private key, so it was not pasted here.": "Bu bir özel anahtar, bu yüzden buraya yapıştırılmadı.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "PIN yanlış. Tüm veriler silinmeden önce {{count}} deneme hakkınız kaldı.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN yanlış. Tüm veriler silinmeden önce {{count}} deneme hakkınız kaldı.",
@@ -712,5 +711,10 @@
  "All relays": "Tüm relay’ler",
  "This can’t be undone.": "Bu işlem geri alınamaz.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Bu site çok fazla öğe siliyor. İmzalarsanız, Coaster yeniden sormadan önce {{max}} öğe daha silebilir.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Sormadan imzalar. Ödemeler, sırlar ve büyük silme işlemleri için yine sorar."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Sormadan imzalar. Ödemeler, sırlar ve büyük silme işlemleri için yine sorar.",
+ "Couldn’t clear the clipboard. Try again.": "Pano temizlenemedi. Tekrar dene.",
+ "Clipboard cleared": "Pano temizlendi",
+ "Clear clipboard": "Panoyu temizle",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} kopyalandı. Yapıştırdıktan sonra panoyu temizle.",
+ "Saved without its wallet, which could not be read:": "Okunamadığı için cüzdanı olmadan kaydedildi:"
 }

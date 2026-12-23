@@ -1,6 +1,6 @@
 # Coaster Privacy Policy
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 Coaster is a browser extension by Sidecar. It holds your Nostr keys, signs for the sites you
 allow (NIP-07), and connects a Lightning wallet to each account (Nostr Wallet Connect).
@@ -22,6 +22,9 @@ Everything is kept in the browser’s own extension storage.
 - **Account names, pictures’ addresses and relay lists**, copied from public Nostr profiles.
 - **Sites**: which account each one uses, what it may do without asking, and any daily amount it
   may spend.
+- **Your lists, as counts**: how many people you follow and mute, how many trust providers you
+  have, and which profile fields are filled in. Coaster uses them to warn you before a site wipes
+  one. The lists themselves are not kept.
 - **Activity**: the last 200 things signed or paid. For each, the time, the site, the account and
   the kind of event or the amount. You can clear it.
 - **Settings and relays.**

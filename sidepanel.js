@@ -45,14 +45,19 @@
   };
 
   // ---- which screen ----
+  // A key or a wallet connection does not wait in a form that has left the screen.
+  const emptyFields = () => { for (const f of root.querySelectorAll('main input')) f.value = ''; };
   function draw() {
     app.onWallet = null;
     drawBar();
     const s = app.state;
     if (!s.initialized) { UI.closeSheets(); root.replaceChildren(setup(), byline()); return; }
-    if (s.locked) { endOffer(); UI.closeSheets(); if (!root.querySelector('.unlock')) root.replaceChildren(unlock(), byline()); focusFirst(); return; }
+    if (s.locked) { endOffer(); UI.closeSheets(); if (!root.querySelector('.unlock')) { emptyFields(); root.replaceChildren(unlock(), byline()); } focusFirst(); return; }
+    const at = document.activeElement;
     root.replaceChildren(header(), h('div', { id: 'notices' }), tabs(), offer, h('main', { id: 'view' }));
     drawTab();
+    // A form that was kept (the wallet connection being typed) keeps its place too.
+    if (root.contains(at) && document.activeElement !== at) at.focus();
     drawNotices();
   }
   // As in Sidecar: a site goes on as the account it signed in with until it asks again, and most ask
@@ -152,6 +157,7 @@
         'aria-current': id === app.tab ? 'page' : null,
         'data-tab': id,
         onclick: (e) => {
+          emptyFields();
           app.tab = id;
           nav.querySelector('[aria-current]').removeAttribute('aria-current');
           e.currentTarget.setAttribute('aria-current', 'page');

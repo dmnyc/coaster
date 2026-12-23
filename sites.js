@@ -245,9 +245,16 @@ async function resolveSiteAccount(host) {
 // ---- signing activity log (newest first, capped) ----
 const ACTIVITY_KEY = 'sidecar_activity';
 const ACTIVITY_MAX = 200;
-async function logActivity(entry) {
-  const cur = (await sget(ACTIVITY_KEY))[ACTIVITY_KEY] || [];
-  cur.unshift(entry);
-  if (cur.length > ACTIVITY_MAX) cur.length = ACTIVITY_MAX;
-  await sset({ [ACTIVITY_KEY]: cur });
+// One change at a time: two entries written at once each read the same list, and the second
+// write dropped the first one's entry.
+let activityTurn = Promise.resolve();
+function changeActivity(fn) {
+  const run = activityTurn.then(async () => {
+    await sset({ [ACTIVITY_KEY]: fn((await sget(ACTIVITY_KEY))[ACTIVITY_KEY] || []) });
+  });
+  activityTurn = run.catch(() => {});
+  return run;
+}
+function logActivity(entry) {
+  return changeActivity((cur) => [entry, ...cur].slice(0, ACTIVITY_MAX));
 }

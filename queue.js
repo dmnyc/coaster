@@ -184,7 +184,7 @@ function ensureKeepalive() {
 function stopKeepaliveIfIdle() {
   if (liveEntries().length) return;
   if (payInFlight > 0) return; // never go idle with money in the air
-  if (!keepaliveOn) return;
+  // Cleared even when this worker did not set it: the alarm outlives the worker that did.
   keepaliveOn = false;
   chrome.alarms.clear(QUEUE_KEEPALIVE_ALARM);
 }
@@ -315,10 +315,14 @@ function popupPlacement(originWindowId) {
 function createPopup(url, originWindowId) {
   return new Promise((resolve) => {
     popupPlacement(originWindowId).then(({ left, top }) => {
-      chrome.windows.create({ url, type: 'popup', width: POPUP_W, height: POPUP_H, left, top, focused: true }, (win) => {
-        popupWindowId = win ? win.id : null;
-        resolve();
+      const open = (at, then) => chrome.windows.create({ url, type: 'popup', width: POPUP_W, height: POPUP_H, ...at, focused: true }, (win) => {
+        void chrome.runtime.lastError;
+        then(win);
       });
+      const done = (win) => { popupWindowId = win ? win.id : null; resolve(); };
+      // Chrome refuses a place that is mostly off the screen, as when the page's window hangs off
+      // an edge. Then let it choose the place: a card nobody sees cannot be answered.
+      open({ left, top }, (win) => (win ? done(win) : open({}, done)));
     });
   });
 }
@@ -334,8 +338,11 @@ function navigatePopup(url, originWindowId) {
         const upd = { focused: true };
         if (left != null) upd.left = left;
         if (top != null) upd.top = top;
-        chrome.windows.update(popupWindowId, upd);
-        resolve(true);
+        chrome.windows.update(popupWindowId, upd, () => {
+          // Refused for its place, as in createPopup: still bring it to the front.
+          if (chrome.runtime.lastError) chrome.windows.update(popupWindowId, { focused: true }, () => void chrome.runtime.lastError);
+          resolve(true);
+        });
       });
     });
   });

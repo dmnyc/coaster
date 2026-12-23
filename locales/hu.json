@@ -609,7 +609,6 @@
  "Cancel": "Mégse",
  "Couldn’t copy": "Nem sikerült a másolás",
  "Copied": "Másolva",
- "Copied. Clears in a minute.": "Másolva. Egy perc múlva törlődik.",
  "That is a private key, so it was not pasted here.": "Ez egy privát kulcs, ezért nem lett ide beillesztve.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "Helytelen PIN-kód. Hátralévő próbálkozások az összes adat törléséig: {{count}}.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "Helytelen PIN-kód. Hátralévő próbálkozások az összes adat törléséig: {{count}}.",
@@ -712,5 +711,10 @@
  "All relays": "Minden relé",
  "This can’t be undone.": "Ez nem vonható vissza.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Ez a webhely sok mindent töröl. Ha aláírja, további {{max}} elemet törölhet, mielőtt a Coaster újra kérdez.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Kérdezés nélkül aláír. Fizetés, titkok és nagyobb törlések esetén továbbra is kérdez."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Kérdezés nélkül aláír. Fizetés, titkok és nagyobb törlések esetén továbbra is kérdez.",
+ "Couldn’t clear the clipboard. Try again.": "Nem sikerült törölni a vágólapot. Próbáld újra.",
+ "Clipboard cleared": "Vágólap törölve",
+ "Clear clipboard": "Vágólap törlése",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} másolva. Beillesztés után töröld a vágólapot.",
+ "Saved without its wallet, which could not be read:": "A tárcája nélkül mentve, mert azt nem lehetett beolvasni:"
 }

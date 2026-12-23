@@ -609,7 +609,6 @@
  "Cancel": "منسوخ کریں",
  "Couldn’t copy": "کاپی نہیں ہو سکا",
  "Copied": "کاپی ہو گیا",
- "Copied. Clears in a minute.": "کاپی ہو گیا۔ ایک منٹ میں صاف ہو جائے گا۔",
  "That is a private key, so it was not pasted here.": "یہ نجی کلید ہے، اس لیے اسے یہاں پیسٹ نہیں کیا گیا۔",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "PIN غلط ہے۔ تمام ڈیٹا مٹنے سے پہلے {{count}} کوشش باقی ہے۔",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN غلط ہے۔ تمام ڈیٹا مٹنے سے پہلے {{count}} کوششیں باقی ہیں۔",
@@ -712,5 +711,10 @@
  "All relays": "تمام ریلے",
  "This can’t be undone.": "اسے واپس نہیں کیا جا سکتا۔",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "یہ سائٹ بہت کچھ حذف کر رہی ہے۔ اگر آپ دستخط کریں تو Coaster کے دوبارہ پوچھنے سے پہلے یہ مزید {{max}} آئٹمز حذف کر سکتی ہے۔",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "بغیر پوچھے دستخط ہوتے ہیں۔ ادائیگیوں، رازوں اور زیادہ چیزیں حذف کرنے کے لیے پھر بھی پوچھا جاتا ہے۔"
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "بغیر پوچھے دستخط ہوتے ہیں۔ ادائیگیوں، رازوں اور زیادہ چیزیں حذف کرنے کے لیے پھر بھی پوچھا جاتا ہے۔",
+ "Couldn’t clear the clipboard. Try again.": "کلپ بورڈ صاف نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+ "Clipboard cleared": "کلپ بورڈ صاف ہو گیا",
+ "Clear clipboard": "کلپ بورڈ صاف کریں",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} کاپی ہو گیا۔ پیسٹ کرنے کے بعد کلپ بورڈ صاف کریں۔",
+ "Saved without its wallet, which could not be read:": "بٹوے کے بغیر محفوظ ہوا، کیونکہ اسے پڑھا نہیں جا سکا:"
 }

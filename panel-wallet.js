@@ -87,21 +87,38 @@
     return box;
   }
 
+  // The connection being typed or tried. Drawing the panel again, as when a profile arrives, puts
+  // the same form back instead of an empty one.
+  let typing = null; // { pubkey, box, conn }
   function tab(app) {
     const pubkey = app.state.activePubkey;
+    if (typing) {
+      const { box, conn } = typing;
+      if (typing.pubkey === pubkey && (conn.value || box.querySelector('[aria-busy]'))) return box;
+      conn.value = ''; // it can spend, so it does not wait in a form nobody can see
+      typing = null;
+    }
     if (!pubkey) return h('div.empty', null, h('h2', null, t('Add an account first')));
     const box = h('div');
     const fail = (e) => box.replaceChildren(h('p.error', null, errorText(e)));
+    let drawn = false;
     const load = async () => {
       const meta = await send('COASTER_WALLET_META', { pubkey });
-      box.replaceChildren(...(meta.has ? wallet(app, pubkey, meta, load) : connect(pubkey, meta, load)));
+      // Drawn again while a wallet was being connected or removed: the tab on screen is a newer one.
+      if (drawn && !box.isConnected) { if (app.tab === 'wallet') app.redrawTab(); return; }
+      drawn = true;
+      if (meta.has) box.replaceChildren(...wallet(app, pubkey, meta, load));
+      else {
+        const conn = secret({ placeholder: 'nostr+walletconnect://…' });
+        typing = { pubkey, box, conn };
+        box.replaceChildren(...connect(pubkey, meta, load, conn));
+      }
     };
     load().catch(fail);
     return box;
   }
 
-  function connect(pubkey, meta, done) {
-    const conn = secret({ placeholder: 'nostr+walletconnect://…' });
+  function connect(pubkey, meta, done, conn) {
     const missing = h('p.error', { role: 'alert' }); // under the button: a toast would cover it
     const anyway = h('div');
     const save = async (force) => { await send('COASTER_WALLET_CONNECT', { pubkey, connection: conn.value, force }); conn.value = ''; known.delete(pubkey); await done(); UI.toast(t('Wallet connected')); };
@@ -381,7 +398,7 @@
           const { connection } = await send('COASTER_REVEAL_WALLET', { pubkey, pin: pin.value });
           pin.value = '';
           body.replaceChildren(h('p.note', null, tSec('This string can spend from your wallet up to its limits. Store it safely and never share it.')),
-            UI.reveal(connection, { label: tSec('Wallet connection'), copyLabel: tSec('Copy'), hint: tSec('Scan in an NWC-compatible app to connect the same wallet.'), expired: redraw }));
+            UI.reveal(connection, { label: tSec('Wallet connection'), secretName: tSec('Wallet connection'), copyLabel: tSec('Copy'), hint: tSec('Scan in an NWC-compatible app to connect the same wallet.'), expired: redraw }));
           body.querySelector('button').focus();
         },
       });
@@ -431,11 +448,14 @@
       action: async () => {
         // A large amount takes a second press, a moment later.
         if (r.large && Date.now() - armed > LARGE_WINDOW_MS) { armed = Date.now(); pay.textContent = label; return; }
-        await send('COASTER_WALLET_PAY', { pubkey, invoice: r.invoice });
+        const paid = tSec('Paid {{amount}} sats', { amount: num(r.sats) });
+        // Going back does not stop a payment on its way, so the end of it is said wherever they are.
+        try { await send('COASTER_WALLET_PAY', { pubkey, invoice: r.invoice }); } catch (e) { if (f.isConnected) throw e; UI.fault(e); return; }
         refresh();
-        turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, tSec('Paid {{amount}} sats', { amount: num(r.sats) }))),
+        if (!f.isConnected) { UI.toast(paid); return; }
+        turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
           h('div.buttons', null, h('button.primary', { onclick: close }, t('Done'))));
-        UI.say(tSec('Paid {{amount}} sats', { amount: num(r.sats) }));
+        UI.say(paid);
       },
     });
     const pay = f.querySelector('.primary');

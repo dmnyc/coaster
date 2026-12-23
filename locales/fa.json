@@ -609,7 +609,6 @@
  "Cancel": "انصراف",
  "Couldn’t copy": "کپی نشد",
  "Copied": "کپی شد",
- "Copied. Clears in a minute.": "کپی شد. تا یک دقیقهٔ دیگر پاک می‌شود.",
  "That is a private key, so it was not pasted here.": "این یک کلید خصوصی است، بنابراین اینجا جای‌گذاری نشد.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "PIN نادرست است. {{count}} تلاش باقی مانده تا پاک شدن همهٔ داده‌ها.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN نادرست است. {{count}} تلاش باقی مانده تا پاک شدن همهٔ داده‌ها.",
@@ -712,5 +711,10 @@
  "All relays": "همهٔ ریلی‌ها",
  "This can’t be undone.": "این کار قابل بازگشت نیست.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "این سایت در حال حذف موارد زیادی است. اگر امضا کنید، می‌تواند {{max}} مورد دیگر را پیش از پرسش دوبارهٔ Coaster حذف کند.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "بدون پرسش امضا می‌کند. برای پرداخت‌ها، رازها و حذف‌های بزرگ همچنان می‌پرسد."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "بدون پرسش امضا می‌کند. برای پرداخت‌ها، رازها و حذف‌های بزرگ همچنان می‌پرسد.",
+ "Couldn’t clear the clipboard. Try again.": "کلیپ‌بورد پاک نشد. دوباره امتحان کنید.",
+ "Clipboard cleared": "کلیپ‌بورد پاک شد",
+ "Clear clipboard": "پاک کردن کلیپ‌بورد",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} کپی شد. پس از چسباندن، کلیپ‌بورد را پاک کنید.",
+ "Saved without its wallet, which could not be read:": "بدون کیف پول ذخیره شد، چون کیف پول خوانده نشد:"
 }

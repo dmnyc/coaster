@@ -587,7 +587,6 @@
  "Cancel": "キャンセル",
  "Couldn’t copy": "コピーできませんでした",
  "Copied": "コピーしました",
- "Copied. Clears in a minute.": "コピーしました。1分後に消去されます。",
  "That is a private key, so it was not pasted here.": "これは秘密鍵のため、ここには貼り付けませんでした。",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PINが正しくありません。すべてのデータが消去されるまで、残り{{count}}回の試行です。",
  "{{count}} sat_other": "{{count}} sats",
@@ -687,5 +686,10 @@
  "All relays": "すべてのリレー",
  "This can’t be undone.": "この操作は取り消せません。",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "このサイトは多くの項目を削除しています。署名すると、Coasterが次に確認するまでに、さらに{{max}}件を削除できます。",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "確認なしで署名します。支払い、機密情報、大量の削除については引き続き確認します。"
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "確認なしで署名します。支払い、機密情報、大量の削除については引き続き確認します。",
+ "Couldn’t clear the clipboard. Try again.": "クリップボードをクリアできませんでした。もう一度お試しください。",
+ "Clipboard cleared": "クリップボードをクリアしました",
+ "Clear clipboard": "クリップボードをクリア",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}}をコピーしました。貼り付けたらクリップボードをクリアしてください。",
+ "Saved without its wallet, which could not be read:": "ウォレットを読み取れなかったため、ウォレットなしで保存しました："
 }

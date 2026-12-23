@@ -609,7 +609,6 @@
  "Cancel": "Abbrechen",
  "Couldn’t copy": "Kopieren nicht möglich",
  "Copied": "Kopiert",
- "Copied. Clears in a minute.": "Kopiert. Wird in einer Minute gelöscht.",
  "That is a private key, so it was not pasted here.": "Das ist ein privater Schlüssel, deshalb wurde er hier nicht eingefügt.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "Falsche PIN. Noch {{count}} Versuch, bevor alle Daten gelöscht werden.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "Falsche PIN. Noch {{count}} Versuche, bevor alle Daten gelöscht werden.",
@@ -712,5 +711,10 @@
  "All relays": "Alle Relays",
  "This can’t be undone.": "Das kann nicht rückgängig gemacht werden.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Diese Website löscht gerade viel. Wenn du signierst, kann sie {{max}} weitere Elemente löschen, bevor Coaster erneut fragt.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Signiert ohne Nachfrage. Bei Zahlungen, Geheimnissen und größeren Löschungen wird weiterhin gefragt."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Signiert ohne Nachfrage. Bei Zahlungen, Geheimnissen und größeren Löschungen wird weiterhin gefragt.",
+ "Couldn’t clear the clipboard. Try again.": "Die Zwischenablage konnte nicht geleert werden. Versuche es erneut.",
+ "Clipboard cleared": "Zwischenablage geleert",
+ "Clear clipboard": "Zwischenablage leeren",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} kopiert. Leere die Zwischenablage nach dem Einfügen.",
+ "Saved without its wallet, which could not be read:": "Ohne die Wallet gespeichert, da sie nicht gelesen werden konnte:"
 }

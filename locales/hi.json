@@ -609,7 +609,6 @@
  "Cancel": "रद्द करें",
  "Couldn’t copy": "कॉपी नहीं हो सका",
  "Copied": "कॉपी हो गया",
- "Copied. Clears in a minute.": "कॉपी हो गया। एक मिनट में मिट जाएगा।",
  "That is a private key, so it was not pasted here.": "यह निजी कुंजी है, इसलिए इसे यहाँ पेस्ट नहीं किया गया।",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "PIN गलत है। सारा डेटा मिटने से पहले {{count}} प्रयास बचा है।",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "PIN गलत है। सारा डेटा मिटने से पहले {{count}} प्रयास बचे हैं।",
@@ -712,5 +711,10 @@
  "All relays": "सभी रिले",
  "This can’t be undone.": "इसे वापस नहीं लिया जा सकता।",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "यह साइट बहुत कुछ हटा रही है। अगर आप साइन करते हैं, तो Coaster के दोबारा पूछने से पहले यह {{max}} और आइटम हटा सकती है।",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "बिना पूछे साइन करता है। भुगतान, गुप्त जानकारी और ज़्यादा चीज़ें हटाने के लिए अब भी पूछता है।"
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "बिना पूछे साइन करता है। भुगतान, गुप्त जानकारी और ज़्यादा चीज़ें हटाने के लिए अब भी पूछता है।",
+ "Couldn’t clear the clipboard. Try again.": "क्लिपबोर्ड साफ़ नहीं हो सका। फिर से कोशिश करें।",
+ "Clipboard cleared": "क्लिपबोर्ड साफ़ हो गया",
+ "Clear clipboard": "क्लिपबोर्ड साफ़ करें",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} कॉपी हो गया। पेस्ट करने के बाद क्लिपबोर्ड साफ़ करें।",
+ "Saved without its wallet, which could not be read:": "वॉलेट के बिना सेव हुआ, क्योंकि उसे पढ़ा नहीं जा सका:"
 }

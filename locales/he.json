@@ -609,7 +609,6 @@
  "Cancel": "ביטול",
  "Couldn’t copy": "ההעתקה נכשלה",
  "Copied": "הועתק",
- "Copied. Clears in a minute.": "הועתק. יימחק בעוד דקה.",
  "That is a private key, so it was not pasted here.": "זה מפתח פרטי, ולכן הוא לא הודבק כאן.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._one": "קוד PIN שגוי. נותר {{count}} ניסיון לפני שכל הנתונים יימחקו.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._other": "קוד PIN שגוי. נותרו {{count}} ניסיונות לפני שכל הנתונים יימחקו.",
@@ -712,5 +711,10 @@
  "All relays": "כל הריליים",
  "This can’t be undone.": "אי אפשר לבטל את הפעולה.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "האתר הזה מוחק הרבה. אם תחתמו, הוא יוכל למחוק עוד {{max}} פריטים לפני ש-Coaster ישאל שוב.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "חותם בלי לשאול. תשלומים, סודות ומחיקות גדולות עדיין דורשים אישור."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "חותם בלי לשאול. תשלומים, סודות ומחיקות גדולות עדיין דורשים אישור.",
+ "Couldn’t clear the clipboard. Try again.": "לא ניתן היה לנקות את הלוח. נסו שוב.",
+ "Clipboard cleared": "הלוח נוקה",
+ "Clear clipboard": "ניקוי הלוח",
+ "{{what}} copied. Clear your clipboard after pasting.": "{{what}} הועתק. יש לנקות את הלוח אחרי ההדבקה.",
+ "Saved without its wallet, which could not be read:": "נשמר בלי הארנק, כי לא היה אפשר לקרוא אותו:"
 }

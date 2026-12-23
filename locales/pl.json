@@ -653,7 +653,6 @@
  "Cancel": "Anuluj",
  "Couldn’t copy": "Nie udało się skopiować",
  "Copied": "Skopiowano",
- "Copied. Clears in a minute.": "Skopiowano. Zniknie za minutę.",
  "That is a private key, so it was not pasted here.": "To klucz prywatny, więc nie został tu wklejony.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._few": "Nieprawidłowy PIN. Pozostały {{count}} próby, zanim wszystkie dane zostaną usunięte.",
  "Incorrect PIN. {{count}} attempt left before all data is erased._many": "Nieprawidłowy PIN. Pozostało {{count}} prób, zanim wszystkie dane zostaną usunięte.",
@@ -762,5 +761,10 @@
  "All relays": "Wszystkie przekaźniki",
  "This can’t be undone.": "Tego nie można cofnąć.",
  "This site is deleting a lot. If you sign, it can delete {{max}} more before Coaster asks again.": "Ta strona usuwa dużo elementów. Jeśli podpiszesz, będzie mogła usunąć jeszcze {{max}}, zanim Coaster znów zapyta.",
- "Signs without asking. Payments, secrets and larger deletions still ask.": "Podpisuje bez pytania. Płatności, sekrety i większe usunięcia nadal wymagają zgody."
+ "Signs without asking. Payments, secrets and larger deletions still ask.": "Podpisuje bez pytania. Płatności, sekrety i większe usunięcia nadal wymagają zgody.",
+ "Couldn’t clear the clipboard. Try again.": "Nie udało się wyczyścić schowka. Spróbuj ponownie.",
+ "Clipboard cleared": "Schowek wyczyszczony",
+ "Clear clipboard": "Wyczyść schowek",
+ "{{what}} copied. Clear your clipboard after pasting.": "Skopiowano: {{what}}. Po wklejeniu wyczyść schowek.",
+ "Saved without its wallet, which could not be read:": "Zapisano bez portfela, którego nie udało się odczytać:"
 }

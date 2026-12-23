@@ -84,3 +84,12 @@ test('only requests whose text says what they do share a card', () => {
   }
   assert.equal(q.memberViewOf(entry(1, 'hello', [['p', 'x']])).event.tags[0][1], 'x');
 });
+
+test('an alarm left by a worker that stopped is cleared by the next one', () => {
+  const src = read('queue.js');
+  const at = src.indexOf('function stopKeepaliveIfIdle(');
+  const cleared = [];
+  const ctx = vm.createContext({ liveEntries: () => [], payInFlight: 0, keepaliveOn: false, keepaliveTimer: null, clearInterval() {}, clearTimeout() {}, QUEUE_KEEPALIVE_ALARM: 'k', chrome: { alarms: { clear: (n) => cleared.push(n) } } });
+  vm.runInContext(src.slice(at, src.indexOf('\n}', at) + 2) + '\nstopKeepaliveIfIdle();', ctx);
+  assert.deepEqual(cleared, ['k']);
+});
