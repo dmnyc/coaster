@@ -553,7 +553,7 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 
 /* The guide: a page to read, so it scrolls as one, with the light staying where it is. */
 .help { background-attachment: fixed; font-size: 16px; line-height: 1.6; }
-.help main { max-width: 640px; margin: 0 auto; padding: 48px 24px 64px; }
+.help main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
 .help h1 { font-size: 30px; }
 .help h2 { font-size: 21px; }
 .help h3 { margin: 26px 0 0; font-size: 18px; font-weight: 600; }
@@ -569,4 +569,13 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .help a { text-underline-offset: 3px; }
 .help .find { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 20px; padding: 9px 16px; border: 1px solid var(--edge); border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .help .find:hover { background: var(--raised); }
+/* The panel, beside the words that are about it, or above them where there is no room. */
+.help section { display: flow-root; }
+.help .picture { display: block; width: 100%; max-width: 320px; height: auto; margin: 20px auto 4px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 720px) { .help .picture { float: inline-end; width: 264px; margin: 8px 0 20px 32px; } [dir="rtl"] .help .picture { margin: 8px 32px 20px 0; } }
+[data-mode="blackout"] .help .picture { filter: grayscale(1) brightness(.8); }
+.help .family { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 44px; }
+.family .lockup { --mark: 40px; margin: 0; }
+.family .divider { width: 1px; height: 32px; background: var(--edge); }
+.family .sidecar-logo { height: 34px; margin: 0; }
 .help footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }

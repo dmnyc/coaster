@@ -86,7 +86,7 @@
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
   // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
-  const { logo, lockup } = UI;
+  const { logo, lockup, bySidecar } = UI;
 
   // Behind the logo at the foot of every tab.
   const SITE = 'https://sidecar.top';
@@ -178,10 +178,6 @@
   // "by Sidecar" at the foot of the screens that stand in for the whole app.
   function byline() {
     return h('footer', null, bySidecar(), version());
-  }
-  function bySidecar() {
-    const [before, after] = t('by {{sidecar}}').split('{{sidecar}}');
-    return h('div.byline', null, before, h('span.sidecar-logo', { role: 'img', 'aria-label': 'Sidecar' }), after);
   }
 
   // Fades in, stays long enough to read, and fades out. It comes back under the pointer or with

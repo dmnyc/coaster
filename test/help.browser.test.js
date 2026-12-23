@@ -50,6 +50,8 @@ test('help', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('section a, footer a')].map((a) => a.href)`),
       ['https://sidecar.top/apps', 'https://sidecar.top/wallets', 'https://sidecar.top/coaster/feedback', 'https://sidecar.top/']);
     assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('section p')).userSelect`), 'text');
+    assert.deepEqual(await page.evaluate(`Promise.all([...document.querySelectorAll('.picture')].map((i) => i.decode().then(() => i.naturalWidth * i.height === i.naturalHeight * i.width || Math.abs(i.naturalWidth / i.naturalHeight - i.width / i.height) < .01)))`), [true, true, true]);
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.family [role=img]')].map((e) => e.getAttribute('aria-label'))`), ['Coaster', 'Sidecar']);
     await page.close();
   });
 
@@ -63,7 +65,7 @@ test('help', { timeout: 90000 }, async (t) => {
         assert.ok(await page.evaluate(`document.documentElement.scrollWidth <= innerWidth`), `wider than ${width}`);
         if (process.env.SHOTS) {
           const height = await page.evaluate('document.documentElement.scrollHeight');
-          await page.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+          await page.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
           const { data } = await page.cdp('Page.captureScreenshot', { format: 'png' });
           fs.writeFileSync(`${process.env.SHOTS}help-${lang}${mode ? '-' + mode : ''}-${width}.png`, Buffer.from(data, 'base64'));
         }

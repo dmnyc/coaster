@@ -27,7 +27,7 @@ const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['
 const files = [
   'manifest.json', 'LICENSE', 'NOTICE',
   ...readdirSync('.').filter((f) => /\.(js|html|css)$/.test(f)),
-  ...['icons', 'fonts', 'textures', 'locales'].flatMap((d) => readdirSync(d).map((f) => d + '/' + f)),
+  ...['icons', 'fonts', 'textures', 'pictures', 'locales'].flatMap((d) => readdirSync(d).map((f) => d + '/' + f)),
   ...readdirSync('_locales').filter((l) => !l.startsWith('.')).map((l) => `_locales/${l}/messages.json`),
 ].filter((f) => !f.includes('.DS_Store')).sort();
 

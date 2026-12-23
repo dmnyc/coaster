@@ -295,6 +295,12 @@
   // The horizontal logo.
   const logo = () => [h('img.mark', { src: 'icons/icon.svg', alt: '' }), h('span.coaster-name')];
   const lockup = () => h('div.lockup', { role: 'img', 'aria-label': 'Coaster' }, ...logo());
+  // "by Sidecar", with its logo standing on the line.
+  const sidecarLogo = () => h('span.sidecar-logo', { role: 'img', 'aria-label': 'Sidecar' });
+  function bySidecar() {
+    const [before, after] = t('by {{sidecar}}').split('{{sidecar}}');
+    return h('div.byline', null, before, sidecarLogo(), after);
+  }
   // Only the topmost layer can be reached by keyboard or a screen reader.
   function cover() {
     const app = document.getElementById('app');
@@ -506,5 +512,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, lockup, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, choice, frontTab, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, choice, frontTab, currentHost, siteIcon });
 })();
