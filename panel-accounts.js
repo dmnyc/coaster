@@ -54,10 +54,12 @@
   }
 
   // ---- the tab ----
-  // As in Sidecar, the list folds from three accounts: the active one and the first other in your
-  // order, then a button for the rest. Opening it is not remembered. It folds again after a quiet
+  // As in Sidecar, a long list folds, but later, since there is less on this screen: five accounts,
+  // the active one always among them, then a button for the rest. It starts at seven, so the button
+  // never stands in for a single row. Opening it is not remembered. It folds again after a quiet
   // spell and on leaving the tab, and an account that is new opens it, so you see where it landed.
-  const FOLD_AT = 3;
+  const FOLD_AT = 7;
+  const FOLD_TO = 5;
   const FOLD_IDLE_MS = 30000;
   let unfolded = false;
   let foldTimer = null;
@@ -94,8 +96,8 @@
     paintList = () => {
       const all = app.state.accounts; // dragging changes the order
       const folded = all.length >= FOLD_AT && !unfolded;
-      const other = all.find((a) => a.pubkey !== activePubkey);
-      const shown = folded ? all.filter((a) => a.pubkey === activePubkey || a === other) : all;
+      const others = all.filter((a) => a.pubkey !== activePubkey).slice(0, FOLD_TO - 1);
+      const shown = folded ? all.filter((a) => a.pubkey === activePubkey || others.includes(a)) : all;
       list.classList.toggle('folded', folded);
       list.replaceChildren(...shown.map((a) => rows.find((li) => li.dataset.pubkey === a.pubkey)).filter(Boolean));
       more.hidden = all.length < FOLD_AT;

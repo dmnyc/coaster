@@ -30,7 +30,6 @@ test('as in Sidecar', { timeout: 60000 }, async (t) => {
   });
 
   await t.test('in the list, one tap asks and a second switches', async () => {
-    await x.evaluate(`document.querySelector('.more').click()`);
     const row = (n) => `document.querySelectorAll('#view .item')[${n}]`;
     const before = await lines(row(1));
     await x.evaluate(row(1) + `.querySelector('.item-main').click()`);

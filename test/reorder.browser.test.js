@@ -26,8 +26,7 @@ test('ordering accounts', { timeout: 60000 }, async (t) => {
     await sleep(60);
     return b;
   };
-  assert.equal((await names()).length, 2);
-  await x.press('1 more account', '#view'); // a folded list cannot be dragged
+  assert.equal((await names()).length, 3);
   const [one, two, three] = await names();
   const keys = await kept();
 
@@ -71,7 +70,6 @@ test('ordering accounts', { timeout: 60000 }, async (t) => {
     for (let i = 0; i < 2; i++) { await mouse('mousePressed', p); await mouse('mouseReleased', p); }
     await x.waitFor(`document.querySelector('.item.on .who-name').textContent === ${JSON.stringify(two)}`);
     await x.reload();
-    await x.press('1 more account', '#view');
     assert.deepEqual(await names(), [one, two, three]);
   });
   assert.deepEqual(x.errors, []);

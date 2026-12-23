@@ -1,6 +1,6 @@
 'use strict';
-// The account list folds from three accounts, as in Sidecar: the active one and the first other,
-// then a button for the rest.
+// The account list folds from seven accounts to five, the active one always among them, then a
+// button for the rest.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { startWithSites, sleep } = require('./helpers/sites.js');
@@ -21,17 +21,21 @@ test('folding the accounts', { timeout: 90000 }, async (t) => {
   await x.reload();
   let all;
 
-  await t.test('two both show', async () => {
-    assert.equal((await rows()).length, 2);
+  await t.test('six all show', async () => {
+    for (let i = 0; i < 4; i++) await add();
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.me });
+    await x.reload();
+    assert.equal((await rows()).length, 6);
     assert.equal(await more(), null);
   });
 
-  await t.test('five fold to the active one and one other, in your order', async () => {
-    await add(); await add(); await add();
+  await t.test('eight fold to five, in your order, with the active one among them', async () => {
+    await add(); await add();
     await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.me });
     await x.reload();
     all = (await x.ok({ type: 'COASTER_GET_STATE' })).accounts.map((a) => a.pubkey);
-    assert.deepEqual(await rows(), all.slice(0, 2));
+    assert.equal(all.length, 8);
+    assert.deepEqual(await rows(), all.slice(0, 5));
     assert.deepEqual(await more(), ['3 more accounts', 'false']);
     await shot('fold-closed');
     await press();
@@ -39,10 +43,10 @@ test('folding the accounts', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await more(), ['Show less', 'true']);
     await shot('fold-open');
     await press();
-    assert.equal((await rows()).length, 2);
-    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: all[3] });
+    assert.equal((await rows()).length, 5);
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: all[6] });
     await x.reload();
-    assert.deepEqual(await rows(), [all[0], all[3]]);
+    assert.deepEqual(await rows(), [...all.slice(0, 4), all[6]]);
   });
 
   await t.test('a folded list keeps its order under Alt and an arrow', async () => {
@@ -54,10 +58,10 @@ test('folding the accounts', { timeout: 90000 }, async (t) => {
     await press();
     await x.press('Sites', '.tabs');
     await x.press('Accounts', '.tabs');
-    assert.equal((await rows()).length, 2);
+    assert.equal((await rows()).length, 5);
     await add();
     await x.worker(`announce('locked')`); // the panel reads the accounts again
-    await x.waitFor(`document.querySelectorAll('.item').length === 6`);
+    await x.waitFor(`document.querySelectorAll('.item').length === 9`);
   });
 
   await t.test('and so does a quiet spell, but not behind a sheet', async () => {
@@ -67,9 +71,9 @@ test('folding the accounts', { timeout: 90000 }, async (t) => {
     await press();
     await x.evaluate(`document.querySelector('.item .item-actions button').click()`);
     await sleep(1500);
-    assert.equal((await rows()).length, 6);
+    assert.equal((await rows()).length, 9);
     await x.evaluate('CoasterUI.closeSheets()');
-    await x.waitFor(`document.querySelectorAll('.item').length === 2`, 3000);
+    await x.waitFor(`document.querySelectorAll('.item').length === 5`, 3000);
     assert.deepEqual(await more(), ['4 more accounts', 'false']);
   });
   assert.deepEqual(x.errors, []);
