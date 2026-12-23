@@ -91,7 +91,7 @@ test('the backup reminder', { timeout: 60000 }, async (t) => {
     await x.size();
     assert.match(await reminder(), new RegExp(await nameOf(b)), 'the active account comes first');
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'remind.png', { width: 360, height: 640 });
-    await x.evaluate(`document.querySelector('.top .icon-btn').click()`);
+    await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
     await x.evaluate(`[...document.querySelectorAll('${TOP} .row-link')].find((r) => r.textContent.startsWith('Export a vault')).click()`);
     await x.evaluate(`['long password', 'long password', '${PIN}'].forEach((v, i) => { document.querySelectorAll('${TOP} form input')[i].value = v; })`);
     await x.press('Export', TOP);
@@ -259,7 +259,7 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
   await t.test('Settings turns it off, and the wallet is then left alone', async () => {
     await fresh();
     await reads('777');
-    await x.evaluate(`document.querySelector('.top .icon-btn').click()`);
+    await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
     await x.waitFor(`!!document.querySelector('${TOP} .switch')`);
     await shot('settings');
     await x.evaluate(`[...document.querySelectorAll('${TOP} .toggle')].find((r) => r.textContent.startsWith('Wallet on')).querySelector('input').click()`);

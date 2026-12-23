@@ -55,7 +55,7 @@ test('reloading the site after a switch', { timeout: 60000 }, async (t) => {
     assert.equal(await x.evaluate(offered), false);
     await switchTo('Bea');
     await x.waitFor(offered);
-    await x.evaluate(`document.querySelectorAll('.top .icon-btn')[1].click()`);
+    await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-lock)').click()`);
     await x.waitFor(`!!document.querySelector('.unlock')`);
     await x.reload();
     assert.equal(await x.evaluate(`!!document.querySelector('.offer-reload:not([hidden])')`), false);

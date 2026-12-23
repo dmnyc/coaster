@@ -14,4 +14,5 @@ The first version.
 - A warning before a site replaces your follows, mutes or profile with a much smaller one.
 - Encrypted vaults that open in Coaster and in Sidecar, and an encrypted wallet backup on your own
   relays.
+- A short guide, behind the “i” at the top of the panel.
 - Two looks, Dimmed and Blackout, and 21 languages.

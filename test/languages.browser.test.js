@@ -15,7 +15,7 @@ test('choosing a language', { timeout: 60000 }, async (t) => {
   await x.front();
   await x.size();
   const choose = async (code) => {
-    await x.evaluate(`document.querySelector('.top .icon-btn').click()`);
+    await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
     await x.evaluate(`(() => { const s = [...document.querySelectorAll('.sheet select')].find((e) => e.querySelector('[value="ar"]')); s.value = '${code}'; s.dispatchEvent(new Event('change')); })()`);
     await x.waitFor(`window.SidecarI18n && SidecarI18n.lang === '${code}' && !document.querySelector('.sheet') && !!document.querySelector('.tabs button')`);
   };

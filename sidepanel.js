@@ -105,11 +105,26 @@
     s.el.querySelector('h1').classList.add('sr-only'); // the logo says it
   }
 
+  // The guide, in a browser tab. Asked for again, it comes back in the same one, as in Sidecar.
+  let helpTab = null;
+  async function openHelp() {
+    const url = chrome.runtime.getURL('help.html');
+    try {
+      if (helpTab != null) {
+        const tab = await chrome.tabs.update(helpTab, { active: true, url });
+        await chrome.windows.update(tab.windowId, { focused: true });
+        return;
+      }
+    } catch (_) { /* closed since */ }
+    helpTab = (await chrome.tabs.create({ url })).id;
+  }
+
   function header() {
     const active = app.state.accounts.find((a) => a.pubkey === app.state.activePubkey);
     const pill = active ? h('button.pill', { 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => switcher(pill) },
       UI.avatar(active, 'small'), h('span.pill-name.name', { dir: 'auto' }, nameOf(active)), icon('chevron')) : null;
     return h('header.top', null, pill, h('div.item-actions', null,
+      iconButton('info', t('Help'), openHelp),
       iconButton('sliders', t('Settings'), () => self.PanelSettings.open(app)),
       iconButton('lock', tSec('Lock'), async () => { app.state = await send('COASTER_LOCK'); draw(); UI.toast(tSec('Locked')); })));
   }

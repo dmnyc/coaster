@@ -73,7 +73,7 @@ async function second({ x, w, one, look, T, TOP, row, back, home }) {
   for (const label of ['Import a key', 'Create a new account', 'Restore a vault']) { await row(label); await look('add account, ' + label); await back(); }
   await home();
 
-  await x.evaluate(`document.querySelector('.top .icon-btn').click()`);
+  await x.evaluate(`document.querySelector('.top .icon-btn:has(.icon-sliders)').click()`);
   await look('settings');
   for (const label of ['Change PIN', 'Export a vault', 'Restore a vault', 'Relays', 'Erase everything']) { await row(label); await look('settings, ' + label); await back(); }
   await home();

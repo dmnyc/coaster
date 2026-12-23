@@ -37,6 +37,7 @@ source of truth: change a shared file there, then copy it here with
 | `background.js` | The worker. Its first lines list the files it loads and what each does |
 | `sidepanel.js`, `panel-*.js` | The panel and its tabs |
 | `approval-card.js` | The one approval card, used by the panel and by the popup (`prompt.js`) |
+| `help.js` | The guide, in a tab of its own |
 | `ui.js`, `style.css` | What every page shares |
 | `brand/README.md` | Name, mark, color, type and voice |
 
