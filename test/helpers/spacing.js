@@ -39,6 +39,11 @@ const LOOK = `(() => {
       if (w[w.length - 1] < Math.max(...w) * ${LAST}) out.push('alone: ' + words);
     }
   }
+  // A button's label is one line.
+  for (const e of top.querySelectorAll('button:not(.link, .row-link, .item-main, .choices *)')) {
+    if (!seen(e) || [...e.childNodes].some((n) => n.nodeType === 1 && !n.matches('svg, .icon'))) continue;
+    if (lines(e).length > 1) out.push('stacked label: ' + e.textContent.trim().slice(0, 50));
+  }
   // No word broken in two, where the language has spaces between its words.
   if (!/^(ja|zh|ko|th)/.test(document.documentElement.lang)) {
     const walk = document.createTreeWalker(top, NodeFilter.SHOW_TEXT);

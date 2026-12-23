@@ -117,6 +117,8 @@ button { cursor: pointer; min-height: 40px; padding: 8px 16px; border: 1px solid
 button:where(:not(:disabled)):hover { background: var(--raised); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* A field has an outline of its own: the ring lies over it, so there is one line and not two. */
+:is(input:not([type=checkbox], [type=radio]), select):focus-visible { outline-offset: -1px; }
 /* A heading takes focus so that it is read out, not to be pressed. */
 :is(h1, h2):focus-visible { outline: none; }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -131,7 +133,8 @@ form + .stack { margin-top: 8px; } /* as far apart as buttons in one stack */
 .link:hover { background: none; text-decoration-color: currentColor; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 8px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.buttons > button { flex: 1 1 120px; }
+/* A label stays on one line. Side by side in equal widths where both fit, else one above the other. */
+.buttons > button { flex: 1 1 96px; min-width: max-content; white-space: nowrap; }
 .buttons.stack { flex-direction: column; }
 .buttons.stack > button { flex: none; }
 
@@ -151,7 +154,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .joined { display: flex; border-radius: 8px; }
 .joined input:not([type=checkbox]) { flex: 1; min-width: 0; min-height: 46px; border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
 .joined input:focus-visible { outline: none; }
-.joined:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.joined:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: -1px; }
 .joined button { flex: none; width: 50px; padding: 0; display: grid; place-items: center; border-start-start-radius: 0; border-end-start-radius: 0; }
 .error { color: var(--red); margin-top: 12px; }
 .error:empty { display: none; }
