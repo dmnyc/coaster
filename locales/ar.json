@@ -785,5 +785,14 @@
  "How Coaster works": "كيف يعمل Coaster",
  "Contents": "المحتويات",
  "Still stuck?": "ما زلت تواجه مشكلة؟",
- "Help": "المساعدة"
+ "Help": "المساعدة",
+ "Find a wallet": "البحث عن محفظة",
+ "Manage wallet": "إدارة المحفظة",
+ "IMPORTANT:": "مهم:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "لا يحتفظ Coaster بأموال المستخدمين أبدًا. أنت تدير محفظتك بنفسك وتتحمل مسؤولية تأمينها بشكل صحيح.",
+ "Zapped note": "Zap على منشور",
+ "Preimage": "Preimage",
+ "Invoice": "الفاتورة",
+ "Copy preimage": "نسخ Preimage",
+ "Copy note ID": "نسخ معرّف المنشور"
 }

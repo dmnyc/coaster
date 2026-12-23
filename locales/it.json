@@ -685,5 +685,14 @@
  "How Coaster works": "Come funziona Coaster",
  "Contents": "Contenuti",
  "Still stuck?": "Ancora in difficoltà?",
- "Help": "Aiuto"
+ "Help": "Aiuto",
+ "Find a wallet": "Trova un wallet",
+ "Manage wallet": "Gestisci wallet",
+ "IMPORTANT:": "IMPORTANTE:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster non detiene mai i fondi degli utenti. Gestisci tu il tuo wallet e sei responsabile della sua corretta protezione.",
+ "Zapped note": "Nota con zap",
+ "Preimage": "Preimage",
+ "Invoice": "Fattura",
+ "Copy preimage": "Copia preimage",
+ "Copy note ID": "Copia ID della nota"
 }

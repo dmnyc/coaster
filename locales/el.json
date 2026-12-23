@@ -685,5 +685,14 @@
  "How Coaster works": "Πώς λειτουργεί το Coaster",
  "Contents": "Περιεχόμενα",
  "Still stuck?": "Ακόμη δεν λύθηκε;",
- "Help": "Βοήθεια"
+ "Help": "Βοήθεια",
+ "Find a wallet": "Βρείτε πορτοφόλι",
+ "Manage wallet": "Διαχείριση πορτοφολιού",
+ "IMPORTANT:": "ΣΗΜΑΝΤΙΚΟ:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Το Coaster δεν κρατά ποτέ κεφάλαια χρηστών. Διαχειρίζεστε το δικό σας πορτοφόλι και είστε υπεύθυνοι για την ορθή ασφάλισή του.",
+ "Zapped note": "Σημείωση με zap",
+ "Preimage": "Preimage",
+ "Invoice": "Τιμολόγιο",
+ "Copy preimage": "Αντιγραφή preimage",
+ "Copy note ID": "Αντιγραφή ID σημείωσης"
 }

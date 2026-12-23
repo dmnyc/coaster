@@ -685,5 +685,14 @@
  "How Coaster works": "איך Coaster עובד",
  "Contents": "תוכן העניינים",
  "Still stuck?": "עדיין תקועים?",
- "Help": "עזרה"
+ "Help": "עזרה",
+ "Find a wallet": "חיפוש ארנק",
+ "Manage wallet": "ניהול הארנק",
+ "IMPORTANT:": "חשוב:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster לעולם אינו מחזיק כספי משתמשים. אתם מנהלים את הארנק שלכם ואחראים לאבטח אותו כראוי.",
+ "Zapped note": "פוסט שקיבל Zap",
+ "Preimage": "Preimage",
+ "Invoice": "חשבונית",
+ "Copy preimage": "העתקת Preimage",
+ "Copy note ID": "העתקת מזהה הפוסט"
 }

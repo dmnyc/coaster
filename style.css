@@ -449,17 +449,21 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .tx .item-main > .icon { width: 16px; height: 16px; margin-inline-start: -6px; color: var(--muted); transition: transform .15s; }
 .tx [aria-expanded="true"] > .icon { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .tx .item-main > .icon { transition: none; } }
-.tx-details { flex: 0 0 100%; min-width: 0; padding-block: 0 12px; padding-inline: 64px 16px; font-size: 13px; }
+.tx-details { flex: 0 0 100%; min-width: 0; padding: 0 16px 12px; font-size: 13px; }
+.tx-details .row-key { flex-basis: 96px; }
+.tx-details .row { align-items: baseline; }
+.tx-details .icon-btn { margin-block: -9px; margin-inline-end: -8px; }
 .tx-message { white-space: pre-wrap; }
 /* The name gives way, the mark after it does not. */
 .has-message { display: flex; align-items: center; gap: 5px; }
 .zap-words { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .message-mark { flex: none; display: flex; color: var(--muted); }
 .message-mark .icon { width: 13px; height: 13px; fill: currentColor; stroke: none; }
-.tx-details .row-val .npub-row { justify-content: flex-start; margin: 0; }
+.tx-details .row-val .npub-row { justify-content: space-between; margin: 0; }
 .wallet-line .note { flex: 0 0 100%; }
 .wallet-line .note:empty { display: none; }
 .wallet-rows { margin-top: 16px; }
+.disclaimer { margin-top: 18px; font-size: 12px; text-align: center; }
 .backup-state { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-bottom: 8px; font-weight: 600; }
 .balance { display: flex; align-items: center; justify-content: space-between; }
 /* Takes no room of its own, so nothing on the page moves when it comes and goes. */

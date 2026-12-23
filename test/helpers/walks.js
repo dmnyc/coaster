@@ -93,10 +93,11 @@ async function second({ x, w, one, look, T, TOP, row, back, home }) {
   await look('wallet');
   await x.evaluate(`document.querySelector('.tx .item-main').click()`);
   await look('wallet, an open payment');
-  for (const label of ['Send', 'Receive', 'Export wallet connection', 'Disconnect wallet']) { await x.press(label, '#view'); await look('wallet, ' + label); await home(); }
-  await row('Wallet backup', '#view');
+  for (const label of ['Send', 'Receive']) { await x.press(label, '#view'); await look('wallet, ' + label); await home(); }
+  await row('Manage wallet', '#view');
   await x.waitFor(`!!document.querySelector('.backup-state svg')`, 20000);
-  await look('wallet backup');
+  await look('manage wallet');
+  for (const label of ['Export wallet connection', 'Disconnect wallet']) { await row(label); await look('manage wallet, ' + label); await back(); }
   await home();
 
   const now = Math.floor(Date.now() / 1000);

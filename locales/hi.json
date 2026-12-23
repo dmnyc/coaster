@@ -685,5 +685,14 @@
  "How Coaster works": "Coaster कैसे काम करता है",
  "Contents": "विषय सूची",
  "Still stuck?": "अब भी अटके हैं?",
- "Help": "सहायता"
+ "Help": "सहायता",
+ "Find a wallet": "वॉलेट खोजें",
+ "Manage wallet": "वॉलेट प्रबंधित करें",
+ "IMPORTANT:": "ज़रूरी:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster उपयोगकर्ताओं के पैसे कभी अपने पास नहीं रखता। अपना वॉलेट आप खुद संभालते हैं और उसे ठीक से सुरक्षित रखने की ज़िम्मेदारी आपकी है।",
+ "Zapped note": "ज़ैप किया गया नोट",
+ "Preimage": "प्रीइमेज",
+ "Invoice": "इनवॉइस",
+ "Copy preimage": "प्रीइमेज कॉपी करें",
+ "Copy note ID": "नोट की ID कॉपी करें"
 }

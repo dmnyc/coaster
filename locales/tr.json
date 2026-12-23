@@ -685,5 +685,14 @@
  "How Coaster works": "Coaster nasıl çalışır?",
  "Contents": "İçindekiler",
  "Still stuck?": "Hâlâ takıldınız mı?",
- "Help": "Yardım"
+ "Help": "Yardım",
+ "Find a wallet": "Cüzdan bul",
+ "Manage wallet": "Cüzdanı yönet",
+ "IMPORTANT:": "ÖNEMLİ:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster kullanıcı paralarını asla tutmaz. Kendi cüzdanınızı siz yönetirsiniz ve onu doğru şekilde güvence altına almaktan siz sorumlusunuz.",
+ "Zapped note": "Zap gönderilen not",
+ "Preimage": "Preimage",
+ "Invoice": "Fatura",
+ "Copy preimage": "Preimage’ı kopyala",
+ "Copy note ID": "Not kimliğini kopyala"
 }

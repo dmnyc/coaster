@@ -19,7 +19,10 @@ test('exporting a wallet connection', { timeout: 60000 }, async (t) => {
   const scan = await scanner(t, x);
   const TOP = '#sheets .sheet:last-child';
   await x.press('Wallet', '.tabs');
-  await x.press('Export wallet connection', '#view');
+  await x.waitFor(`!!document.querySelector('.wallet-rows .row-link')`);
+  await x.evaluate(`document.querySelector('.wallet-rows .row-link').click()`);
+  await x.press('Export wallet connection', TOP);
+  assert.ok(await x.evaluate(`document.querySelector('#view .disclaimer').textContent.startsWith('IMPORTANT: Coaster never holds user funds.')`));
   const tryPin = async (pin) => { await x.evaluate(`document.querySelector('${TOP} input').value = '${pin}'`); await x.press('Reveal', TOP); };
 
   await t.test('a wrong PIN shows nothing', async () => {
@@ -43,7 +46,15 @@ test('exporting a wallet connection', { timeout: 60000 }, async (t) => {
     await x.press('Hide QR code', TOP);
     assert.equal(await x.evaluate(`[!!document.querySelector('${TOP} canvas'), document.querySelector('${TOP} .secret-text').textContent.length > 0].join()`), 'false,true');
     await x.evaluate(`document.querySelector('${TOP} .card-close').click()`);
-    assert.equal(await x.evaluate(`document.querySelectorAll('.sheet, .secret-text').length`), 0);
+    assert.deepEqual(await x.evaluate(`[document.querySelectorAll('.sheet').length, document.querySelectorAll('.secret-text').length]`), [1, 0], 'it goes back to Manage wallet');
+  });
+
+  await t.test('disconnecting, from the same page, goes back to a tab with no wallet', async () => {
+    await x.press('Disconnect wallet', TOP);
+    await x.press('Disconnect', TOP);
+    await x.waitFor(`document.querySelector('#view').innerText.includes('Connect a wallet')`);
+    assert.equal(await x.evaluate(`document.querySelectorAll('.sheet').length`), 0);
+    assert.equal((await x.message({ type: 'COASTER_REVEAL_WALLET', pubkey: x.me, pin: _internals.PIN })).connection || '', '');
   });
   assert.deepEqual(x.errors, []);
 });

@@ -660,5 +660,14 @@
  "How Coaster works": "Coaster 사용 방법",
  "Contents": "목차",
  "Still stuck?": "아직 해결되지 않았나요?",
- "Help": "도움말"
+ "Help": "도움말",
+ "Find a wallet": "지갑 찾기",
+ "Manage wallet": "지갑 관리",
+ "IMPORTANT:": "중요:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster는 사용자 자금을 보관하지 않아요. 지갑은 직접 관리하며, 안전하게 보호할 책임은 사용자에게 있어요.",
+ "Zapped note": "Zap을 받은 노트",
+ "Preimage": "Preimage",
+ "Invoice": "인보이스",
+ "Copy preimage": "Preimage 복사",
+ "Copy note ID": "노트 ID 복사"
 }

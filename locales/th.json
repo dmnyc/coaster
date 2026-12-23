@@ -660,5 +660,14 @@
  "How Coaster works": "Coaster ทำงานอย่างไร",
  "Contents": "สารบัญ",
  "Still stuck?": "ยังติดปัญหาอยู่ไหม",
- "Help": "วิธีใช้"
+ "Help": "วิธีใช้",
+ "Find a wallet": "หากระเป๋าเงิน",
+ "Manage wallet": "จัดการกระเป๋าเงิน",
+ "IMPORTANT:": "สำคัญ:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster ไม่เคยถือเงินของผู้ใช้ คุณจัดการกระเป๋าเงินของตัวเองและมีหน้าที่รักษาความปลอดภัยให้เหมาะสม",
+ "Zapped note": "โน้ตที่ Zap",
+ "Preimage": "Preimage",
+ "Invoice": "ใบแจ้งหนี้",
+ "Copy preimage": "คัดลอก Preimage",
+ "Copy note ID": "คัดลอก ID โน้ต"
 }

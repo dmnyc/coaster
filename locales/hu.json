@@ -685,5 +685,14 @@
  "How Coaster works": "Hogyan működik a Coaster?",
  "Contents": "Tartalom",
  "Still stuck?": "Még mindig elakadt?",
- "Help": "Súgó"
+ "Help": "Súgó",
+ "Find a wallet": "Tárca keresése",
+ "Manage wallet": "Tárca kezelése",
+ "IMPORTANT:": "FONTOS:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "A Coaster soha nem őrzi a felhasználók pénzét. A tárcát a felhasználó kezeli, és ő felel a megfelelő védelméért.",
+ "Zapped note": "Zapolt bejegyzés",
+ "Preimage": "Preimage",
+ "Invoice": "Számla",
+ "Copy preimage": "Preimage másolása",
+ "Copy note ID": "Bejegyzésazonosító másolása"
 }

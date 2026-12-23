@@ -157,13 +157,15 @@ function zapOf(tx) {
   const m = tx.metadata || {};
   const ev = [tx.description, m, m.nostr, m.zap_request, m.zapRequest].map(zapRequest).find(Boolean);
   if (!ev) return null;
-  const tag = (name) => ((Array.isArray(ev.tags) ? ev.tags : []).find((x) => Array.isArray(x) && x[0] === name) || [])[1];
+  const tag = (name, at = 1) => ((Array.isArray(ev.tags) ? ev.tags : []).find((x) => Array.isArray(x) && x[0] === name) || [])[at];
   // A name goes only on a request its sender really signed, and never on an anonymous one,
   // whose key was made up for the occasion.
   let good = false;
   try { good = self.NostrTools.verifyEvent(ev); } catch (_) {}
   const party = tx.type === 'incoming' ? (tag('anon') === undefined ? ev.pubkey : '') : tag('p');
-  return { party: good && HEX64.test(party || '') ? party.toLowerCase() : '', text: typeof ev.content === 'string' ? ev.content : '' };
+  const note = tag('e');
+  const relay = tag('e', 2); // where the sender says the note is
+  return { party: good && HEX64.test(party || '') ? party.toLowerCase() : '', note: good && HEX64.test(note || '') ? note.toLowerCase() : '', relay: /^wss:\/\/[^\s]{1,200}$/i.test(relay || '') ? relay : '', text: typeof ev.content === 'string' ? ev.content : '' };
 }
 function memoOf(description) {
   if (typeof description !== 'string') return '';
@@ -183,13 +185,17 @@ async function walletHistory(pubkey) {
   return list.filter((tx) => tx && typeof tx === 'object').map((tx) => {
     const zap = zapOf(tx);
     const fee = Number(tx.fees_paid);
+    // Until an incoming payment has settled, its preimage could still be used to take it.
+    const paid = tx.type !== 'incoming' || tx.settled_at || tx.state === 'settled';
     return {
       incoming: tx.type === 'incoming',
       sats: msatToSat(tx.amount),
       feeMsat: tx.type !== 'incoming' && tx.fees_paid != null && fee >= 0 ? fee : null,
-      zap: zap ? { pubkey: zap.party } : null,
+      zap: zap ? { pubkey: zap.party, note: zap.note, relay: zap.relay } : null,
       memo: (zap ? zap.text : memoOf(tx.description)).trim().slice(0, 1000),
       hash: HEX64.test(tx.payment_hash || '') ? tx.payment_hash : bolt11PaymentHash(tx.invoice),
+      preimage: paid && HEX64.test(tx.preimage || '') ? tx.preimage : '',
+      invoice: /^ln[a-z0-9]{20,5000}$/i.test(tx.invoice || '') ? tx.invoice : '',
       at: Number(tx.settled_at || tx.created_at) || 0,
     };
   });

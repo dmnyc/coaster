@@ -685,5 +685,14 @@
  "How Coaster works": "Coaster چگونه کار می‌کند",
  "Contents": "فهرست مطالب",
  "Still stuck?": "هنوز مشکل دارید؟",
- "Help": "راهنما"
+ "Help": "راهنما",
+ "Find a wallet": "یافتن کیف پول",
+ "Manage wallet": "مدیریت کیف پول",
+ "IMPORTANT:": "مهم:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster هرگز وجوه کاربران را نگه نمی‌دارد. کیف پول خود را خودتان مدیریت می‌کنید و مسئول ایمن نگه داشتن درست آن هستید.",
+ "Zapped note": "یادداشتی که Zap شد",
+ "Preimage": "Preimage",
+ "Invoice": "فاکتور",
+ "Copy preimage": "کپی Preimage",
+ "Copy note ID": "کپی شناسهٔ یادداشت"
 }

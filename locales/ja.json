@@ -660,5 +660,14 @@
  "How Coaster works": "Coasterの使い方",
  "Contents": "目次",
  "Still stuck?": "解決しませんか？",
- "Help": "ヘルプ"
+ "Help": "ヘルプ",
+ "Find a wallet": "ウォレットを探す",
+ "Manage wallet": "ウォレットを管理",
+ "IMPORTANT:": "重要：",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coasterがユーザーの資金を預かることはありません。ウォレットはご自身で管理し、適切に保護する責任があります。",
+ "Zapped note": "Zapしたノート",
+ "Preimage": "プリイメージ",
+ "Invoice": "インボイス",
+ "Copy preimage": "プリイメージをコピー",
+ "Copy note ID": "ノートIDをコピー"
 }

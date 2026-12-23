@@ -134,7 +134,7 @@
       missing,
       h('h2.group', null, t('New to Lightning?')),
       h('p.note', null, t('Set up a hosted wallet with Rizful in about a minute.')),
-      UI.stack(h('button', { onclick: () => rizfulSheet(pubkey, done) }, t('Quick start with Rizful')), h('button', { onclick: () => UI.openList('wallets') }, t('Find another wallet'))),
+      UI.stack(h('button', { onclick: () => rizfulSheet(pubkey, done) }, t('Quick start with Rizful')), h('button', { onclick: () => UI.openList('wallets') }, t('Find a wallet'))),
     ].filter(Boolean);
   }
 
@@ -175,7 +175,7 @@
     const list = h('div');
     const memory = remember(pubkey);
     if (memory.sats == null && meta.sats != null) memory.sats = meta.sats;
-    const saved = link(t('Wallet backup'), () => backupSheet(pubkey, memory, showSaved, reload), ' ');
+    const saved = link(t('Manage wallet'), () => manageSheet(app, pubkey, meta, memory, showSaved, reload), ' ');
     const showSaved = () => { saved.querySelector('.row-link-detail').textContent = backupWords(memory.backup); };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
@@ -211,8 +211,9 @@
       big,
       note,
       h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
-      h('div.rows.wallet-rows', null, saved, link(tSec('Export wallet connection'), () => exportSheet(pubkey)), link(t('Disconnect wallet'), () => disconnect(app, pubkey, meta, reload))),
+      h('div.rows.wallet-rows', null, saved),
       list,
+      h('p.note.disclaimer', null, h('strong', null, t('IMPORTANT:')), ' ', t('Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.')),
     ];
   }
 
@@ -301,13 +302,19 @@
     li.dataset.key = rowKey(x);
     const open = () => {
       const line = (key, ...value) => h('div.row', null, h('span.row-key', null, key), h('span.row-val', { dir: 'auto' }, ...value));
+      const code = (key, value, label, head = 12) => (value ? line(key, h('span.npub-row', null, h('span.mono', { dir: 'ltr' }, UI.short(value, head, 20 - head)), UI.copyIcon(value, label))) : null);
+      const zap = x.zap || {};
       const cut = title.scrollWidth > title.clientWidth || x.memo.includes('\n');
       const fee = x.feeMsat == null ? '' : money(1) === num(1) ? I18N.fmtNum(x.feeMsat / 1000, { maximumFractionDigits: 3 }) : money(1);
       details = h('div.tx-details', null, ...[
         x.memo && (x.zap || cut) ? line(t('Message'), h('span.tx-message', null, x.memo)) : null,
+        zap.note ? code(t('Zapped note'), self.NostrTools.nip19.neventEncode({ id: zap.note, relays: zap.relay ? [zap.relay] : [] }), t('Copy note ID')) : null,
         x.at ? line(t('Date'), I18N.fmtDate(x.at * 1000, { dateStyle: 'medium', timeStyle: 'short' })) : null,
         fee ? line(t('Fee'), tSec('{{amount}} sats', { amount: fee })) : null,
-        x.hash ? line(t('Payment hash'), h('span.npub-row', null, h('span.mono', null, UI.short(x.hash, 10, 6)), UI.copyIcon(x.hash, t('Copy payment hash')))) : null,
+        zap.pubkey ? code(x.incoming ? t('From') : t('To'), self.NostrTools.nip19.npubEncode(zap.pubkey), t('Copy npub')) : null,
+        code(t('Payment hash'), x.hash, t('Copy payment hash')),
+        code(t('Preimage'), x.preimage, t('Copy preimage')),
+        code(t('Invoice'), x.invoice, t('Copy invoice'), 4), // the amount comes right after, and it may be hidden
       ].filter(Boolean));
       li.append(details);
       head.setAttribute('aria-expanded', 'true');
@@ -320,8 +327,9 @@
   // ---- the copy on relays ----
   const backupWords = (b) => (!b ? t('Checking…') : { current: t('Backed up'), none: t('Not backed up'), stale: t('Not backed up') }[b.state] || t('Couldn’t check'));
 
-  function backupSheet(pubkey, memory, changed, reload) {
-    sheet(t('Wallet backup'), ({ redraw, close }) => {
+  // The wallet's own page: its backup, taking it elsewhere, and letting it go.
+  function manageSheet(app, pubkey, meta, memory, changed, reload) {
+    sheet(t('Manage wallet'), ({ redraw, close }) => {
       const b = memory.backup;
       const set = (next) => { memory.backup = next; changed(); redraw(); };
       const look = async () => set(await BACKUP.check(pubkey));
@@ -354,6 +362,7 @@
           state === 'unknown' ? h('button', { onclick: () => { set(null); } }, t('Check again')) : null,
           state !== 'none' ? h('button', { onclick: () => sure(t('Delete the backup?'), t('The connected wallet stays. Some relays may keep a copy.'), t('Delete backup'), remove) }, t('Delete backup')) : null,
         ].filter(Boolean)) : null,
+        h('div.rows.block', null, link(tSec('Export wallet connection'), () => exportSheet(pubkey)), link(t('Disconnect wallet'), () => disconnect(pubkey, meta, reload))),
       ].filter(Boolean);
     });
   }
@@ -379,11 +388,11 @@
     }, { card: t('Close') });
   }
 
-  function disconnect(app, pubkey, meta, reload) {
+  function disconnect(pubkey, meta, reload) {
     sheet(t('Disconnect wallet'), ({ close }) => [
       meta.relay ? h('p', null, tSec('Connected through {{relay}}', { relay: meta.relay })) : null,
       h('p', null, tSec('Coaster forgets the connection. To end it for good, delete it in your wallet too.')),
-      form({ fields: [], submit: t('Disconnect'), danger: true, cancel: close, action: async () => { await send('COASTER_WALLET_DISCONNECT', { pubkey }); known.delete(pubkey); close(); await reload(); UI.toast(tSec('Wallet disconnected')); } }),
+      form({ fields: [], submit: t('Disconnect'), danger: true, cancel: close, action: async () => { await send('COASTER_WALLET_DISCONNECT', { pubkey }); known.delete(pubkey); UI.closeSheets(); await reload(); UI.toast(tSec('Wallet disconnected')); } }),
     ].filter(Boolean), { card: t('Cancel') });
   }
 

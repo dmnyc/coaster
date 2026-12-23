@@ -735,5 +735,14 @@
  "How Coaster works": "Как работает Coaster",
  "Contents": "Содержание",
  "Still stuck?": "Не получается?",
- "Help": "Справка"
+ "Help": "Справка",
+ "Find a wallet": "Найти кошелёк",
+ "Manage wallet": "Управление кошельком",
+ "IMPORTANT:": "ВАЖНО:",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster никогда не хранит средства пользователей. Вы сами управляете своим кошельком и отвечаете за его надёжную защиту.",
+ "Zapped note": "Zap заметке",
+ "Preimage": "Preimage",
+ "Invoice": "Инвойс",
+ "Copy preimage": "Копировать preimage",
+ "Copy note ID": "Копировать ID заметки"
 }

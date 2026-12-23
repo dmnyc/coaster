@@ -22,7 +22,7 @@ test('links to apps and wallets', { timeout: 60000 }, async (t) => {
   assert.equal(await opens('Find Nostr apps'), 'https://sidecar.top/apps');
   await shot('empty');
   await x.press('Wallet', '.tabs');
-  assert.equal(await opens('Find another wallet'), 'https://sidecar.top/wallets');
+  assert.equal(await opens('Find a wallet'), 'https://sidecar.top/wallets');
   await x.evaluate(`document.querySelector('#view').scrollTop = 9999`);
   await shot('wallet');
   await x.signIn(one);

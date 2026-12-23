@@ -660,5 +660,14 @@
  "How Coaster works": "Coaster 使用說明",
  "Contents": "目錄",
  "Still stuck?": "仍未解決？",
- "Help": "說明"
+ "Help": "說明",
+ "Find a wallet": "尋找錢包",
+ "Manage wallet": "管理錢包",
+ "IMPORTANT:": "重要事項：",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster 絕不持有使用者的資金。你自行管理錢包，並負責妥善保護它。",
+ "Zapped note": "已 Zap 的貼文",
+ "Preimage": "Preimage",
+ "Invoice": "發票",
+ "Copy preimage": "複製 Preimage",
+ "Copy note ID": "複製貼文 ID"
 }

@@ -5,11 +5,13 @@ const assert = require('node:assert/strict');
 const { startWithSites, startRelay, sleep, SK } = require('./helpers/sites.js');
 const { png } = require('./helpers/png.js');
 const { _internals } = require('./helpers/real-extension.js');
-const { pretendWallet, zapRequest, signProfile, pubOf } = require('./helpers/wallet.js');
+const { pretendWallet, zapRequest, signProfile, pubOf, invoice } = require('./helpers/wallet.js');
 
 const ALICE = '0e'.repeat(32);
 const NOBODY = '0f'.repeat(32);
 const APP = '0c'.repeat(32);
+const NOTE = 'c1'.repeat(32);
+const INVOICE = invoice(21);
 const LONG = 'Thank you for the long post about sourdough, the photos and the starter. It is still alive.';
 
 test('the payments', { timeout: 60000 }, async (t) => {
@@ -23,11 +25,11 @@ test('the payments', { timeout: 60000 }, async (t) => {
   const now = Math.floor(Date.now() / 1000);
   const tx = (o) => ({ type: 'incoming', amount: 21000, settled_at: now - 300, ...o });
   const hash = (n) => n.repeat(32);
-  const forged = JSON.stringify({ ...JSON.parse(zapRequest(NOBODY, { content: 'send me money' })), pubkey: pubOf(ALICE) });
+  const forged = JSON.stringify({ ...JSON.parse(zapRequest(NOBODY, { content: 'send me money', tags: [['e', NOTE]] })), pubkey: pubOf(ALICE) });
   mine.history = [
-    tx({ description: zapRequest(ALICE, { content: 'Great post <b>🍊</b>', to: x.me }), payment_hash: hash('a1') }),
+    tx({ description: zapRequest(ALICE, { content: 'Great post <b>🍊</b>', to: x.me, tags: [['e', NOTE, 'wss://notes.test']] }), payment_hash: hash('a1'), preimage: hash('b1'), invoice: INVOICE }),
     tx({ description: '', metadata: { nostr: JSON.parse(zapRequest(NOBODY, { to: x.me })) }, payment_hash: hash('a2') }),
-    tx({ description: forged, payment_hash: hash('a3') }),
+    tx({ description: forged, payment_hash: hash('a3'), settled_at: null, created_at: now, preimage: hash('b3'), invoice: 'javascript:alert(1)' }),
     tx({ description: zapRequest(ALICE, { tags: [['anon', '']] }), payment_hash: hash('a4') }),
     tx({ type: 'outgoing', description: zapRequest(ALICE, { to: x.bea }), fees_paid: 1500, payment_hash: hash('a5') }),
     tx({ type: 'outgoing', description: LONG, fees_paid: 0, payment_hash: hash('a6') }),
@@ -120,12 +122,25 @@ test('the payments', { timeout: 60000 }, async (t) => {
     const text = await x.evaluate(`${row(0)}.innerText`);
     assert.match(text, /Message\s+Great post <b>🍊<\/b>/);
     assert.match(text, /Date\s+\w+ \d+, \d{4}/);
-    assert.match(text, /Payment hash\s+a1a1a1a1a1…a1a1a1/);
+    assert.match(text, /Payment hash\s+a1a1a1a1a1a1…a1a1a1a1/);
     assert.doesNotMatch(text, /Fee/);
-    await x.evaluate(`navigator.clipboard.writeText = async (v) => { window.__copied = v; }; ${row(0)}.querySelector('.tx-details button').click()`);
-    assert.equal(await x.evaluate('window.__copied'), hash('a1'));
+    const copies = async (n) => {
+      await x.evaluate(`navigator.clipboard.writeText = async (v) => { window.__copied.push(v); }; window.__copied = []; ${row(n)}.querySelectorAll('.tx-details button').forEach((b) => b.click())`);
+      return x.evaluate(`[[...${row(n)}.querySelectorAll('.tx-details button')].map((b) => b.title), window.__copied]`);
+    };
+    const [npub, note] = await x.evaluate(`[NostrTools.nip19.npubEncode('${pubOf(ALICE)}'), NostrTools.nip19.neventEncode({ id: '${NOTE}', relays: ['wss://notes.test'] })]`);
+    assert.deepEqual(await copies(0), [['Copy note ID', 'Copy npub', 'Copy payment hash', 'Copy preimage', 'Copy invoice'], [note, npub, hash('a1'), hash('b1'), INVOICE]]);
+    assert.match(text, /Message[^]+Zapped note\s+nevent1[^]+Date[^]+From\s+npub1[^]+Payment hash/);
+    // Forged, not settled, and with something else for an invoice: only the hash is left.
+    await click(2);
+    assert.deepEqual(await copies(2), [['Copy payment hash'], [hash('a3')]]);
+    await click(2);
     await x.evaluate(`document.querySelector('#view').scrollTop = 200`);
+    // The details take the row's whole width: labels under its picture, copy buttons under its arrow, each value on one line.
+    const edges = await x.evaluate(`(() => { const li = ${row(0)}, at = (e) => e.getBoundingClientRect(), arrow = at(li.querySelector('.item-main > .icon')).right;
+      return { left: at(li.querySelector('.row-key')).left - at(li.querySelector('.way')).left, right: [...li.querySelectorAll('.tx-details button .icon')].map((e) => Math.round(at(e).right - arrow)), tall: [...li.querySelectorAll('.tx-details .mono, .tx-details .row-key')].map((e) => Math.round(at(e).height)).filter((n) => n > 22) }; })()`);
     await shot('open');
+    assert.deepEqual(edges, { left: 0, right: [0, 0, 0, 0, 0], tall: [] });
     await click(4);
     assert.match(await x.evaluate(`${row(4)}.innerText`), /Fee\s+1\.5 sats/);
     await click(5);
@@ -158,7 +173,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
   await t.test('hiding the balance hides every amount', async () => {
     await click(4);
     await x.evaluate(`document.querySelector('#view .balance .icon-btn').click()`);
-    assert.doesNotMatch(await x.evaluate(`document.querySelector('#view').innerText.replace(/a\\d…?/g, '')`), /21|1\.5|50,000/);
+    assert.doesNotMatch(await x.evaluate(`document.querySelector('#view').innerText.replace(/a\\d…?|\\w+ \\d+, \\d{4}.*/g, '')`), /21|1\.5|50,000/);
     await x.evaluate(`document.querySelector('#view .balance .icon-btn').click()`);
     await click(4);
   });

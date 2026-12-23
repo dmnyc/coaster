@@ -685,5 +685,14 @@
  "How Coaster works": "Comment fonctionne Coaster",
  "Contents": "Sommaire",
  "Still stuck?": "Toujours bloqué ?",
- "Help": "Aide"
+ "Help": "Aide",
+ "Find a wallet": "Trouver un portefeuille",
+ "Manage wallet": "Gérer le portefeuille",
+ "IMPORTANT:": "IMPORTANT :",
+ "Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.": "Coaster ne détient jamais les fonds des utilisateurs. Vous gérez votre propre portefeuille et êtes responsable de sa sécurité.",
+ "Zapped note": "Note zappée",
+ "Preimage": "Préimage",
+ "Invoice": "Facture",
+ "Copy preimage": "Copier la préimage",
+ "Copy note ID": "Copier l’identifiant de la note"
 }
