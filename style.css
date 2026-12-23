@@ -540,6 +540,32 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .danger h2 { display: flex; gap: 8px; color: var(--red); margin-bottom: 6px; }
 .danger .note { margin-top: 6px; color: var(--text); }
 .danger button { margin-top: 12px; width: 100%; }
+.row.party .who-name { display: block; font-weight: 600; }
+.row.party .who-name:empty { display: none; }
+.row.party .who-sub { display: block; }
+.row.party .row-val > span { text-align: end; }
+.row.party + .note { margin: 0 0 6px; }
+.allowance { width: fit-content; max-width: 100%; margin: 0 auto 6px; }
+.allowance .check { margin: 0 0 8px; }
+.allowance-amount { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--muted); font-size: 13px; }
+.allowance-amount input:not([type=checkbox]) { width: 110px; color: var(--text); font-size: 15px; }
+.allowance-amount input:disabled { opacity: .5; }
+.quiet { border-color: transparent; }
+.card-foot .stack { gap: 4px; }
+/* A short panel: the amount and who it is for come before the room around them. */
+@media (max-height: 720px) {
+  .card:has(.allowance) .card-body { padding: 14px 16px 12px; }
+  .card:has(.allowance) .card-body > .lockup { --mark: 28px; margin-bottom: 8px; }
+  .card:has(.allowance) .block { margin-top: 10px; }
+  .card:has(.allowance) .account-line { padding-block: 8px; }
+  .card:has(.allowance) .panel-box .amount { padding: 0 0 2px; }
+  .card:has(.allowance) .amount strong { font-size: 28px; }
+  .card:has(.allowance) .card-foot { gap: 6px; padding: 12px 16px; }
+  .card:has(.allowance) .quiet { min-height: 34px; padding-block: 4px; }
+  .card:has(.allowance) .unexpected { margin-top: 6px; }
+}
+.unexpected { text-align: center; color: var(--muted); font-size: 13px; }
+.unexpected .link { display: inline; min-height: 0; padding: 4px 0; font-size: inherit; text-align: center; }
 .offer { padding: 12px; border-radius: 8px; background: var(--raised); }
 .offer .buttons { margin-top: 10px; }
 .offer > .stack:only-child { margin-top: 0; }

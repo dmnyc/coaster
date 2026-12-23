@@ -602,10 +602,10 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
   const largeSendSats = largeSendLimit(settings);
   const unlocked = !KS.isLocked() && sats != null;
 
-  // Only attach a zap label ("Zap to @alice") when
-  // the invoice actually carries a NIP-57 description_hash ('h' tag): a swapped static
-  // or regular invoice lacking 'h' must never be mislabeled as a zap to the intended person.
-  const zapInfo = hasDescriptionHash && sats != null
+  // Who the zap just signed for this amount names. The card says “To” only when the invoice
+  // carries a NIP-57 description_hash ('h' tag). Some wallets (ZEUS Pay) issue zap invoices
+  // without one, so the person is still shown, as who the zap is for and not as who is paid.
+  const zapInfo = sats != null
     ? await ZAPREQ.labelFor(host, pubkey, sats, invoice).catch(() => null)
     : null;
   const zapRecipient = (zapInfo && zapInfo.recipient) || '';
@@ -670,6 +670,7 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
       payee,
       zapRecipient,
       zapRecipientNpub,
+      zapNamedByInvoice: hasDescriptionHash,
       zapAmountMismatch,
       invoice: invoice.length > 8192 ? invoice.slice(0, 8192) : invoice,
       needUnlock: KS.isLocked(),
@@ -679,6 +680,7 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
       await setInvoicesDisabled(host, true);
       throw new Error('Invoices are disabled for this site in Coaster');
     }
+    if (decision.action === 'reject' && decision.reason !== 'timeout' && opts && opts.onRefused) opts.onRefused();
     if (decision.action === 'reject') throw decision.reason === 'timeout' ? rejectionError(decision) : new Error('You rejected this payment');
     if (KS.isLocked()) throw new Error('Keystore is locked');
     // Paying from another account. Chosen on Coaster's own card, so a page cannot ask for it,
@@ -731,6 +733,7 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
   // those used to surface to the page as an error while the sats were gone, or hang
   // it for the full 180s — issue #138. The wallet is the only authority on what
   // actually happened, so payAndConfirm asks it rather than inferring from silence.
+  if (opts && opts.onSending) opts.onSending(); // for a card on the page (page-pay.js)
   const hash = bolt11PaymentHash(invoice);
   let res;
   try {

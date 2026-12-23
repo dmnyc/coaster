@@ -32,7 +32,7 @@ PIN, nobody can recover your keys. Keep a backup.
 ## What is sent, and to whom
 
 - **Nostr relays.** To find an account’s name, picture and relay list, Coaster asks relays for
-  public records by public key. To name the people behind zaps you receive, it does the same with
+  public records by public key. To name the people behind zaps you send or receive, it does the same with
   their keys. It asks the relays in your settings, the ones on the account’s own list, and four
   public indexes: purplepag.es, profiles.nostr1.com, user.kindpag.es and indexer.coracle.social.
   Until you change them, the relays in your settings are relay.primal.net, relay.ditto.pub,
@@ -71,7 +71,9 @@ messages per network address, stored scrambled, for an hour.
 - **Scripting**: reconnects tabs that were already open when Coaster updated, using its own
   bundled script.
 - **Access to all sites**: any site can be a Nostr app, so the signer has to be offered on each.
-  Coaster answers when a site asks. It does not read or collect what is on the page.
+  Coaster answers when a site asks. On a site you are signed in to, it also looks for a Lightning
+  invoice the page is showing, so it can offer to pay it. That happens on your device, nothing on
+  the page is collected, and you can turn it off in Settings.
 
 ## Remote code
 

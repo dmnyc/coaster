@@ -38,7 +38,9 @@ readable bundler output.
 ## Permissions
 
 `https://*/*` and the content scripts: any site can be a Nostr app, and it finds the signer as
-`window.nostr`. `scripting` puts the bundled `content.js` back into tabs that were open during an
+`window.nostr`. `pay-card.js` looks for a Lightning invoice in an open payment window and offers to
+pay it, only on sites the user signed in to with Coaster. `scripting` puts the bundled `content.js` and
+`pay-card.js` back into tabs that were open during an
 update (`background.js`, `reconnectOpenTabs`). `alarms` and `idle` lock the keys after a time away.
 
 ## Try it

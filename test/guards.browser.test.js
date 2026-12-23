@@ -49,7 +49,8 @@ test('guards', { timeout: 90000 }, async (t) => {
     await sleep(900);
     assert.deepEqual(await one.evaluate('__two'), ['sealed']);
     assert.equal(wallet.paid.length, 0);
-    await click(at, 1); // read, and meant
+    const go = await x.evaluate(`(() => { const b = document.querySelector('#approval .primary').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()`);
+    await click(go, 1); // read, and meant
     for (let i = 0; i < 100 && (await one.evaluate('__two.length')) < 2; i++) await sleep(50);
     assert.deepEqual(await one.evaluate('__two'), ['sealed', 'PAID']);
     await x.gone();

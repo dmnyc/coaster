@@ -23,6 +23,7 @@
     const d = event.data;
     if (!d || d.ext !== 'coaster') return;
     if (d.kind === 'config') { setTakeover(d.weblnTakeover === true); return; }
+    if (d.kind === 'settled') { settled(d); return; }
     if (d.kind !== 'response') return;
     const p = pending.get(d.id);
     if (!p) return;
@@ -31,6 +32,20 @@
     if (r && r.ok) p.resolve(r.result);
     else p.reject(new Error((r && r.error) || 'Coaster request failed'));
   });
+
+  // An invoice paid from Coaster's own card. Bitcoin Connect hears only of payments its own
+  // connectors make, so its window would wait forever: do what its setPaid() does. These are its
+  // internals. If they change, the window waits as it would have. Only the invoice it is showing
+  // counts, and nothing here is beyond what any script on the page could do.
+  function settled(d) {
+    try {
+      const el = document.querySelector('bc-payment');
+      const shown = ((el && el.getAttribute('invoice')) || '').toLowerCase();
+      if (!shown || shown !== String(d.invoice || '').toLowerCase()) return;
+      el.setAttribute('paid', 'paid');
+      el.dispatchEvent(new CustomEvent('bc:onpaid', { bubbles: true, composed: true, detail: { preimage: String(d.preimage || '') } }));
+    } catch (_) {}
+  }
 
   // Writable and configurable, as other signers leave it: login libraries assign their own
   // window.nostr over the extension's, in strict mode, where a locked property throws.

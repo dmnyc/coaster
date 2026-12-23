@@ -27,10 +27,11 @@ function words(buf) {
 }
 const tagged = (type, buf) => { const w = words(buf); return [type, w.length >> 5, w.length & 31, ...w]; };
 // Shaped like BOLT11 as far as Coaster reads it. The signature and checksum are zeros.
-function invoice(sats, memo = 'test') {
+// `hash` commits to a description instead of carrying one, as most zap invoices do.
+function invoice(sats, memo = 'test', { hash = false } = {}) {
   const now = Math.floor(Date.now() / 1000);
   const time = Array.from({ length: 7 }, (_, i) => Math.floor(now / 32 ** (6 - i)) % 32);
-  const data = [...time, ...tagged(1, crypto.randomBytes(32)), ...tagged(13, Buffer.from(memo)), ...new Array(104 + 6).fill(0)];
+  const data = [...time, ...tagged(1, crypto.randomBytes(32)), ...(hash ? tagged(23, crypto.randomBytes(32)) : tagged(13, Buffer.from(memo))), ...new Array(104 + 6).fill(0)];
   return 'lnbc' + sats * 10 + 'n1' + data.map((w) => CHARS[w]).join('');
 }
 

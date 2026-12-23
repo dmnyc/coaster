@@ -14,7 +14,7 @@
       "i18n.js", "private-host.js", "nostr-tools.js", "ws-guard.js", "crypto.js", "keystore.js", "permissions.js",
       "signer.js", "wallet-budgets.js", "nwc-client.js", "signing-policy.js", "relax-grants.js", "kind-grants.js",
       "replaceable-baseline.js", "zap-requests.js", "relay-policy.js", "vault.js",
-      "names.js", "core.js", "sites.js", "queue.js", "rpc.js", "payments.js", "wallet.js", "lock.js", "control.js", "background.js"
+      "names.js", "core.js", "sites.js", "queue.js", "rpc.js", "payments.js", "page-pay.js", "wallet.js", "lock.js", "control.js", "background.js"
     ]
   },
   "side_panel": { "default_path": "sidepanel.html" },
@@ -27,7 +27,7 @@
   "action": { "default_title": "__MSG_actionTitle__" },
   "content_scripts": [
     { "matches": ["<all_urls>"], "js": ["nostr-provider.js"], "run_at": "document_start", "world": "MAIN", "all_frames": false },
-    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start", "all_frames": false }
+    { "matches": ["<all_urls>"], "js": ["content.js", "pay-card.js"], "run_at": "document_start", "all_frames": false }
   ],
   "browser_specific_settings": {
     "gecko": {

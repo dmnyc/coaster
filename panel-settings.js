@@ -45,6 +45,7 @@
         h('h2.group', null, t('Connections')),
         h('div.rows', null,
           link(t('Relays'), relays),
+          toggle(tSec('Pay button on web pages'), s.payCard !== false, (on) => set({ payCard: on }), t('Show on Nostr sites')),
           toggle(t('Use Coaster for Lightning'), s.weblnTakeover === true, (on) => set({ weblnTakeover: on }), t('Turn this on if another extension answers payment requests first.'))),
         h('h2.group', null, t('Coaster')),
         h('div.rows', null,

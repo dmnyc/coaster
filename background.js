@@ -5,6 +5,7 @@
 //   sites.js     which account a site uses, and what it may do
 //   rpc.js       window.nostr
 //   payments.js  window.webln, and the one path money leaves by
+//   page-pay.js  “Pay with Coaster”, for an invoice a page is showing
 //   wallet.js    the panel's own wallet: balance, history, send, receive
 //   lock.js      the PIN, the idle timer, the auto-sign badge
 //   control.js   everything the panel and the approval popup ask for
@@ -20,7 +21,7 @@ if (typeof importScripts === 'function') {
   importScripts('i18n.js', 'private-host.js', 'nostr-tools.js', 'ws-guard.js', 'crypto.js', 'keystore.js',
     'permissions.js', 'signer.js', 'wallet-budgets.js', 'nwc-client.js', 'signing-policy.js', 'relax-grants.js',
     'kind-grants.js', 'replaceable-baseline.js', 'zap-requests.js', 'relay-policy.js', 'vault.js',
-    'names.js', 'core.js', 'sites.js', 'queue.js', 'rpc.js', 'payments.js', 'wallet.js', 'lock.js', 'control.js');
+    'names.js', 'core.js', 'sites.js', 'queue.js', 'rpc.js', 'payments.js', 'page-pay.js', 'wallet.js', 'lock.js', 'control.js');
 }
 
 // ---- opening the panel ----
@@ -54,7 +55,7 @@ async function reconnectOpenTabs() {
       await chrome.tabs.sendMessage(tab.id, { type: 'COASTER_PING' });
     } catch (_) {
       try {
-        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js', 'pay-card.js'] });
       } catch (_) { /* a page the browser does not let extensions touch */ }
     }
   }));
@@ -66,7 +67,8 @@ reconnectOpenTabs().catch(() => {});
 // script only forwards the types below. Everything else holds keys, money or decisions, so it
 // also has to come from one of our own pages, judged by the sender's address and never by
 // anything the message says.
-const FROM_PAGES = new Set(['COASTER_NOSTR_RPC', 'COASTER_WEBLN_RPC', 'COASTER_GET_PAGE_SETTINGS', 'COASTER_OTHER_SIGNER']);
+const FROM_PAGES = new Set(['COASTER_NOSTR_RPC', 'COASTER_WEBLN_RPC', 'COASTER_GET_PAGE_SETTINGS', 'COASTER_OTHER_SIGNER',
+  'COASTER_PAY_OFFER', 'COASTER_PAY_PAGE_INVOICE', 'COASTER_HIDE_PAY_CARD']);
 
 function isExtensionPage(sender) {
   const root = chrome.runtime.getURL('/');
@@ -114,6 +116,17 @@ function fromPage(message, sender, sendResponse) {
     return true;
   }
 
+  if (message.type === 'COASTER_PAY_OFFER') {
+    // With no invoice, only whether this site is one to look for them on.
+    (message.invoice ? self.CoasterPagePay.offer(host, message.invoice) : self.CoasterPagePay.watch(host))
+      .then((result) => sendResponse({ ok: true, result }), () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (message.type === 'COASTER_HIDE_PAY_CARD') { // it can only be turned off from here, never on
+    handleControl({ type: 'COASTER_SET_SETTINGS', settings: { payCard: false } }, sendResponse);
+    return true;
+  }
+
   const tab = sender && sender.tab;
   const origin = {
     tabId: tab && tab.id != null ? tab.id : null,
@@ -123,6 +136,11 @@ function fromPage(message, sender, sendResponse) {
     pageOrigin: url && url.origin !== 'null' ? url.origin : '',
   };
   const windowId = tab && tab.windowId != null ? tab.windowId : undefined;
+  if (message.type === 'COASTER_PAY_PAGE_INVOICE') {
+    self.CoasterPagePay.pay(host, message.invoice, origin.tabId, windowId, origin); // it reports to the tab
+    sendResponse({ ok: true });
+    return false;
+  }
   const handle = message.type === 'COASTER_NOSTR_RPC' ? handleNostrRpc : handleWeblnRpc;
   handle(message.method, message.params, host, sendResponse, windowId, origin);
   return true;

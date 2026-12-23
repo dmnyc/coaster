@@ -387,6 +387,22 @@ async function startExtension({ relayDelayMs = 0, settings = {}, bare = false, c
             }
             return false;
           },
+          // The same search, answering with `read` run on the element: `inShadow('.pay', 'this.textContent')`.
+          inShadow: async (selector, read) => {
+            const { root } = await chrome.send('DOM.getDocument', { depth: -1, pierce: true }, page.sessionId);
+            const seen = [root];
+            for (const n of seen) {
+              seen.push(...(n.children || []), ...(n.shadowRoots || []));
+              if (n.nodeType !== 11) continue;
+              const hit = await chrome.send('DOM.querySelector', { nodeId: n.nodeId, selector }, page.sessionId).catch(() => null);
+              if (!hit || !hit.nodeId) continue;
+              const at = await chrome.send('DOM.resolveNode', { nodeId: hit.nodeId }, page.sessionId).catch(() => null);
+              if (!at) continue; // gone while we looked
+              const r = await chrome.send('Runtime.callFunctionOn', { objectId: at.object.objectId, returnByValue: true, functionDeclaration: 'function () { return ' + read + '; }' }, page.sessionId);
+              return r.result.value;
+            }
+            return null;
+          },
           // A real mouse click at a point in the page, by the DevTools input domain. Unlike element.click(), it counts as
           // a user gesture, which is what the clipboard and similar APIs ask for.
           clickAt: async (x, y) => {

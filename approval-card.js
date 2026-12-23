@@ -165,10 +165,30 @@
     });
   }
 
+  // Who a zap is for: the name from their profile, and always the npub, since anyone can take a
+  // name. The name is found while the card is up, so the npub stands alone until then.
+  function party(data) {
+    const pk = data.zapRecipient;
+    const name = h('span.who-name', { dir: 'auto', 'data-party': pk });
+    const paint = () => {
+      const found = self.CoasterProfiles.nameFor(pk);
+      for (const el of [name, ...document.querySelectorAll('.card [data-party="' + pk + '"]')]) el.textContent = found;
+    };
+    paint();
+    self.CoasterProfiles.names([pk], paint).catch(() => {});
+    const line = row(data.zapNamedByInvoice ? tSec('To') : tSec('Zap for'), '');
+    line.lastChild.append(name, h('span.who-sub', null, short(data.zapRecipientNpub, 10, 6)));
+    line.classList.add('party');
+    return line;
+  }
+
   function paymentBody(data) {
     const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
     const out = [h('div.amount', null, before, h('strong', null, num(data.amountSats)), after)];
-    if (data.zapRecipientNpub) out.push(row(tSec('To'), short(data.zapRecipientNpub, 10, 6)));
+    if (data.zapRecipientNpub) {
+      out.push(party(data));
+      if (!data.zapNamedByInvoice) out.push(h('p.note', null, tSec('The invoice doesn’t say who it pays.')));
+    }
     if (data.payee) out.push(row(tSec('Node'), short(data.payee, 10, 8), 'mono'));
     if (data.memo) out.push(row(tSec('Memo'), String(data.memo).replace(/\s+/g, ' ').slice(0, 200)));
     else if (!data.zapRecipientNpub) out.push(row(tSec('Memo'), data.hasDescriptionHash ? tSec('Hidden in invoice (hash only)') : tSec('Not included in invoice')));
@@ -230,6 +250,7 @@
     const pinBox = h('div.field', { hidden: !data.needUnlock }, pin);
     const approve = h('button.primary', { onclick: () => decide('once') });
     const reject = h('button', { onclick: () => decide('reject') }, data.refused ? t('Close') : single ? t('Reject') : t('Reject all'));
+    const off = h('button.link', { onclick: () => decide('disable_invoices') }, tSec('Disable invoices on this site.'));
     const accountBox = h('div.block.signer');
     const offerBox = h('div.offer', { hidden: true });
 
@@ -237,13 +258,17 @@
     const budgetOn = h('input', { type: 'checkbox' });
     const budget = h('input', { type: 'number', min: 1, step: 1, inputMode: 'numeric', 'aria-label': tSec('Daily budget in sats') });
     budget.value = String(Math.max((data.amountSats || 0) * 5, 5000));
-    const budgetBox = h('div.field', { hidden: true }, budget);
-    budgetOn.addEventListener('change', () => { budgetBox.hidden = !budgetOn.checked; if (budgetOn.checked) budget.focus(); });
+    budget.disabled = true;
+    const budgetBox = h('div.allowance', null,
+      h('label.check', null, budgetOn, h('span', null, tSec('Allow this site to spend up to'))),
+      h('div.allowance-amount', null, budget, h('span', null, tSec('sats / day without asking'))));
+    budgetOn.addEventListener('change', () => { budget.disabled = !budgetOn.checked; if (budgetOn.checked) budget.focus(); });
     const bind = h('input', { type: 'checkbox' });
     const bindBox = h('label.check', { hidden: true }, bind, h('span'));
 
     // A new card puts its button where the last card's was, so the second half of a double-click
-    // would answer a question nobody has read. Nothing but Reject works for a moment.
+    // would answer a question nobody has read. Nothing works for a moment, Reject included: on a
+    // payment it sits where the last card had its main button.
     const SETTLE_MS = 600;
     function settle() {
       const held = document.activeElement === approve;
@@ -255,8 +280,9 @@
     function paint() {
       const held = unread > 0 || busy || settling;
       approve.disabled = held;
-      reject.disabled = busy;
+      reject.disabled = busy || (settling && !data.refused);
       if (trust) trust.disabled = held;
+      off.disabled = reject.disabled;
       for (const b of offerBox.querySelectorAll('button')) b.disabled = held;
       approve.textContent = data.needUnlock && !data.needApproval ? t('Unlock & continue')
         : payment ? (large && !armed ? tSec('Confirm amount above') : tSec('Pay {{amount}} sats', { amount: num(data.amountSats) }))
@@ -346,7 +372,7 @@
 
     // ---- the answer ----
     async function decide(action, extra) {
-      if (busy || (settling && action !== 'reject')) return;
+      if (busy || (settling && !data.refused)) return;
       error.textContent = '';
       // The first press on a large payment only arms it, before any PIN is spent.
       if (action === 'once' && large && !armed) {
@@ -451,16 +477,18 @@
     if (!data.refused) {
       foot.append(offerBox);
       if (payment) {
-        foot.append(bindBox,
-          h('label.check', null, budgetOn, h('span', null, tSec('Let this site pay without asking, up to a daily limit'))),
-          budgetBox);
+        foot.append(bindBox, budgetBox);
       }
       foot.append(pinBox);
     }
-    foot.append(error, h('div.buttons', null, reject, data.refused ? null : approve));
+    // Paying is one wide button with the way out under it, as in Sidecar: nothing beside it to hit instead.
+    if (payment && !data.refused) {
+      reject.classList.add('quiet');
+      foot.append(error, h('div.buttons.stack', null, approve, reject));
+    } else foot.append(error, h('div.buttons', null, reject, data.refused ? null : approve));
     if (trust) foot.append(stack(trust));
     if (payment && !data.refused) {
-      foot.append(stack(h('button', { onclick: () => decide('disable_invoices') }, tSec('Turn off payments here'))));
+      foot.append(h('p.unexpected', null, tSec('Not expecting this?'), ' ', off));
     }
     settle();
     if (!data.refused) paintOffer(); // paints the buttons too
