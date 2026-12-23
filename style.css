@@ -266,6 +266,13 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .who-name { font-weight: 600; }
 .who-sub { color: var(--muted); font-size: 12.5px; font-weight: 400; }
 /* Quiet, since it is used now and then: the accounts are what the page is for. */
+/* The rest of a folded list, or folding it again. */
+.more { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-top: 4px; border: 0; color: var(--muted); font-size: 13px; }
+.more:hover:not(:disabled) { background: none; color: var(--text); }
+.more .icon { width: 16px; height: 16px; transition: transform .15s; }
+.more[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.more + .foot-btn:not(.option) { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .more .icon { transition: none; } }
 .foot-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 13px; }
 .foot-btn:not(.option) { margin-top: 10px; border: 0; }
 .foot-btn:not(.option):hover { background: none; }

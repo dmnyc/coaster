@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "Okunamadığı için cüzdanı olmadan kaydedildi:",
  "Choose a vault file": "Bir kasa dosyası seçin",
  "Choose another file": "Başka dosya seç",
- "The one you chose when you saved it, not your PIN.": "PIN’iniz değil, kaydederken seçtiğiniz parola."
+ "The one you chose when you saved it, not your PIN.": "PIN’iniz değil, kaydederken seçtiğiniz parola.",
+ "{{count}} more account_one": "{{count}} hesap daha",
+ "{{count}} more account_other": "{{count}} hesap daha"
 }

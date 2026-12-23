@@ -692,5 +692,6 @@
  "Saved without its wallet, which could not be read:": "已儲存，但不含錢包，因為無法讀取：",
  "Choose a vault file": "請選擇保險庫檔案",
  "Choose another file": "選擇其他檔案",
- "The one you chose when you saved it, not your PIN.": "儲存檔案時設定的密碼，不是您的 PIN。"
+ "The one you chose when you saved it, not your PIN.": "儲存檔案時設定的密碼，不是您的 PIN。",
+ "{{count}} more account_other": "還有 {{count}} 個帳號"
 }

@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "Salvato senza il wallet, che non è stato possibile leggere:",
  "Choose a vault file": "Scegli un file di cassaforte",
  "Choose another file": "Scegli un altro file",
- "The one you chose when you saved it, not your PIN.": "Quella scelta al momento del salvataggio, non il tuo PIN."
+ "The one you chose when you saved it, not your PIN.": "Quella scelta al momento del salvataggio, non il tuo PIN.",
+ "{{count}} more account_one": "{{count}} altro account",
+ "{{count}} more account_other": "{{count}} altri account"
 }

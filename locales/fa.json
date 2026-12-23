@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "بدون کیف پول ذخیره شد، چون کیف پول خوانده نشد:",
  "Choose a vault file": "یک فایل گاوصندوق انتخاب کنید",
  "Choose another file": "انتخاب فایل دیگر",
- "The one you chose when you saved it, not your PIN.": "همان رمزی که هنگام ذخیره انتخاب کردید، نه پین شما."
+ "The one you chose when you saved it, not your PIN.": "همان رمزی که هنگام ذخیره انتخاب کردید، نه پین شما.",
+ "{{count}} more account_one": "{{count}} حساب دیگر",
+ "{{count}} more account_other": "{{count}} حساب دیگر"
 }

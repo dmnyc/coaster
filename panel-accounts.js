@@ -54,8 +54,30 @@
   }
 
   // ---- the tab ----
+  // As in Sidecar, the list folds from three accounts: the active one and the first other in your
+  // order, then a button for the rest. Opening it is not remembered. It folds again after a quiet
+  // spell and on leaving the tab, and an account that is new opens it, so you see where it landed.
+  const FOLD_AT = 3;
+  const FOLD_IDLE_MS = 30000;
+  let unfolded = false;
+  let foldTimer = null;
+  let seen = null;             // accounts at the last draw, to notice a new one
+  let paintList = () => {};    // draws the list on screen again
+  function fold() { clearTimeout(foldTimer); unfolded = false; }
+  function unfold() {
+    unfolded = true;
+    clearTimeout(foldTimer);
+    foldTimer = setTimeout(() => {
+      // Never out from under a drag, or behind something opened from one of the rows.
+      if (document.querySelector('.item.dragging') || document.getElementById('app').inert) { unfold(); return; }
+      fold();
+      paintList();
+    }, FOLD_IDLE_MS);
+  }
   function tab(app) {
     const { accounts, activePubkey } = app.state;
+    if (seen && accounts.some((a) => !seen.has(a.pubkey))) unfold();
+    seen = new Set(accounts.map((a) => a.pubkey));
     if (!accounts.length) return [h('h2', null, t('Add your first account')), ...addChoices(app)];
     const list = h('ul.list');
     const rows = accounts.map((a) => {
@@ -70,11 +92,26 @@
       li.dataset.pubkey = a.pubkey;
       return li;
     });
-    list.append(...rows);
+    const words = h('span');
+    const more = h('button.more', { onclick: () => { if (unfolded) fold(); else unfold(); paintList(); } }, words, icon('chevron'));
+    paintList = () => {
+      const all = app.state.accounts; // dragging changes the order
+      const folded = all.length >= FOLD_AT && !unfolded;
+      const other = all.find((a) => a.pubkey !== activePubkey);
+      const shown = folded ? all.filter((a) => a.pubkey === activePubkey || a === other) : all;
+      list.classList.toggle('folded', folded);
+      list.replaceChildren(...shown.map((a) => rows.find((li) => li.dataset.pubkey === a.pubkey)).filter(Boolean));
+      more.hidden = all.length < FOLD_AT;
+      more.setAttribute('aria-expanded', String(!folded));
+      words.textContent = folded ? tn('{{count}} more account', '{{count}} more accounts', all.length - shown.length) : t('Show less');
+    };
+    paintList();
+    // Anything done with an open list starts the quiet spell over.
+    for (const type of ['pointermove', 'pointerdown', 'keydown', 'focusin']) list.addEventListener(type, () => { if (unfolded) unfold(); }, { passive: true });
     if (rows.length > 1) sortable(app, list);
     const here = h('div');
     app.siteHere(here);
-    return [here, list, h('button.foot-btn', { onclick: () => addSheet(app) }, ...addLabel()), reminder(app)].filter(Boolean);
+    return [here, list, more, h('button.foot-btn', { onclick: () => addSheet(app) }, ...addLabel()), reminder(app)].filter(Boolean);
   }
   // An account made here whose key was never saved: one at a time, the active one first.
   function reminder(app) {
@@ -86,7 +123,8 @@
       h('span.who-sub', null, tSec('Its key is only in this browser.'))), icon('next'));
   }
   // Dragging a row, as in Sidecar: it lifts and follows the pointer, a line shows where it will land,
-  // and the others stay where they are until it is let go. Alt and an arrow key do the same.
+  // and the others stay where they are until it is let go. Alt and an arrow key do the same. Not in a
+  // folded list, where the ones out of sight would have no place.
   function sortable(app, list) {
     const START = 6; // less than this is a click
     const EDGE = 48; // this near the top or bottom, the page scrolls along
@@ -148,7 +186,7 @@
     };
     list.addEventListener('pointerdown', (e) => {
       const li = e.target.closest('.item');
-      if (!li || e.button || e.pointerType === 'touch' || !e.target.closest('.item-main')) return; // a finger scrolls
+      if (!li || list.matches('.folded') || e.button || e.pointerType === 'touch' || !e.target.closest('.item-main')) return; // a finger scrolls
       const view = document.getElementById('view');
       held = { li, y: e.clientY, now: e.clientY, scroll: view.scrollTop, view, moving: false };
     });
@@ -168,7 +206,7 @@
     list.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && held && held.moving) { e.stopPropagation(); drop(false); return; }
       const li = e.target.closest('.item');
-      if (!li || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      if (!li || list.matches('.folded') || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
       e.preventDefault();
       const by = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling;
       if (!by) return;
@@ -513,5 +551,5 @@
     }, { card: t('Cancel') });
   }
 
-  self.PanelAccounts = { tab, addSheet, addLabel, exportSheet, restoreSheet };
+  self.PanelAccounts = { tab, fold, addSheet, addLabel, exportSheet, restoreSheet };
 })();

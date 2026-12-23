@@ -692,5 +692,6 @@
  "Saved without its wallet, which could not be read:": "지갑을 읽을 수 없어 지갑 없이 저장했어요:",
  "Choose a vault file": "보관함 파일을 선택하세요",
  "Choose another file": "다른 파일 선택",
- "The one you chose when you saved it, not your PIN.": "PIN이 아니라 저장할 때 정한 비밀번호예요."
+ "The one you chose when you saved it, not your PIN.": "PIN이 아니라 저장할 때 정한 비밀번호예요.",
+ "{{count}} more account_other": "계정 {{count}}개 더"
 }

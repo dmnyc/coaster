@@ -83,6 +83,7 @@
   // Only what is under the tabs, so changing tab leaves the header and its picture alone.
   function drawTab() {
     app.onWallet = null;
+    if (app.tab !== 'accounts') self.PanelAccounts.fold();
     const view = document.getElementById('view');
     view.replaceChildren(h('div.view-body', null, TABS.find(([id]) => id === app.tab)[2]()),
       h('button.lockup', { title: t('About Coaster'), 'aria-label': t('About Coaster'), onclick: about }, ...logo()));

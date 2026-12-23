@@ -767,5 +767,9 @@
  "Saved without its wallet, which could not be read:": "Zapisano bez portfela, którego nie udało się odczytać:",
  "Choose a vault file": "Wybierz plik sejfu",
  "Choose another file": "Wybierz inny plik",
- "The one you chose when you saved it, not your PIN.": "Hasło wybrane przy zapisywaniu, nie Twój PIN."
+ "The one you chose when you saved it, not your PIN.": "Hasło wybrane przy zapisywaniu, nie Twój PIN.",
+ "{{count}} more account_one": "{{count}} konto więcej",
+ "{{count}} more account_few": "{{count}} konta więcej",
+ "{{count}} more account_many": "{{count}} kont więcej",
+ "{{count}} more account_other": "{{count}} konta więcej"
 }

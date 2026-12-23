@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "Guardada sin su billetera, que no se pudo leer:",
  "Choose a vault file": "Elige un archivo de bóveda",
  "Choose another file": "Elegir otro archivo",
- "The one you chose when you saved it, not your PIN.": "La que elegiste al guardarlo, no tu PIN."
+ "The one you chose when you saved it, not your PIN.": "La que elegiste al guardarlo, no tu PIN.",
+ "{{count}} more account_one": "{{count}} cuenta más",
+ "{{count}} more account_other": "{{count}} cuentas más"
 }

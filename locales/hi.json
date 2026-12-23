@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "वॉलेट के बिना सेव हुआ, क्योंकि उसे पढ़ा नहीं जा सका:",
  "Choose a vault file": "वॉल्ट फ़ाइल चुनें",
  "Choose another file": "दूसरी फ़ाइल चुनें",
- "The one you chose when you saved it, not your PIN.": "वही जो आपने सेव करते समय चुना था, आपका PIN नहीं।"
+ "The one you chose when you saved it, not your PIN.": "वही जो आपने सेव करते समय चुना था, आपका PIN नहीं।",
+ "{{count}} more account_one": "{{count}} और खाता",
+ "{{count}} more account_other": "{{count}} और खाते"
 }

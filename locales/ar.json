@@ -817,5 +817,11 @@
  "Saved without its wallet, which could not be read:": "تم الحفظ من دون المحفظة، لأنه تعذّرت قراءتها:",
  "Choose a vault file": "اختر ملف خزنة",
  "Choose another file": "اختر ملفًا آخر",
- "The one you chose when you saved it, not your PIN.": "كلمة المرور التي اخترتها عند حفظ الملف، وليست رمز PIN."
+ "The one you chose when you saved it, not your PIN.": "كلمة المرور التي اخترتها عند حفظ الملف، وليست رمز PIN.",
+ "{{count}} more account_zero": "لا حسابات أخرى",
+ "{{count}} more account_one": "حساب آخر واحد",
+ "{{count}} more account_two": "حسابان آخران",
+ "{{count}} more account_few": "{{count}} حسابات أخرى",
+ "{{count}} more account_many": "{{count}} حسابًا آخر",
+ "{{count}} more account_other": "{{count}} حساب آخر"
 }

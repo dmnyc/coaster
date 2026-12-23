@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "Αποθηκεύτηκε χωρίς το πορτοφόλι, που δεν ήταν δυνατό να διαβαστεί:",
  "Choose a vault file": "Επιλέξτε ένα αρχείο θησαυροφυλακίου",
  "Choose another file": "Επιλογή άλλου αρχείου",
- "The one you chose when you saved it, not your PIN.": "Αυτόν που επιλέξατε κατά την αποθήκευση, όχι το PIN σας."
+ "The one you chose when you saved it, not your PIN.": "Αυτόν που επιλέξατε κατά την αποθήκευση, όχι το PIN σας.",
+ "{{count}} more account_one": "Ακόμη {{count}} λογαριασμός",
+ "{{count}} more account_other": "Ακόμη {{count}} λογαριασμοί"
 }

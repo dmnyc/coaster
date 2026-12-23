@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "Enregistré sans son portefeuille, qui n’a pas pu être lu :",
  "Choose a vault file": "Choisissez un fichier de coffre",
  "Choose another file": "Choisir un autre fichier",
- "The one you chose when you saved it, not your PIN.": "Celui choisi lors de l’enregistrement, pas votre code PIN."
+ "The one you chose when you saved it, not your PIN.": "Celui choisi lors de l’enregistrement, pas votre code PIN.",
+ "{{count}} more account_one": "{{count}} compte de plus",
+ "{{count}} more account_other": "{{count}} comptes de plus"
 }

@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "נשמר בלי הארנק, כי לא היה אפשר לקרוא אותו:",
  "Choose a vault file": "בחרו קובץ כספת",
  "Choose another file": "בחירת קובץ אחר",
- "The one you chose when you saved it, not your PIN.": "הסיסמה שבחרתם בעת השמירה, לא קוד ה-PIN."
+ "The one you chose when you saved it, not your PIN.": "הסיסמה שבחרתם בעת השמירה, לא קוד ה-PIN.",
+ "{{count}} more account_one": "עוד חשבון אחד",
+ "{{count}} more account_other": "עוד {{count}} חשבונות"
 }

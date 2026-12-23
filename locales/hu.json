@@ -717,5 +717,7 @@
  "Saved without its wallet, which could not be read:": "A tárcája nélkül mentve, mert azt nem lehetett beolvasni:",
  "Choose a vault file": "Válasszon széffájlt",
  "Choose another file": "Másik fájl választása",
- "The one you chose when you saved it, not your PIN.": "Az, amelyet a mentéskor választott, nem a PIN-kódja."
+ "The one you chose when you saved it, not your PIN.": "Az, amelyet a mentéskor választott, nem a PIN-kódja.",
+ "{{count}} more account_one": "{{count}} további fiók",
+ "{{count}} more account_other": "{{count}} további fiók"
 }

@@ -692,5 +692,6 @@
  "Saved without its wallet, which could not be read:": "已保存，但不含钱包，因为无法读取：",
  "Choose a vault file": "请选择保险库文件",
  "Choose another file": "选择其他文件",
- "The one you chose when you saved it, not your PIN.": "保存文件时设置的密码，不是你的 PIN。"
+ "The one you chose when you saved it, not your PIN.": "保存文件时设置的密码，不是你的 PIN。",
+ "{{count}} more account_other": "还有 {{count}} 个账号"
 }

@@ -692,5 +692,6 @@
  "Saved without its wallet, which could not be read:": "ウォレットを読み取れなかったため、ウォレットなしで保存しました：",
  "Choose a vault file": "保管庫ファイルを選んでください",
  "Choose another file": "別のファイルを選ぶ",
- "The one you chose when you saved it, not your PIN.": "保存時に決めたパスワードです。PINではありません。"
+ "The one you chose when you saved it, not your PIN.": "保存時に決めたパスワードです。PINではありません。",
+ "{{count}} more account_other": "ほかに{{count}}件のアカウント"
 }

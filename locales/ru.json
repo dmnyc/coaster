@@ -767,5 +767,9 @@
  "Saved without its wallet, which could not be read:": "Сохранено без кошелька, который не удалось прочитать:",
  "Choose a vault file": "Выберите файл сейфа",
  "Choose another file": "Выбрать другой файл",
- "The one you chose when you saved it, not your PIN.": "Тот, что вы задали при сохранении, а не PIN-код."
+ "The one you chose when you saved it, not your PIN.": "Тот, что вы задали при сохранении, а не PIN-код.",
+ "{{count}} more account_one": "Ещё {{count}} аккаунт",
+ "{{count}} more account_few": "Ещё {{count}} аккаунта",
+ "{{count}} more account_many": "Ещё {{count}} аккаунтов",
+ "{{count}} more account_other": "Ещё {{count}} аккаунта"
 }

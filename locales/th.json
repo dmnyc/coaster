@@ -692,5 +692,6 @@
  "Saved without its wallet, which could not be read:": "บันทึกโดยไม่มีกระเป๋าเงิน เพราะอ่านไม่ได้:",
  "Choose a vault file": "เลือกไฟล์ห้องนิรภัย",
  "Choose another file": "เลือกไฟล์อื่น",
- "The one you chose when you saved it, not your PIN.": "รหัสผ่านที่คุณตั้งตอนบันทึก ไม่ใช่ PIN"
+ "The one you chose when you saved it, not your PIN.": "รหัสผ่านที่คุณตั้งตอนบันทึก ไม่ใช่ PIN",
+ "{{count}} more account_other": "อีก {{count}} บัญชี"
 }
