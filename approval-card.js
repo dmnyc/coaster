@@ -266,6 +266,7 @@
     const off = h('button.link', { onclick: () => decide('disable_invoices') }, tSec('Disable invoices on this site.'));
     const accountBox = h('div.block.signer');
     const offerBox = h('div.offer', { hidden: true });
+    const hint = h('button.link.hint-line', { hidden: true, onclick: () => decide('relax', { relaxMs: RELAX_MS }) }, tSec('Keep signing as {{name}} for 30 minutes', { name: nameOf({ pubkey: data.activePubkey, npub: data.npub, name: data.accountName }) }));
 
     // ---- payment only: a daily allowance ----
     const budgetOn = h('input', { type: 'checkbox' });
@@ -300,7 +301,7 @@
       reject.disabled = busy;
       if (trust) trust.disabled = held;
       off.disabled = reject.disabled;
-      for (const b of offerBox.querySelectorAll('button')) b.disabled = held;
+      for (const b of [hint, ...offerBox.querySelectorAll('button')]) b.disabled = held;
       approve.textContent = data.needUnlock && !data.needApproval ? t('Unlock & continue')
         : payment ? (large && !armed ? tSec('Confirm amount above') : tSec('Pay {{amount}} sats', { amount: num(data.amountSats) }))
           : data.method === 'signEvent' ? (single ? t('Sign') : t('Sign all {{count}}', { count: num(count) }))
@@ -371,21 +372,18 @@
             : data.kindDTag != null ? tSec('Keep signing future versions of “{{d}}” without asking.', { d: data.kindDTag })
               : tSec('Keep signing future {{kind}} events without asking.', { kind })),
           h('div.buttons', null,
-            h('button', { onclick: () => { if (tooSoon()) return; declined = true; paintOffer(); } }, t('Not now')),
-            h('button', { onclick: () => (always ? decide('once', { alwaysKind: true }) : decide('relax', { relaxMs: RELAX_MS })) },
-              always ? t('Always sign') : t('Sign for 30 min'))));
-      } else if (shown && !o && data.relaxHint) {
-        offerBox.hidden = false;
-        offerBox.replaceChildren(stack(h('button', { onclick: () => decide('relax', { relaxMs: RELAX_MS }) },
-          tSec('Keep signing as {{name}} for 30 minutes', { name: nameOf(asked) }))));
+            h('button.soft', { onclick: () => (always ? decide('once', { alwaysKind: true }) : decide('relax', { relaxMs: RELAX_MS })) },
+              always ? t('Always sign') : t('Sign for 30 min')),
+            h('button.quiet', { onclick: () => { if (tooSoon()) return; declined = true; paintOffer(); } }, t('Not now'))));
       } else offerBox.hidden = true;
+      hint.hidden = !(shown && !o && data.relaxHint);
       paint();
     }
 
     // Trust is not offered where it would not stop the asking, nor next to a warning.
     const offerTrust = !payment && !data.refused && single && data.needApproval && data.method !== 'signEvent' &&
       !data.sharedIdentity && !data.suspicious && !data.secretWarning;
-    const trust = offerTrust ? h('button', { onclick: () => decide('trust') }, t('Trust this site')) : null;
+    const trust = offerTrust ? h('button.soft', { onclick: () => decide('trust') }, t('Trust this site')) : null;
 
     // ---- the answer ----
     async function decide(action, extra) {
@@ -487,7 +485,6 @@
       if (data.scope === 'webln' && !payment) {
         body.append(h('p.note', null, tSec('Allowing lets {{host}} read wallet info from Coaster for the rest of this session.', { host: data.host })));
       }
-      if (data.nudgeTrust && trust) body.append(h('p.note', null, tSec('Approving this often? Trust {{host}} to stop being asked.', { host: data.host })));
     }
 
     const foot = h('div.card-foot');
@@ -498,12 +495,12 @@
       }
       foot.append(pinBox);
     }
-    // Paying is one wide button with the way out under it, as in Sidecar: nothing beside it to hit instead.
-    if (payment && !data.refused) {
-      reject.classList.add('quiet');
-      foot.append(error, h('div.buttons.stack', null, approve, reject));
-    } else foot.append(error, h('div.buttons', null, reject, data.refused ? null : approve));
-    if (trust) foot.append(stack(trust));
+    // As in Sidecar: the answer it asks for, trust, and the way out, one under another, so there is
+    // nothing beside a button to hit instead. The shortcut comes last, as a line and not a button.
+    if (!data.refused) reject.classList.add('quiet');
+    foot.append(error);
+    if (data.nudgeTrust && trust) foot.append(h('p.note.nudge', null, tSec('Approving this often? Trust {{host}} to stop being asked.', { host: data.host })));
+    foot.append(stack(...(data.refused ? [reject] : [approve, trust, reject, hint]).filter(Boolean)));
     if (payment && !data.refused) {
       foot.append(h('p.unexpected', null, tSec('Not expecting this?'), ' ', off));
     }
