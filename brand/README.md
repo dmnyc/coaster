@@ -26,6 +26,7 @@ A drink stain: the ring a glass leaves, with the liquid pooled at the lower righ
 | `icon-filled.svg`, `icon-filled-small.svg` | The browser's icons (`../icons/icon*.png`), and anywhere the background is not ours |
 | `logo-horizontal.svg`, `logo-horizontal-on-dark.svg` | Headers, website, documents |
 | `logo-stacked.svg`, `logo-stacked-on-dark.svg` | About screen, store art, square spaces |
+| `readme-banner.webp` | The top of the repository’s README |
 
 The mark is drawn from four circle radii (240, 220, 80 and 125) that meet at exact tangents,
 and the logo's spacing comes from the mark. The numbers are in `scripts/icon.mjs` and

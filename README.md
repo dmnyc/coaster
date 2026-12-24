@@ -1,9 +1,9 @@
 # Coaster
 
+![Coaster. What you love about Sidecar, only less of it.](brand/readme-banner.webp)
+
 A simple multi-account Nostr signer with a Lightning wallet for each account, in your browser
 sidebar. By [Sidecar](https://sidecar.top).
-
-What you love about Sidecar, only less of it.
 
 - **Several accounts.** Each site stays with the account it signed in with.
 - **You see it first.** What will be signed or paid, and by whom, before it happens.
