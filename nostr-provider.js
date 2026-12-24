@@ -56,7 +56,7 @@
     } catch (_) { return false; } // another extension locked it: stay out
   }
 
-  define('nostr', {
+  const nostr = {
     getPublicKey: () => call('nostr', 'getPublicKey'),
     signEvent: (event) => call('nostr', 'signEvent', { event }),
     getRelays: () => call('nostr', 'getRelays'),
@@ -68,7 +68,10 @@
       encrypt: (pubkey, plaintext) => call('nostr', 'nip44.encrypt', { pubkey, plaintext }),
       decrypt: (pubkey, ciphertext) => call('nostr', 'nip44.decrypt', { pubkey, ciphertext }),
     },
-  });
+  };
+  // Lets a site name Coaster at sign-in, even when another wallet holds window.webln.
+  Object.defineProperty(nostr, 'isCoaster', { value: true });
+  define('nostr', nostr);
 
   // Two signers in one browser: which one a site gets is not dependable, so the panel says so.
   if (hadSigner) window.postMessage({ ext: 'coaster', kind: 'other-signer' }, '*');
