@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-23
 
 The first version.
 
@@ -12,7 +12,7 @@ The first version.
   names, and daily amounts a site may spend without asking. Its connection can be taken to another
   app.
 - “Pay with Coaster”, when a site you are signed in to shows a Lightning invoice.
-- A warning before a site replaces your follows, mutes or profile with a much smaller one.
+- A warning before a site erases your follow list or other important profile data.
 - Encrypted vaults that open in Coaster and in Sidecar, and an encrypted wallet backup on your own
   relays.
 - A short guide, behind the “i” at the top of the panel.
