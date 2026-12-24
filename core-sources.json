@@ -1,12 +1,9 @@
 {
   "repo": "dmnyc/sidecar",
-  "commit": "03e9a3870b85959e425561d637e00f4cbf50cd16",
+  "commit": "b051dd7285ac1ef39b31128c379a53145ef19240",
   "ahead": {
-    "signing-policy.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
-    "sealed-summary.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet.",
     "docs/approval-flows.md": "Written here first. Sidecar’s copy is waiting to be merged.",
-    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged.",
-    "seed-words.js": "From Sidecar’s fix/seed-phrase-card branch, not merged there yet."
+    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged."
   },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
