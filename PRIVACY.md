@@ -58,6 +58,12 @@ PIN, nobody can recover your keys. Keep a backup.
 
 A relay or server you contact sees your IP address, as with any website.
 
+## How it is used
+
+Only to do what you ask of Coaster: sign, pay, and show your accounts and sites. It is never sold,
+and never used for ads, profiling or credit checks. Coaster’s use of your data complies with the
+Chrome Web Store User Data Policy, including its Limited Use requirements.
+
 ## This website
 
 The forms at sidecar.top/coaster/feedback and sidecar.top/coaster/uninstall send what you write to
