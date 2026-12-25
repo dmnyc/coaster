@@ -10,7 +10,7 @@
 // Anything else is a draft: the first two only, with "-draft" in their names, never to be uploaded.
 //
 // The repository's manifest.json holds both browsers' keys, so the folder loads unpacked in either.
-// Each package keeps its own browser's. No other file is changed. Files are stamped with the
+// Each package keeps its own browser's, and version.js is written with the commit, for About. No other file is changed. Files are stamped with the
 // commit's date and added in sorted order, so a tag gives the same bytes on every machine.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -18,6 +18,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, stat
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { versionFile } from './stamp-version.mjs';
 
 const TARGET = 1.2e6;
 const LIMIT = 1.5e6;
@@ -25,8 +26,8 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
 const files = [
-  'manifest.json', 'LICENSE', 'NOTICE',
-  ...readdirSync('.').filter((f) => /\.(js|html|css)$/.test(f)),
+  'manifest.json', 'LICENSE', 'NOTICE', 'version.js',
+  ...readdirSync('.').filter((f) => /\.(js|html|css)$/.test(f) && f !== 'version.js'),
   ...['icons', 'fonts', 'textures', 'pictures', 'locales'].flatMap((d) => readdirSync(d).map((f) => d + '/' + f)),
   ...readdirSync('_locales').filter((l) => !l.startsWith('.')).map((l) => `_locales/${l}/messages.json`),
 ].filter((f) => !f.includes('.DS_Store')).sort();
@@ -51,11 +52,13 @@ export function manifestFor(browser, whole) {
 }
 
 const why = [];
-if (git('status', '--porcelain')) why.push('uncommitted changes');
+const changed = !!git('status', '--porcelain');
+if (changed) why.push('uncommitted changes');
 let tagged = '';
 try { tagged = git('rev-parse', `refs/tags/v${version}^{commit}`); } catch (_) {}
 if (tagged !== git('rev-parse', 'HEAD')) why.push(`HEAD is not tagged v${version}`);
 const draft = why.length ? '-draft' : '';
+const commit = git('rev-parse', 'HEAD').slice(0, 8) + (changed ? '+' : '');
 const when = new Date(git('log', '-1', '--format=%cI'));
 
 mkdirSync('dist', { recursive: true });
@@ -72,6 +75,7 @@ for (const browser of ['chrome', 'firefox']) {
   for (const f of files) {
     mkdirSync(dirname(join(stage, f)), { recursive: true });
     if (f === 'manifest.json') writeFileSync(join(stage, f), JSON.stringify(manifestFor(browser, manifest), null, 2) + '\n');
+    else if (f === 'version.js') writeFileSync(join(stage, f), versionFile(commit));
     else cpSync(f, join(stage, f));
     utimesSync(join(stage, f), when, when);
   }

@@ -722,5 +722,6 @@
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "מי שמחזיק במשפט הזה יכול לקחת את כל מה שבארנק. יש לאשר רק אם הארנק הזה בשימוש באתר הזה או משוחזר כאן. האתר הזה לא ישאל שוב על אותו משפט.",
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "ב-{{host}}, עברו אל {{name}} או התחברו עם החשבון הזה. באתרים מסוימים מספיק לטעון מחדש.",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "החשבונות האלה לא מחוברים כאן. בחירה באחד מהם מבטלת את הבקשה הזו והופכת אותו לחשבון הפעיל. לאחר מכן עברו אליו באתר, או התחברו איתו.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "כדי להשתמש שם בחשבון אחר, החליפו חשבון בראש החלונית ולחצו על {{reload}}. אם האתר עדיין מציג את הקודם, החליפו שם חשבון או התחברו עם החדש."
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "כדי להשתמש שם בחשבון אחר, החליפו חשבון בראש החלונית ולחצו על {{reload}}. אם האתר עדיין מציג את הקודם, החליפו שם חשבון או התחברו עם החדש.",
+  "Established at block {{height}}": "נוסד בבלוק {{height}}"
 }

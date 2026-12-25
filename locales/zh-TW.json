@@ -696,5 +696,6 @@
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有這組短語，就能拿走錢包裡的一切。只有在您於此網站使用該錢包，或正在這裡還原它時才允許。對於同一組短語，此網站不會再詢問。",
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "請在 {{host}} 切換到 {{name}}，或以該帳號登入。有些網站只需重新載入。",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "這些帳號尚未在此登入。選擇其中一個會取消這項請求，並將該帳號設為使用中。接著請在網站上切換到該帳號，或以該帳號登入。",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "若要在該網站使用其他帳號，請在面板頂端切換，然後按「{{reload}}」。如果網站仍顯示原本的帳號，請在該網站切換帳號，或以新帳號登入。"
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "若要在該網站使用其他帳號，請在面板頂端切換，然後按「{{reload}}」。如果網站仍顯示原本的帳號，請在該網站切換帳號，或以新帳號登入。",
+  "Established at block {{height}}": "成立於區塊 {{height}}"
 }

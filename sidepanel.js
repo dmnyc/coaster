@@ -97,14 +97,26 @@
   // Behind the logo at the foot of every tab.
   const SITE = 'https://sidecar.top';
   const CREATOR = 'npub1aeh2zw4elewy5682lxc6xnlqzjnxksq303gwu2npfaxd49vmde6qcq4nwx';
+  // The Bitcoin block current when Coaster's first commit was written (2026-12-22 13:11 UTC), as
+  // mempool.space places it. Sidecar's About has its own.
+  const ESTABLISHED_BLOCK = 981174;
   function about() {
     const away = (href, ...inside) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, ...inside);
-    const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version });
+    // The commit is in version.js, which a folder loaded without running scripts/stamp-version.mjs lacks.
+    const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version }) + (self.COASTER_COMMIT ? ' (' + self.COASTER_COMMIT + ')' : '');
+    const creator = away('https://jumble.social/users/' + CREATOR, h('bdi', null, '@The Daniel'));
+    // The name on their profile now, in place of the one written here once a relay answers.
+    const pubkey = self.NostrTools.nip19.decode(CREATOR).data;
+    const showName = () => { const name = self.CoasterProfiles.nameFor(pubkey); if (name) creator.firstChild.textContent = '@' + name.replace(/^@/, ''); };
+    showName();
+    self.CoasterProfiles.names([pubkey], showName).catch(() => {});
     const [before, after] = t('Created by {{creator}}').split('{{creator}}');
     const s = sheet(t('About'), () => h('div.about-page', null,
       lockup(),
       h('p', null, UI.pitch()),
-      h('p.note', null, before, away('https://njump.me/' + CREATOR, 'The Daniel'), after),
+      h('p.note', null, before, creator, after),
+      // Ungrouped: a block height is something people look up, written as explorers write it.
+      h('p.note.about-established', null, away('https://mempool.space/block/' + ESTABLISHED_BLOCK, t('Established at block {{height}}', { height: String(ESTABLISHED_BLOCK) }))),
       h('div.about-version', null, h('span', null, v), UI.copyIcon(v, t('Copy version'))),
       h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/coaster/feedback', t('Support'))),
       away(SITE, bySidecar())), { card: t('Close') });

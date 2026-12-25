@@ -19,7 +19,8 @@ same bytes. Compression can differ between versions of `zip`; the files inside d
 dependencies to install.
 
 For the Firefox package the script removes `side_panel`, `minimum_chrome_version`,
-`background.service_worker` and the `sidePanel` permission. Nothing else is changed.
+`background.service_worker` and the `sidePanel` permission. Both packages gain `version.js`, one line
+with the commit they were built from, which About shows. Nothing else is changed.
 
 ## Code we did not write
 

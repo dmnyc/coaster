@@ -203,6 +203,9 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .about-page > .lockup { margin: 32px auto 24px; }
 .about-page > p { max-width: 300px; }
 .about-page > .note { margin-top: 16px; }
+.about-page > .about-established { margin-top: 6px; }
+.about-established a { color: inherit; font-weight: inherit; text-decoration: none; }
+.about-established a:hover { text-decoration: underline; }
 .about-version { display: flex; align-items: center; margin-inline-start: 36px; /* as wide as the button after it, so the words are centered */ color: var(--muted); font-size: 13px; }
 .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 12px 0 32px; font-weight: 600; }
 .about-page > a { margin-top: auto; border-radius: 8px; text-decoration: none; }

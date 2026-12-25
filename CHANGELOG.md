@@ -7,6 +7,8 @@
   the active one, so the site can’t come back as the old one.
 - **Several accounts on the same site.** If the site doesn’t say who is posting, Coaster asks. Pick an
   account for that post, or keep signing as one for 30 minutes. (Here since 1.0.0.)
+- **About** shows its creator’s current name, the Bitcoin block Coaster was started at, and the commit
+  it was built from.
 
 ## [1.0.0] - 2026-12-23
 
