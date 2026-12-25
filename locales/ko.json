@@ -697,5 +697,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}}에서 {{name}} 계정으로 전환하거나 그 계정으로 로그인하세요. 새로고침만 하면 되는 사이트도 있어요.",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "여기에 로그인되지 않은 계정이에요. 선택하면 이 요청이 취소되고 그 계정이 활성화돼요. 그런 다음 사이트에서 그 계정으로 전환하거나 로그인하세요.",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "그 사이트에서 다른 계정을 쓰려면 패널 위쪽에서 계정을 바꾼 다음 {{reload}} 버튼을 누르세요. 사이트에 이전 계정이 계속 보이면 그곳에서 계정을 전환하거나 새 계정으로 로그인하세요.",
-  "Established at block {{height}}": "블록 {{height}}에서 설립"
+  "Established at block {{height}}": "블록 {{height}}에서 설립",
+  "Zap effects": "Zap 효과",
+  "Soft lights when a payment goes out or comes in.": "결제를 보내거나 받을 때 은은한 빛이 나타나요."
 }

@@ -775,5 +775,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "W {{host}} przełącz się na {{name}} lub zaloguj się na to konto. Niektóre witryny wystarczy odświeżyć.",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Te konta nie są tu zalogowane. Wybranie jednego z nich anuluje to żądanie, a wybrane konto stanie się aktywne. Potem przełącz się na nie w witrynie lub zaloguj się na nie.",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Aby użyć tam innego konta, przełącz je u góry panelu, a potem naciśnij {{reload}}. Jeśli witryna nadal pokazuje stare, przełącz tam konto lub zaloguj się na nowe.",
-  "Established at block {{height}}": "Założono w bloku {{height}}"
+  "Established at block {{height}}": "Założono w bloku {{height}}",
+  "Zap effects": "Efekty Zap",
+  "Soft lights when a payment goes out or comes in.": "Miękkie światła, gdy płatność wychodzi lub przychodzi."
 }

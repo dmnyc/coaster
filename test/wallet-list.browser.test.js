@@ -237,15 +237,6 @@ test('the payments', { timeout: 60000 }, async (t) => {
     assert.equal(await toasts(), '');
     await x.waitFor(`!document.querySelector('.sheet')`, 6000);
     assert.equal(await x.evaluate(`document.querySelector('.tabs [aria-current]').textContent`), 'Wallet');
-    if (process.env.SHOTS) {
-      await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
-      await x.press('Receive', '#view');
-      await x.evaluate(`document.querySelector('.sheet input[inputmode=numeric]').value = 5`);
-      await x.press('Create invoice', '.sheet');
-      await x.waitFor(`!!document.querySelector('.glow')`);
-      await sleep(1400);
-      await shot('glow-black');
-    }
   });
   assert.deepEqual(x.errors, []);
 });

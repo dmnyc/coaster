@@ -723,5 +723,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "ב-{{host}}, עברו אל {{name}} או התחברו עם החשבון הזה. באתרים מסוימים מספיק לטעון מחדש.",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "החשבונות האלה לא מחוברים כאן. בחירה באחד מהם מבטלת את הבקשה הזו והופכת אותו לחשבון הפעיל. לאחר מכן עברו אליו באתר, או התחברו איתו.",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "כדי להשתמש שם בחשבון אחר, החליפו חשבון בראש החלונית ולחצו על {{reload}}. אם האתר עדיין מציג את הקודם, החליפו שם חשבון או התחברו עם החדש.",
-  "Established at block {{height}}": "נוסד בבלוק {{height}}"
+  "Established at block {{height}}": "נוסד בבלוק {{height}}",
+  "Zap effects": "אפקטים של Zap",
+  "Soft lights when a payment goes out or comes in.": "אורות רכים כשתשלום יוצא או נכנס."
 }

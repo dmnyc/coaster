@@ -697,5 +697,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "บน {{host}} ให้สลับไปที่ {{name}} หรือลงชื่อเข้าใช้ด้วยบัญชีนั้น บางไซต์แค่โหลดใหม่ก็พอ",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "บัญชีเหล่านี้ยังไม่ได้ลงชื่อเข้าใช้ที่นี่ หากเลือกบัญชีใด คำขอนี้จะถูกยกเลิกและบัญชีนั้นจะเป็นบัญชีที่ใช้งานอยู่ จากนั้นให้สลับไปที่บัญชีนั้นบนไซต์ หรือลงชื่อเข้าใช้ด้วยบัญชีนั้น",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "หากต้องการใช้บัญชีอื่นที่นั่น ให้สลับบัญชีที่ด้านบนของแผง แล้วกด {{reload}} หากไซต์ยังแสดงบัญชีเดิม ให้สลับบัญชีที่นั่นหรือลงชื่อเข้าใช้ด้วยบัญชีใหม่",
-  "Established at block {{height}}": "ก่อตั้งที่บล็อก {{height}}"
+  "Established at block {{height}}": "ก่อตั้งที่บล็อก {{height}}",
+  "Zap effects": "เอฟเฟกต์ Zap",
+  "Soft lights when a payment goes out or comes in.": "แสงนุ่มๆ เมื่อส่งหรือรับการชำระเงิน"
 }

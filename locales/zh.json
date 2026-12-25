@@ -697,5 +697,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "在 {{host}} 上切换到 {{name}}，或用该账户登录。有些网站只需重新加载。",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "这些账户未在此处登录。选择其中一个会取消此请求，并将其设为当前账户。之后请在网站上切换到该账户，或用它登录。",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "要在该网站使用其他账户，请在面板顶部切换，然后按“{{reload}}”。如果网站仍显示原来的账户，请在该网站切换账户，或用新账户登录。",
-  "Established at block {{height}}": "创立于区块 {{height}}"
+  "Established at block {{height}}": "创立于区块 {{height}}",
+  "Zap effects": "Zap 特效",
+  "Soft lights when a payment goes out or comes in.": "付款发出或收到时显示柔和光点。"
 }

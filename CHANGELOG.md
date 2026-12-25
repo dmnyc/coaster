@@ -7,6 +7,8 @@
   the active one, so the site can’t come back as the old one.
 - **Several accounts on the same site.** If the site doesn’t say who is posting, Coaster asks. Pick an
   account for that post, or keep signing as one for 30 minutes. (Here since 1.0.0.)
+- **Zap effects.** The soft lights for a payment you receive now show when you send one too, and over the
+  page when a site’s payment goes out. Turn them off in Settings. Blackout has none.
 - **About** shows its creator’s current name, the Bitcoin block Coaster was started at, and the commit
   it was built from.
 

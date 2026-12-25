@@ -723,5 +723,7 @@
   "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} sitesinde {{name}} hesabına geçin veya o hesapla oturum açın. Bazı siteler için yeniden yüklemek yeterlidir.",
   "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Bunlar burada oturum açmamış. Birini seçerseniz bu istek iptal edilir ve o hesap etkin olur. Ardından sitede o hesaba geçin veya o hesapla oturum açın.",
   "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Orada başka bir hesap kullanmak için panelin üstünden hesabı değiştirin, ardından {{reload}} düğmesine basın. Site hâlâ eskisini gösteriyorsa orada hesabı değiştirin veya yeni hesapla oturum açın.",
-  "Established at block {{height}}": "{{height}}. blokta kuruldu"
+  "Established at block {{height}}": "{{height}}. blokta kuruldu",
+  "Zap effects": "Zap efektleri",
+  "Soft lights when a payment goes out or comes in.": "Bir ödeme gönderildiğinde veya alındığında yumuşak ışıklar."
 }
