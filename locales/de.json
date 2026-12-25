@@ -88,7 +88,6 @@
  "Pay from a different account": "Von einem anderen Konto bezahlen",
  "Use a different account": "Anderes Konto verwenden",
  "Use {{name}} for all further payments on this site": "{{name}} für alle weiteren Zahlungen auf dieser Website verwenden",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Hier nicht angemeldet. Wenn du eines auswählst, wird diese Anfrage abgebrochen und das Konto aktiviert. Melde dich dann auf der Website ab und wieder an.",
  "Keep signing as {{name}} for 30 minutes.": "30 Minuten lang weiter als {{name}} signieren.",
  "Keep signing future versions of “{{d}}” without asking.": "Künftige Versionen von „{{d}}“ weiter ohne Nachfrage signieren.",
  "Keep signing future {{kind}} events without asking.": "Künftige Ereignisse der Art {{kind}} weiter ohne Nachfrage signieren.",
@@ -382,7 +381,6 @@
  "This tab": "Dieser Tab",
  "Other sites": "Andere Websites",
  "Signs as {{name}}": "Signiert als {{name}}",
- "To finish, sign out of {{host}} and back in.": "Melde dich zum Abschluss bei {{host}} ab und wieder an.",
  "Signs as": "Signiert als",
  "More than one account is signed in here, so Coaster asks each time.": "Hier ist mehr als ein Konto angemeldet, deshalb fragt Coaster jedes Mal.",
  "Site": "Website",
@@ -648,7 +646,6 @@
  "To change your mind, open {{sites}} and pick the site.": "Wenn du es dir anders überlegst, öffne {{sites}} und wähle die Website.",
  "More than one account": "Mehr als ein Konto",
  "Each site stays with the account it signed in with.": "Jede Website bleibt bei dem Konto, mit dem du dich dort angemeldet hast.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "Um dort ein anderes Konto zu nutzen, wechsle oben im Panel und drücke dann {{reload}}. Zeigt die Website noch das alte, melde dich dort ab und wieder an.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "Namen und Bilder kommen aus Nostr. Um sie zu ändern, bearbeite dein Profil in einer beliebigen Nostr-App.",
  "Drag an account to move it up or down the list.": "Ziehe ein Konto, um es in der Liste nach oben oder unten zu verschieben.",
  "Backing up": "Sichern",
@@ -722,5 +719,8 @@
  "wants to read your wallet’s recovery phrase": "möchte die Wiederherstellungsphrase deiner Wallet lesen",
  "a recovery phrase": "eine Wiederherstellungsphrase",
  "A recovery phrase": "Eine Wiederherstellungsphrase",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Wer diese Phrase hat, kann alles aus der Wallet nehmen. Erlaube es nur, wenn du diese Wallet auf dieser Seite nutzt oder sie hier wiederherstellst. Nach derselben Phrase fragt diese Seite nicht mehr."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Wer diese Phrase hat, kann alles aus der Wallet nehmen. Erlaube es nur, wenn du diese Wallet auf dieser Seite nutzt oder sie hier wiederherstellst. Nach derselben Phrase fragt diese Seite nicht mehr.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Wechsle auf {{host}} zu {{name}} oder melde dich damit an. Bei manchen Websites reicht es, sie neu zu laden.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Hier nicht angemeldet. Wenn du eines auswählst, wird diese Anfrage abgebrochen und das Konto aktiviert. Wechsle dann auf der Website zu diesem Konto oder melde dich damit an.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Um dort ein anderes Konto zu nutzen, wechsle oben im Panel und drücke dann {{reload}}. Zeigt die Website noch das alte, wechsle dort das Konto oder melde dich mit dem neuen an."
 }

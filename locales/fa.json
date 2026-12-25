@@ -88,7 +88,6 @@
  "Pay from a different account": "پرداخت از حساب دیگر",
  "Use a different account": "استفاده از حساب دیگر",
  "Use {{name}} for all further payments on this site": "استفاده از {{name}} برای همهٔ پرداخت‌های بعدی در این سایت",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "این حساب‌ها اینجا وارد نشده‌اند. انتخاب هر کدام این درخواست را لغو و آن حساب را فعال می‌کند. سپس از سایت خارج و دوباره وارد شوید.",
  "Keep signing as {{name}} for 30 minutes.": "ادامهٔ امضا با حساب {{name}} به‌مدت ۳۰ دقیقه.",
  "Keep signing future versions of “{{d}}” without asking.": "امضای نسخه‌های آیندهٔ «{{d}}» بدون پرسش ادامه یابد.",
  "Keep signing future {{kind}} events without asking.": "امضای رویدادهای {{kind}} آینده بدون پرسش ادامه یابد.",
@@ -382,7 +381,6 @@
  "This tab": "این برگه",
  "Other sites": "سایت‌های دیگر",
  "Signs as {{name}}": "امضا با {{name}}",
- "To finish, sign out of {{host}} and back in.": "برای تکمیل، از {{host}} خارج و دوباره وارد شوید.",
  "Signs as": "امضا با",
  "More than one account is signed in here, so Coaster asks each time.": "بیش از یک حساب اینجا وارد شده است، بنابراین Coaster هر بار می‌پرسد.",
  "Site": "سایت",
@@ -648,7 +646,6 @@
  "To change your mind, open {{sites}} and pick the site.": "اگر نظرتان عوض شد، {{sites}} را باز کنید و سایت را انتخاب کنید.",
  "More than one account": "بیش از یک حساب",
  "Each site stays with the account it signed in with.": "هر سایت با همان حسابی می‌ماند که با آن وارد شده است.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "برای استفاده از حسابی دیگر در آنجا، از بالای پنل حساب را عوض کنید و سپس {{reload}} را بزنید. اگر سایت هنوز حساب قبلی را نشان می‌دهد، از آن خارج و دوباره وارد شوید.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "نام‌ها و تصویرها از Nostr می‌آیند. برای تغییرشان، نمایه‌تان را در هر برنامهٔ Nostr ویرایش کنید.",
  "Drag an account to move it up or down the list.": "برای بالا یا پایین بردن یک حساب در فهرست، آن را بکشید.",
  "Backing up": "پشتیبان‌گیری",
@@ -722,5 +719,8 @@
  "wants to read your wallet’s recovery phrase": "می‌خواهد عبارت بازیابی کیف‌پول شما را بخواند",
  "a recovery phrase": "یک عبارت بازیابی",
  "A recovery phrase": "یک عبارت بازیابی",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "هر کس این عبارت را داشته باشد می‌تواند همهٔ موجودی کیف‌پول را بردارد. فقط اگر از آن کیف‌پول در این سایت استفاده می‌کنید یا اینجا بازیابی‌اش می‌کنید اجازه دهید. این سایت برای همین عبارت دوباره نمی‌پرسد."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "هر کس این عبارت را داشته باشد می‌تواند همهٔ موجودی کیف‌پول را بردارد. فقط اگر از آن کیف‌پول در این سایت استفاده می‌کنید یا اینجا بازیابی‌اش می‌کنید اجازه دهید. این سایت برای همین عبارت دوباره نمی‌پرسد.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "در {{host}}، به {{name}} بروید یا با آن وارد شوید. در بعضی سایت‌ها فقط بارگیری مجدد کافی است.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "این حساب‌ها اینجا وارد نشده‌اند. انتخاب هر کدام این درخواست را لغو و آن حساب را فعال می‌کند. سپس در سایت به آن حساب بروید یا با آن وارد شوید.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "برای استفاده از حسابی دیگر در آنجا، از بالای پنل حساب را عوض کنید و سپس {{reload}} را بزنید. اگر سایت هنوز حساب قبلی را نشان می‌دهد، آنجا حساب را عوض کنید یا با حساب جدید وارد شوید."
 }

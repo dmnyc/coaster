@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- **Clearer advice for changing account on a site.** Switch to it there or sign in with it, with a
+  button to reload the site when it is in front. Picking an account on a site’s page now makes it
+  the active one, so the site can’t come back as the old one.
+- **Several accounts on the same site.** If the site doesn’t say who is posting, Coaster asks. Pick an
+  account for that post, or keep signing as one for 30 minutes. (Here since 1.0.0.)
+
 ## [1.0.0] - 2026-12-23
 
 The first version.

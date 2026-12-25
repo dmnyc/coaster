@@ -38,8 +38,13 @@ test('sites keep the account they signed in with', { timeout: 60000 }, async (t)
 
   await t.test('moving a site in the panel changes who signs, and trust stays with its account', async () => {
     await x.ok({ type: 'COASTER_SET_LEVEL', pubkey: x.me, host: 'one.test', level: 'trusted' });
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.me });
     await x.ok({ type: 'COASTER_MOVE_SITE', pubkey: x.bea, host: 'one.test' });
     assert.equal((await sign(one, 'moved')).answer.ok.pubkey, x.bea);
+    // Signing in again must not bring the old account back.
+    assert.equal(await x.signIn(one), x.bea);
+    await x.gone();
+    assert.equal((await sign(one, 'still moved')).answer.ok.pubkey, x.bea);
   });
 
   await t.test('blocking an account on a site refuses without a card', async () => {

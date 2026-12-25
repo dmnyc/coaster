@@ -88,7 +88,6 @@
  "Pay from a different account": "الدفع من حساب مختلف",
  "Use a different account": "استخدام حساب آخر",
  "Use {{name}} for all further payments on this site": "الدفع دائمًا من {{name}} على هذا الموقع",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "هذه الحسابات غير مسجّلة الدخول هنا. اختيار أحدها يلغي هذا الطلب ويجعله الحساب النشط. بعد ذلك سجّل الخروج من الموقع ثم الدخول مرة أخرى.",
  "Keep signing as {{name}} for 30 minutes.": "متابعة التوقيع بصفة {{name}} لمدة 30 دقيقة.",
  "Keep signing future versions of “{{d}}” without asking.": "متابعة توقيع الإصدارات المستقبلية من «{{d}}» دون سؤال.",
  "Keep signing future {{kind}} events without asking.": "متابعة توقيع أحداث {{kind}} المستقبلية دون سؤال.",
@@ -422,7 +421,6 @@
  "This tab": "علامة التبويب هذه",
  "Other sites": "مواقع أخرى",
  "Signs as {{name}}": "يوقّع بصفة {{name}}",
- "To finish, sign out of {{host}} and back in.": "لإكمال ذلك، سجّل الخروج من {{host}} ثم الدخول مرة أخرى.",
  "Signs as": "يوقّع بصفة",
  "More than one account is signed in here, so Coaster asks each time.": "هناك أكثر من حساب مسجّل الدخول هنا، لذا يسأل Coaster كل مرة.",
  "Site": "الموقع",
@@ -748,7 +746,6 @@
  "To change your mind, open {{sites}} and pick the site.": "إن غيّرت رأيك، فافتح {{sites}} واختر الموقع.",
  "More than one account": "أكثر من حساب",
  "Each site stays with the account it signed in with.": "يبقى كل موقع مع الحساب الذي سجّل الدخول به.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "لاستخدام حساب آخر هناك، بدّل الحساب أعلى اللوحة، ثم اضغط على {{reload}}. إن ظل الموقع يعرض الحساب القديم، فسجّل الخروج منه ثم الدخول مرة أخرى.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "تأتي الأسماء والصور من Nostr. لتغييرها، عدّل ملفك الشخصي في أي تطبيق Nostr.",
  "Drag an account to move it up or down the list.": "اسحب حسابًا لتحريكه إلى أعلى القائمة أو أسفلها.",
  "Backing up": "النسخ الاحتياطي",
@@ -826,5 +823,8 @@
  "wants to read your wallet’s recovery phrase": "يريد قراءة عبارة استرداد محفظتك",
  "a recovery phrase": "عبارة استرداد",
  "A recovery phrase": "عبارة استرداد",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "على {{host}}، بدّل إلى {{name}} أو سجّل الدخول به. بعض المواقع تكفيها إعادة التحميل.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "هذه الحسابات غير مسجّلة الدخول هنا. اختيار أحدها يلغي هذا الطلب ويجعله الحساب النشط. بعد ذلك بدّل إليه في الموقع، أو سجّل الدخول به.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "لاستخدام حساب آخر هناك، بدّل الحساب أعلى اللوحة، ثم اضغط على {{reload}}. إن ظل الموقع يعرض الحساب القديم، فبدّل الحساب هناك أو سجّل الدخول بالحساب الجديد."
 }

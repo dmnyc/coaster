@@ -88,7 +88,6 @@
  "Pay from a different account": "Zapłać z innego konta",
  "Use a different account": "Użyj innego konta",
  "Use {{name}} for all further payments on this site": "Użyj {{name}} do wszystkich kolejnych płatności w tej witrynie",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Te konta nie są tu zalogowane. Wybranie jednego z nich anuluje to żądanie, a wybrane konto stanie się aktywne. Potem wyloguj się z witryny i zaloguj ponownie.",
  "Keep signing as {{name}} for 30 minutes.": "Podpisuj dalej jako {{name}} przez 30 minut.",
  "Keep signing future versions of “{{d}}” without asking.": "Podpisuj dalej przyszłe wersje „{{d}}” bez pytania.",
  "Keep signing future {{kind}} events without asking.": "Podpisuj dalej przyszłe zdarzenia rodzaju {{kind}} bez pytania.",
@@ -402,7 +401,6 @@
  "This tab": "Ta karta",
  "Other sites": "Inne witryny",
  "Signs as {{name}}": "Podpisuje jako {{name}}",
- "To finish, sign out of {{host}} and back in.": "Aby dokończyć, wyloguj się z {{host}} i zaloguj ponownie.",
  "Signs as": "Podpisuje jako",
  "More than one account is signed in here, so Coaster asks each time.": "Zalogowano tu więcej niż jedno konto, więc Coaster pyta za każdym razem.",
  "Site": "Witryna",
@@ -698,7 +696,6 @@
  "To change your mind, open {{sites}} and pick the site.": "Aby zmienić zdanie, otwórz {{sites}} i wybierz witrynę.",
  "More than one account": "Więcej niż jedno konto",
  "Each site stays with the account it signed in with.": "Każda witryna zostaje przy koncie, którym się w niej zalogowano.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "Aby użyć tam innego konta, przełącz je u góry panelu, a potem naciśnij {{reload}}. Jeśli witryna nadal pokazuje stare, wyloguj się z niej i zaloguj ponownie.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "Nazwy i zdjęcia pochodzą z Nostr. Aby je zmienić, edytuj profil w dowolnej aplikacji Nostr.",
  "Drag an account to move it up or down the list.": "Przeciągnij konto, aby przesunąć je w górę lub w dół listy.",
  "Backing up": "Kopie zapasowe",
@@ -774,5 +771,8 @@
  "wants to read your wallet’s recovery phrase": "chce odczytać frazę odzyskiwania Twojego portfela",
  "a recovery phrase": "frazę odzyskiwania",
  "A recovery phrase": "Fraza odzyskiwania",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "W {{host}} przełącz się na {{name}} lub zaloguj się na to konto. Niektóre witryny wystarczy odświeżyć.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Te konta nie są tu zalogowane. Wybranie jednego z nich anuluje to żądanie, a wybrane konto stanie się aktywne. Potem przełącz się na nie w witrynie lub zaloguj się na nie.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Aby użyć tam innego konta, przełącz je u góry panelu, a potem naciśnij {{reload}}. Jeśli witryna nadal pokazuje stare, przełącz tam konto lub zaloguj się na nowe."
 }

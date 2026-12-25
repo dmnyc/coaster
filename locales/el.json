@@ -88,7 +88,6 @@
  "Pay from a different account": "Πληρωμή από διαφορετικό λογαριασμό",
  "Use a different account": "Χρήση άλλου λογαριασμού",
  "Use {{name}} for all further payments on this site": "Χρήση του {{name}} για όλες τις επόμενες πληρωμές σε αυτόν τον ιστότοπο",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Αυτοί οι λογαριασμοί δεν έχουν συνδεθεί εδώ. Αν επιλέξετε έναν, αυτό το αίτημα ακυρώνεται και ο λογαριασμός γίνεται ενεργός. Έπειτα αποσυνδεθείτε από τον ιστότοπο και συνδεθείτε ξανά.",
  "Keep signing as {{name}} for 30 minutes.": "Συνέχιση υπογραφής ως {{name}} για 30 λεπτά.",
  "Keep signing future versions of “{{d}}” without asking.": "Συνέχιση υπογραφής μελλοντικών εκδόσεων του «{{d}}» χωρίς ερώτηση.",
  "Keep signing future {{kind}} events without asking.": "Συνέχιση υπογραφής μελλοντικών συμβάντων {{kind}} χωρίς ερώτηση.",
@@ -382,7 +381,6 @@
  "This tab": "Αυτή η καρτέλα",
  "Other sites": "Άλλοι ιστότοποι",
  "Signs as {{name}}": "Υπογράφει ως {{name}}",
- "To finish, sign out of {{host}} and back in.": "Για να ολοκληρωθεί, αποσυνδεθείτε από το {{host}} και συνδεθείτε ξανά.",
  "Signs as": "Υπογράφει ως",
  "More than one account is signed in here, so Coaster asks each time.": "Εδώ έχουν συνδεθεί περισσότεροι από ένας λογαριασμοί, οπότε το Coaster ρωτά κάθε φορά.",
  "Site": "Ιστότοπος",
@@ -648,7 +646,6 @@
  "To change your mind, open {{sites}} and pick the site.": "Αν αλλάξετε γνώμη, ανοίξτε την καρτέλα {{sites}} και επιλέξτε τον ιστότοπο.",
  "More than one account": "Περισσότεροι από ένας λογαριασμοί",
  "Each site stays with the account it signed in with.": "Κάθε ιστότοπος μένει με τον λογαριασμό με τον οποίο συνδέθηκε.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "Για να χρησιμοποιήσετε εκεί άλλον λογαριασμό, αλλάξτε τον στο πάνω μέρος του πίνακα και πατήστε {{reload}}. Αν ο ιστότοπος δείχνει ακόμη τον παλιό, αποσυνδεθείτε από αυτόν και συνδεθείτε ξανά.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "Τα ονόματα και οι εικόνες προέρχονται από το Nostr. Για να τα αλλάξετε, επεξεργαστείτε το προφίλ σας σε οποιαδήποτε εφαρμογή Nostr.",
  "Drag an account to move it up or down the list.": "Σύρετε έναν λογαριασμό για να τον μετακινήσετε πάνω ή κάτω στη λίστα.",
  "Backing up": "Αντίγραφα ασφαλείας",
@@ -722,5 +719,8 @@
  "wants to read your wallet’s recovery phrase": "θέλει να διαβάσει τη φράση ανάκτησης του πορτοφολιού σας",
  "a recovery phrase": "μια φράση ανάκτησης",
  "A recovery phrase": "Μια φράση ανάκτησης",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Όποιος έχει αυτή τη φράση μπορεί να πάρει τα πάντα από το πορτοφόλι. Επιτρέψτε το μόνο αν χρησιμοποιείτε αυτό το πορτοφόλι σε αυτόν τον ιστότοπο ή το επαναφέρετε εδώ. Αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για την ίδια φράση."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Όποιος έχει αυτή τη φράση μπορεί να πάρει τα πάντα από το πορτοφόλι. Επιτρέψτε το μόνο αν χρησιμοποιείτε αυτό το πορτοφόλι σε αυτόν τον ιστότοπο ή το επαναφέρετε εδώ. Αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για την ίδια φράση.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Στο {{host}}, αλλάξτε σε {{name}} ή συνδεθείτε με αυτόν τον λογαριασμό. Σε ορισμένους ιστοτόπους αρκεί μια επαναφόρτωση.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Αυτοί οι λογαριασμοί δεν έχουν συνδεθεί εδώ. Αν επιλέξετε έναν, αυτό το αίτημα ακυρώνεται και ο λογαριασμός γίνεται ενεργός. Έπειτα αλλάξτε σε αυτόν στον ιστότοπο ή συνδεθείτε με αυτόν.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Για να χρησιμοποιήσετε εκεί άλλον λογαριασμό, αλλάξτε τον στο πάνω μέρος του πίνακα και πατήστε {{reload}}. Αν ο ιστότοπος δείχνει ακόμη τον παλιό, αλλάξτε λογαριασμό εκεί ή συνδεθείτε με τον νέο."
 }

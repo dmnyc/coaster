@@ -31,7 +31,7 @@ async function first({ x, look, T, TOP, row, rowNamed, back, home, tap }) {
   await look('a site, two accounts');
   await x.waitFor(`document.querySelector('${TOP}').innerText.includes(${JSON.stringify(await T('More than one account is signed in here, so Coaster asks each time.'))})`);
   await tap(`[...document.querySelectorAll('${TOP} .menu .option')].find((b) => b.textContent.includes('Tester'))`);
-  await x.waitFor(`document.querySelector('${TOP}').innerText.includes(${JSON.stringify(await T('To finish, sign out of {{host}} and back in.', { host: 'one.test' }))})`);
+  await x.waitFor(`document.querySelector('${TOP}').innerText.includes(${JSON.stringify(await T('On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.', { host: 'one.test', name: 'Tester' }))})`);
   await look('a site, moved');
   await x.evaluate(`document.querySelector('${TOP} .sheet-body').scrollTop = 9999`);
   await look('a site, two accounts, the end');
