@@ -445,8 +445,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap จาก {{name}}",
  "Zap to {{name}}": "Zap ถึง {{name}}",
- "No payments yet.": "ยังไม่มีการชำระเงิน",
- "Payments": "การชำระเงิน",
  "Received": "ได้รับ",
  "Sent": "ส่งแล้ว",
  "Message": "ข้อความ",
@@ -708,5 +706,9 @@
  "Coaster can’t see websites yet.": "Coaster ยังมองไม่เห็นเว็บไซต์",
  "Grant site access so Nostr apps can use your signer.": "ให้สิทธิ์เข้าถึงไซต์เพื่อให้แอป Nostr ใช้ตัวลงนามของคุณได้",
  "Grant access": "ให้สิทธิ์เข้าถึง",
- "You need an email address to sign up.": "ต้องใช้อีเมลในการสมัคร"
+ "You need an email address to sign up.": "ต้องใช้อีเมลในการสมัคร",
+ "Balance": "ยอดคงเหลือ",
+ "Recent transactions": "ธุรกรรมล่าสุด",
+ "No transactions yet.": "ยังไม่มีธุรกรรม",
+ "Download backup sheet": "ดาวน์โหลดแผ่นสำรอง"
 }

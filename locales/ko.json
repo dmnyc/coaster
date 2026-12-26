@@ -445,8 +445,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "{{name}} 님의 Zap",
  "Zap to {{name}}": "{{name}} 님에게 Zap",
- "No payments yet.": "아직 결제가 없어요.",
- "Payments": "결제",
  "Received": "받음",
  "Sent": "보냄",
  "Message": "메시지",
@@ -708,5 +706,9 @@
  "Coaster can’t see websites yet.": "Coaster가 아직 웹사이트를 볼 수 없어요.",
  "Grant site access so Nostr apps can use your signer.": "Nostr 앱이 서명기를 사용할 수 있도록 사이트 접근 권한을 허용하세요.",
  "Grant access": "접근 허용",
- "You need an email address to sign up.": "가입하려면 이메일 주소가 필요해요."
+ "You need an email address to sign up.": "가입하려면 이메일 주소가 필요해요.",
+ "Balance": "잔액",
+ "Recent transactions": "최근 거래",
+ "No transactions yet.": "아직 거래가 없어요.",
+ "Download backup sheet": "백업 시트 다운로드"
 }

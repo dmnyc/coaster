@@ -164,7 +164,10 @@ test('the payments', { timeout: 60000 }, async (t) => {
     await x.evaluate(`document.documentElement.dataset.mode = 'blackout'`);
     await shot('pinned-blackout');
     await x.evaluate(`delete document.documentElement.dataset.mode`);
-    assert.deepEqual({ ...down, words: down.words.replace(/\d+,\d+/, 'N') }, { shown: true, words: 'N sats', top: 0, wide: 0, all: top.all });
+    assert.deepEqual({ ...down, words: down.words.replace(/\d+,\d+/, 'N') }, { shown: true, words: 'N sats', top: 8, wide: -32, all: top.all });
+    await x.evaluate(`document.querySelector('.pinned-balance').click()`);
+    await x.waitFor(`document.querySelector('#view').scrollTop === 0 && getComputedStyle(document.querySelector('.pinned-balance')).visibility === 'hidden'`, 5000);
+    await to(300);
     await x.evaluate(`document.querySelector('.balance .icon-btn').click()`);
     assert.equal((await at()).words, '••• sats');
     await x.evaluate(`document.querySelector('.balance .icon-btn').click()`);

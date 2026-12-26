@@ -73,11 +73,11 @@ test('the backup reminder', { timeout: 60000 }, async (t) => {
     const third = await create();
     await show();
     await x.evaluate(`window.showSaveFilePicker = async () => { throw new DOMException('', 'AbortError'); }`);
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     await sleep(300);
     assert.deepEqual(await unsaved(), [third], 'a canceled download counted');
     await x.evaluate('window.showSaveFilePicker = undefined');
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     await savedSoon(third);
   });
 

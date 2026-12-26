@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "{{name}} kişisinden zap",
  "Zap to {{name}}": "{{name}} kişisine zap",
- "No payments yet.": "Henüz ödeme yok.",
- "Payments": "Ödemeler",
  "Received": "Alındı",
  "Sent": "Gönderildi",
  "Message": "Mesaj",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Coaster henüz web sitelerini göremiyor.",
  "Grant site access so Nostr apps can use your signer.": "Nostr uygulamalarının imzalayıcınızı kullanabilmesi için site erişimi verin.",
  "Grant access": "Erişim ver",
- "You need an email address to sign up.": "Kaydolmak için bir e-posta adresi gerekir."
+ "You need an email address to sign up.": "Kaydolmak için bir e-posta adresi gerekir.",
+ "Balance": "Bakiye",
+ "Recent transactions": "Son işlemler",
+ "No transactions yet.": "Henüz işlem yok.",
+ "Download backup sheet": "Yedek sayfasını indir"
 }

@@ -445,8 +445,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "来自 {{name}} 的 zap",
  "Zap to {{name}}": "给 {{name}} 的 zap",
- "No payments yet.": "还没有付款记录。",
- "Payments": "付款记录",
  "Received": "已收到",
  "Sent": "已发送",
  "Message": "留言",
@@ -708,5 +706,9 @@
  "Coaster can’t see websites yet.": "Coaster 目前还看不到网站。",
  "Grant site access so Nostr apps can use your signer.": "授予网站访问权限，Nostr 应用才能使用你的签名器。",
  "Grant access": "授予权限",
- "You need an email address to sign up.": "注册需要电子邮箱地址。"
+ "You need an email address to sign up.": "注册需要电子邮箱地址。",
+ "Balance": "余额",
+ "Recent transactions": "最近交易",
+ "No transactions yet.": "暂无交易。",
+ "Download backup sheet": "下载备份页"
 }

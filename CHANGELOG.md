@@ -1,7 +1,18 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.0] - 2026-12-26
 
+- **A new look for the tabs.** Accounts, Activity, Sites and Wallet now sit on cards that float over the
+  background. The active account has an outline, with its wallet on the same card.
+- **Your Lightning address is on the Wallet tab.** Press it to copy it, or show its QR code. It appears
+  when your wallet connection includes one. (As in Sidecar.)
+- **The Wallet tab reads more like Sidecar’s:** the balance in the center, arrows on Send and Receive,
+  and received amounts in green. Manage wallet is below the transactions, and says in orange when the
+  wallet isn’t backed up.
+- **The small balance that stays as you scroll the Wallet tab** is a floating card too. Press it to go
+  back to the top. (As in Sidecar.)
+- **A backup sheet for your key.** One page to print or keep, with the key as text and as a QR code. Choose
+  the plain key, or one encrypted with a password. (As in Sidecar.)
 - **Clearer advice for changing account on a site.** Switch to it there or sign in with it, with a
   button to reload the site when it is in front. Picking an account on a site’s page now makes it
   the active one, so the site can’t come back as the old one.
@@ -19,6 +30,7 @@
 - **Coaster says when it can’t see websites,** with a button to grant access. (Firefox lets you decline.)
 - **The lists of apps and wallets open in Coaster’s look and your language.**
 - **Starting with Rizful says you need an email address.**
+- **Sites can name Coaster at sign-in** even when another wallet is installed beside it.
 
 ## [1.0.0] - 2026-12-23
 

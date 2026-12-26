@@ -1,5 +1,5 @@
 'use strict';
-// Backing a key up: the plain or the encrypted form, on screen and as a text file.
+// Backing a key up: the plain or the encrypted form, on screen, on a sheet to print and as a text file.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -53,12 +53,15 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     assert.equal(await opens(nsec), x.me);
     assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('${TOP} .choice label')].map((l) => l.textContent)`), ['nsec', 'ncryptsec']);
     await x.evaluate('window.showSaveFilePicker = undefined');
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     const text = await file('coaster-key-' + npub.slice(0, 12) + '.txt');
     if (process.env.SHOTS) { await x.screenshot(process.env.SHOTS + 'nsec.png', { width: 360, height: 640 }); console.log(text); }
     const lines = text.split('\n');
     assert.ok(lines.includes(nsec) && lines.includes('Public key: ' + npub));
     assert.ok(lines.includes('Account: Eve Private key: nsec1fake'), 'a name added lines of its own');
+    await x.press('PDF', TOP);
+    const sheet = await file('coaster-key-' + npub.slice(0, 12) + '.pdf');
+    assert.ok(sheet.startsWith('%PDF-') && sheet.includes('(' + nsec + ') Tj') && sheet.includes('(' + npub + ') Tj'));
   });
 
   await t.test('the encrypted key asks only for its new password, and takes the plain one away', async () => {
@@ -78,9 +81,13 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false);
     const back = await x.evaluate(`new Promise((res) => { const w = new Worker('nip49-worker.js'); w.onmessage = (e) => res(NostrTools.nip19.nsecEncode(e.data.result)); w.postMessage({ id: 1, op: 'decrypt', args: ['${locked}', 'long password'] }); })`);
     assert.equal(back, nsec);
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     const text = await file('coaster-encrypted-key-' + npub.slice(0, 12) + '.txt');
     assert.ok(text.split('\n').includes(locked) && !text.includes(nsec) && !text.includes('long password'));
+    await x.press('PDF', TOP);
+    const sheet = await file('coaster-encrypted-key-' + npub.slice(0, 12) + '.pdf');
+    assert.ok(locked.match(/.{1,54}/g).every((part) => sheet.includes('(' + part + ') Tj')) && !sheet.includes(nsec) && !sheet.includes('long password'));
+    if (process.env.SHOTS) for (const f of fs.readdirSync(dir)) fs.copyFileSync(path.join(dir, f), process.env.SHOTS + f);
     if (process.env.SHOTS) { await sleep(3500); await x.screenshot(process.env.SHOTS + 'ncryptsec.png', { width: 360, height: 640 }); }
   });
 
@@ -116,14 +123,17 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     await x.waitFor(`!/Key file saved/.test(document.body.textContent)`, 10000); // the last download's message is gone
     const before = fs.readdirSync(dir).length;
     await x.evaluate(`window.showSaveFilePicker = async (o) => { window.__asked = o.suggestedName; throw new DOMException('', 'AbortError'); }`);
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     await x.waitFor('window.__asked');
     await sleep(500);
     assert.equal(fs.readdirSync(dir).length, before);
     assert.equal(await x.evaluate(`/Key file saved/.test(document.body.textContent)`), false);
     await x.evaluate(`window.showSaveFilePicker = async () => ({ createWritable: async () => ({ write: async (b) => { window.__wrote = await b.text(); }, close: async () => {} }) })`);
-    await x.press('Download as a text file', TOP);
+    await x.press('TXT', TOP);
     assert.match(await x.waitFor('window.__wrote'), /ncryptsec1/);
+    await x.evaluate(`window.showSaveFilePicker = async (o) => { window.__asked = JSON.stringify(o); throw new DOMException('', 'AbortError'); }`);
+    await x.press('PDF', TOP);
+    await x.waitFor(`window.__asked.includes('{"application/pdf":[".pdf"]}')`);
   });
 
   await t.test('switching back to nsec drops the passwords, even while they are being used', async () => {

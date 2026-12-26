@@ -37,8 +37,11 @@
     check: 'M20 6L9 17l-5-5',
     plus: 'M12 5v14M5 12h14',
     away: 'M7 17L17 7M8 7h9v9',
+    arrive: 'M17 7L7 17M16 17H7V8',
+    qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v2M14 20h2M18 18h2v2h-2z',
     close: 'M18 6L6 18M6 6l12 12',
     sparkle: 'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z',
+    download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
     copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
     eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
     eyeOff: 'M4 4l16 16M10 5.2A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.8M6.5 6.6A16 16 0 0 0 2 12s4 7 10 7a10 10 0 0 0 5-1.4',
@@ -603,5 +606,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, listUrl, footLabel, twoTaps, choice, frontTab, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copy, copyIcon, copyButton, qr, reveal, dropdown, link, openList, listUrl, footLabel, twoTaps, choice, frontTab, currentHost, siteIcon });
 })();

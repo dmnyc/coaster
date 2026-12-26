@@ -475,8 +475,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap от {{name}}",
  "Zap to {{name}}": "Zap для {{name}}",
- "No payments yet.": "Платежей пока нет.",
- "Payments": "Платежи",
  "Received": "Получено",
  "Sent": "Отправлено",
  "Message": "Сообщение",
@@ -786,5 +784,9 @@
  "Coaster can’t see websites yet.": "Coaster пока не видит сайты.",
  "Grant site access so Nostr apps can use your signer.": "Предоставьте доступ к сайтам, чтобы приложения Nostr могли использовать ваше средство подписи.",
  "Grant access": "Предоставить доступ",
- "You need an email address to sign up.": "Для регистрации нужен адрес электронной почты."
+ "You need an email address to sign up.": "Для регистрации нужен адрес электронной почты.",
+ "Balance": "Баланс",
+ "Recent transactions": "Последние транзакции",
+ "No transactions yet.": "Транзакций пока нет.",
+ "Download backup sheet": "Скачать резервный лист"
 }
