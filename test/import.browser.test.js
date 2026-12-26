@@ -65,6 +65,11 @@ test('looking up the profile of a pasted key', { timeout: 60000 }, async (t) => 
     if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + 'none.png', { width: 360, height: 640 });
   });
 
+  await t.test('a key copied from a sheet in pieces is one key', async () => {
+    await x.evaluate('CoasterUI.closeSheets()');
+    await paste(SK.cal.slice(0, 20) + ' ' + SK.cal.slice(20) + ' ');
+  });
+
   await t.test('a button shows it is working', async () => {
     await x.evaluate(`document.querySelector('.sheet:last-child form').replaceWith(CoasterUI.form({ fields: [], submit: 'Slow', action: () => new Promise((r) => { window.__end = r; }) }))`);
     await x.press('Slow', '.sheet:last-child');

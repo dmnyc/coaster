@@ -455,8 +455,6 @@
  "Zap": "ज़ैप करें",
  "Zap from {{name}}": "{{name}} की ओर से ज़ैप",
  "Zap to {{name}}": "{{name}} को ज़ैप",
- "No payments yet.": "अभी कोई भुगतान नहीं।",
- "Payments": "भुगतान",
  "Received": "प्राप्त हुआ",
  "Sent": "भेजा गया",
  "Message": "संदेश",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Coaster अभी वेबसाइट नहीं देख सकता।",
  "Grant site access so Nostr apps can use your signer.": "साइट एक्सेस दें ताकि Nostr ऐप आपके साइनर का उपयोग कर सकें।",
  "Grant access": "एक्सेस दें",
- "You need an email address to sign up.": "साइन अप करने के लिए ईमेल पता चाहिए।"
+ "You need an email address to sign up.": "साइन अप करने के लिए ईमेल पता चाहिए।",
+ "Balance": "बैलेंस",
+ "Recent transactions": "हाल के लेन-देन",
+ "No transactions yet.": "अभी कोई लेन-देन नहीं।",
+ "Download backup sheet": "बैकअप शीट डाउनलोड करें"
 }

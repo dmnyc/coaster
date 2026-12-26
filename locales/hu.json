@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap tőle: {{name}}",
  "Zap to {{name}}": "Zap neki: {{name}}",
- "No payments yet.": "Még nincsenek fizetések.",
- "Payments": "Fizetések",
  "Received": "Beérkezett",
  "Sent": "Elküldve",
  "Message": "Üzenet",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "A Coaster még nem lát webhelyeket.",
  "Grant site access so Nostr apps can use your signer.": "Adjon webhely-hozzáférést, hogy a Nostr-alkalmazások használhassák az aláírót.",
  "Grant access": "Hozzáférés megadása",
- "You need an email address to sign up.": "A regisztrációhoz e-mail-cím szükséges."
+ "You need an email address to sign up.": "A regisztrációhoz e-mail-cím szükséges.",
+ "Balance": "Egyenleg",
+ "Recent transactions": "Legutóbbi tranzakciók",
+ "No transactions yet.": "Még nincs tranzakció.",
+ "Download backup sheet": "Mentési lap letöltése"
 }

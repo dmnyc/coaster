@@ -23,8 +23,10 @@ const COLORED = `(() => {
 })()`;
 
 // The contrast of every piece of text against what is really behind it: [ratio, text]. Disabled
-// buttons are exempt in WCAG. Placeholders count.
-const CONTRAST = `(() => {
+// buttons are exempt in WCAG. Placeholders count. What shows through a translucent card is `room`,
+// the brightest shade there is, or the page's own color without one.
+const contrast = (room = null) => `(() => {
+  const room = ${JSON.stringify(room)};
   const rgb = (v) => { const m = /rgba?\\(([\\d.]+), ([\\d.]+), ([\\d.]+)(?:, ([\\d.]+))?/.exec(v); return { c: [+m[1], +m[2], +m[3]], a: m[4] === undefined ? 1 : +m[4] }; };
   const lum = (c) => c.map((x) => x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
   const out = [];
@@ -32,9 +34,10 @@ const CONTRAST = `(() => {
     if (!e.getClientRects().length || e.closest('.sr-only, option, [inert]') || e.matches(':disabled')) continue;
     const words = e.matches('input') ? e.placeholder : [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join('');
     if (!words) continue;
-    let b = e;
-    while (b && rgb(getComputedStyle(b).backgroundColor).a === 0) b = b.parentElement;
-    const [x, y] = [lum(rgb(getComputedStyle(e, e.matches('input') ? '::placeholder' : null).color).c), lum(rgb(getComputedStyle(b).backgroundColor).c)].sort((p, q) => q - p);
+    const layers = [];
+    for (let b = e; b; b = b.parentElement) { const l = rgb(getComputedStyle(b).backgroundColor); if (b === document.body && room) l.c = room; if (l.a) layers.push(l); if (l.a === 1) break; }
+    const behind = layers.reduceRight((under, l) => l.c.map((v, i) => v * l.a + under[i] * (1 - l.a)), [0, 0, 0]);
+    const [x, y] = [lum(rgb(getComputedStyle(e, e.matches('input') ? '::placeholder' : null).color).c), lum(behind)].sort((p, q) => q - p);
     out.push([(x + 0.05) / (y + 0.05), words.slice(0, 40), !!e.closest('.name, .avatar')]);
   }
   return out;
@@ -82,9 +85,9 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
 
   // Every screen: enough contrast to read, and in Blackout no more than that needs.
   let people = 0;
-  const check = async (where, blackout = true) => {
+  const check = async (where, blackout = true, room = null) => {
     if (blackout) assert.deepEqual(await x.evaluate(COLORED), [], where);
-    const all = await x.evaluate(CONTRAST);
+    const all = await x.evaluate(contrast(room));
     assert.ok(all.length > 2, where + ': nothing was measured');
     assert.deepEqual(all.filter(([r]) => r < 4.5), [], where + ': too faint');
     if (!blackout) return;
@@ -92,10 +95,14 @@ test('Dimmed and Blackout', { timeout: 60000 }, async (t) => {
     assert.deepEqual(all.filter(([r, , person]) => person && r < 10), [], where + ': a name too dark to see');
     people += all.filter((a) => a[2]).length;
   };
-  await check('Dimmed', false);
   const lit = await brightest(x);
   console.log('candle', JSON.stringify(lit));
   readable(lit, 'by the candle');
+  for (const tab of ['Sites', 'Activity', 'Wallet', 'Accounts']) {
+    await x.press(tab, '.tabs');
+    await sleep(400);
+    await check('Dimmed ' + tab, false, lit.rgb);
+  }
 
   await x.evaluate(`document.querySelector('.icon-btn[title="Settings"]').click()`);
   await x.evaluate(`[...document.querySelectorAll('.sheet .choice label')].find((l) => l.textContent === 'Blackout').click()`);

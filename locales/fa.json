@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap از {{name}}",
  "Zap to {{name}}": "Zap به {{name}}",
- "No payments yet.": "هنوز پرداختی نیست.",
- "Payments": "پرداخت‌ها",
  "Received": "دریافتی",
  "Sent": "ارسالی",
  "Message": "پیام",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Coaster هنوز نمی‌تواند وب‌سایت‌ها را ببیند.",
  "Grant site access so Nostr apps can use your signer.": "دسترسی به سایت‌ها را بدهید تا برنامه‌های Nostr بتوانند از امضاکنندهٔ شما استفاده کنند.",
  "Grant access": "اعطای دسترسی",
- "You need an email address to sign up.": "برای ثبت‌نام به یک نشانی ایمیل نیاز دارید."
+ "You need an email address to sign up.": "برای ثبت‌نام به یک نشانی ایمیل نیاز دارید.",
+ "Balance": "موجودی",
+ "Recent transactions": "تراکنش‌های اخیر",
+ "No transactions yet.": "هنوز تراکنشی نیست.",
+ "Download backup sheet": "دانلود برگهٔ پشتیبان"
 }

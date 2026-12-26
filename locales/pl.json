@@ -475,8 +475,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap od {{name}}",
  "Zap to {{name}}": "Zap dla {{name}}",
- "No payments yet.": "Nie ma jeszcze płatności.",
- "Payments": "Płatności",
  "Received": "Otrzymano",
  "Sent": "Wysłano",
  "Message": "Wiadomość",
@@ -786,5 +784,9 @@
  "Coaster can’t see websites yet.": "Coaster nie widzi jeszcze witryn.",
  "Grant site access so Nostr apps can use your signer.": "Przyznaj dostęp do witryn, aby aplikacje Nostr mogły używać twojego podpisującego.",
  "Grant access": "Przyznaj dostęp",
- "You need an email address to sign up.": "Do rejestracji potrzebny jest adres e-mail."
+ "You need an email address to sign up.": "Do rejestracji potrzebny jest adres e-mail.",
+ "Balance": "Saldo",
+ "Recent transactions": "Ostatnie transakcje",
+ "No transactions yet.": "Brak transakcji.",
+ "Download backup sheet": "Pobierz arkusz kopii zapasowej"
 }

@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap מאת {{name}}",
  "Zap to {{name}}": "Zap אל {{name}}",
- "No payments yet.": "עדיין אין תשלומים.",
- "Payments": "תשלומים",
  "Received": "התקבל",
  "Sent": "נשלח",
  "Message": "הודעה",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Coaster עדיין לא רואה אתרים.",
  "Grant site access so Nostr apps can use your signer.": "אפשרו גישה לאתרים כדי שאפליקציות Nostr יוכלו להשתמש בחותם שלכם.",
  "Grant access": "מתן גישה",
- "You need an email address to sign up.": "כדי להירשם צריך כתובת אימייל."
+ "You need an email address to sign up.": "כדי להירשם צריך כתובת אימייל.",
+ "Balance": "יתרה",
+ "Recent transactions": "עסקאות אחרונות",
+ "No transactions yet.": "עדיין אין עסקאות.",
+ "Download backup sheet": "הורדת דף הגיבוי"
 }

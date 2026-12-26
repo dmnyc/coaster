@@ -81,7 +81,7 @@
     if (seen && accounts.some((a) => !seen.has(a.pubkey))) unfold();
     seen = new Set(accounts.map((a) => a.pubkey));
     if (!accounts.length) return [h('h2', null, t('Add your first account')), ...addChoices(app)];
-    const list = h('ul.list');
+    const list = h('ul.list.cards');
     const rows = accounts.map((a) => {
       const on = a.pubkey === activePubkey;
       const press = h('button.item-main', { 'aria-pressed': String(on) }, ...who(a), on ? icon('check') : null);
@@ -325,15 +325,21 @@
   }
   function keyView(app, a, key, locked, expired) {
     const saved = () => app.keysSaved([a.pubkey]).catch(UI.fault);
-    const save = h('button', {
+    const save = (label, what, ending, type, make) => h('button.icon-label', {
+      title: what,
       onclick: async () => {
-        const how = await saveText(keyFile(a, key, locked), 'coaster-' + (locked ? 'encrypted-' : '') + 'key-' + npubOf(a).slice(0, 12) + '.txt').catch(UI.fault);
-        if (how) { saved(); UI.toast(tSec('Key file saved')); }
+        try {
+          const name = 'coaster-' + (locked ? 'encrypted-' : '') + 'key-' + npubOf(a).slice(0, 12) + ending;
+          if (await saveFile(new Blob([make()], { type }), name)) { saved(); UI.toast(tSec('Key file saved')); }
+        } catch (e) { UI.fault(e); }
       },
-    }, tSec('Download as a text file'));
+    }, icon('download'), h('span', null, label));
+    const sheetFile = () => self.CoasterKeySheet.build({ key, locked, npub: npubOf(a), name: nameOf(a), paper: self.CoasterKeySheet.paperFor(navigator.language) });
+    const files = h('div.buttons', null, save('PDF', t('Download backup sheet'), '.pdf', 'application/pdf', sheetFile),
+      save('TXT', tSec('Download as a text file'), '.txt', 'text/plain;charset=utf-8', () => keyFile(a, key, locked)));
     return [
       h('div.block', null, h('div.block-label', null, locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)')),
-        UI.reveal(key, { label: locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)'), secretName: locked ? '' : tSec('Private key'), copyLabel: tSec('Copy key'), hint: tSec('Scan to sign in on a mobile client that supports QR login.'), onCopied: saved, extra: save, expired })),
+        UI.reveal(key, { label: locked ? tSec('Encrypted key (ncryptsec)') : tSec('Private key (nsec)'), secretName: locked ? '' : tSec('Private key'), copyLabel: tSec('Copy key'), hint: tSec('Scan to sign in on a mobile client that supports QR login.'), onCopied: saved, extra: files, expired })),
       h('p.note', null, locked ? tSec('Keep the key and its password in different places.') : tSec('Never send the key or its file to anyone, not even by email to yourself.')),
     ];
   }
@@ -350,11 +356,10 @@
   }
   // Asks where to put it, where the browser can: Downloads is often copied to a cloud drive.
   // False when the person changed their mind.
-  async function saveText(words, filename) {
-    const blob = new Blob([words], { type: 'text/plain;charset=utf-8' });
+  async function saveFile(blob, filename) {
     if (typeof window.showSaveFilePicker === 'function') {
       try {
-        const file = await window.showSaveFilePicker({ suggestedName: filename, types: [{ accept: { 'text/plain': ['.txt'] } }] });
+        const file = await window.showSaveFilePicker({ suggestedName: filename, types: [{ accept: { [blob.type.split(';')[0]]: [filename.slice(filename.lastIndexOf('.'))] } }] });
         const w = await file.createWritable();
         await w.write(blob);
         await w.close();
@@ -410,7 +415,7 @@
         fields: [field(tSec('Private key'), key, tSec('nsec, ncryptsec or hex')), passField],
         submit: t('Continue'),
         action: async () => {
-          let value = key.value.trim();
+          let value = key.value.replace(/\s+/g, ''); // copied from a sheet, an encrypted key comes in pieces
           if (/^ncryptsec1/i.test(value)) value = await openEncryptedKey(value, pass.value);
           const pubkey = pubkeyOfSecret(value);
           if (!pubkey) return tSec('That is not a private key.');

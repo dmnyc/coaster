@@ -23,6 +23,7 @@
   --muted: #d5c3af;
   --accent: #ea772f;
   --accent-press: #f08c4c;
+  --due: #ec8849;      /* the accent as small words on a card, by the candle */
   --on-accent: #18181b;
   --tint: #42291a;
   --red: #ffa394;
@@ -31,6 +32,11 @@
   --wash: rgb(248 235 218 / .13); /* a shape behind an arrow, with the room showing through */
   --wash-press: rgb(248 235 218 / .22);
   --well: rgb(0 0 0 / .3);          /* sunk into a card */
+  --card: rgb(38 27 19 / .6);       /* a card on the Accounts, Activity, Sites and Wallet tabs, with the room showing through */
+  --card-hover: rgb(58 43 32 / .6);
+  --card-solid: #261b13;            /* one that passes over others, or a ring cut out of one */
+  --card-on: var(--accent);
+  --lift: 0 8px 20px rgb(0 0 0 / .38), inset 0 1px 0 rgb(248 235 218 / .06);
   --scrim: rgb(8 5 3 / .66);        /* over the panel, behind a card */
   --room:
     radial-gradient(42vmax 34vmax at 90% 103%, rgb(255 178 84 / .13), rgb(248 140 52 / .06) 45%, transparent),
@@ -55,6 +61,7 @@
   --muted: #7b7b7b;
   --accent: #7b7b7b;
   --accent-press: #8c8c8c;
+  --due: #7b7b7b;
   --on-accent: #000;
   --tint: #0c0c0c;
   --red: #7b7b7b;
@@ -62,6 +69,11 @@
   --green: #7b7b7b;
   --wash: rgb(255 255 255 / .08);
   --wash-press: rgb(255 255 255 / .13);
+  --card: #0c0c0c;
+  --card-hover: #0f0f0f;
+  --card-solid: #0c0c0c;
+  --card-on: var(--edge);
+  --lift: none;
   --scrim: rgb(0 0 0 / .7);
   /* The candle is out. Only a trace of the tile is left, no lighter than --raised. */
   --room: radial-gradient(120vmax 110vmax at 88% 104%, rgb(0 0 0 / .86), rgb(0 0 0 / .97) 80%), url(textures/penny-tile.svg);
@@ -455,6 +467,7 @@ h2 + p { margin-top: 6px; }
 .icon-more { stroke-width: 3; }
 .icon-label { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .icon-label .icon { width: 18px; height: 18px; }
+.buttons > .buttons { margin-top: 0; flex-wrap: nowrap; }
 .card-close { display: block; width: 100%; margin-top: 8px; border: 0; color: var(--muted); }
 .box:has([data-cancel], [data-done]) .card-close { display: none; }
 .box-body > .note + .reveal { margin-top: 12px; }
@@ -474,10 +487,33 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .invoice-text { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
 :is(.secret-text, .invoice-text) { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
 
+/* What the tabs show floats over the room on cards: a list on one, with a line between its rows,
+   and each account on its own. */
+#view .list:not(.cards), .cards > .item, .balance, .address-line > button, .wallet-rows > .row-link { border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--lift); }
+#view .list:not(.cards) { overflow: hidden; }
+#view .item, .wallet-rows > .row-link { margin-inline: 0; width: 100%; }
+#view .item::after { inset-inline: 0; }
+#view .cards { display: flex; flex-direction: column; gap: 10px; }
+#view .cards > .item::after, .wallet-rows > .row-link::after { content: none; }
+#view .item-main { padding-inline: 12px; }
+#view .cards .item-main { border-radius: 13px; }
+#view .item > .item-actions { margin-inline-end: 4px; }
+#view .cards > .item.on { border-color: var(--card-on); }
+#view .item:has(button.item-main:hover), .address-line > button:hover, .wallet-rows > .row-link:hover { background: var(--card-hover); }
+#view .cards > .item.dragging { background: var(--card-solid); border-radius: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+/* Between two cards. */
+#view .cards > .item::before { inset-inline: 0; top: -8px; }
+#view .cards > .land-after::before { top: auto; bottom: -8px; }
+#view .group:not(:first-child) { margin: 22px 0 8px; }
+#view .group:first-child { margin-bottom: 8px; }
+#view .stack .avatar + .avatar { box-shadow: 0 0 0 2px var(--card-solid); }
+.cards + .more[hidden] + .foot-btn { margin-top: 12px; }
+#view .way-badge { border-color: var(--card-solid); }
+
 /* ---- wallet ---- */
-/* Inside the active account's row, starting where its name does. */
+/* Inside the active account's card, under a line. */
 .item:has(> .wallet-line:not([hidden])) { flex-wrap: wrap; }
-.wallet-line { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 0 12px; padding-inline: 68px 16px; }
+.wallet-line { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-inline: 12px; padding-block: 8px; border-top: 1px solid var(--line); }
 .wallet-line .balance-amount { flex: 1; min-width: 0; min-height: 36px; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; font-size: 13px; text-align: start; }
 .wallet-line .balance-amount:hover { background: none; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
 /* A very large balance drops "sats" to a second line; the number itself is never broken. */
@@ -500,7 +536,7 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .tx .item-main > .icon { width: 16px; height: 16px; margin-inline-start: -6px; color: var(--muted); transition: transform .15s; }
 .tx [aria-expanded="true"] > .icon { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .tx .item-main > .icon { transition: none; } }
-.tx-details { flex: 0 0 100%; min-width: 0; padding: 0 16px 12px; font-size: 13px; }
+.tx-details { flex: 0 0 100%; min-width: 0; padding: 0 12px 12px; font-size: 13px; }
 .tx-details .row-key { flex-basis: 96px; }
 .tx-details .row { align-items: baseline; }
 .tx-details .icon-btn { margin-block: -9px; margin-inline-end: -8px; }
@@ -513,18 +549,45 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .tx-details .row-val .npub-row { justify-content: space-between; margin: 0; }
 .wallet-line .note { flex: 0 0 100%; }
 .wallet-line .note:empty { display: none; }
-.wallet-rows { margin-top: 16px; }
+.wallet-rows { margin-top: 14px; }
+.due { color: var(--due); font-weight: 500; }
+.history { margin-top: 22px; }
+.moves { margin-top: 12px; }
+.moves > button { display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--lift); }
+.moves > button:not(.primary) { background: var(--card); }
+.moves > button:not(.primary):hover { background: var(--card-hover); }
+.moves .icon { width: 17px; height: 17px; }
+.address-line { display: flex; gap: 8px; }
+.address-line > button { min-height: 44px; }
+.address-line .icon-btn { flex: none; width: 44px; }
+.address-copy { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-weight: 500; }
+.address-copy > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sign { flex: none; display: flex; color: var(--accent); }
+.sign .icon { width: 15px; height: 15px; }
+.sign .icon-zap { fill: currentColor; stroke: none; }
+.address-code { margin-top: 12px; }
 .disclaimer { margin-top: 18px; font-size: 12px; text-align: center; }
 .backup-state { display: flex; align-items: center; gap: 10px; min-height: 24px; margin-bottom: 8px; font-weight: 600; }
-.balance { display: flex; align-items: center; justify-content: space-between; }
-/* Takes no room of its own, so nothing on the page moves when it comes and goes. */
-.pinned { position: sticky; top: -16px; z-index: 1; height: 0; margin-inline: -16px; }
-.pinned-balance { padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 500; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .15s, transform .15s, visibility .15s; }
+/* The number has the whole width of the card, under the buttons in its corners. */
+.balance { text-align: center; display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; justify-items: center; padding: 8px 8px 16px; }
+.balance > strong { font-size: 38px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.balance > .long { font-size: 26px; }
+.balance > strong, .balance > strong + .note { grid-column: 1 / -1; }
+/* A small card of its own, as in Sidecar. Takes no room, so nothing on the page moves when it comes
+   and goes. Solid, since the page passes under it. */
+.pinned { position: sticky; top: -8px; z-index: 1; height: 0; }
+.pinned-balance { padding: 7px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-solid); box-shadow: var(--lift); font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .15s, transform .15s, visibility .15s; }
+.pinned-balance:hover { background: linear-gradient(var(--card-hover) 0 0) var(--card-solid); }
+/* The page fades out behind it, not in slivers above it. */
+.pinned::before { content: ''; position: absolute; inset: -8px -16px auto; height: 38px; background: linear-gradient(var(--deep) 40%, transparent); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.pinned.shown::before { opacity: 1; }
+.pinned-balance { position: relative; }
 .pinned.shown .pinned-balance { opacity: 1; visibility: visible; transform: none; }
-.pinned-balance strong { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .pinned-balance { transition: none; } }
+.pinned-balance strong { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .pinned-balance, .pinned::before { transition: none; } }
 .balance-amount, .amount { font-size: 16px; font-weight: 500; }
 .balance-amount strong, .amount strong { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tx-amount.in { color: var(--green); }
 .tx-amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* The number is the size it is on the Accounts tab. */

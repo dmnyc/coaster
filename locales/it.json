@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap da {{name}}",
  "Zap to {{name}}": "Zap a {{name}}",
- "No payments yet.": "Ancora nessun pagamento.",
- "Payments": "Pagamenti",
  "Received": "Ricevuto",
  "Sent": "Inviato",
  "Message": "Messaggio",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Coaster non può ancora vedere i siti web.",
  "Grant site access so Nostr apps can use your signer.": "Concedi l’accesso ai siti così le app Nostr possono usare il tuo strumento di firma.",
  "Grant access": "Concedi l’accesso",
- "You need an email address to sign up.": "Per registrarsi serve un indirizzo email."
+ "You need an email address to sign up.": "Per registrarsi serve un indirizzo email.",
+ "Balance": "Saldo",
+ "Recent transactions": "Transazioni recenti",
+ "No transactions yet.": "Ancora nessuna transazione.",
+ "Download backup sheet": "Scarica il foglio di backup"
 }

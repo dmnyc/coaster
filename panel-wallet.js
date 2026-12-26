@@ -73,8 +73,8 @@
       box.replaceChildren(
         h('button.balance-amount', { title: t('Open wallet'), onclick: () => app.show('wallet') }, h('span', null, ...view.words), icon('next')),
         view.eye,
-        iconButton('up', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
-        iconButton('down', t('Receive'), () => receiveSheet(app, pubkey, memory.meta, refresh), 'go'),
+        iconButton('away', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
+        iconButton('arrive', t('Receive'), () => receiveSheet(app, pubkey, memory.meta, refresh), 'go'),
         note);
     };
     app.onWallet = refresh;
@@ -188,24 +188,53 @@
   setInterval(() => { if (inView()) watching.poll(); }, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (inView() && Date.now() - (watching.memory.askedAt || 0) > POLL_MS) watching.poll(); });
 
+  // Where to be paid, as in Sidecar: a press copies it, and the button beside it shows its code below.
+  function addressLine(address) {
+    const words = h('span', { dir: 'ltr' }, address);
+    const sign = h('span.sign', null, icon('zap'));
+    let timer = null;
+    const press = h('button.address-copy', { title: t('Copy address'), onclick: async () => {
+      try { await UI.copy(address); } catch (_) { UI.toast(t('Couldn’t copy'), 'error'); return; }
+      words.textContent = t('Copied');
+      sign.replaceChildren(icon('check'));
+      UI.say(t('Copied'));
+      clearTimeout(timer);
+      timer = setTimeout(() => { words.textContent = address; sign.replaceChildren(icon('zap')); }, 1500);
+    } }, sign, words);
+    const code = h('div.address-code', { hidden: true });
+    const turn = iconButton('qr', t('Show QR code'), () => {
+      if (!code.firstChild) code.append(UI.qr('lightning:' + address, t('QR code of your Lightning address'), 'logo'));
+      code.hidden = !code.hidden;
+      turn.setAttribute('aria-expanded', String(!code.hidden));
+    });
+    turn.setAttribute('aria-expanded', 'false');
+    return [h('h2.group', null, t('Lightning address')), h('div.address-line', null, press, turn), code];
+  }
+
   function wallet(app, pubkey, meta, reload) {
     const note = h('p.note', { role: 'status' });
-    const list = h('div');
+    const list = h('div.history');
     const memory = remember(pubkey);
     if (memory.sats == null && meta.sats != null) memory.sats = meta.sats;
     const saved = link(t('Manage wallet'), () => manageSheet(app, pubkey, meta, memory, showSaved, reload), ' ');
-    const showSaved = () => { saved.querySelector('.row-link-detail').textContent = backupWords(memory.backup); };
+    const showSaved = () => {
+      const detail = saved.querySelector('.row-link-detail');
+      detail.textContent = backupWords(memory.backup);
+      detail.classList.toggle('due', !!memory.backup && /^(none|stale)$/.test(memory.backup.state));
+    };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
-    // The balance again, small, once the page has scrolled past the big one.
+    // The balance again, small, once the page has scrolled past the big one. A press goes back up to it.
     const small = h('strong');
+    const toTop = () => document.getElementById('view').scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-    const pinned = h('div.pinned', { 'aria-hidden': 'true' }, h('div.pinned-balance', null, h('span', null, before, small, after)));
+    const pinned = h('div.pinned', { 'aria-hidden': 'true' }, h('div.pinned-balance', { onclick: toTop }, h('span', null, before, small, after)));
     const view = balance(app, memory, (money) => {
       small.textContent = view.words[1].textContent;
+      view.words[1].classList.toggle('long', small.textContent.length > 10);
       if (memory.history) history(app, list, memory, money);
     });
-    const big = h('div.balance', null, h('div.balance-amount', null, ...view.words), h('div.item-actions', null, view.eye, iconButton('refresh', t('Refresh'), () => refresh())));
+    const big = h('div.balance', null, view.eye, h('span.note', null, t('Balance')), iconButton('refresh', t('Refresh'), () => refresh()), view.words[1], h('span.note', null, (before + after).trim()));
     new IntersectionObserver(([e]) => pinned.classList.toggle('shown', !e.isIntersecting && e.rootBounds !== null && e.boundingClientRect.bottom <= e.rootBounds.top + 1), { root: document.getElementById('view') }).observe(big);
     const refresh = async () => {
       const [b, tx] = await Promise.allSettled([readBalance(pubkey, memory), send('COASTER_WALLET_HISTORY', { pubkey })]);
@@ -228,9 +257,10 @@
       pinned,
       big,
       note,
-      h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(app, pubkey, meta, refresh) }, t('Receive'))),
-      h('div.rows.wallet-rows', null, saved),
+      h('div.buttons.moves', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, icon('away'), t('Send')), h('button', { onclick: () => receiveSheet(app, pubkey, meta, refresh) }, icon('arrive'), t('Receive'))),
+      ...(meta.lud16 ? addressLine(meta.lud16) : []),
       list,
+      h('div.wallet-rows', null, saved),
       h('p.note.disclaimer', null, h('strong', null, t('IMPORTANT:')), ' ', t('Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.')),
     ];
   }
@@ -286,11 +316,11 @@
     const now = JSON.stringify([txs, money(1)]);
     if (list.dataset.drawn === now) return;
     list.dataset.drawn = now;
-    if (!txs.length) { list.replaceChildren(h('p.note', null, t('No payments yet.'))); return; }
+    if (!txs.length) { list.replaceChildren(h('p.note', null, t('No transactions yet.'))); return; }
     const opened = memory.opened || (memory.opened = new Set());
     const focused = list.contains(document.activeElement) ? document.activeElement.closest('li').dataset.key : null;
     const rows = txs.map((x) => txRow(app, x, money, opened));
-    list.replaceChildren(h('h2.group', null, t('Payments')), h('ul.list', null, rows.map((r) => r.li)));
+    list.replaceChildren(h('h2.group', null, t('Recent transactions')), h('ul.list', null, rows.map((r) => r.li)));
     rows.forEach((r) => { if (opened.has(r.li.dataset.key)) r.open(); if (r.li.dataset.key === focused) r.head.focus(); });
     const strangers = txs.filter((x) => x.zap && x.zap.pubkey && !app.state.accounts.some((a) => a.pubkey === x.zap.pubkey)).map((x) => x.zap.pubkey);
     self.CoasterProfiles.names(strangers, (pk) => {
@@ -315,7 +345,7 @@
     const head = h('button.item-main', { 'aria-expanded': 'false', onclick: () => (details ? shut() : open()) },
       way,
       h('span.who', null, title, h('span.who-sub', null, x.at ? self.PanelSites.when(x.at * 1000) : '')),
-      h('span.tx-amount', { dir: 'ltr' }, (x.incoming ? '+' : '−') + money(x.sats)), icon('chevron'));
+      h('span.tx-amount' + (x.incoming ? '.in' : ''), { dir: 'ltr' }, (x.incoming ? '+' : '−') + money(x.sats)), icon('chevron'));
     const li = h('li.item.tx', null, head);
     li.dataset.key = rowKey(x);
     const open = () => {

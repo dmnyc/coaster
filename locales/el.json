@@ -455,8 +455,6 @@
  "Zap": "Zap",
  "Zap from {{name}}": "Zap από {{name}}",
  "Zap to {{name}}": "Zap προς {{name}}",
- "No payments yet.": "Καμία πληρωμή ακόμη.",
- "Payments": "Πληρωμές",
  "Received": "Ελήφθη",
  "Sent": "Στάλθηκε",
  "Message": "Μήνυμα",
@@ -734,5 +732,9 @@
  "Coaster can’t see websites yet.": "Το Coaster δεν βλέπει ακόμη ιστότοπους.",
  "Grant site access so Nostr apps can use your signer.": "Παραχωρήστε πρόσβαση σε ιστότοπους ώστε οι εφαρμογές Nostr να χρησιμοποιούν το εργαλείο υπογραφής σας.",
  "Grant access": "Παραχώρηση πρόσβασης",
- "You need an email address to sign up.": "Χρειάζεστε μια διεύθυνση email για να εγγραφείτε."
+ "You need an email address to sign up.": "Χρειάζεστε μια διεύθυνση email για να εγγραφείτε.",
+ "Balance": "Υπόλοιπο",
+ "Recent transactions": "Πρόσφατες συναλλαγές",
+ "No transactions yet.": "Δεν υπάρχουν ακόμη συναλλαγές.",
+ "Download backup sheet": "Λήψη φύλλου αντιγράφου ασφαλείας"
 }
