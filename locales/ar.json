@@ -824,10 +824,15 @@
  "a recovery phrase": "عبارة استرداد",
  "A recovery phrase": "عبارة استرداد",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها.",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "على {{host}}، بدّل إلى {{name}} أو سجّل الدخول به. بعض المواقع تكفيها إعادة التحميل.",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "هذه الحسابات غير مسجّلة الدخول هنا. اختيار أحدها يلغي هذا الطلب ويجعله الحساب النشط. بعد ذلك بدّل إليه في الموقع، أو سجّل الدخول به.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "لاستخدام حساب آخر هناك، بدّل الحساب أعلى اللوحة، ثم اضغط على {{reload}}. إن ظل الموقع يعرض الحساب القديم، فبدّل الحساب هناك أو سجّل الدخول بالحساب الجديد.",
-  "Established at block {{height}}": "تأسس عند الكتلة {{height}}",
-  "Zap effects": "تأثيرات Zap",
-  "Soft lights when a payment goes out or comes in.": "أضواء ناعمة عند إرسال دفعة أو استلامها."
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "على {{host}}، بدّل إلى {{name}} أو سجّل الدخول به. بعض المواقع تكفيها إعادة التحميل.",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "هذه الحسابات غير مسجّلة الدخول هنا. اختيار أحدها يلغي هذا الطلب ويجعله الحساب النشط. بعد ذلك بدّل إليه في الموقع، أو سجّل الدخول به.",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "لاستخدام حساب آخر هناك، بدّل الحساب أعلى اللوحة، ثم اضغط على {{reload}}. إن ظل الموقع يعرض الحساب القديم، فبدّل الحساب هناك أو سجّل الدخول بالحساب الجديد.",
+ "Established at block {{height}}": "تأسس عند الكتلة {{height}}",
+ "Zap effects": "تأثيرات Zap",
+ "Soft lights when a payment goes out or comes in.": "أضواء ناعمة عند إرسال دفعة أو استلامها.",
+ "Locked since your browser closed.": "مقفل منذ إغلاق المتصفح.",
+ "Coaster updated to {{version}}.": "تم تحديث Coaster إلى {{version}}.",
+ "Updated to {{version}}": "تم التحديث إلى {{version}}",
+ "You were on {{version}}.": "كنت تستخدم الإصدار {{version}}.",
+ "See what’s new →": "اطلع على الجديد ←"
 }

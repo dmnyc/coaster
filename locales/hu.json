@@ -720,10 +720,15 @@
  "a recovery phrase": "egy helyreállítási kifejezés",
  "A recovery phrase": "Helyreállítási kifejezés",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Akié ez a kifejezés, az mindent elvihet a tárcából. Csak akkor engedélyezd, ha azt a tárcát ezen az oldalon használod, vagy itt állítod vissza. Ez az oldal ugyanerre a kifejezésre nem kérdez rá többet.",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Itt: {{host}} váltson erre: {{name}}, vagy jelentkezzen be vele. Egyes webhelyeknél elég az újratöltés.",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Ezek a fiókok itt nincsenek bejelentkezve. Ha választ egyet, ez a kérés megszakad, és az a fiók lesz az aktív. Ezután váltson rá a webhelyen, vagy jelentkezzen be vele.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Ha ott másik fiókot szeretne használni, váltson a panel tetején, majd nyomja meg ezt: {{reload}}. Ha a webhely még a régit mutatja, váltson ott fiókot, vagy jelentkezzen be az újjal.",
-  "Established at block {{height}}": "Alapítva: {{height}}. blokk",
-  "Zap effects": "Zap-effektek",
-  "Soft lights when a payment goes out or comes in.": "Lágy fények, amikor fizetés indul vagy érkezik."
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Itt: {{host}} váltson erre: {{name}}, vagy jelentkezzen be vele. Egyes webhelyeknél elég az újratöltés.",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Ezek a fiókok itt nincsenek bejelentkezve. Ha választ egyet, ez a kérés megszakad, és az a fiók lesz az aktív. Ezután váltson rá a webhelyen, vagy jelentkezzen be vele.",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Ha ott másik fiókot szeretne használni, váltson a panel tetején, majd nyomja meg ezt: {{reload}}. Ha a webhely még a régit mutatja, váltson ott fiókot, vagy jelentkezzen be az újjal.",
+ "Established at block {{height}}": "Alapítva: {{height}}. blokk",
+ "Zap effects": "Zap-effektek",
+ "Soft lights when a payment goes out or comes in.": "Lágy fények, amikor fizetés indul vagy érkezik.",
+ "Locked since your browser closed.": "A böngésző bezárása óta zárolva.",
+ "Coaster updated to {{version}}.": "A Coaster frissült: {{version}}.",
+ "Updated to {{version}}": "Frissítve a következő verzióra: {{version}}",
+ "You were on {{version}}.": "Korábbi verzió: {{version}}.",
+ "See what’s new →": "Újdonságok megtekintése →"
 }

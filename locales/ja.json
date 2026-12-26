@@ -694,10 +694,15 @@
  "a recovery phrase": "リカバリーフレーズ",
  "A recovery phrase": "リカバリーフレーズ",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}}で{{name}}に切り替えるか、そのアカウントでサインインしてください。再読み込みだけで済むサイトもあります。",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "ここにはサインインしていないアカウントです。選ぶとこのリクエストはキャンセルされ、そのアカウントが使用中になります。その後、サイトでそのアカウントに切り替えるか、サインインしてください。",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "別のアカウントを使うには、パネル上部で切り替えてから{{reload}}を押します。前のアカウントが表示されたままなら、サイトでアカウントを切り替えるか、新しいアカウントでサインインしてください。",
-  "Established at block {{height}}": "ブロック{{height}}で設立",
-  "Zap effects": "Zapエフェクト",
-  "Soft lights when a payment goes out or comes in.": "支払いの送信時や受け取り時に、やわらかな光を表示します。"
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}}で{{name}}に切り替えるか、そのアカウントでサインインしてください。再読み込みだけで済むサイトもあります。",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "ここにはサインインしていないアカウントです。選ぶとこのリクエストはキャンセルされ、そのアカウントが使用中になります。その後、サイトでそのアカウントに切り替えるか、サインインしてください。",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "別のアカウントを使うには、パネル上部で切り替えてから{{reload}}を押します。前のアカウントが表示されたままなら、サイトでアカウントを切り替えるか、新しいアカウントでサインインしてください。",
+ "Established at block {{height}}": "ブロック{{height}}で設立",
+ "Zap effects": "Zapエフェクト",
+ "Soft lights when a payment goes out or comes in.": "支払いの送信時や受け取り時に、やわらかな光を表示します。",
+ "Locked since your browser closed.": "ブラウザを閉じたためロックされています。",
+ "Coaster updated to {{version}}.": "Coasterが{{version}}に更新されました。",
+ "Updated to {{version}}": "{{version}}に更新しました",
+ "You were on {{version}}.": "以前のバージョンは{{version}}でした。",
+ "See what’s new →": "新機能を見る →"
 }

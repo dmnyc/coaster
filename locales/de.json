@@ -720,10 +720,15 @@
  "a recovery phrase": "eine Wiederherstellungsphrase",
  "A recovery phrase": "Eine Wiederherstellungsphrase",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Wer diese Phrase hat, kann alles aus der Wallet nehmen. Erlaube es nur, wenn du diese Wallet auf dieser Seite nutzt oder sie hier wiederherstellst. Nach derselben Phrase fragt diese Seite nicht mehr.",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Wechsle auf {{host}} zu {{name}} oder melde dich damit an. Bei manchen Websites reicht es, sie neu zu laden.",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Hier nicht angemeldet. Wenn du eines auswählst, wird diese Anfrage abgebrochen und das Konto aktiviert. Wechsle dann auf der Website zu diesem Konto oder melde dich damit an.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Um dort ein anderes Konto zu nutzen, wechsle oben im Panel und drücke dann {{reload}}. Zeigt die Website noch das alte, wechsle dort das Konto oder melde dich mit dem neuen an.",
-  "Established at block {{height}}": "Gegründet bei Block {{height}}",
-  "Zap effects": "Zap-Effekte",
-  "Soft lights when a payment goes out or comes in.": "Sanfte Lichter, wenn eine Zahlung gesendet wird oder eingeht."
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Wechsle auf {{host}} zu {{name}} oder melde dich damit an. Bei manchen Websites reicht es, sie neu zu laden.",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Hier nicht angemeldet. Wenn du eines auswählst, wird diese Anfrage abgebrochen und das Konto aktiviert. Wechsle dann auf der Website zu diesem Konto oder melde dich damit an.",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Um dort ein anderes Konto zu nutzen, wechsle oben im Panel und drücke dann {{reload}}. Zeigt die Website noch das alte, wechsle dort das Konto oder melde dich mit dem neuen an.",
+ "Established at block {{height}}": "Gegründet bei Block {{height}}",
+ "Zap effects": "Zap-Effekte",
+ "Soft lights when a payment goes out or comes in.": "Sanfte Lichter, wenn eine Zahlung gesendet wird oder eingeht.",
+ "Locked since your browser closed.": "Seit dem Schließen deines Browsers gesperrt.",
+ "Coaster updated to {{version}}.": "Coaster wurde auf {{version}} aktualisiert.",
+ "Updated to {{version}}": "Auf {{version}} aktualisiert",
+ "You were on {{version}}.": "Vorher: {{version}}.",
+ "See what’s new →": "Neuigkeiten ansehen →"
 }

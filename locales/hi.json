@@ -720,10 +720,15 @@
  "a recovery phrase": "रिकवरी फ़्रेज़",
  "A recovery phrase": "एक रिकवरी फ़्रेज़",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "जिसके पास यह फ़्रेज़ है, वह वॉलेट का सब कुछ ले सकता है। अनुमति तभी दें जब आप इस साइट पर वह वॉलेट इस्तेमाल करते हों या उसे यहाँ पुनर्स्थापित कर रहे हों। यह साइट इसी फ़्रेज़ के लिए फिर से नहीं पूछेगी।",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} पर {{name}} पर स्विच करें या उससे साइन इन करें। कुछ साइटों को सिर्फ़ रीलोड करना काफ़ी है।",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "ये यहाँ साइन इन नहीं हैं। इनमें से किसी को चुनने पर यह अनुरोध रद्द हो जाएगा और वह अकाउंट सक्रिय हो जाएगा। फिर साइट पर उस अकाउंट पर स्विच करें या उससे साइन इन करें।",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "वहाँ दूसरा अकाउंट इस्तेमाल करने के लिए पैनल में सबसे ऊपर अकाउंट बदलें, फिर {{reload}} दबाएँ। अगर साइट अब भी पुराना अकाउंट दिखाए, तो वहाँ अकाउंट बदलें या नए अकाउंट से साइन इन करें।",
-  "Established at block {{height}}": "ब्लॉक {{height}} पर स्थापित",
-  "Zap effects": "Zap इफ़ेक्ट",
-  "Soft lights when a payment goes out or comes in.": "भुगतान जाने या आने पर हल्की रोशनी।"
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} पर {{name}} पर स्विच करें या उससे साइन इन करें। कुछ साइटों को सिर्फ़ रीलोड करना काफ़ी है।",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "ये यहाँ साइन इन नहीं हैं। इनमें से किसी को चुनने पर यह अनुरोध रद्द हो जाएगा और वह अकाउंट सक्रिय हो जाएगा। फिर साइट पर उस अकाउंट पर स्विच करें या उससे साइन इन करें।",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "वहाँ दूसरा अकाउंट इस्तेमाल करने के लिए पैनल में सबसे ऊपर अकाउंट बदलें, फिर {{reload}} दबाएँ। अगर साइट अब भी पुराना अकाउंट दिखाए, तो वहाँ अकाउंट बदलें या नए अकाउंट से साइन इन करें।",
+ "Established at block {{height}}": "ब्लॉक {{height}} पर स्थापित",
+ "Zap effects": "Zap इफ़ेक्ट",
+ "Soft lights when a payment goes out or comes in.": "भुगतान जाने या आने पर हल्की रोशनी।",
+ "Locked since your browser closed.": "ब्राउज़र बंद होने के बाद से लॉक है।",
+ "Coaster updated to {{version}}.": "Coaster {{version}} में अपडेट हो गया।",
+ "Updated to {{version}}": "{{version}} में अपडेट हो गया",
+ "You were on {{version}}.": "आप पहले {{version}} पर थे।",
+ "See what’s new →": "नया क्या है देखें →"
 }

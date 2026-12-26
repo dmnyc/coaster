@@ -32,8 +32,7 @@ const CONTROL = {
       const state = await KS.unlock(pin);
       await chrome.storage.session.remove(AWAY_SINCE_KEY); // you are here: nothing older counts
       await clearUnlockGuard();
-      bumpAutoLock();
-      announce('unlocked');
+      unlocked();
       return { status: 'ok', state };
     } catch (e) {
       if (!/incorrect pin/i.test(e.message || '')) return { status: 'error', error: e.message };
@@ -52,8 +51,7 @@ const CONTROL = {
       // changePin opens the keystore without loading the accounts, which would count as
       // unlocked and sign nothing. Unlock it properly.
       await KS.unlock(newPin);
-      bumpAutoLock();
-      announce('unlocked');
+      unlocked();
     });
     return true;
   },

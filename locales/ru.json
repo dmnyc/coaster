@@ -772,10 +772,15 @@
  "a recovery phrase": "фразу восстановления",
  "A recovery phrase": "Фраза восстановления",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Любой, у кого есть эта фраза, может забрать всё из кошелька. Разрешайте, только если вы пользуетесь этим кошельком на этом сайте или восстанавливаете его здесь. Об этой же фразе сайт больше не спросит.",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "На {{host}} переключитесь на {{name}} или войдите с этим аккаунтом. Некоторые сайты достаточно перезагрузить.",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Эти аккаунты не входили на этот сайт. Если выбрать один из них, этот запрос будет отменён, а аккаунт станет активным. Затем переключитесь на него на сайте или войдите с ним.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Чтобы использовать там другой аккаунт, переключитесь вверху панели и нажмите «{{reload}}». Если сайт всё ещё показывает старый, смените аккаунт там или войдите с новым.",
-  "Established at block {{height}}": "Основано в блоке {{height}}",
-  "Zap effects": "Эффекты Zap",
-  "Soft lights when a payment goes out or comes in.": "Мягкие огни, когда платёж отправлен или получен."
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "На {{host}} переключитесь на {{name}} или войдите с этим аккаунтом. Некоторые сайты достаточно перезагрузить.",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Эти аккаунты не входили на этот сайт. Если выбрать один из них, этот запрос будет отменён, а аккаунт станет активным. Затем переключитесь на него на сайте или войдите с ним.",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Чтобы использовать там другой аккаунт, переключитесь вверху панели и нажмите «{{reload}}». Если сайт всё ещё показывает старый, смените аккаунт там или войдите с новым.",
+ "Established at block {{height}}": "Основано в блоке {{height}}",
+ "Zap effects": "Эффекты Zap",
+ "Soft lights when a payment goes out or comes in.": "Мягкие огни, когда платёж отправлен или получен.",
+ "Locked since your browser closed.": "Заблокировано после закрытия браузера.",
+ "Coaster updated to {{version}}.": "Coaster обновлён до {{version}}.",
+ "Updated to {{version}}": "Обновлено до {{version}}",
+ "You were on {{version}}.": "Предыдущая версия: {{version}}.",
+ "See what’s new →": "Что нового →"
 }

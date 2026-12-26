@@ -10,7 +10,7 @@
   'use strict';
   const I18N = self.SidecarI18n;
   const { t, tn, tSec } = I18N;
-  const { h, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack, lockup, amountInput } = self.CoasterUI;
+  const { h, whyLocked, icon, send, errorText, unlockProblem, avatar, nameOf, shortNpub, short, num, stack, lockup, amountInput } = self.CoasterUI;
   const Kinds = self.CoasterKinds;
   const RELAX_MS = 30 * 60000;
   const LARGE_WINDOW_MS = 15000; // how long the first press on a large payment stays armed
@@ -264,6 +264,7 @@
     const error = h('p.error', { role: 'alert' });
     const pin = h('input', { type: 'password', autocomplete: 'off', 'data-secret': '', 'aria-label': tSec('PIN or passphrase'), placeholder: tSec('PIN or passphrase') });
     const pinBox = h('div.field', { hidden: !data.needUnlock }, pin);
+    const askPin = () => { pinBox.replaceChildren(whyLocked(), pin); pin.focus({ preventScroll: true }); };
     const approve = h('button.primary', { onclick: () => decide('once') });
     const reject = h('button', { onclick: () => decide('reject') }, data.refused ? t('Close') : single ? t('Reject') : t('Reject all'));
     const off = h('button.link', { onclick: () => decide('disable_invoices') }, tSec('Disable invoices on this site.'));
@@ -512,7 +513,7 @@
     settle();
     if (!data.refused) paintOffer(); // paints the buttons too
     root.replaceChildren(h('div.card', { role: 'dialog', 'aria-label': tSec('Approval') }, body, foot));
-    if (data.needUnlock) pin.focus({ preventScroll: true });
+    if (data.needUnlock) askPin();
 
     return {
       needPin() {
@@ -520,7 +521,7 @@
         data.needUnlock = true;
         pinBox.hidden = false;
         paint();
-        pin.focus({ preventScroll: true });
+        askPin();
       },
       destroy() { clearTimeout(armTimer); pin.value = ''; },
     };

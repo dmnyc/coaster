@@ -720,10 +720,15 @@
  "a recovery phrase": "bir kurtarma ifadesi",
  "A recovery phrase": "Bir kurtarma ifadesi",
  "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Bu ifadeye sahip olan herkes cüzdandaki her şeyi alabilir. Yalnızca o cüzdanı bu sitede kullanıyorsanız veya burada geri yüklüyorsanız izin verin. Bu site aynı ifade için bir daha sormayacak.",
-  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} sitesinde {{name}} hesabına geçin veya o hesapla oturum açın. Bazı siteler için yeniden yüklemek yeterlidir.",
-  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Bunlar burada oturum açmamış. Birini seçerseniz bu istek iptal edilir ve o hesap etkin olur. Ardından sitede o hesaba geçin veya o hesapla oturum açın.",
-  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Orada başka bir hesap kullanmak için panelin üstünden hesabı değiştirin, ardından {{reload}} düğmesine basın. Site hâlâ eskisini gösteriyorsa orada hesabı değiştirin veya yeni hesapla oturum açın.",
-  "Established at block {{height}}": "{{height}}. blokta kuruldu",
-  "Zap effects": "Zap efektleri",
-  "Soft lights when a payment goes out or comes in.": "Bir ödeme gönderildiğinde veya alındığında yumuşak ışıklar."
+ "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} sitesinde {{name}} hesabına geçin veya o hesapla oturum açın. Bazı siteler için yeniden yüklemek yeterlidir.",
+ "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Bunlar burada oturum açmamış. Birini seçerseniz bu istek iptal edilir ve o hesap etkin olur. Ardından sitede o hesaba geçin veya o hesapla oturum açın.",
+ "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Orada başka bir hesap kullanmak için panelin üstünden hesabı değiştirin, ardından {{reload}} düğmesine basın. Site hâlâ eskisini gösteriyorsa orada hesabı değiştirin veya yeni hesapla oturum açın.",
+ "Established at block {{height}}": "{{height}}. blokta kuruldu",
+ "Zap effects": "Zap efektleri",
+ "Soft lights when a payment goes out or comes in.": "Bir ödeme gönderildiğinde veya alındığında yumuşak ışıklar.",
+ "Locked since your browser closed.": "Tarayıcınız kapandığı için kilitlendi.",
+ "Coaster updated to {{version}}.": "Coaster {{version}} sürümüne güncellendi.",
+ "Updated to {{version}}": "{{version}} sürümüne güncellendi",
+ "You were on {{version}}.": "Önceki sürüm: {{version}}.",
+ "See what’s new →": "Yenilikleri gör →"
 }

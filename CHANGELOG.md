@@ -11,6 +11,9 @@
   page when a site’s payment goes out. Turn them off in Settings. Blackout has none.
 - **About** shows its creator’s current name, the Bitcoin block Coaster was started at, and the commit
   it was built from.
+- **Coaster says why it’s locked** after an update, or after your browser closed with auto-lock on
+  Never: on the lock screen, and beside the PIN on an approval. (As in Sidecar.)
+- **A card after each update** says which version you have and links to what’s new. (As in Sidecar.)
 
 ## [1.0.0] - 2026-12-23
 
