@@ -18,7 +18,7 @@ Website: [sidecar.top/coaster](https://sidecar.top/coaster) ·
 
 Chrome 116 or later: `chrome://extensions`, turn on Developer mode, Load unpacked, choose this
 folder. Firefox 128 or later: `about:debugging#/runtime/this-firefox`, Load Temporary Add-on,
-choose `manifest.json`.
+choose `manifest.json`. To have About show the commit, run `node scripts/stamp-version.mjs` first.
 
 ## Working on it
 

@@ -88,7 +88,6 @@
  "Pay from a different account": "Payer depuis un autre compte",
  "Use a different account": "Utiliser un autre compte",
  "Use {{name}} for all further payments on this site": "Utiliser {{name}} pour tous les prochains paiements sur ce site",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "Non connectés ici. En choisir un annule cette demande et active ce compte. Déconnectez-vous ensuite du site, puis reconnectez-vous.",
  "Keep signing as {{name}} for 30 minutes.": "Continuer à signer en tant que {{name}} pendant 30 minutes.",
  "Keep signing future versions of “{{d}}” without asking.": "Continuer à signer les futures versions de « {{d}} » sans confirmation.",
  "Keep signing future {{kind}} events without asking.": "Continuer à signer les futurs événements {{kind}} sans confirmation.",
@@ -382,7 +381,6 @@
  "This tab": "Cet onglet",
  "Other sites": "Autres sites",
  "Signs as {{name}}": "Signe en tant que {{name}}",
- "To finish, sign out of {{host}} and back in.": "Pour terminer, déconnectez-vous de {{host}}, puis reconnectez-vous.",
  "Signs as": "Signe en tant que",
  "More than one account is signed in here, so Coaster asks each time.": "Plusieurs comptes sont connectés ici, Coaster demande donc à chaque fois.",
  "Site": "Site",
@@ -648,7 +646,6 @@
  "To change your mind, open {{sites}} and pick the site.": "Pour changer d’avis, ouvrez {{sites}} et choisissez le site.",
  "More than one account": "Plusieurs comptes",
  "Each site stays with the account it signed in with.": "Chaque site garde le compte avec lequel il s’est connecté.",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "Pour y utiliser un autre compte, changez-en en haut du panneau, puis appuyez sur {{reload}}. Si le site affiche encore l’ancien, déconnectez-vous-en, puis reconnectez-vous.",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "Les noms et les images viennent de Nostr. Pour les changer, modifiez votre profil dans n’importe quelle app Nostr.",
  "Drag an account to move it up or down the list.": "Faites glisser un compte pour le monter ou le descendre dans la liste.",
  "Backing up": "Sauvegarder",
@@ -722,5 +719,11 @@
  "wants to read your wallet’s recovery phrase": "veut lire la phrase de récupération de votre portefeuille",
  "a recovery phrase": "une phrase de récupération",
  "A recovery phrase": "Une phrase de récupération",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Quiconque possède cette phrase peut prendre tout ce que contient le portefeuille. Autorisez-le seulement si vous utilisez ce portefeuille sur ce site ou si vous le restaurez ici. Ce site ne vous redemandera pas la même phrase."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Quiconque possède cette phrase peut prendre tout ce que contient le portefeuille. Autorisez-le seulement si vous utilisez ce portefeuille sur ce site ou si vous le restaurez ici. Ce site ne vous redemandera pas la même phrase.",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "Sur {{host}}, passez à {{name}} ou connectez-vous avec ce compte. Pour certains sites, il suffit de recharger la page.",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "Non connectés ici. En choisir un annule cette demande et active ce compte. Passez ensuite à ce compte sur le site, ou connectez-vous avec.",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "Pour y utiliser un autre compte, changez-en en haut du panneau, puis appuyez sur {{reload}}. Si le site affiche encore l’ancien, changez-y de compte ou connectez-vous avec le nouveau.",
+  "Established at block {{height}}": "Créé au bloc {{height}}",
+  "Zap effects": "Effets de zap",
+  "Soft lights when a payment goes out or comes in.": "Des lumières douces quand un paiement est envoyé ou reçu."
 }

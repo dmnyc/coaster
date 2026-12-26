@@ -18,6 +18,7 @@ test('the packages for Chrome and Firefox', (t) => {
   const pack = () => execFileSync(process.execPath, ['scripts/package.mjs'], { cwd: dir, encoding: 'utf8' });
   const dist = () => fs.readdirSync(path.join(dir, 'dist')).sort();
   const { version } = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'version.js'), "self.COASTER_COMMIT = 'stale';\n");
   git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'x');
 
   pack();
@@ -40,6 +41,9 @@ test('the packages for Chrome and Firefox', (t) => {
   assert.ok(!firefox.permissions.includes('sidePanel'));
   assert.equal(firefox.browser_specific_settings.gecko.id, 'coaster@sidecar.top');
   assert.ok(inside(all[0], 'NOTICE').includes('nostr-tools'));
+  // About says which commit a package was built from, whatever version.js the folder had.
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).slice(0, 8);
+  for (const zip of all.slice(0, 2)) assert.ok(inside(zip, 'version.js').includes(`'${head}'`), zip);
 
   fs.appendFileSync(path.join(dir, 'ui.js'), '\n');
   pack();

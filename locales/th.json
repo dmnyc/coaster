@@ -88,7 +88,6 @@
  "Pay from a different account": "ชำระจากบัญชีอื่น",
  "Use a different account": "ใช้บัญชีอื่น",
  "Use {{name}} for all further payments on this site": "ใช้ {{name}} สำหรับการชำระเงินต่อไปทั้งหมดบนไซต์นี้",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "บัญชีเหล่านี้ยังไม่ได้ลงชื่อเข้าใช้ที่นี่ หากเลือกบัญชีใด คำขอนี้จะถูกยกเลิกและบัญชีนั้นจะเป็นบัญชีที่ใช้งานอยู่ จากนั้นให้ออกจากระบบของไซต์แล้วลงชื่อเข้าใช้ใหม่",
  "Keep signing as {{name}} for 30 minutes.": "ลงนามในนาม {{name}} ต่อไปเป็นเวลา 30 นาที",
  "Keep signing future versions of “{{d}}” without asking.": "ลงนามเวอร์ชันถัดไปของ “{{d}}” ต่อไปโดยไม่ต้องถาม",
  "Keep signing future {{kind}} events without asking.": "ลงนามอีเวนต์ {{kind}} ถัดไปต่อไปโดยไม่ต้องถาม",
@@ -372,7 +371,6 @@
  "This tab": "แท็บนี้",
  "Other sites": "ไซต์อื่น",
  "Signs as {{name}}": "ลงนามในนาม {{name}}",
- "To finish, sign out of {{host}} and back in.": "เพื่อให้เสร็จสมบูรณ์ ให้ออกจากระบบ {{host}} แล้วลงชื่อเข้าใช้ใหม่",
  "Signs as": "ลงนามในนาม",
  "More than one account is signed in here, so Coaster asks each time.": "มีมากกว่าหนึ่งบัญชีลงชื่อเข้าใช้ที่นี่ Coaster จึงถามทุกครั้ง",
  "Site": "ไซต์",
@@ -623,7 +621,6 @@
  "To change your mind, open {{sites}} and pick the site.": "หากเปลี่ยนใจ ให้เปิด {{sites}} แล้วเลือกไซต์",
  "More than one account": "มากกว่าหนึ่งบัญชี",
  "Each site stays with the account it signed in with.": "แต่ละไซต์จะใช้บัญชีที่ลงชื่อเข้าใช้ไว้ต่อไป",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "หากต้องการใช้บัญชีอื่นที่นั่น ให้สลับบัญชีที่ด้านบนของแผง แล้วกด {{reload}} หากไซต์ยังแสดงบัญชีเดิม ให้ออกจากระบบแล้วลงชื่อเข้าใช้ใหม่",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "ชื่อและรูปภาพมาจาก Nostr หากต้องการเปลี่ยน ให้แก้ไขโปรไฟล์ของคุณในแอป Nostr ใดก็ได้",
  "Drag an account to move it up or down the list.": "ลากบัญชีเพื่อเลื่อนขึ้นหรือลงในรายการ",
  "Backing up": "การสำรองข้อมูล",
@@ -696,5 +693,11 @@
  "wants to read your wallet’s recovery phrase": "ต้องการอ่านวลีกู้คืนกระเป๋าเงินของคุณ",
  "a recovery phrase": "วลีกู้คืน",
  "A recovery phrase": "วลีกู้คืน",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "ใครก็ตามที่มีวลีนี้สามารถเอาทุกอย่างในกระเป๋าเงินไปได้ อนุญาตเฉพาะเมื่อคุณใช้กระเป๋าเงินนั้นบนเว็บไซต์นี้ หรือกำลังกู้คืนที่นี่ เว็บไซต์นี้จะไม่ถามอีกสำหรับวลีเดิม"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "ใครก็ตามที่มีวลีนี้สามารถเอาทุกอย่างในกระเป๋าเงินไปได้ อนุญาตเฉพาะเมื่อคุณใช้กระเป๋าเงินนั้นบนเว็บไซต์นี้ หรือกำลังกู้คืนที่นี่ เว็บไซต์นี้จะไม่ถามอีกสำหรับวลีเดิม",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "บน {{host}} ให้สลับไปที่ {{name}} หรือลงชื่อเข้าใช้ด้วยบัญชีนั้น บางไซต์แค่โหลดใหม่ก็พอ",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "บัญชีเหล่านี้ยังไม่ได้ลงชื่อเข้าใช้ที่นี่ หากเลือกบัญชีใด คำขอนี้จะถูกยกเลิกและบัญชีนั้นจะเป็นบัญชีที่ใช้งานอยู่ จากนั้นให้สลับไปที่บัญชีนั้นบนไซต์ หรือลงชื่อเข้าใช้ด้วยบัญชีนั้น",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "หากต้องการใช้บัญชีอื่นที่นั่น ให้สลับบัญชีที่ด้านบนของแผง แล้วกด {{reload}} หากไซต์ยังแสดงบัญชีเดิม ให้สลับบัญชีที่นั่นหรือลงชื่อเข้าใช้ด้วยบัญชีใหม่",
+  "Established at block {{height}}": "ก่อตั้งที่บล็อก {{height}}",
+  "Zap effects": "เอฟเฟกต์ Zap",
+  "Soft lights when a payment goes out or comes in.": "แสงนุ่มๆ เมื่อส่งหรือรับการชำระเงิน"
 }

@@ -28,11 +28,23 @@
         try { localStorage.setItem(I18N.CACHE_KEY, I18N.resolveSetting(lang.value)); } catch (_) {}
         location.reload();
       });
+      // Turned on, it shows what it is. Blackout has none, so there the row rests: faded, switched off
+      // and not to be pressed. The choice itself is kept, and comes back with Dimmed.
+      const effects = toggle(t('Zap effects'), s.zapEffects !== false, async (on) => { await set({ zapEffects: on }); if (on) self.PanelWallet.lightUp(); }, t('Soft lights when a payment goes out or comes in.'));
+      const restEffects = () => {
+        const dark = app.settings.appearance === 'blackout';
+        const box = effects.querySelector('input');
+        effects.classList.toggle('resting', dark);
+        box.disabled = dark;
+        box.checked = !dark && app.settings.zapEffects !== false;
+      };
+      restEffects();
       return [
         h('h2.group', null, t('Appearance')),
-        UI.choice(t('Appearance'), [['dimmed', t('Dimmed')], ['blackout', t('Blackout')]], s.appearance === 'blackout' ? 'blackout' : 'dimmed', (v) => set({ appearance: v })),
+        UI.choice(t('Appearance'), [['dimmed', t('Dimmed')], ['blackout', t('Blackout')]], s.appearance === 'blackout' ? 'blackout' : 'dimmed', async (v) => { await set({ appearance: v }); restEffects(); }),
         h('div.rows', null, toggle(t('Wallet on the Accounts tab'), s.walletCard !== false, async (on) => { await set({ walletCard: on }); app.redrawTab(); }, t('The balance, Send and Receive.')),
           toggle(t('Profile pictures on zaps'), s.zapPictures !== false, async (on) => { await set({ zapPictures: on }); app.redrawTab(); }, t('Loaded from sites those people chose.')),
+          effects,
           h('label.row-link.plain', null, h('span.row-link-label', null, t('Language')), UI.dropdown(lang))),
         h('h2.group', null, tSec('Security')),
         h('div.rows', null,

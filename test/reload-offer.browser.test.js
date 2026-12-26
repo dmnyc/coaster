@@ -48,6 +48,38 @@ test('reloading the site after a switch', { timeout: 60000 }, async (t) => {
     await x.gone();
   });
 
+  await t.test('moving a site to another account says how to change there, and offers the reload', async () => {
+    const moveTo = async (name) => {
+      await x.press('Sites', '.tabs');
+      await x.waitFor(`[...document.querySelectorAll('#view .item-main')].some((b) => b.textContent.includes('one.test'))`);
+      await x.evaluate(`[...document.querySelectorAll('#view .item-main')].find((b) => b.textContent.includes('one.test')).click()`);
+      await x.waitFor(`!!document.querySelector('.moved')`);
+      assert.equal(await x.evaluate(`document.querySelector('.reload-site').hidden`), true, 'nothing to reload before a change');
+      await x.evaluate(`[...document.querySelector('.moved').previousElementSibling.querySelectorAll('.option')].find((b) => b.textContent.includes('${name}')).click()`);
+      await x.waitFor(`document.querySelector('.moved').textContent === 'On one.test, switch to ${name} or sign in with it. Some sites only need a reload.'`);
+    };
+    await inFront('https://one.test/*');
+    await one.evaluate('window.before = true');
+    await moveTo('Tester');
+    await x.waitFor(`!document.querySelector('.reload-site').hidden`);
+    if (process.env.SHOTS) { await sleep(300); await x.screenshot(process.env.SHOTS + 'moved.png', { width: 360, height: 640 }); }
+    await x.press('Reload client window', '.reload-site');
+    assert.equal(await x.evaluate(`document.querySelector('.reload-site').hidden`), true);
+    let fresh = false;
+    for (let i = 0; i < 50 && !fresh; i++) { await sleep(200); fresh = await one.evaluate(`window.before === undefined && document.readyState === 'complete' && !!window.nostr`).catch(() => false); }
+    assert.ok(fresh, 'the site did not reload');
+    assert.equal(await x.signIn(one), x.me);
+    await x.gone();
+    // With another site in front there is nothing here to reload.
+    await x.reload();
+    await inFront('');
+    await moveTo('Bea');
+    await sleep(300);
+    assert.equal(await x.evaluate(`document.querySelector('.reload-site').hidden`), true);
+    await x.reload();
+    await inFront('https://one.test/*');
+  });
+
   await t.test('it can be dismissed, and locking takes it away', async () => {
     await switchTo('Tester');
     await x.waitFor(offered);

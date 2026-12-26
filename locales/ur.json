@@ -88,7 +88,6 @@
  "Pay from a different account": "کسی دوسرے اکاؤنٹ سے ادائیگی کریں",
  "Use a different account": "دوسرا اکاؤنٹ استعمال کریں",
  "Use {{name}} for all further payments on this site": "اس سائٹ پر آئندہ تمام ادائیگیوں کے لیے {{name}} استعمال کریں",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "یہ اکاؤنٹس یہاں سائن اِن نہیں ہیں۔ کسی ایک کو چننے سے یہ درخواست منسوخ ہو جاتی ہے اور وہ اکاؤنٹ فعال ہو جاتا ہے۔ پھر سائٹ سے سائن آؤٹ کر کے دوبارہ سائن اِن کریں۔",
  "Keep signing as {{name}} for 30 minutes.": "30 منٹ تک {{name}} کے طور پر دستخط جاری رکھیں۔",
  "Keep signing future versions of “{{d}}” without asking.": "“{{d}}” کے آئندہ ورژنز پر بغیر پوچھے دستخط جاری رکھیں۔",
  "Keep signing future {{kind}} events without asking.": "آئندہ {{kind}} ایونٹس پر بغیر پوچھے دستخط جاری رکھیں۔",
@@ -382,7 +381,6 @@
  "This tab": "یہ ٹیب",
  "Other sites": "دوسری سائٹس",
  "Signs as {{name}}": "دستخط بطور {{name}}",
- "To finish, sign out of {{host}} and back in.": "مکمل کرنے کے لیے {{host}} سے سائن آؤٹ کر کے دوبارہ سائن اِن کریں۔",
  "Signs as": "دستخط بطور",
  "More than one account is signed in here, so Coaster asks each time.": "یہاں ایک سے زیادہ اکاؤنٹس سائن اِن ہیں، اس لیے Coaster ہر بار پوچھتا ہے۔",
  "Site": "سائٹ",
@@ -648,7 +646,6 @@
  "To change your mind, open {{sites}} and pick the site.": "ارادہ بدلنے پر {{sites}} کھولیں اور سائٹ منتخب کریں۔",
  "More than one account": "ایک سے زیادہ اکاؤنٹس",
  "Each site stays with the account it signed in with.": "ہر سائٹ اسی اکاؤنٹ کے ساتھ رہتی ہے جس سے اس میں سائن اِن کیا گیا تھا۔",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "وہاں دوسرا اکاؤنٹ استعمال کرنے کے لیے پینل کے اوپر اکاؤنٹ بدلیں، پھر {{reload}} دبائیں۔ اگر سائٹ اب بھی پرانا اکاؤنٹ دکھائے تو اس سے سائن آؤٹ کر کے دوبارہ سائن اِن کریں۔",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "نام اور تصویریں Nostr سے آتی ہیں۔ انہیں بدلنے کے لیے کسی بھی Nostr ایپ میں اپنی پروفائل میں ترمیم کریں۔",
  "Drag an account to move it up or down the list.": "کسی اکاؤنٹ کو فہرست میں اوپر یا نیچے لے جانے کے لیے اسے گھسیٹیں۔",
  "Backing up": "بیک اپ لینا",
@@ -722,5 +719,11 @@
  "wants to read your wallet’s recovery phrase": "آپ کے والٹ کا ریکوری فقرہ پڑھنا چاہتی ہے",
  "a recovery phrase": "ریکوری فقرہ",
  "A recovery phrase": "ایک ریکوری فقرہ",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "جس کے پاس یہ فقرہ ہو وہ والٹ کا سب کچھ لے سکتا ہے۔ اجازت صرف تب دیں جب آپ وہ والٹ اس سائٹ پر استعمال کرتے ہوں یا اسے یہاں بحال کر رہے ہوں۔ یہ سائٹ اسی فقرے کے لیے دوبارہ نہیں پوچھے گی۔"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "جس کے پاس یہ فقرہ ہو وہ والٹ کا سب کچھ لے سکتا ہے۔ اجازت صرف تب دیں جب آپ وہ والٹ اس سائٹ پر استعمال کرتے ہوں یا اسے یہاں بحال کر رہے ہوں۔ یہ سائٹ اسی فقرے کے لیے دوبارہ نہیں پوچھے گی۔",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}} پر {{name}} پر سوئچ کریں یا اس سے سائن اِن کریں۔ کچھ سائٹس کو صرف ری لوڈ کرنا کافی ہے۔",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "یہ اکاؤنٹس یہاں سائن اِن نہیں ہیں۔ کسی ایک کو چننے سے یہ درخواست منسوخ ہو جاتی ہے اور وہ اکاؤنٹ فعال ہو جاتا ہے۔ پھر سائٹ پر اس اکاؤنٹ پر سوئچ کریں یا اس سے سائن اِن کریں۔",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "وہاں دوسرا اکاؤنٹ استعمال کرنے کے لیے پینل کے اوپر اکاؤنٹ بدلیں، پھر {{reload}} دبائیں۔ اگر سائٹ اب بھی پرانا اکاؤنٹ دکھائے تو وہاں اکاؤنٹ بدلیں یا نئے اکاؤنٹ سے سائن اِن کریں۔",
+  "Established at block {{height}}": "بلاک {{height}} پر قائم",
+  "Zap effects": "Zap ایفیکٹس",
+  "Soft lights when a payment goes out or comes in.": "ادائیگی بھیجنے یا ملنے پر ہلکی روشنیاں۔"
 }

@@ -88,7 +88,6 @@
  "Pay from a different account": "別のアカウントで支払う",
  "Use a different account": "別のアカウントを使う",
  "Use {{name}} for all further payments on this site": "このサイトでの今後のすべての支払いに{{name}}を使用",
- "Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.": "ここにはサインインしていないアカウントです。選ぶとこのリクエストはキャンセルされ、そのアカウントが使用中になります。その後、サイトからサインアウトして、もう一度サインインしてください。",
  "Keep signing as {{name}} for 30 minutes.": "30分間、{{name}}として署名し続けます。",
  "Keep signing future versions of “{{d}}” without asking.": "「{{d}}」の今後のバージョンにも確認なしで署名し続けます。",
  "Keep signing future {{kind}} events without asking.": "今後の{{kind}}イベントにも確認なしで署名し続けます。",
@@ -372,7 +371,6 @@
  "This tab": "このタブ",
  "Other sites": "その他のサイト",
  "Signs as {{name}}": "{{name}}として署名",
- "To finish, sign out of {{host}} and back in.": "完了するには、{{host}}からサインアウトして、もう一度サインインしてください。",
  "Signs as": "署名するアカウント",
  "More than one account is signed in here, so Coaster asks each time.": "ここでは複数のアカウントがサインインしているため、Coasterは毎回確認します。",
  "Site": "サイト",
@@ -623,7 +621,6 @@
  "To change your mind, open {{sites}} and pick the site.": "変更するには、{{sites}}を開いてサイトを選びます。",
  "More than one account": "複数のアカウント",
  "Each site stays with the account it signed in with.": "各サイトは、サインインしたときのアカウントを使い続けます。",
- "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.": "別のアカウントを使うには、パネル上部で切り替えてから{{reload}}を押します。前のアカウントが表示されたままなら、サイトからサインアウトして、もう一度サインインしてください。",
  "Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.": "名前と画像はNostrから取得されます。変更するには、お使いのNostrアプリでプロフィールを編集してください。",
  "Drag an account to move it up or down the list.": "アカウントをドラッグすると、一覧の中で上下に移動できます。",
  "Backing up": "バックアップ",
@@ -696,5 +693,11 @@
  "wants to read your wallet’s recovery phrase": "ウォレットのリカバリーフレーズを読み取ろうとしています",
  "a recovery phrase": "リカバリーフレーズ",
  "A recovery phrase": "リカバリーフレーズ",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。",
+  "On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.": "{{host}}で{{name}}に切り替えるか、そのアカウントでサインインしてください。再読み込みだけで済むサイトもあります。",
+  "Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.": "ここにはサインインしていないアカウントです。選ぶとこのリクエストはキャンセルされ、そのアカウントが使用中になります。その後、サイトでそのアカウントに切り替えるか、サインインしてください。",
+  "To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.": "別のアカウントを使うには、パネル上部で切り替えてから{{reload}}を押します。前のアカウントが表示されたままなら、サイトでアカウントを切り替えるか、新しいアカウントでサインインしてください。",
+  "Established at block {{height}}": "ブロック{{height}}で設立",
+  "Zap effects": "Zapエフェクト",
+  "Soft lights when a payment goes out or comes in.": "支払いの送信時や受け取り時に、やわらかな光を表示します。"
 }
