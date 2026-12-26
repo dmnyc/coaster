@@ -174,7 +174,8 @@
     return members.map((m) => {
       const text = m.method === 'signEvent' ? m.content : m.plaintext;
       const said = text ? describeSealed(text) : '';
-      return h('div.block', null, said ? h('div', null, said) : text ? textBlock(text) : h('div.note', null, tSec('No text')),
+      const to = isEncrypt(m.method) ? row(tSec('To'), m.toSelf ? tSec('yourself') : m.peerNpub ? short(m.peerNpub, 10, 6) : '—') : null;
+      return h('div.block', null, to, said ? h('div', null, said) : text ? textBlock(text) : h('div.note', null, tSec('No text')),
         m.event ? disclosure(tSec('Show event'), tSec('Hide event'), () => h('pre.content.mono', null, JSON.stringify(m.event, null, 2))) : null);
     });
   }
@@ -247,7 +248,7 @@
   }
 
   // ---- the card ----
-  function draw(root, { ids, data, members }) {
+  function draw(root, { ids, data, members, kept }) {
     const payment = data.method === 'sendPayment';
     const count = ids.length;
     const single = count === 1;
@@ -314,6 +315,8 @@
     }
 
     // ---- who ----
+    // Another request joined this card and it is drawn again: the account picked on it stays picked.
+    if (kept && (data.otherAccounts || []).some((a) => a.pubkey === kept)) signer = kept;
     const asked = { pubkey: payment ? data.payerPubkey : data.activePubkey, npub: data.npub, name: data.accountName, picture: data.accountPicture };
     const choices = payment ? data.payFromOptions || [] : data.otherAccounts || [];
     const elsewhere = !payment && data.wrongAccountEscape ? data.allAccounts || [] : [];
@@ -522,6 +525,7 @@
         paint();
         pin.focus({ preventScroll: true });
       },
+      signer: () => signer,
       destroy() { clearTimeout(armTimer); pin.value = ''; },
     };
   }

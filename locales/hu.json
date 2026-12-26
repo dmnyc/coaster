@@ -722,5 +722,9 @@
  "wants to read your wallet’s recovery phrase": "szeretné elolvasni a tárcád helyreállítási kifejezését",
  "a recovery phrase": "egy helyreállítási kifejezés",
  "A recovery phrase": "Helyreállítási kifejezés",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Akié ez a kifejezés, az mindent elvihet a tárcából. Csak akkor engedélyezd, ha azt a tárcát ezen az oldalon használod, vagy itt állítod vissza. Ez az oldal ugyanerre a kifejezésre nem kérdez rá többet."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Akié ez a kifejezés, az mindent elvihet a tárcából. Csak akkor engedélyezd, ha azt a tárcát ezen az oldalon használod, vagy itt állítod vissza. Ez az oldal ugyanerre a kifejezésre nem kérdez rá többet.",
+ "Coaster can’t see websites yet.": "A Coaster még nem lát webhelyeket.",
+ "Grant site access so Nostr apps can use your signer.": "Adjon webhely-hozzáférést, hogy a Nostr-alkalmazások használhassák az aláírót.",
+ "Grant access": "Hozzáférés megadása",
+ "You need an email address to sign up.": "A regisztrációhoz e-mail-cím szükséges."
 }

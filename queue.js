@@ -120,6 +120,9 @@ function memberViewOf(e) {
   } else {
     m.plaintext = p && typeof p.plaintext === 'string' ? p.plaintext : '';
     m.peer = p && p.pubkey;
+    // Who it goes to: one press seals every message in the group, each perhaps to someone else.
+    m.toSelf = !!m.peer && String(m.peer).toLowerCase() === String(e.data.activePubkey).toLowerCase();
+    try { m.peerNpub = m.peer ? self.NostrTools.nip19.npubEncode(m.peer) : null; } catch (_) { m.peerNpub = null; }
   }
   return m;
 }

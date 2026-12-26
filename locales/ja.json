@@ -696,5 +696,9 @@
  "wants to read your wallet’s recovery phrase": "ウォレットのリカバリーフレーズを読み取ろうとしています",
  "a recovery phrase": "リカバリーフレーズ",
  "A recovery phrase": "リカバリーフレーズ",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。",
+ "Coaster can’t see websites yet.": "Coasterはまだウェブサイトを見ることができません。",
+ "Grant site access so Nostr apps can use your signer.": "サイトへのアクセスを許可すると、Nostrアプリがあなたの署名ツールを使えるようになります。",
+ "Grant access": "アクセスを許可",
+ "You need an email address to sign up.": "登録にはメールアドレスが必要です。"
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- **Allow all on encrypted messages says who each one goes to.**
+- **The account you pick on a card stays picked** when another request joins it.
+- **Coaster says when it can’t see websites,** with a button to grant access. (Firefox lets you decline.)
+- **The lists of apps and wallets open in Coaster’s look and your language.**
+- **Starting with Rizful says you need an email address.**
+
 ## [1.0.0] - 2026-12-23
 
 The first version.

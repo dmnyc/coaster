@@ -317,11 +317,21 @@
   document.addEventListener('click', (e) => { if (othersOpen && e.target.isConnected && !bar.contains(e.target)) { othersOpen = false; drawBar(); } });
 
   // ---- things worth saying once ----
+  const ALL_SITES = { origins: ['https://*/*'] };
+  const sites = (typeof browser !== 'undefined' && browser.permissions) || chrome.permissions;
+  for (const ev of [sites.onAdded, sites.onRemoved]) ev.addListener(() => drawNotices());
   async function drawNotices() {
     const slot = document.getElementById('notices');
     if (!slot) return;
     const { coaster_other_signer: other } = await chrome.storage.local.get('coaster_other_signer');
     const out = [];
+    // Firefox lets someone say no to every site while installing, or later. Then no page can see
+    // Coaster, and it would look broken. Asked for in the click itself, or the browser refuses.
+    const access = await sites.contains(ALL_SITES).catch(() => true);
+    if (!access) {
+      out.push(h('div.bar.notice.asks', null, h('span', null, h('strong', null, t('Coaster can’t see websites yet.')), ' ', t('Grant site access so Nostr apps can use your signer.')),
+        h('button.soft', { onclick: () => { sites.request(ALL_SITES).then(drawNotices).catch(() => {}); } }, t('Grant access'))));
+    }
     if (other && !other.dismissed) {
       out.push(notice(t('Another signer extension is also running, and sites may ask it instead. Turn one of them off.'), async () => {
         await chrome.storage.local.set({ coaster_other_signer: { ...other, dismissed: true } });
@@ -339,6 +349,7 @@
   // ---- approvals ----
   let card = null;
   let shownKey = '';
+  let shownHead = null;
   let interrupted = [];
   let drawing = Promise.resolve();
   // In turn, so an older answer from the worker can never paint over a newer one.
@@ -351,12 +362,14 @@
     const key = head ? head.groupIds.join() : '';
     if (key !== shownKey) {
       shownKey = key;
+      const kept = card && head && head.id === shownHead ? card.signer() : null;
+      shownHead = head ? head.id : null;
       if (card) { card.destroy(); card = null; }
       overlay.hidden = !head;
       if (head) {
         const slot = h('div.approval-card');
         overlay.replaceChildren(h('div.waiting'), slot);
-        card = self.ApprovalCard.draw(slot, { ids: head.groupIds, data: head.data, members: head.members });
+        card = self.ApprovalCard.draw(slot, { ids: head.groupIds, data: head.data, members: head.members, kept });
         send('COASTER_APPROVAL_SHOWN', { id: head.id }).catch(() => {});
       } else {
         overlay.replaceChildren();

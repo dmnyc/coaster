@@ -22,7 +22,7 @@
   const away = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 
   // The same words and sign as in the panel, as a button.
-  const find = (page, text) => h('a.find', { href: 'https://sidecar.top/' + page, target: '_blank', rel: 'noopener noreferrer' }, ...footLabel('away', text));
+  const find = (page, text) => h('a.find', { href: self.CoasterUI.listUrl(page), target: '_blank', rel: 'noopener noreferrer' }, ...footLabel('away', text));
 
   // The panel itself, in English for every language. The words beside it say the same, so it has no text of its own.
   const picture = (name, width, height) => h('img.picture', { src: `pictures/${name}.webp`, alt: '', width, height });

@@ -774,5 +774,9 @@
  "wants to read your wallet’s recovery phrase": "chce odczytać frazę odzyskiwania Twojego portfela",
  "a recovery phrase": "frazę odzyskiwania",
  "A recovery phrase": "Fraza odzyskiwania",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę.",
+ "Coaster can’t see websites yet.": "Coaster nie widzi jeszcze witryn.",
+ "Grant site access so Nostr apps can use your signer.": "Przyznaj dostęp do witryn, aby aplikacje Nostr mogły używać twojego podpisującego.",
+ "Grant access": "Przyznaj dostęp",
+ "You need an email address to sign up.": "Do rejestracji potrzebny jest adres e-mail."
 }

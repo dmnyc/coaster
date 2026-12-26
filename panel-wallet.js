@@ -162,7 +162,7 @@
     const visit = (label, path) => h('button', { onclick: () => chrome.tabs.create({ url: 'https://rizful.com' + path }) }, label);
     const [before, after] = tSec('Run by {{company}}. They hold the funds, not Coaster. You can switch to a self-custodial wallet later.').split('{{company}}');
     sheet(t('Start with Rizful'), ({ close }) => [
-      h('p', null, t('A hosted Lightning wallet, ready in about a minute.')),
+      h('p', null, t('A hosted Lightning wallet, ready in about a minute.'), ' ', t('You need an email address to sign up.')),
       UI.stack(visit(t('Create a Rizful account'), '/create-account'), visit(t('Get your one-time code'), '/nostr_onboarding_auth_token/get_token')),
       form({
         fields: [field(t('One-time code'), code)],

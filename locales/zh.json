@@ -696,5 +696,9 @@
  "wants to read your wallet’s recovery phrase": "想要读取您钱包的恢复短语",
  "a recovery phrase": "恢复短语",
  "A recovery phrase": "恢复短语",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有这组短语，就能拿走钱包里的一切。只有在您于此网站使用该钱包，或正在这里恢复它时才允许。对于同一组短语，此网站不会再询问。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有这组短语，就能拿走钱包里的一切。只有在您于此网站使用该钱包，或正在这里恢复它时才允许。对于同一组短语，此网站不会再询问。",
+ "Coaster can’t see websites yet.": "Coaster 目前还看不到网站。",
+ "Grant site access so Nostr apps can use your signer.": "授予网站访问权限，Nostr 应用才能使用你的签名器。",
+ "Grant access": "授予权限",
+ "You need an email address to sign up.": "注册需要电子邮箱地址。"
 }
