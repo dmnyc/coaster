@@ -74,7 +74,7 @@
         h('button.balance-amount', { title: t('Open wallet'), onclick: () => app.show('wallet') }, h('span', null, ...view.words), icon('next')),
         view.eye,
         iconButton('up', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
-        iconButton('down', t('Receive'), () => receiveSheet(pubkey, memory.meta, refresh), 'go'),
+        iconButton('down', t('Receive'), () => receiveSheet(app, pubkey, memory.meta, refresh), 'go'),
         note);
     };
     app.onWallet = refresh;
@@ -228,7 +228,7 @@
       pinned,
       big,
       note,
-      h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(pubkey, meta, refresh) }, t('Receive'))),
+      h('div.buttons', null, h('button.primary', { onclick: () => sendSheet(app, pubkey, refresh) }, t('Send')), h('button', { onclick: () => receiveSheet(app, pubkey, meta, refresh) }, t('Receive'))),
       h('div.rows.wallet-rows', null, saved),
       list,
       h('p.note.disclaimer', null, h('strong', null, t('IMPORTANT:')), ' ', t('Coaster never holds user funds. You manage your own wallet and are responsible for securing it properly.')),
@@ -499,8 +499,8 @@
             throw e;
           }
           refresh();
-          if (!f.isConnected) { UI.toast(paid); return; }
-          turn(h('div.person', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
+          if (!f.isConnected) { UI.toast(paid); if (effects(app)) lightUp(); return; }
+          turn(effects(app) ? glow() : null, h('div.person.received', null, icon('check'), h('h2', { tabIndex: -1 }, paid)),
             h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
           UI.say(paid);
         },
@@ -514,7 +514,17 @@
 
   // ---- receiving ----
   const BACK_MS = 4500;
-  // Candlelight out of focus: a few soft rounds of light, drifting up behind the words.
+  // Candlelight out of focus, wherever Sidecar has its lightning bolt: a few soft rounds of light,
+  // drifting up behind the words. Zap effects in Settings turns it off, and Blackout has none.
+  // lightUp is the same across the whole panel, for a payment that ends after its sheet was closed.
+  function lightUp() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('.glow')) return;
+    const over = glow();
+    over.classList.add('over');
+    document.body.append(over);
+    setTimeout(() => over.remove(), BACK_MS);
+  }
+  const effects = (app) => app.settings.zapEffects !== false && app.settings.appearance !== 'blackout';
   function glow() {
     const between = (a, b) => a + Math.random() * (b - a);
     return h('div.glow', { 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) => {
@@ -525,7 +535,7 @@
     }));
   }
   const PRESETS = [100, 1000, 5000, 10000]; // Sidecar's
-  function receiveSheet(pubkey, meta, refresh) {
+  function receiveSheet(app, pubkey, meta, refresh) {
     let timer = null;
     let over = false;
     sheet(t('Receive'), ({ close, turn }) => {
@@ -560,7 +570,7 @@
             clearTimeout(timer);
             const words = tSec('Received {{amount}} sats', { amount: num(sats) });
             const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
-            turn(glow(), h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
+            turn(effects(app) ? glow() : null, h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
             done.focus();
             UI.say(words);
             timer = setTimeout(close, BACK_MS); // it is in the list there
@@ -577,5 +587,5 @@
     }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, card: t('Close') });
   }
 
-  self.PanelWallet = { tab, line, changed, notice };
+  self.PanelWallet = { tab, line, changed, notice, lightUp };
 })();

@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- **Clearer advice for changing account on a site.** Switch to it there or sign in with it, with a
+  button to reload the site when it is in front. Picking an account on a site’s page now makes it
+  the active one, so the site can’t come back as the old one.
+- **Several accounts on the same site.** If the site doesn’t say who is posting, Coaster asks. Pick an
+  account for that post, or keep signing as one for 30 minutes. (Here since 1.0.0.)
+- **Zap effects.** The soft lights for a payment you receive now show when you send one too, and over the
+  page when a site’s payment goes out. Turn them off in Settings. Blackout has none.
+- **About** shows its creator’s current name, the Bitcoin block Coaster was started at, and the commit
+  it was built from.
 - **Coaster says why it’s locked** after an update, or after your browser closed with auto-lock on
   Never: on the lock screen, and beside the PIN on an approval. (As in Sidecar.)
 - **A card after each update** says which version you have and links to what’s new. (As in Sidecar.)

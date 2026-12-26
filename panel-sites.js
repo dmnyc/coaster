@@ -68,8 +68,17 @@
         try { await send(type, { host, ...fields }); if (done) UI.toast(done); } catch (e) { UI.fault(e); }
         await draw();
       };
+      // For the sites that ask again when they load: one tap, when this site is the one in front.
+      const offerReload = async () => {
+        if (await UI.currentHost() !== host) return;
+        const tab = await UI.frontTab();
+        const slot = box.querySelector('.reload-site');
+        slot.replaceChildren(h('button.icon-label', { title: t('Reload {{host}}', { host }), onclick: () => { chrome.tabs.reload(tab.id).catch(() => {}); slot.hidden = true; } }, icon('refresh'), h('span', null, t('Reload client window'))));
+        slot.hidden = false;
+      };
       const build = (site) => {
         const moved = h('p.note', { role: 'status' });
+        const again = h('div.buttons.reload-site', { hidden: true });
         const picker = h('div.menu', null, app.state.accounts.map((a) => {
           const on = a.pubkey === site.pinned;
           return h('button.option' + (on ? '.on' : ''), {
@@ -77,13 +86,15 @@
             onclick: async () => {
               if (on) return;
               await change('COASTER_MOVE_SITE', { pubkey: a.pubkey });
-              box.querySelector('.moved').textContent = t('To finish, sign out of {{host}} and back in.', { host });
+              await app.reload(); // it is the active account now
+              box.querySelector('.moved').textContent = t('On {{host}}, switch to {{name}} or sign in with it. Some sites only need a reload.', { host, name: nameOf(a) });
+              await offerReload();
             },
           }, ...who(a), on ? icon('check') : null);
         }));
         moved.classList.add('moved');
         return [
-          h('h2.group', null, t('Signs as')), picker, moved,
+          h('h2.group', null, t('Signs as')), picker, moved, again,
           site.shared ? h('p.note', null, tSec('More than one account is signed in here, so Coaster asks each time.')) : null,
           ...site.accounts.map((a) => accountBlock(site, a, change)),
           h('h2.group', null, t('Site')),

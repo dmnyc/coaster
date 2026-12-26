@@ -310,7 +310,7 @@
       if (back && back.isConnected) back.focus();
     }
     // The next step of the same page starts at its top, however far down the last one was read.
-    const turn = (...nodes) => { body.replaceChildren(...nodes); (card ? el : body).scrollTop = 0; };
+    const turn = (...nodes) => { body.replaceChildren(...nodes.filter(Boolean)); (card ? el : body).scrollTop = 0; };
     const redraw = () => body.replaceChildren(...[build({ close, redraw, body, turn })].flat().filter(Boolean));
     entry.redraw = redraw;
     redraw();

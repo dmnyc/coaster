@@ -36,7 +36,7 @@ PIN, nobody can recover your keys. Keep a backup.
 
 - **Nostr relays.** To find an account’s name, picture and relay list, Coaster asks relays for
   public records by public key. To name the people behind zaps you send or receive, it does the same with
-  their keys. It asks the relays in your settings, the ones on the account’s own list, and four
+  their keys, and with its creator’s for the name in About. It asks the relays in your settings, the ones on the account’s own list, and four
   public indexes: purplepag.es, profiles.nostr1.com, user.kindpag.es and indexer.coracle.social.
   Until you change them, the relays in your settings are relay.primal.net, relay.ditto.pub,
   relay.nostr.net, nostr.data.haus and relay.nos.social.

@@ -60,7 +60,7 @@ async function reconnectOpenTabs() {
       await chrome.tabs.sendMessage(tab.id, { type: 'COASTER_PING' });
     } catch (_) {
       try {
-        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js', 'pay-card.js'] });
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js', 'pay-card.js', 'page-lights.js'] });
       } catch (_) { /* a page the browser does not let extensions touch */ }
     }
   }));

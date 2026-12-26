@@ -355,7 +355,7 @@
       if (elsewhere.length) {
         // These accounts are not signed in here, so signing as one would post under a name the
         // site is not showing. The only honest switch is to stop and sign in again.
-        menu.append(h('p.note', null, tSec('Not signed in here. Choosing one cancels this request and makes that account active. Then sign out of the site and back in.')),
+        menu.append(h('p.note', null, tSec('Not signed in here. Choosing one cancels this request and makes that account active. Then switch to it on the site, or sign in with it.')),
           ...elsewhere.map((a) => option(a, () => decide('detach', { detachPubkey: a.pubkey }))));
       }
       return menu;

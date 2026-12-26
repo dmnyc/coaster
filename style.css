@@ -163,6 +163,8 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .toggle > span { flex: 1; min-width: 0; }
 .toggle-label { display: block; font-weight: 500; }
 .toggle .hint { margin-top: 2px; }
+.toggle.resting, .toggle.resting .switch { cursor: default; }
+.toggle.resting { opacity: .5; }
 .check input[type=checkbox] { appearance: none; border: 1px solid var(--edge); border-radius: 4px; background: rgb(0 0 0 / .28); display: grid; place-items: center; cursor: pointer; }
 .check input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
 .check input[type=checkbox]:checked::before { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -203,6 +205,9 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .about-page > .lockup { margin: 32px auto 24px; }
 .about-page > p { max-width: 300px; }
 .about-page > .note { margin-top: 16px; }
+.about-page > .about-established { margin-top: 6px; }
+.about-established a { color: inherit; font-weight: inherit; text-decoration: none; }
+.about-established a:hover { text-decoration: underline; }
 .about-version { display: flex; align-items: center; margin-inline-start: 36px; /* as wide as the button after it, so the words are centered */ color: var(--muted); font-size: 13px; }
 .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 12px 0 32px; font-weight: 600; }
 .about-page > a { margin-top: auto; border-radius: 8px; text-decoration: none; }
@@ -525,13 +530,13 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .have:empty { display: none; }
 .have:empty + form .field:first-child { margin-top: 0; }
 
-/* A payment came in. Behind the words, over the room. */
+/* A payment came in or went out. Behind the words, over the room. */
 .glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow.over { z-index: 8; }
 .glow i { position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); border-radius: 50%; opacity: 0;
   background: radial-gradient(circle, rgb(var(--light) / .34) 0 52%, rgb(var(--light) / .5) 62%, transparent 70%); animation: glow 3s ease-out both; --light: 248 140 52; }
 .glow i:nth-child(3n) { --light: 255 178 84; }
 .glow i:nth-child(4n) { --light: 255 214 150; }
-[data-mode="blackout"] .glow i { --light: 72 72 72; }
 [data-mode="blackout"] .received { color: #a0a0a0; }
 @keyframes glow { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: var(--bright); } 60% { opacity: var(--bright); } 100% { opacity: 0; transform: translateY(var(--rise)) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .glow i { animation: none; opacity: calc(var(--bright) * .5); } }
