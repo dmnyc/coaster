@@ -85,10 +85,33 @@
     app.onWallet = null;
     if (app.tab !== 'accounts') self.PanelAccounts.fold();
     const view = document.getElementById('view');
-    view.replaceChildren(h('div.view-body', null, TABS.find(([id]) => id === app.tab)[2]()),
+    view.replaceChildren(h('div.view-body', null, news(), TABS.find(([id]) => id === app.tab)[2]()),
       h('button.lockup', { title: t('About Coaster'), 'aria-label': t('About Coaster'), onclick: about }, ...logo()));
     view.scrollTop = 0;
   }
+  // As in Sidecar: after an update, a card at the top of every tab says which version this is and
+  // offers its notes. The worker writes it, for an update only, never a first install. It stays until
+  // it is closed or its link is used, since a panel that was opened is not a card that was read.
+  let update = null; // { to, from }
+  function news() {
+    if (!update || !update.to) return null;
+    const done = () => { update = null; el.remove(); chrome.storage.local.remove('versionCard').catch(() => {}); };
+    const el = h('section.news', { 'aria-labelledby': 'news-title' },
+      h('h2.news-title', { id: 'news-title' }, icon('sparkle'), h('span', null, t('Updated to {{version}}', { version: update.to }))),
+      update.from ? h('p', null, t('You were on {{version}}.', { version: update.from })) : null,
+      h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('See what’s new →')),
+      iconButton('close', t('Dismiss'), done));
+    return el;
+  }
+  const readNews = async () => { update = (await chrome.storage.local.get('versionCard').catch(() => ({}))).versionCard || null; };
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.versionCard || !changes.versionCard.newValue) return;
+    update = changes.versionCard.newValue;
+    const body = root.querySelector('.view-body');
+    if (!body) return;
+    body.querySelector('.news')?.remove();
+    body.prepend(news());
+  });
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
   // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
@@ -97,14 +120,26 @@
   // Behind the logo at the foot of every tab.
   const SITE = 'https://sidecar.top';
   const CREATOR = 'npub1aeh2zw4elewy5682lxc6xnlqzjnxksq303gwu2npfaxd49vmde6qcq4nwx';
+  // The Bitcoin block current when Coaster's first commit was written (2026-12-22 13:11 UTC), as
+  // mempool.space places it. Sidecar's About has its own.
+  const ESTABLISHED_BLOCK = 981174;
   function about() {
     const away = (href, ...inside) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, ...inside);
-    const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version });
+    // The commit is in version.js, which a folder loaded without running scripts/stamp-version.mjs lacks.
+    const v = t('Version {{version}}', { version: chrome.runtime.getManifest().version }) + (self.COASTER_COMMIT ? ' (' + self.COASTER_COMMIT + ')' : '');
+    const creator = away('https://jumble.social/users/' + CREATOR, h('bdi', null, '@The Daniel'));
+    // The name on their profile now, in place of the one written here once a relay answers.
+    const pubkey = self.NostrTools.nip19.decode(CREATOR).data;
+    const showName = () => { const name = self.CoasterProfiles.nameFor(pubkey); if (name) creator.firstChild.textContent = '@' + name.replace(/^@/, ''); };
+    showName();
+    self.CoasterProfiles.names([pubkey], showName).catch(() => {});
     const [before, after] = t('Created by {{creator}}').split('{{creator}}');
     const s = sheet(t('About'), () => h('div.about-page', null,
       lockup(),
       h('p', null, UI.pitch()),
-      h('p.note', null, before, away('https://njump.me/' + CREATOR, 'The Daniel'), after),
+      h('p.note', null, before, creator, after),
+      // Ungrouped: a block height is something people look up, written as explorers write it.
+      h('p.note.about-established', null, away('https://mempool.space/block/' + ESTABLISHED_BLOCK, t('Established at block {{height}}', { height: String(ESTABLISHED_BLOCK) }))),
       h('div.about-version', null, h('span', null, v), UI.copyIcon(v, t('Copy version'))),
       h('div.about-links', null, away(SITE + '/coaster', t('Website')), away('https://github.com/dmnyc/coaster', 'GitHub'), away(SITE + '/coaster/feedback', t('Support'))),
       away(SITE, bySidecar())), { card: t('Close') });
@@ -230,6 +265,7 @@
     const pin = secret({ 'data-first': '', 'aria-label': tSec('PIN or passphrase'), placeholder: tSec('PIN or passphrase') });
     return h('main.setup.unlock', null, lockup(),
       h('h1.sr-only', null, tSec('Locked')),
+      UI.whyLocked(),
       form({
         joined: { input: pin, icon: 'unlock' }, submit: tSec('Unlock'),
         action: async () => {
@@ -448,7 +484,7 @@
   async function start() {
     await I18N.ready;
     I18N.applyDom();
-    [app.settings, app.state, app.unsaved] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS')]);
+    [app.settings, app.state, app.unsaved] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS'), readNews()]);
     UI.applyMode(app.settings);
     draw();
     UI.toastFromBefore();

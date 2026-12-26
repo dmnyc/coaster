@@ -38,6 +38,7 @@
     plus: 'M12 5v14M5 12h14',
     away: 'M7 17L17 7M8 7h9v9',
     close: 'M18 6L6 18M6 6l12 12',
+    sparkle: 'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z',
     copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
     eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
     eyeOff: 'M4 4l16 16M10 5.2A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.8M6.5 6.6A16 16 0 0 0 2 12s4 7 10 7a10 10 0 0 0 5-1.4',
@@ -209,7 +210,21 @@
     return el;
   }
 
-  self.CoasterUI = { h, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, stack, applyMode, amountInput };
+  // Why Coaster is locked, when it locked itself without being asked: an update, or the browser
+  // closing with auto-lock on Never. After any other lock there is nothing to explain. The worker
+  // keeps both (lock.js); a browser close leaves no reason, because it empties session storage.
+  function whyLocked() {
+    const line = h('p.why-locked', { hidden: true });
+    Promise.all([chrome.storage.local.get('unlockAfterUpdate'), chrome.storage.session.get('sidecar_lock_reason'), send('COASTER_GET_SETTINGS')])
+      .then(([{ unlockAfterUpdate: version }, { sidecar_lock_reason: reason }, settings]) => {
+        line.textContent = version ? t('Coaster updated to {{version}}.', { version })
+          : settings.autoLockMinutes === 0 && !reason ? t('Locked since your browser closed.') : '';
+        line.hidden = !line.textContent;
+      }).catch(() => {});
+    return line;
+  }
+
+  self.CoasterUI = { h, whyLocked, icon, iconButton, send, errorText, unlockProblem, npubOf, short, shortNpub, nameOf, avatar, who, num, sats, stack, applyMode, amountInput };
 })();
 
 // ---- pieces only the panel uses: sheets, forms, copying, secrets ----
@@ -295,7 +310,7 @@
       if (back && back.isConnected) back.focus();
     }
     // The next step of the same page starts at its top, however far down the last one was read.
-    const turn = (...nodes) => { body.replaceChildren(...nodes); (card ? el : body).scrollTop = 0; };
+    const turn = (...nodes) => { body.replaceChildren(...nodes.filter(Boolean)); (card ? el : body).scrollTop = 0; };
     const redraw = () => body.replaceChildren(...[build({ close, redraw, body, turn })].flat().filter(Boolean));
     entry.redraw = redraw;
     redraw();

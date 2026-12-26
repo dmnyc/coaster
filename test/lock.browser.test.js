@@ -72,6 +72,41 @@ test('locking, unlocking and restarting', { timeout: 60000 }, async (t) => {
     assert.equal((await x.ok({ type: 'COASTER_GET_STATE' })).locked, false);
   });
 
+  await t.test('it says why it is locked after an update or a closed browser, and nothing after a lock you asked for', async () => {
+    const why = `(() => { const p = document.querySelector('.unlock .why-locked'); return p && !p.hidden ? p.textContent : ''; })()`;
+    const relock = async () => { await x.evaluate(`document.querySelector('.unlock')?.remove()`); await x.reload(); await sleep(500); };
+    await x.ok({ type: 'COASTER_SET_SETTINGS', settings: { autoLockMinutes: 0 } });
+    await x.ok({ type: 'COASTER_LOCK' });
+    await x.waitFor(`!!document.querySelector('.unlock')`);
+    await relock();
+    assert.equal(await x.evaluate(why), '', 'you locked it yourself');
+    // The browser closing empties session storage, the reason with it.
+    await x.worker(`chrome.storage.session.remove(LOCK_REASON_KEY)`);
+    await relock();
+    assert.equal(await x.evaluate(why), 'Locked since your browser closed.');
+    if (process.env.SHOT) await x.screenshot(process.env.SHOT + '-lock.png');
+    // An update is the better reason, on a card's PIN field too.
+    await x.worker(`chrome.runtime.onInstalled.dispatch({ reason: 'update', previousVersion: '0.9.0' })`);
+    const now = 'Coaster updated to ' + require('../manifest.json').version + '.';
+    await relock();
+    assert.equal(await x.evaluate(why), now);
+    const answer = await x.ask(one, NOTE);
+    await x.card();
+    await x.waitFor(`document.querySelector('#approval .why-locked')?.textContent === ${JSON.stringify(now)}`);
+    if (process.env.SHOT) await x.screenshot(process.env.SHOT + '-card.png');
+    await type(PIN);
+    await x.press('Sign');
+    assert.equal((await answer()).ok.pubkey, x.me);
+    await x.gone();
+    // Unlocked once, it has been said.
+    await x.ok({ type: 'COASTER_LOCK' });
+    await relock();
+    assert.equal(await x.evaluate(why), '');
+    await x.ok({ type: 'COASTER_UNLOCK', pin: PIN });
+    assert.deepEqual(JSON.parse(await x.worker(`JSON.stringify([isNewer('1.10.0', '1.9.1'), isNewer('1.0.0', '1.0.0'), isNewer('1.0.0', '1.1.0')])`)), [true, false, false]);
+    await x.reload();
+  });
+
   await t.test('locking while a card is up asks for the PIN again', async () => {
     const answer = await x.ask(one, NOTE);
     await x.card();

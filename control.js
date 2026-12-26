@@ -32,8 +32,7 @@ const CONTROL = {
       const state = await KS.unlock(pin);
       await chrome.storage.session.remove(AWAY_SINCE_KEY); // you are here: nothing older counts
       await clearUnlockGuard();
-      bumpAutoLock();
-      announce('unlocked');
+      unlocked();
       return { status: 'ok', state };
     } catch (e) {
       if (!/incorrect pin/i.test(e.message || '')) return { status: 'error', error: e.message };
@@ -52,8 +51,7 @@ const CONTROL = {
       // changePin opens the keystore without loading the accounts, which would count as
       // unlocked and sign nothing. Unlock it properly.
       await KS.unlock(newPin);
-      bumpAutoLock();
-      announce('unlocked');
+      unlocked();
     });
     return true;
   },
@@ -206,13 +204,14 @@ const CONTROL = {
     if (level === 'blocked') await forgetSecretReleases(host, pubkey);
     return true;
   },
-  // Pin a site to another account. The site itself still shows the old one until the person
-  // signs out and back in there, and the panel says so.
+  // Pin a site to another account, and make that account the active one: a site that signs in again
+  // or reloads is given the active account, so pinning alone would bring the old one straight back.
+  // The site still shows the old one until then, and the panel says so.
   async COASTER_MOVE_SITE({ host, pubkey }) {
     if (!(await KS.hasAccount(pubkey))) throw new Error('Unknown account');
     await setSiteAccount(host, pubkey);
     await RELAX.revokeForHost(host);
-    syncRelaxBadge();
+    await switchActive(pubkey);
     return true;
   },
   async COASTER_SET_ALWAYS_ACTIVE({ host, on }) { await setAlwaysActiveHost(host, on === true); return true; },

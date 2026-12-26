@@ -23,7 +23,7 @@ test('no page or manifest names a missing file', () => {
     named.push(page, ...[...read(page).matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]));
   }
   named.push(...[...read('style.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]));
-  assert.deepEqual(named.filter((f) => !fs.existsSync(path.join(ROOT, f))), []);
+  assert.deepEqual(named.filter((f) => f !== 'version.js' /* written by scripts/ */ && !fs.existsSync(path.join(ROOT, f))), []);
 });
 
 // Chrome puts short_name above the side panel when there is one, in place of the whole name.

@@ -27,7 +27,7 @@
   "action": { "default_title": "__MSG_actionTitle__" },
   "content_scripts": [
     { "matches": ["<all_urls>"], "js": ["nostr-provider.js"], "run_at": "document_start", "world": "MAIN", "all_frames": false },
-    { "matches": ["<all_urls>"], "js": ["content.js", "pay-card.js"], "run_at": "document_start", "all_frames": false }
+    { "matches": ["<all_urls>"], "js": ["content.js", "pay-card.js", "page-lights.js"], "run_at": "document_start", "all_frames": false }
   ],
   "browser_specific_settings": {
     "gecko": {

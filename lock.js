@@ -112,6 +112,19 @@ const AWAY_SINCE_KEY = 'sidecar_away_since';
 // idle timer). Session storage is cleared when the browser closes, so an empty slot on a
 // locked panel is how the lock screen knows the browser closed.
 const LOCK_REASON_KEY = 'sidecar_lock_reason';
+// The version an update brought, kept until the next unlock. An update empties session storage too.
+const UPDATED_KEY = 'unlockAfterUpdate';
+// Part by part, so that 1.10.0 is newer than 1.9.1.
+function isNewer(a, b) {
+  const [x, y] = [a, b].map((v) => String(v || '0').split('.').map(Number));
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+function unlocked() {
+  bumpAutoLock();
+  chrome.storage.local.remove(UPDATED_KEY).catch(() => {});
+  announce('unlocked');
+}
 function idleSeconds(minutes) { return Math.min(IDLE_MAX_SECONDS, Math.max(15, Math.round(minutes * 60))); }
 function setIdleDetection(minutes) {
   try {

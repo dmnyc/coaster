@@ -791,6 +791,7 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
   // bar's flight (#495).
   chrome.runtime.sendMessage({ type: 'COASTER_EVENT', event: 'walletChanged' }).catch(() => {});
   tellPanelPayment('paymentSettled', { ok: true, sats });
+  lightPages(host).catch(() => {}); // not awaited: it must not hold up the reply
   return { preimage: preimage || '', sats };
 }
 
@@ -799,6 +800,17 @@ async function payInvoiceLocked(invoiceRaw, host, pubkey, memo, originWindowId, 
 // (Send form, zaps) feed it directly; these broadcasts are the website paths' feed, so
 // a payment started from a page rides the bar for its whole flight instead of surfacing
 // only at the settled walletChanged refresh. Best-effort: no panel, no problem.
+// The lights of a payment, over the tabs of the site that asked for it and no others (page-lights.js).
+// Whether they are on is settled here, so that no page's script is told a setting.
+async function lightPages(host) {
+  const { zapEffects, appearance } = (await sget('sidecar_settings')).sidecar_settings || {};
+  if (!host || zapEffects === false || appearance === 'blackout') return; // Blackout has none
+  for (const tab of await chrome.tabs.query({})) {
+    if (tab.id == null || self.SidecarPrivateHost.siteKey(tab.url || '') !== host) continue;
+    chrome.tabs.sendMessage(tab.id, { type: 'COASTER_EVENT', event: 'lights' }, () => void chrome.runtime.lastError);
+  }
+}
+
 function tellPanelPayment(event, fields) {
   try { chrome.runtime.sendMessage({ type: 'COASTER_EVENT', event, ...fields }).catch(() => {}); } catch (_) {}
 }

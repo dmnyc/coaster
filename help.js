@@ -43,7 +43,7 @@
       p(t('To change your mind, open {{sites}} and pick the site.'))],
     ['accounts', t('More than one account'), picture('accounts', 360, 400),
       p(t('Each site stays with the account it signed in with.')),
-      p(t('To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, sign out of it and back in.')),
+      p(t('To use another account there, switch at the top of the panel, then press {{reload}}. If the site still shows the old one, switch accounts there or sign in with the new one.')),
       p(t('Names and pictures come from Nostr. To change them, edit your profile in any Nostr app.')),
       p(t('Drag an account to move it up or down the list.'))],
     ['backup', t('Backing up'),
