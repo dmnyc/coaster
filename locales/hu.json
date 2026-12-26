@@ -730,5 +730,9 @@
  "Coaster updated to {{version}}.": "A Coaster frissült: {{version}}.",
  "Updated to {{version}}": "Frissítve a következő verzióra: {{version}}",
  "You were on {{version}}.": "Korábbi verzió: {{version}}.",
- "See what’s new →": "Újdonságok megtekintése →"
+ "See what’s new →": "Újdonságok megtekintése →",
+ "Coaster can’t see websites yet.": "A Coaster még nem lát webhelyeket.",
+ "Grant site access so Nostr apps can use your signer.": "Adjon webhely-hozzáférést, hogy a Nostr-alkalmazások használhassák az aláírót.",
+ "Grant access": "Hozzáférés megadása",
+ "You need an email address to sign up.": "A regisztrációhoz e-mail-cím szükséges."
 }

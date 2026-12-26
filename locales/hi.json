@@ -730,5 +730,9 @@
  "Coaster updated to {{version}}.": "Coaster {{version}} में अपडेट हो गया।",
  "Updated to {{version}}": "{{version}} में अपडेट हो गया",
  "You were on {{version}}.": "आप पहले {{version}} पर थे।",
- "See what’s new →": "नया क्या है देखें →"
+ "See what’s new →": "नया क्या है देखें →",
+ "Coaster can’t see websites yet.": "Coaster अभी वेबसाइट नहीं देख सकता।",
+ "Grant site access so Nostr apps can use your signer.": "साइट एक्सेस दें ताकि Nostr ऐप आपके साइनर का उपयोग कर सकें।",
+ "Grant access": "एक्सेस दें",
+ "You need an email address to sign up.": "साइन अप करने के लिए ईमेल पता चाहिए।"
 }

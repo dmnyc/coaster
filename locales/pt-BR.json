@@ -730,5 +730,9 @@
  "Coaster updated to {{version}}.": "O Coaster foi atualizado para {{version}}.",
  "Updated to {{version}}": "Atualizado para {{version}}",
  "You were on {{version}}.": "Você estava na {{version}}.",
- "See what’s new →": "Ver novidades →"
+ "See what’s new →": "Ver novidades →",
+ "Coaster can’t see websites yet.": "O Coaster ainda não consegue ver os sites.",
+ "Grant site access so Nostr apps can use your signer.": "Permita o acesso aos sites para que os apps Nostr possam usar seu assinador.",
+ "Grant access": "Permitir acesso",
+ "You need an email address to sign up.": "É preciso um endereço de e-mail para se cadastrar."
 }

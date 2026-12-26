@@ -704,5 +704,9 @@
  "Coaster updated to {{version}}.": "Coaster가 {{version}} 버전으로 업데이트됐어요.",
  "Updated to {{version}}": "{{version}} 버전으로 업데이트됨",
  "You were on {{version}}.": "이전 버전은 {{version}}이었어요.",
- "See what’s new →": "새로운 기능 보기 →"
+ "See what’s new →": "새로운 기능 보기 →",
+ "Coaster can’t see websites yet.": "Coaster가 아직 웹사이트를 볼 수 없어요.",
+ "Grant site access so Nostr apps can use your signer.": "Nostr 앱이 서명기를 사용할 수 있도록 사이트 접근 권한을 허용하세요.",
+ "Grant access": "접근 허용",
+ "You need an email address to sign up.": "가입하려면 이메일 주소가 필요해요."
 }

@@ -543,8 +543,9 @@
   const link = (label, onclick, detail) => h('button.row-link', { onclick }, h('span.row-link-label', null, label),
     detail ? h('span.row-link-detail', { dir: 'auto' }, detail) : null, icon('next'));
 
-  // The lists of apps and wallets live on Sidecar's site, so they stay current without an update here.
-  const openList = (page) => chrome.tabs.create({ url: 'https://sidecar.top/' + page });
+  // The lists of apps and wallets live on the site, so they stay current without an update here. They open in this language and look.
+  const listUrl = (page) => 'https://sidecar.top/coaster/' + page + '?lang=' + encodeURIComponent(self.SidecarI18n.lang);
+  const openList = (page) => chrome.tabs.create({ url: listUrl(page) });
   // The one quiet thing at the foot of a list: a disc with a sign in it, and a few words.
   const footLabel = (sign, words) => [h('span.disc', null, icon(sign)), words];
 
@@ -602,5 +603,5 @@
   }
   const currentHost = async () => hostOf(await frontTab());
 
-  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, footLabel, twoTaps, choice, frontTab, currentHost, siteIcon });
+  Object.assign(UI, { logo, lockup, sidecarLogo, bySidecar, pitch, say, toast, fault, toastAfterReload, toastFromBefore, sheet, cover, closeSheets, form, act, field, text, secret, toggle, copyIcon, copyButton, qr, reveal, dropdown, link, openList, listUrl, footLabel, twoTaps, choice, frontTab, currentHost, siteIcon });
 })();

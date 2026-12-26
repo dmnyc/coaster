@@ -48,7 +48,7 @@ test('help', { timeout: 90000 }, async (t) => {
     assert.ok(text.includes(`After ${tries} wrong tries`), 'the number of tries is not the one in lock.js');
     assert.ok(await page.evaluate(`[...document.querySelectorAll('nav a')].every((a) => document.getElementById(a.hash.slice(1)))`));
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('section a, footer a')].map((a) => a.href)`),
-      ['https://sidecar.top/apps', 'https://sidecar.top/wallets', 'https://sidecar.top/coaster/feedback', 'https://sidecar.top/']);
+      ['https://sidecar.top/coaster/apps?lang=en', 'https://sidecar.top/coaster/wallets?lang=en', 'https://sidecar.top/coaster/feedback', 'https://sidecar.top/']);
     assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('section p')).userSelect`), 'text');
     assert.deepEqual(await page.evaluate(`Promise.all([...document.querySelectorAll('.picture')].map((i) => i.decode().then(() => i.naturalWidth * i.height === i.naturalHeight * i.width || Math.abs(i.naturalWidth / i.naturalHeight - i.width / i.height) < .01)))`), [true, true, true]);
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.family [role=img]')].map((e) => e.getAttribute('aria-label'))`), ['Coaster', 'Sidecar']);

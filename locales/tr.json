@@ -730,5 +730,9 @@
  "Coaster updated to {{version}}.": "Coaster {{version}} sürümüne güncellendi.",
  "Updated to {{version}}": "{{version}} sürümüne güncellendi",
  "You were on {{version}}.": "Önceki sürüm: {{version}}.",
- "See what’s new →": "Yenilikleri gör →"
+ "See what’s new →": "Yenilikleri gör →",
+ "Coaster can’t see websites yet.": "Coaster henüz web sitelerini göremiyor.",
+ "Grant site access so Nostr apps can use your signer.": "Nostr uygulamalarının imzalayıcınızı kullanabilmesi için site erişimi verin.",
+ "Grant access": "Erişim ver",
+ "You need an email address to sign up.": "Kaydolmak için bir e-posta adresi gerekir."
 }

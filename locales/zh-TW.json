@@ -704,5 +704,9 @@
  "Coaster updated to {{version}}.": "Coaster 已更新至 {{version}}。",
  "Updated to {{version}}": "已更新至 {{version}}",
  "You were on {{version}}.": "先前的版本是 {{version}}。",
- "See what’s new →": "查看新功能 →"
+ "See what’s new →": "查看新功能 →",
+ "Coaster can’t see websites yet.": "Coaster 目前還看不到網站。",
+ "Grant site access so Nostr apps can use your signer.": "請授予網站存取權，讓 Nostr 應用程式能使用您的簽署工具。",
+ "Grant access": "授予存取權",
+ "You need an email address to sign up.": "註冊需要電子郵件地址。"
 }

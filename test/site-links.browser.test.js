@@ -19,17 +19,17 @@ test('links to apps and wallets', { timeout: 60000 }, async (t) => {
   };
   const shot = async (n) => { if (process.env.SHOTS) await x.screenshot(process.env.SHOTS + n + '.png', { width: 360, height: 640 }); };
   await x.press('Sites', '.tabs');
-  assert.equal(await opens('Find Nostr apps'), 'https://sidecar.top/apps');
+  assert.equal(await opens('Find Nostr apps'), 'https://sidecar.top/coaster/apps?lang=en');
   await shot('empty');
   await x.press('Wallet', '.tabs');
-  assert.equal(await opens('Find a wallet'), 'https://sidecar.top/wallets');
+  assert.equal(await opens('Find a wallet'), 'https://sidecar.top/coaster/wallets?lang=en');
   await x.evaluate(`document.querySelector('#view').scrollTop = 9999`);
   await shot('wallet');
   await x.signIn(one);
   await x.gone();
   await x.press('Sites', '.tabs');
   await x.waitFor(`!!document.querySelector('#view .item')`);
-  assert.equal(await opens('Find Nostr apps'), 'https://sidecar.top/apps'); // still there once there are sites
+  assert.equal(await opens('Find Nostr apps'), 'https://sidecar.top/coaster/apps?lang=en'); // still there once there are sites
   await shot('sites');
   // The same quiet button under Activity asks before it erases the list.
   await x.press('Activity', '.tabs');

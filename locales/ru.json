@@ -782,5 +782,9 @@
  "Coaster updated to {{version}}.": "Coaster обновлён до {{version}}.",
  "Updated to {{version}}": "Обновлено до {{version}}",
  "You were on {{version}}.": "Предыдущая версия: {{version}}.",
- "See what’s new →": "Что нового →"
+ "See what’s new →": "Что нового →",
+ "Coaster can’t see websites yet.": "Coaster пока не видит сайты.",
+ "Grant site access so Nostr apps can use your signer.": "Предоставьте доступ к сайтам, чтобы приложения Nostr могли использовать ваше средство подписи.",
+ "Grant access": "Предоставить доступ",
+ "You need an email address to sign up.": "Для регистрации нужен адрес электронной почты."
 }

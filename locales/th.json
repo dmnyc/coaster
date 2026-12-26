@@ -704,5 +704,9 @@
  "Coaster updated to {{version}}.": "Coaster อัปเดตเป็น {{version}} แล้ว",
  "Updated to {{version}}": "อัปเดตเป็น {{version}} แล้ว",
  "You were on {{version}}.": "คุณใช้เวอร์ชัน {{version}} ก่อนหน้านี้",
- "See what’s new →": "ดูมีอะไรใหม่ →"
+ "See what’s new →": "ดูมีอะไรใหม่ →",
+ "Coaster can’t see websites yet.": "Coaster ยังมองไม่เห็นเว็บไซต์",
+ "Grant site access so Nostr apps can use your signer.": "ให้สิทธิ์เข้าถึงไซต์เพื่อให้แอป Nostr ใช้ตัวลงนามของคุณได้",
+ "Grant access": "ให้สิทธิ์เข้าถึง",
+ "You need an email address to sign up.": "ต้องใช้อีเมลในการสมัคร"
 }

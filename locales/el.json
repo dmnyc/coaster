@@ -730,5 +730,9 @@
  "Coaster updated to {{version}}.": "Το Coaster ενημερώθηκε στην έκδοση {{version}}.",
  "Updated to {{version}}": "Ενημερώθηκε στην έκδοση {{version}}",
  "You were on {{version}}.": "Η προηγούμενη έκδοση ήταν η {{version}}.",
- "See what’s new →": "Δείτε τι νέο υπάρχει →"
+ "See what’s new →": "Δείτε τι νέο υπάρχει →",
+ "Coaster can’t see websites yet.": "Το Coaster δεν βλέπει ακόμη ιστότοπους.",
+ "Grant site access so Nostr apps can use your signer.": "Παραχωρήστε πρόσβαση σε ιστότοπους ώστε οι εφαρμογές Nostr να χρησιμοποιούν το εργαλείο υπογραφής σας.",
+ "Grant access": "Παραχώρηση πρόσβασης",
+ "You need an email address to sign up.": "Χρειάζεστε μια διεύθυνση email για να εγγραφείτε."
 }
