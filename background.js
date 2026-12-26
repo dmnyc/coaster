@@ -28,6 +28,11 @@ if (typeof importScripts === 'function') {
 chrome.runtime.onInstalled.addListener((details) => {
   if (chrome.sidePanel) chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
   if (details.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+  // An update locks the keystore without a word, so the lock screen and the PIN field on a card
+  // say so until the next unlock (whyLocked in ui.js). Going back to an older build is not news.
+  const version = chrome.runtime.getManifest().version;
+  // The panel's card about the new version (news in sidepanel.js) stays until it is answered.
+  if (details.reason === 'update' && isNewer(version, details.previousVersion)) sset({ [UPDATED_KEY]: version, versionCard: { to: version, from: details.previousVersion || null } });
 });
 chrome.action.onClicked.addListener((tab) => {
   if (chrome.sidePanel) chrome.sidePanel.open({ tabId: tab.id }).catch(() => {});

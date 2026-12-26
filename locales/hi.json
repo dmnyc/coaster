@@ -722,5 +722,10 @@
  "wants to read your wallet’s recovery phrase": "आपके वॉलेट का रिकवरी फ़्रेज़ पढ़ना चाहता है",
  "a recovery phrase": "रिकवरी फ़्रेज़",
  "A recovery phrase": "एक रिकवरी फ़्रेज़",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "जिसके पास यह फ़्रेज़ है, वह वॉलेट का सब कुछ ले सकता है। अनुमति तभी दें जब आप इस साइट पर वह वॉलेट इस्तेमाल करते हों या उसे यहाँ पुनर्स्थापित कर रहे हों। यह साइट इसी फ़्रेज़ के लिए फिर से नहीं पूछेगी।"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "जिसके पास यह फ़्रेज़ है, वह वॉलेट का सब कुछ ले सकता है। अनुमति तभी दें जब आप इस साइट पर वह वॉलेट इस्तेमाल करते हों या उसे यहाँ पुनर्स्थापित कर रहे हों। यह साइट इसी फ़्रेज़ के लिए फिर से नहीं पूछेगी।",
+ "Locked since your browser closed.": "ब्राउज़र बंद होने के बाद से लॉक है।",
+ "Coaster updated to {{version}}.": "Coaster {{version}} में अपडेट हो गया।",
+ "Updated to {{version}}": "{{version}} में अपडेट हो गया",
+ "You were on {{version}}.": "आप पहले {{version}} पर थे।",
+ "See what’s new →": "नया क्या है देखें →"
 }

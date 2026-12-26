@@ -228,6 +228,9 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .version:is(.shown, :hover, :focus) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .version { transition: none; } }
 .unlock .link { margin-top: 16px; }
+/* Why it is locked, when that needs saying: over the PIN field, on the lock screen and on a card. */
+.why-locked { margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+.unlock .why-locked { margin: -10px 0 20px; font-size: 14px; }
 
 /* Signing without asking, as in Sidecar: along the bottom, over every page but an approval. */
 #timer { position: fixed; inset: auto 0 0; z-index: 5; display: flex; flex-direction: column; gap: 7px; padding: 8px 12px 9px; border-top: 1px solid var(--line); background: var(--deep); }
@@ -253,6 +256,13 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .timer-list .timer-time { font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .timer-dot { animation: none; } .timer-fill { transition: none; } }
 .notice { background: var(--raised); }
+/* After an update: a card at the top of each tab, scrolling with it, as in Sidecar. */
+.news { position: relative; margin-bottom: 20px; padding-block: 11px 12px; padding-inline: 14px 44px; border: 1px solid var(--accent); border-radius: 8px; background: var(--tint); font-size: 14px; line-height: 1.45; }
+.news-title { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.news-title .icon { flex: none; width: 17px; height: 17px; color: var(--accent); }
+.news p { margin-top: 3px; color: var(--muted); }
+.news a { display: inline-block; margin-top: 5px; font-weight: 600; }
+.news .icon-btn { position: absolute; top: 3px; inset-inline-end: 3px; }
 
 .offer-reload { display: flex; gap: 8px; padding: 12px 16px 0; }
 .offer-reload[hidden] { display: none; }

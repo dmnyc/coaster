@@ -85,10 +85,33 @@
     app.onWallet = null;
     if (app.tab !== 'accounts') self.PanelAccounts.fold();
     const view = document.getElementById('view');
-    view.replaceChildren(h('div.view-body', null, TABS.find(([id]) => id === app.tab)[2]()),
+    view.replaceChildren(h('div.view-body', null, news(), TABS.find(([id]) => id === app.tab)[2]()),
       h('button.lockup', { title: t('About Coaster'), 'aria-label': t('About Coaster'), onclick: about }, ...logo()));
     view.scrollTop = 0;
   }
+  // As in Sidecar: after an update, a card at the top of every tab says which version this is and
+  // offers its notes. The worker writes it, for an update only, never a first install. It stays until
+  // it is closed or its link is used, since a panel that was opened is not a card that was read.
+  let update = null; // { to, from }
+  function news() {
+    if (!update || !update.to) return null;
+    const done = () => { update = null; el.remove(); chrome.storage.local.remove('versionCard').catch(() => {}); };
+    const el = h('section.news', { 'aria-labelledby': 'news-title' },
+      h('h2.news-title', { id: 'news-title' }, icon('sparkle'), h('span', null, t('Updated to {{version}}', { version: update.to }))),
+      update.from ? h('p', null, t('You were on {{version}}.', { version: update.from })) : null,
+      h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('See what’s new →')),
+      iconButton('close', t('Dismiss'), done));
+    return el;
+  }
+  const readNews = async () => { update = (await chrome.storage.local.get('versionCard').catch(() => ({}))).versionCard || null; };
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.versionCard || !changes.versionCard.newValue) return;
+    update = changes.versionCard.newValue;
+    const body = root.querySelector('.view-body');
+    if (!body) return;
+    body.querySelector('.news')?.remove();
+    body.prepend(news());
+  });
   const focusFirst = () => { const f = root.querySelector('[data-first]'); if (f && overlay.hidden) f.focus(); };
 
   // The horizontal logo: at the foot of every tab, and at the top of setup and the lock screen.
@@ -230,6 +253,7 @@
     const pin = secret({ 'data-first': '', 'aria-label': tSec('PIN or passphrase'), placeholder: tSec('PIN or passphrase') });
     return h('main.setup.unlock', null, lockup(),
       h('h1.sr-only', null, tSec('Locked')),
+      UI.whyLocked(),
       form({
         joined: { input: pin, icon: 'unlock' }, submit: tSec('Unlock'),
         action: async () => {
@@ -435,7 +459,7 @@
   async function start() {
     await I18N.ready;
     I18N.applyDom();
-    [app.settings, app.state, app.unsaved] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS')]);
+    [app.settings, app.state, app.unsaved] = await Promise.all([send('COASTER_GET_SETTINGS'), send('COASTER_GET_STATE'), send('COASTER_UNSAVED_KEYS'), readNews()]);
     UI.applyMode(app.settings);
     draw();
     UI.toastFromBefore();

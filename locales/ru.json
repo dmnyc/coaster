@@ -774,5 +774,10 @@
  "wants to read your wallet’s recovery phrase": "хочет прочитать фразу восстановления вашего кошелька",
  "a recovery phrase": "фразу восстановления",
  "A recovery phrase": "Фраза восстановления",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Любой, у кого есть эта фраза, может забрать всё из кошелька. Разрешайте, только если вы пользуетесь этим кошельком на этом сайте или восстанавливаете его здесь. Об этой же фразе сайт больше не спросит."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Любой, у кого есть эта фраза, может забрать всё из кошелька. Разрешайте, только если вы пользуетесь этим кошельком на этом сайте или восстанавливаете его здесь. Об этой же фразе сайт больше не спросит.",
+ "Locked since your browser closed.": "Заблокировано после закрытия браузера.",
+ "Coaster updated to {{version}}.": "Coaster обновлён до {{version}}.",
+ "Updated to {{version}}": "Обновлено до {{version}}",
+ "You were on {{version}}.": "Предыдущая версия: {{version}}.",
+ "See what’s new →": "Что нового →"
 }

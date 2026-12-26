@@ -826,5 +826,10 @@
  "wants to read your wallet’s recovery phrase": "يريد قراءة عبارة استرداد محفظتك",
  "a recovery phrase": "عبارة استرداد",
  "A recovery phrase": "عبارة استرداد",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "من يملك هذه العبارة يمكنه أخذ كل ما في المحفظة. اسمح به فقط إذا كنت تستخدم تلك المحفظة في هذا الموقع أو تستعيدها هنا. لن يسألك هذا الموقع مرة أخرى عن العبارة نفسها.",
+ "Locked since your browser closed.": "مقفل منذ إغلاق المتصفح.",
+ "Coaster updated to {{version}}.": "تم تحديث Coaster إلى {{version}}.",
+ "Updated to {{version}}": "تم التحديث إلى {{version}}",
+ "You were on {{version}}.": "كنت تستخدم الإصدار {{version}}.",
+ "See what’s new →": "اطلع على الجديد ←"
 }

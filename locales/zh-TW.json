@@ -696,5 +696,10 @@
  "wants to read your wallet’s recovery phrase": "想要讀取您錢包的復原短語",
  "a recovery phrase": "復原短語",
  "A recovery phrase": "復原短語",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有這組短語，就能拿走錢包裡的一切。只有在您於此網站使用該錢包，或正在這裡還原它時才允許。對於同一組短語，此網站不會再詢問。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "任何人只要有這組短語，就能拿走錢包裡的一切。只有在您於此網站使用該錢包，或正在這裡還原它時才允許。對於同一組短語，此網站不會再詢問。",
+ "Locked since your browser closed.": "瀏覽器關閉後已鎖定。",
+ "Coaster updated to {{version}}.": "Coaster 已更新至 {{version}}。",
+ "Updated to {{version}}": "已更新至 {{version}}",
+ "You were on {{version}}.": "先前的版本是 {{version}}。",
+ "See what’s new →": "查看新功能 →"
 }

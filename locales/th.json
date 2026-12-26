@@ -696,5 +696,10 @@
  "wants to read your wallet’s recovery phrase": "ต้องการอ่านวลีกู้คืนกระเป๋าเงินของคุณ",
  "a recovery phrase": "วลีกู้คืน",
  "A recovery phrase": "วลีกู้คืน",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "ใครก็ตามที่มีวลีนี้สามารถเอาทุกอย่างในกระเป๋าเงินไปได้ อนุญาตเฉพาะเมื่อคุณใช้กระเป๋าเงินนั้นบนเว็บไซต์นี้ หรือกำลังกู้คืนที่นี่ เว็บไซต์นี้จะไม่ถามอีกสำหรับวลีเดิม"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "ใครก็ตามที่มีวลีนี้สามารถเอาทุกอย่างในกระเป๋าเงินไปได้ อนุญาตเฉพาะเมื่อคุณใช้กระเป๋าเงินนั้นบนเว็บไซต์นี้ หรือกำลังกู้คืนที่นี่ เว็บไซต์นี้จะไม่ถามอีกสำหรับวลีเดิม",
+ "Locked since your browser closed.": "ล็อกตั้งแต่ปิดเบราว์เซอร์",
+ "Coaster updated to {{version}}.": "Coaster อัปเดตเป็น {{version}} แล้ว",
+ "Updated to {{version}}": "อัปเดตเป็น {{version}} แล้ว",
+ "You were on {{version}}.": "คุณใช้เวอร์ชัน {{version}} ก่อนหน้านี้",
+ "See what’s new →": "ดูมีอะไรใหม่ →"
 }

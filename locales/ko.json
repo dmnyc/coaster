@@ -696,5 +696,10 @@
  "wants to read your wallet’s recovery phrase": "지갑의 복구 문구를 읽으려고 합니다",
  "a recovery phrase": "복구 문구",
  "A recovery phrase": "복구 문구",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "이 문구를 가진 사람은 지갑에 있는 모든 것을 가져갈 수 있습니다. 이 사이트에서 그 지갑을 사용하거나 여기서 복원하는 중일 때만 허용하세요. 이 사이트는 같은 문구에 대해 다시 묻지 않습니다."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "이 문구를 가진 사람은 지갑에 있는 모든 것을 가져갈 수 있습니다. 이 사이트에서 그 지갑을 사용하거나 여기서 복원하는 중일 때만 허용하세요. 이 사이트는 같은 문구에 대해 다시 묻지 않습니다.",
+ "Locked since your browser closed.": "브라우저를 닫은 뒤 잠겼어요.",
+ "Coaster updated to {{version}}.": "Coaster가 {{version}} 버전으로 업데이트됐어요.",
+ "Updated to {{version}}": "{{version}} 버전으로 업데이트됨",
+ "You were on {{version}}.": "이전 버전은 {{version}}이었어요.",
+ "See what’s new →": "새로운 기능 보기 →"
 }

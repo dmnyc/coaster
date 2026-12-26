@@ -722,5 +722,10 @@
  "wants to read your wallet’s recovery phrase": "רוצה לקרוא את משפט השחזור של הארנק שלך",
  "a recovery phrase": "משפט שחזור",
  "A recovery phrase": "משפט שחזור",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "מי שמחזיק במשפט הזה יכול לקחת את כל מה שבארנק. יש לאשר רק אם הארנק הזה בשימוש באתר הזה או משוחזר כאן. האתר הזה לא ישאל שוב על אותו משפט."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "מי שמחזיק במשפט הזה יכול לקחת את כל מה שבארנק. יש לאשר רק אם הארנק הזה בשימוש באתר הזה או משוחזר כאן. האתר הזה לא ישאל שוב על אותו משפט.",
+ "Locked since your browser closed.": "ננעל מאז סגירת הדפדפן.",
+ "Coaster updated to {{version}}.": "Coaster עודכן לגרסה {{version}}.",
+ "Updated to {{version}}": "עודכן לגרסה {{version}}",
+ "You were on {{version}}.": "הגרסה הקודמת: {{version}}.",
+ "See what’s new →": "מה חדש ←"
 }

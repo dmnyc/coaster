@@ -722,5 +722,10 @@
  "wants to read your wallet’s recovery phrase": "cüzdanınızın kurtarma ifadesini okumak istiyor",
  "a recovery phrase": "bir kurtarma ifadesi",
  "A recovery phrase": "Bir kurtarma ifadesi",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Bu ifadeye sahip olan herkes cüzdandaki her şeyi alabilir. Yalnızca o cüzdanı bu sitede kullanıyorsanız veya burada geri yüklüyorsanız izin verin. Bu site aynı ifade için bir daha sormayacak."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Bu ifadeye sahip olan herkes cüzdandaki her şeyi alabilir. Yalnızca o cüzdanı bu sitede kullanıyorsanız veya burada geri yüklüyorsanız izin verin. Bu site aynı ifade için bir daha sormayacak.",
+ "Locked since your browser closed.": "Tarayıcınız kapandığı için kilitlendi.",
+ "Coaster updated to {{version}}.": "Coaster {{version}} sürümüne güncellendi.",
+ "Updated to {{version}}": "{{version}} sürümüne güncellendi",
+ "You were on {{version}}.": "Önceki sürüm: {{version}}.",
+ "See what’s new →": "Yenilikleri gör →"
 }

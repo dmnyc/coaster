@@ -774,5 +774,10 @@
  "wants to read your wallet’s recovery phrase": "chce odczytać frazę odzyskiwania Twojego portfela",
  "a recovery phrase": "frazę odzyskiwania",
  "A recovery phrase": "Fraza odzyskiwania",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę."
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "Kto ma tę frazę, może zabrać wszystko z portfela. Zezwól tylko wtedy, gdy używasz tego portfela na tej stronie lub właśnie go tu przywracasz. Ta strona nie zapyta ponownie o tę samą frazę.",
+ "Locked since your browser closed.": "Zablokowano od zamknięcia przeglądarki.",
+ "Coaster updated to {{version}}.": "Coaster zaktualizowano do wersji {{version}}.",
+ "Updated to {{version}}": "Zaktualizowano do wersji {{version}}",
+ "You were on {{version}}.": "Poprzednia wersja: {{version}}.",
+ "See what’s new →": "Zobacz, co nowego →"
 }

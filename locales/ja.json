@@ -696,5 +696,10 @@
  "wants to read your wallet’s recovery phrase": "ウォレットのリカバリーフレーズを読み取ろうとしています",
  "a recovery phrase": "リカバリーフレーズ",
  "A recovery phrase": "リカバリーフレーズ",
- "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。"
+ "Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.": "このフレーズを知っている人は、ウォレットの中身をすべて持ち出せます。このサイトでそのウォレットを使っている場合、またはここで復元している場合のみ許可してください。同じフレーズについて、このサイトは今後確認しません。",
+ "Locked since your browser closed.": "ブラウザを閉じたためロックされています。",
+ "Coaster updated to {{version}}.": "Coasterが{{version}}に更新されました。",
+ "Updated to {{version}}": "{{version}}に更新しました",
+ "You were on {{version}}.": "以前のバージョンは{{version}}でした。",
+ "See what’s new →": "新機能を見る →"
 }

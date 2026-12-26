@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- **Coaster says why it’s locked** after an update, or after your browser closed with auto-lock on
+  Never: on the lock screen, and beside the PIN on an approval. (As in Sidecar.)
+- **A card after each update** says which version you have and links to what’s new. (As in Sidecar.)
+
 ## [1.0.0] - 2026-12-23
 
 The first version.
