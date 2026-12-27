@@ -726,8 +726,14 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .help .picture { display: block; width: 100%; max-width: 320px; height: auto; margin: 20px auto 4px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
 @media (min-width: 720px) { .help .picture { float: inline-end; width: 264px; margin: 8px 0 20px 32px; } [dir="rtl"] .help .picture { margin: 8px 32px 20px 0; } }
 [data-mode="blackout"] .help .picture { filter: grayscale(1) brightness(.8); }
-.help .family { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 44px; }
+.family { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 44px; }
 .family .lockup { --mark: 40px; margin: 0; }
 .family .divider { width: 1px; height: 32px; background: var(--edge); }
 .family .sidecar-logo { height: 34px; margin: 0; }
 .help footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+/* At the end of Settings, small enough that "by" fits the panel in every language. */
+.sheet-body .family { gap: 12px; margin: 28px 0 12px; }
+.sheet-body .family .lockup { --mark: 30px; }
+.sheet-body .family .divider { height: 26px; }
+.sheet-body .family .byline { padding: 0; gap: 6px; }
+.sheet-body .family .sidecar-logo { height: 26px; margin-left: -8px; }
