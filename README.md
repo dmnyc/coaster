@@ -9,10 +9,11 @@ Coaster holds your keys, signs you in to Nostr web apps, and pays from the right
 what will be signed or paid, and by whom, before it happens. Under 1 MB, with no build step.
 
 **[Chrome Web Store](https://chromewebstore.google.com/detail/lbfaanmaamnfiialikhbaibimefjcbae)** ·
+**[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/coaster-nostr-signer/)** ·
 [Website](https://sidecar.top/coaster) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) ·
 [Feedback](https://sidecar.top/coaster/feedback)
 
-Works in Chrome, Brave, Edge and other Chromium browsers. The Firefox version is in review.
+Works in Chrome, Brave, Edge and other Chromium browsers, and in Firefox 128 or later.
 
 ## Screenshots
 
