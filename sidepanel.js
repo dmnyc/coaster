@@ -98,8 +98,9 @@
     const done = () => { update = null; el.remove(); chrome.storage.local.remove('versionCard').catch(() => {}); };
     const el = h('section.news', { 'aria-labelledby': 'news-title' },
       h('h2.news-title', { id: 'news-title' }, icon('sparkle'), h('span', null, t('Updated to {{version}}', { version: update.to }))),
-      update.from ? h('p', null, t('You were on {{version}}.', { version: update.from })) : null,
-      h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('See what’s new →')),
+      h('div.news-row', null,
+        update.from ? h('p', null, t('You were on {{version}}.', { version: update.from })) : null,
+        h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('See what’s new →'))),
       iconButton('close', t('Dismiss'), done));
     return el;
   }
