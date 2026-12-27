@@ -217,6 +217,38 @@ async function walletInvoicePaid(pubkey, invoice) {
   } catch (_) { return false; } // not yet, or it cannot say: the panel asks again
 }
 
+// ---- withdraw links (LNURL-withdraw) ----
+// Sidecar's own steps, in lnurl-withdraw.js: read the link, ask the wallet for an invoice, and hand
+// that to the service. The panel then asks walletInvoicePaid whether it was paid.
+const WITHDRAW = self.SidecarLnurlWithdraw;
+function withdrawError(e) {
+  if (!e || !e.code || e.errorKey) return e;
+  return Object.assign(codedError('withdraw-' + e.code, e.message), { errorParams: { domain: e.domain, reason: e.reason } });
+}
+// Only a wallet that lists what it does, and leaves this out, cannot.
+async function walletCanReceive(pubkey) {
+  const client = await walletFor(pubkey);
+  try { return WITHDRAW.canMakeInvoice(WITHDRAW.parseMethods(((await client.getInfo()) || {}).methods)); } catch (_) { return true; }
+}
+async function withdrawRead(link) {
+  try { return await WITHDRAW.fetchRequest(WITHDRAW.parseLink(link)); } catch (e) { throw withdrawError(e); }
+}
+// `previous` is an invoice the service already has. No other is made until the wallet says that one
+// was not paid, or the service could pay twice. A refusal comes back as `failed`, with the invoice to
+// pass in next time.
+async function withdrawClaim({ pubkey, req, amountMsat, previous }) {
+  const client = await walletFor(pubkey);
+  if (previous) {
+    let inv;
+    try { inv = await client.lookupInvoice(previous.lookupArg); } catch (_) { throw codedError('withdraw-unconfirmed', 'The first attempt may have been paid'); }
+    if (invReceived(inv)) return { state: 'settled', attempt: previous };
+  }
+  try { return await WITHDRAW.claim({ req, amountMsat, client }); } catch (e) {
+    if (e && e.attempt) return { failed: withdrawError(e).errorKey, params: { domain: e.domain, reason: e.reason }, attempt: e.attempt };
+    throw withdrawError(e);
+  }
+}
+
 // ---- the backup on relays (NIP-78) ----
 // The same record Sidecar keeps, so each restores the other's. NIP-44 only when writing: this
 // string can spend, and falling back to weaker encryption is the wrong way to fail. Older

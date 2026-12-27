@@ -7,6 +7,8 @@
   const UI = self.CoasterUI;
   const { h, icon, iconButton, send, sheet, form, field, text, secret, num, link, errorText } = UI;
   const PAID_POLL_MS = 3000;
+  const SLOW_MS = 60000; // a withdrawal still on its way after this gets a word about it
+  const Withdraw = self.SidecarLnurlWithdraw;
   const LARGE_WINDOW_MS = 15000;
   const DOUBLE_CLICK_MS = 600;
 
@@ -505,6 +507,13 @@
         submit: tSec('Pay'),
         action: async () => {
           clearTimeout(soon);
+          // A withdraw link is money coming in, so it goes to Receive, as in Sidecar.
+          if (Withdraw.looksLikeLink(to.value)) {
+            const link = to.value.trim();
+            close();
+            receiveSheet(app, pubkey, memory.meta || {}, refresh, link);
+            return;
+          }
           const n = due();
           // Pressed before the invoice was read: nothing is paid that the button did not name.
           if (!toAddress() && !n) { await look(); return; }
@@ -565,10 +574,37 @@
     }));
   }
   const PRESETS = [100, 1000, 5000, 10000]; // Sidecar's
-  function receiveSheet(app, pubkey, meta, refresh) {
+  // `link` is a withdraw link pasted into Send, opened straight away.
+  function receiveSheet(app, pubkey, meta, refresh, link) {
+    const memory = remember(pubkey);
     let timer = null;
+    let slow = null;
     let over = false;
     sheet(t('Receive'), ({ close, turn }) => {
+      const received = (sats) => {
+        const words = tSec('Received {{amount}} sats', { amount: num(sats) });
+        const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
+        turn(effects(app) ? glow() : null, h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
+        done.focus();
+        UI.say(words);
+        timer = setTimeout(close, BACK_MS); // it is in the list there
+        refresh();
+      };
+      // Asks until it is paid or this is closed.
+      const waitFor = (invoice, sats) => {
+        let paid = false;
+        const check = async () => {
+          const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
+          if (over || paid || !yes) return paid || !!yes;
+          paid = true;
+          clearTimeout(timer);
+          received(sats);
+          return true;
+        };
+        const poll = async () => { if (!(await check()) && !over) timer = setTimeout(poll, PAID_POLL_MS); };
+        expecting = check;
+        poll();
+      };
       const amount = UI.amountInput({ 'data-first': '' });
       const memo = text({ maxLength: 200 });
       const presets = PRESETS.map((n) => h('button', { onclick: () => { amount.value = n; mark(); }, 'aria-label': t('{{amount}} sats', { amount: num(n) }) }, n >= 1000 ? num(n / 1000) + 'K' : num(n)));
@@ -592,29 +628,70 @@
             UI.qr(invoice.toUpperCase(), t('QR code of this invoice')), status,
             h('div.invoice-text.mono', { dir: 'ltr' }, invoice),
             h('div.buttons', null, UI.copyButton(invoice, t('Copy invoice')), h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
-          let paid = false;
-          const check = async () => {
-            const yes = await send('COASTER_WALLET_PAID', { pubkey, invoice }).catch(() => false);
-            if (over || paid || !yes) return paid || !!yes;
-            paid = true;
-            clearTimeout(timer);
-            const words = tSec('Received {{amount}} sats', { amount: num(sats) });
-            const done = h('button.primary', { onclick: close, 'data-done': '' }, t('Done'));
-            turn(effects(app) ? glow() : null, h('div.person.received', null, icon('check'), h('h2', null, words)), h('div.buttons', null, done));
-            done.focus();
-            UI.say(words);
-            timer = setTimeout(close, BACK_MS); // it is in the list there
-            refresh();
-            return true;
-          };
-          const poll = async () => { if (!(await check()) && !over) timer = setTimeout(poll, PAID_POLL_MS); };
-          expecting = check;
-          poll();
+          waitFor(invoice, sats);
         },
       });
-      if (!address) return make;
-      return [UI.choice(t('Receive'), [['invoice', t('Invoice')], ['address', t('Lightning address')]], 'invoice', (v) => { make.hidden = v !== 'invoice'; address.hidden = v !== 'address'; }), make, address];
-    }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); }, card: t('Close') });
+      // A withdraw link: read it, show who pays and how much, then ask them to. What the service
+      // wrote is only ever shown as text.
+      const pasted = text({ value: link || '', placeholder: 'lnurl1…', dir: 'ltr' });
+      const read = form({
+        fields: [field(tSec('Withdraw link'), pasted, tSec('Paste a withdraw link or an LNURLcash note to cash it into your wallet.'))],
+        submit: t('Continue'),
+        action: async () => {
+          const req = await send('COASTER_WITHDRAW_READ', { link: pasted.value });
+          if (!over) offer(req);
+        },
+      });
+      const offer = (req) => {
+        const range = Withdraw.amountRange(req);
+        const least = num(range.minSats);
+        const most = num(range.maxSats);
+        const some = UI.amountInput({ 'data-first': '' });
+        if (!range.fixed) some.value = range.maxSats; // all of it is the usual wish
+        const msat = () => Withdraw.msatFor(req, Number(some.value));
+        let previous = null;
+        const f = form({
+          fields: range.fixed ? [] : [field(t('Amount in sats'), some, tSec('{{min}} to {{max}} sats', { min: least, max: most }))],
+          submit: tSec('Withdraw'),
+          action: async () => {
+            const amountMsat = msat();
+            if (amountMsat == null) return tSec('{{min}} to {{max}} sats', { min: least, max: most });
+            const r = await send('COASTER_WITHDRAW_CLAIM', { pubkey, req, amountMsat, previous });
+            previous = r.attempt;
+            if (over) return;
+            if (r.failed) return UI.errorText({ key: r.failed, params: r.params });
+            if (r.state === 'settled') { received(previous.amountMsat / 1000); return; }
+            const status = h('p.note', { role: 'status' }, tSec('Waiting for {{domain}} to pay…', { domain: req.domain }));
+            turn(sum(amountMsat), status, h('div.buttons', null, h('button.primary', { onclick: close, 'data-done': '' }, t('Done'))));
+            slow = setTimeout(() => { status.textContent = tSec('Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.', { domain: req.domain }); }, SLOW_MS);
+            waitFor(previous.invoice, amountMsat / 1000);
+          },
+        });
+        const go = f.querySelector('.primary');
+        const paint = () => { const n = msat(); go.textContent = n ? tn('Withdraw {{count}} sat', 'Withdraw {{count}} sats', n / 1000) : tSec('Withdraw'); };
+        some.addEventListener('input', paint);
+        paint();
+        turn(range.fixed ? sum(range.fixedMsat) : null, h('p.payer', null, h('bdi', null, req.domain)), req.description ? h('p.note', { dir: 'auto' }, req.description) : null, f);
+        (range.fixed ? go : some).focus();
+      };
+      const sum = (msats) => { const [before, after] = tSec('{{amount}} sats').split('{{amount}}'); return h('div.amount', null, before, h('strong', null, num(msats / 1000)), after); };
+
+      const panes = { invoice: make, address, withdraw: read };
+      let at = link ? 'withdraw' : 'invoice';
+      const show = (v) => { at = v; for (const k in panes) if (panes[k]) panes[k].hidden = k !== v; };
+      show(at);
+      const tabs = UI.choice(t('Receive'), [['invoice', t('Invoice')], address && ['address', t('Address')], ['withdraw', tSec('Withdraw')]].filter(Boolean), at, show);
+      // Not offered by a wallet that says it makes no invoices.
+      const offered = () => {
+        if (memory.canReceive !== false || at === 'withdraw') return;
+        tabs.lastChild.remove();
+        tabs.hidden = !address;
+      };
+      offered();
+      if (memory.canReceive == null) send('COASTER_WALLET_CAN_RECEIVE', { pubkey }).then((yes) => { memory.canReceive = yes; offered(); }).catch(() => {});
+      if (link) setTimeout(() => { if (!over) read.requestSubmit(); });
+      return [tabs, make, address, read];
+    }, { onClose: () => { over = true; expecting = null; clearTimeout(timer); clearTimeout(slow); }, card: t('Close') });
   }
 
   self.PanelWallet = { tab, line, changed, notice, lightUp };

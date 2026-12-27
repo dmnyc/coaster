@@ -123,6 +123,18 @@
       case 'address-unreachable': return t('That Lightning address did not answer. Try again later.');
       case 'address-amount': return t('The address asked for a different amount, so nothing was paid.');
       case 'address-limits': return tSec('This address accepts {{min}} to {{max}} sats.', { min: I18N.fmtNum(p.min), max: I18N.fmtNum(p.max) });
+      case 'withdraw-not-link':
+      case 'withdraw-bad-link': return tSec('That doesn’t read as a withdraw link.');
+      case 'withdraw-insecure': return tSec('{{domain}} isn’t using a secure connection, so Coaster won’t use it.', p);
+      case 'withdraw-private': return tSec('That link points at a private address, so Coaster won’t open it.');
+      case 'withdraw-unreachable': return tSec('Couldn’t reach {{domain}}', p);
+      case 'withdraw-bad-response': return tSec('{{domain}} didn’t answer with a withdraw link.', p);
+      case 'withdraw-not-withdraw': return tSec('That link is not a withdraw link.');
+      case 'withdraw-bad-limits': return tSec('{{domain}} gave withdrawal limits that make no sense.', p);
+      case 'withdraw-refused': return p.reason ? tSec('{{domain}} said: {{reason}}', p) : tSec('{{domain}} refused the withdrawal.', p);
+      case 'withdraw-restricted': return tSec('This wallet connection doesn’t allow creating invoices.');
+      case 'withdraw-make-invoice': return tSec('Your wallet couldn’t make an invoice.');
+      case 'withdraw-unconfirmed': return tSec('Coaster can’t tell whether the first attempt was paid. Check your wallet’s history before trying again.');
       case 'amount-needed': return t('Enter an amount in sats.');
       case 'not-payable': return t('Enter a Lightning invoice or address.');
       case 'no-amount': return tSec('This invoice has no amount, so Coaster will not pay it.');

@@ -43,5 +43,13 @@ test('About', { timeout: 60000 }, async (t) => {
   assert.equal(await creator(), '@Dr. The Daniel');
   assert.ok((await x.evaluate(`document.querySelector('.about-page').innerText`)).includes('Established at block 981174'));
   if (process.env.SHOTS) { await sleep(300); await x.screenshot(process.env.SHOTS + 'about-name.png', { width: 360, height: 640 }); }
+  // Settings ends with both logos on one line, inside the panel even where "by" is longest.
+  await x.ok({ type: 'COASTER_SET_SETTINGS', settings: { language: 'hu' } });
+  await x.reload();
+  await x.waitFor(`!!document.querySelector('#view .view-body')`);
+  await x.evaluate(`window.PanelSettings && document.querySelector('.icon-btn[title="${require('../locales/hu.json').Settings}"]').click()`);
+  await x.waitFor(`!!document.querySelector('.sheet-body .family')`);
+  const family = await x.evaluate(`(() => { const f = document.querySelector('.sheet-body .family'), box = f.getBoundingClientRect(), kids = [...f.children].map((e) => e.getBoundingClientRect()); return { logos: [...f.querySelectorAll('[role=img]')].map((e) => e.getAttribute('aria-label')), last: !f.nextElementSibling, inside: kids.every((r) => r.left >= box.left && r.right <= box.right), line: kids.every((r) => r.top >= box.top - 1 && r.bottom <= box.bottom + 1) }; })()`);
+  assert.deepEqual(family, { logos: ['Coaster', 'Sidecar'], last: true, inside: true, line: true });
   assert.deepEqual(x.errors, []);
 });

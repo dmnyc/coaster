@@ -53,6 +53,7 @@ function pretendWallet(sk, { balance = 50000, behave = async () => ({}) } = {}) 
       else if (method === 'list_transactions') result = { transactions: w.history || paid.map((p) => ({ type: 'outgoing', amount: 1000, description: 'x', settled_at: 1 })) };
       else if (method === 'lookup_invoice') result = { settled_at: w.settled ? 1 : null };
       else if (method === 'make_invoice') result = { invoice: invoice(params.amount / 1000, params.description) };
+      else if (method === 'get_info' && w.methods) result = { methods: w.methods };
       else if (method === 'pay_invoice') {
         paid.push(params.invoice);
         w.mostAtOnce = Math.max(w.mostAtOnce, ++w.busy);
