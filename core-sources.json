@@ -1,15 +1,13 @@
 {
   "repo": "dmnyc/sidecar",
-  "commit": "b051dd7285ac1ef39b31128c379a53145ef19240",
+  "commit": "2c188774f2f317f34826ae64c96b8f9f1b66a44b",
   "ahead": {
     "docs/approval-flows.md": "Written here first. Sidecar’s copy is waiting to be merged.",
-    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged.",
-    "qr.js": "Written for both. Sidecar’s copy is waiting to be merged.",
-    "qr.css": "Written for both. Sidecar’s copy is waiting to be merged."
+    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged."
   },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
-    "keystore.js": "a8bd3bd75c3b9df3f049fb9f08362a2470f42b08484ef3936210c069e232516d",
+    "keystore.js": "c514619425b9623ef1a3e15d88c5184c7f64445bab2bec8e1d93d5e1862f5a8b",
     "permissions.js": "6c7c5e0490e70812c36dc68d5167dfa2aefeb1fd712a4fb8cde9071ac3ca6543",
     "signer.js": "bd86a1cbd967b09b4fab31bd988ef5ca78e3726430d5d28c1805391db64c5b8a",
     "signing-policy.js": "17718bde3fdd44781a0081a1535974a452b184bafb77626c295304593b4a62bd",
@@ -19,7 +17,7 @@
     "event-summary.js": "5bd5f68b4a25aa93d323faf0d98b71fa5f4453ddb91ebee84e29c4548fcd58cd",
     "sealed-summary.js": "d79a7dfaa7bc5d83e376ed20a18125a17c8ab7a6ce09dd87cf7633df4583435f",
     "private-host.js": "75549687ea26174fd2471769d8c0ad3d689bb44a92de1eba858a0f138c65649a",
-    "lnurl-withdraw.js": "1410c32f12d02f2afcef6a57910c2ff532dc14ad21ea1d9f62ca5be1c7003a2a",
+    "lnurl-withdraw.js": "a7cea09b0325af2dfe8ee46f33f7ef0bb191e92cd0d6bb0f8b734abec0e3dc2b",
     "ws-guard.js": "c83632c913667adff05a965458f88e056ad6e761cd11ec7614b87c201f7d9759",
     "relay-policy.js": "d166a48b31a305a45a7c1e269b2466d2274c65c41390817fa633d725924588f1",
     "i18n.js": "6ef61b0590dbf2bd86ebad009398a07287fa7bc3f18320cf21a26e54dd3e3b06",
