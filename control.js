@@ -302,6 +302,9 @@ const CONTROL = {
   COASTER_WALLET_HISTORY: ({ pubkey }) => walletHistory(pubkey),
   COASTER_WALLET_RECEIVE: ({ pubkey, sats, memo }) => walletReceive(pubkey, sats, memo),
   COASTER_WALLET_PAID: ({ pubkey, invoice }) => walletInvoicePaid(pubkey, invoice),
+  COASTER_WALLET_CAN_RECEIVE: ({ pubkey }) => walletCanReceive(pubkey),
+  COASTER_WITHDRAW_READ: ({ link }) => withdrawRead(link),
+  COASTER_WITHDRAW_CLAIM: (message) => withdrawClaim(message),
   COASTER_WALLET_REVIEW: (message) => reviewPayment(message),
   COASTER_WALLET_PAY: ({ pubkey, invoice }) => payFromPanel(pubkey, invoice),
 

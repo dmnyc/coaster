@@ -115,6 +115,7 @@ Posting, notifications, themes and everything else are in [Sidecar](https://side
 | [NIP-98](https://github.com/nostr-protocol/nips/blob/master/98.md) | Shows which address an HTTP login is for |
 | [WebLN](https://www.webln.guide) | `window.webln`: `getInfo`, `getBalance`, `makeInvoice` and `sendPayment` |
 | [BOLT 11](https://github.com/lightning/bolts/blob/master/11-payment-encoding.md) | Reads the amount and payee from an invoice |
+| [LUD-03](https://github.com/lnurl/luds/blob/luds/03.md) | Takes withdraw links into your wallet |
 | [LUD-16](https://github.com/lnurl/luds/blob/luds/16.md) | Pays Lightning addresses |
 
 Coaster has names for nearly 100 kinds of event, and says so when it doesn’t recognize one. It signs in

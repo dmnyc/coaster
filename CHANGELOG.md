@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- **A shorter card after an update.** The link to what’s new sits beside the version you came from. (As in
+  Sidecar.)
+- **Withdraw links.** Receive has a Withdraw tab: paste an LNURL-withdraw link or an LNURLcash note, see
+  who pays and how much, and take it into your wallet. One pasted into Send opens there too. (As in Sidecar.)
+- **Settings ends with the logos,** Coaster by Sidecar.
+
 ## [1.1.0] - 2026-12-26
 
 - **A new look for the tabs.** Accounts, Activity, Sites and Wallet now sit on cards that float over the

@@ -423,6 +423,7 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 .qr-face .qr { margin: 0; }
 .qr-face .avatar { position: absolute; inset: 50% auto auto 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); }
 .address .qr { margin-block: 16px 6px; }
+.payer { margin-bottom: 4px; font-weight: 600; overflow-wrap: anywhere; }
 .asks:not(:empty) { margin-top: 12px; }
 .asks .note { overflow-wrap: anywhere; }
 .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
@@ -730,10 +731,10 @@ pre.content { overflow-x: auto; margin-bottom: 0; }
 .family .lockup { --mark: 40px; margin: 0; }
 .family .divider { width: 1px; height: 32px; background: var(--edge); }
 .family .sidecar-logo { height: 34px; margin: 0; }
-.help footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
 /* At the end of Settings, small enough that "by" fits the panel in every language. */
 .sheet-body .family { gap: 12px; margin: 28px 0 12px; }
 .sheet-body .family .lockup { --mark: 30px; }
 .sheet-body .family .divider { height: 26px; }
 .sheet-body .family .byline { padding: 0; gap: 6px; }
 .sheet-body .family .sidecar-logo { height: 26px; margin-left: -8px; }
+.help footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
