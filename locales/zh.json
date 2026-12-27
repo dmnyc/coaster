@@ -730,5 +730,9 @@
  "Waiting for {{domain}} to pay…": "正在等待 {{domain}} 付款……",
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "仍在等待 {{domain}}。款项仍可能到账，请先检查钱包，再重试。",
  "Address": "地址",
- "Withdraw {{count}} sat_other": "提现 {{count}} sats"
+ "Withdraw {{count}} sat_other": "提现 {{count}} sats",
+ "QR code": "二维码",
+ "QR code brightness": "二维码亮度",
+ "Enlarge QR code": "放大二维码",
+ "Shrink QR code": "缩小二维码"
 }

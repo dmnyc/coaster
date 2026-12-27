@@ -730,5 +730,9 @@
  "Waiting for {{domain}} to pay…": "{{domain}}의 지급을 기다리는 중…",
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "아직 {{domain}}의 지급을 기다리고 있어요. 결제가 뒤늦게 도착할 수 있으니, 다시 시도하기 전에 지갑을 확인하세요.",
  "Address": "주소",
- "Withdraw {{count}} sat_other": "{{count}} sats 출금"
+ "Withdraw {{count}} sat_other": "{{count}} sats 출금",
+ "QR code": "QR 코드",
+ "QR code brightness": "QR 코드 밝기",
+ "Enlarge QR code": "QR 코드 확대",
+ "Shrink QR code": "QR 코드 축소"
 }

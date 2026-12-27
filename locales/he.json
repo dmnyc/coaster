@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "עדיין ממתין ל-{{domain}}. ייתכן שהתשלום עוד יגיע, לכן בדקו את הארנק לפני שתנסו שוב.",
  "Address": "כתובת",
  "Withdraw {{count}} sat_one": "משיכת {{count}} sat",
- "Withdraw {{count}} sat_other": "משיכת {{count}} sats"
+ "Withdraw {{count}} sat_other": "משיכת {{count}} sats",
+ "QR code": "קוד QR",
+ "QR code brightness": "בהירות קוד ה-QR",
+ "Enlarge QR code": "הגדלת קוד ה-QR",
+ "Shrink QR code": "הקטנת קוד ה-QR"
 }

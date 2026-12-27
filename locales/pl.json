@@ -811,5 +811,9 @@
  "Withdraw {{count}} sat_few": "Wypłać {{count}} sats",
  "Withdraw {{count}} sat_many": "Wypłać {{count}} sats",
  "Withdraw {{count}} sat_one": "Wypłać {{count}} sat",
- "Withdraw {{count}} sat_other": "Wypłać {{count}} sats"
+ "Withdraw {{count}} sat_other": "Wypłać {{count}} sats",
+ "QR code": "Kod QR",
+ "QR code brightness": "Jasność kodu QR",
+ "Enlarge QR code": "Powiększ kod QR",
+ "Shrink QR code": "Pomniejsz kod QR"
 }

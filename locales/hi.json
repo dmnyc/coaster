@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "अब भी {{domain}} का इंतज़ार है। भुगतान अभी भी आ सकता है, इसलिए फिर से कोशिश करने से पहले अपना वॉलेट जाँचें।",
  "Address": "एड्रेस",
  "Withdraw {{count}} sat_one": "{{count}} sat निकालें",
- "Withdraw {{count}} sat_other": "{{count}} sats निकालें"
+ "Withdraw {{count}} sat_other": "{{count}} sats निकालें",
+ "QR code": "QR कोड",
+ "QR code brightness": "QR कोड की चमक",
+ "Enlarge QR code": "QR कोड बड़ा करें",
+ "Shrink QR code": "QR कोड छोटा करें"
 }

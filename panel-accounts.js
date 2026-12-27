@@ -227,7 +227,7 @@
       if (!a) return h('p', null, t('This account was removed.'));
       const npub = npubOf(a);
       return [
-        h('div.qr-face', null, UI.qr(npub, t('QR code of this npub'), 'face'), UI.avatar(a)),
+        UI.qr(npub, t('QR code of this npub'), UI.avatar(a)),
         h('div.npub-row', null, h('span.mono', null, UI.short(npub, 14, 10)), copyIcon(npub, t('Copy npub'))),
         h('div.rows', null,
           link(tSec('Back up private key'), () => backupSheet(app, a)),

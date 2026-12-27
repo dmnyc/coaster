@@ -6,6 +6,8 @@
   Sidecar.)
 - **Withdraw links.** Receive has a Withdraw tab: paste an LNURL-withdraw link or an LNURLcash note, see
   who pays and how much, and take it into your wallet. One pasted into Send opens there too. (As in Sidecar.)
+- **QR codes have a brightness slider, and a button that enlarges them.** They stay white in Blackout unless
+  you dim them, and are the same size as Sidecar’s.
 - **Settings ends with the logos,** Coaster by Sidecar.
 
 ## [1.1.0] - 2026-12-26

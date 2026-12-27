@@ -235,7 +235,7 @@ test('the payments', { timeout: 60000 }, async (t) => {
     mine.settled = true;
     await mine.notify(x.relay, APP, 'payment_received', { amount: 5000, payment_hash: hash('c1'), settled_at: Math.floor(Date.now() / 1000) });
     await x.waitFor(`/Received 5 sats/.test(document.querySelector('.sheet').innerText)`, 2000);
-    assert.deepEqual(await x.evaluate(`[document.querySelectorAll('.glow i').length, document.activeElement.textContent, !!document.querySelector('.sheet .qr')]`), [16, 'Done', false]);
+    assert.deepEqual(await x.evaluate(`[document.querySelectorAll('.glow i').length, document.activeElement.textContent, !!document.querySelector('.sheet .qr-view')]`), [16, 'Done', false]);
     for (const n of [1, 2, 3]) { await sleep(700); await shot('glow-' + n); }
     assert.equal(await toasts(), '');
     await x.waitFor(`!document.querySelector('.sheet')`, 6000);

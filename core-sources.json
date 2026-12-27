@@ -3,7 +3,9 @@
   "commit": "b051dd7285ac1ef39b31128c379a53145ef19240",
   "ahead": {
     "docs/approval-flows.md": "Written here first. Sidecar’s copy is waiting to be merged.",
-    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged."
+    "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged.",
+    "qr.js": "Written for both. Sidecar’s copy is waiting to be merged.",
+    "qr.css": "Written for both. Sidecar’s copy is waiting to be merged."
   },
   "files": {
     "crypto.js": "df857c1d65484af286ee9662366e10aa59609494ab7b9ecc07ece502e941ba1a",
@@ -24,13 +26,14 @@
     "nip49.js": "bf2f461cfc78120933e1a745697f7a5cc735d535353b38fbba2dbeb96231fd6a",
     "nip49-worker.js": "1e06d416f7b12d2e327e82794100f9dbb0ac1f55e76d973fc8173e8f4ac3c45d",
     "nostr-tools.js": "ad5733e6a9bef26e60f61d712a073ff79263b678d7dcf0c562e26dc389a89562",
-    "qr.js": "7c0bf4419349afbb755f620efba216301dfea31412558725e2e4f244c18a13a3",
+    "qr.js": "fe96910f558af055be6362a1c438c9871f37f136fe217f1329d7b125b9d231b9",
     "qrcode-generator.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
     "nwc-client.js": "746f1a10bc82a537efd36c88e66bd3883d3c4cff7c23a574510776f7bef67981",
     "wallet-budgets.js": "2326fb20f4cd6510ccbef0c73fb2fb94a5685960a2f8fe2870e8d63f374da1a9",
     "zap-requests.js": "582625846c4aac49ec67facbcbf5522b02e5f74292e715bb3bfbb84a3c470f48",
     "docs/approval-flows.md": "32bb1430e4e661b81fed17c016ffdfc21e388858e3ed61c746ccb1fc459b9caa",
     "test/approval-flows.test.js": "6793f9b293d0e49c9349ad19a39925d2bdb9194a5d58b4453ffcb13111665822",
-    "seed-words.js": "3f9518d133109a785b0f2926bb3c53389fdb188c5787fbee04a81d585a9f18c5"
+    "seed-words.js": "3f9518d133109a785b0f2926bb3c53389fdb188c5787fbee04a81d585a9f18c5",
+    "qr.css": "5754f99af0eae432ce4b4063152fd886f8e0537a2004cc32931cb80bb1afc833"
   }
 }

@@ -730,5 +730,9 @@
  "Waiting for {{domain}} to pay…": "กำลังรอ {{domain}} ชำระเงิน…",
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "ยังรอ {{domain}} อยู่ การชำระเงินอาจยังมาถึงได้ ตรวจสอบกระเป๋าเงินของคุณก่อนลองอีกครั้ง",
  "Address": "Address",
- "Withdraw {{count}} sat_other": "ถอน {{count}} sats"
+ "Withdraw {{count}} sat_other": "ถอน {{count}} sats",
+ "QR code": "QR code",
+ "QR code brightness": "ความสว่างของ QR code",
+ "Enlarge QR code": "ขยาย QR code",
+ "Shrink QR code": "ย่อ QR code"
 }

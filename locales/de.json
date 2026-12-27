@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "Es wird weiterhin auf {{domain}} gewartet. Die Zahlung kann noch eintreffen, prüfe daher deine Wallet, bevor du es erneut versuchst.",
  "Address": "Adresse",
  "Withdraw {{count}} sat_one": "{{count}} Sat abheben",
- "Withdraw {{count}} sat_other": "{{count}} Sats abheben"
+ "Withdraw {{count}} sat_other": "{{count}} Sats abheben",
+ "QR code": "QR-Code",
+ "QR code brightness": "Helligkeit des QR-Codes",
+ "Enlarge QR code": "QR-Code vergrößern",
+ "Shrink QR code": "QR-Code verkleinern"
 }

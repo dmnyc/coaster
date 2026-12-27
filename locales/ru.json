@@ -811,5 +811,9 @@
  "Withdraw {{count}} sat_few": "Вывести {{count}} sats",
  "Withdraw {{count}} sat_many": "Вывести {{count}} sats",
  "Withdraw {{count}} sat_one": "Вывести {{count}} sats",
- "Withdraw {{count}} sat_other": "Вывести {{count}} sats"
+ "Withdraw {{count}} sat_other": "Вывести {{count}} sats",
+ "QR code": "QR-код",
+ "QR code brightness": "Яркость QR-кода",
+ "Enlarge QR code": "Увеличить QR-код",
+ "Shrink QR code": "Уменьшить QR-код"
 }

@@ -85,7 +85,6 @@
 [data-mode="blackout"] .sidecar-logo::before { filter: grayscale(1) brightness(.48); }
 /* The logo as someone's picture is still their picture. */
 [data-mode="blackout"] .mark:not(.avatar > .mark) { filter: brightness(0) invert(0.48); }
-[data-mode="blackout"] .qr { filter: grayscale(1) brightness(.6); } /* still 7:1, which cameras read */
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -418,11 +417,8 @@ body:has(#approval:not([hidden])) #toasts { visibility: hidden; }
 }
 .person-line { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .npub-row { display: flex; align-items: center; justify-content: center; gap: 4px; }
-.qr { display: block; width: 220px; max-width: 100%; margin: 12px auto; border-radius: 8px; }
-.qr-face { position: relative; width: fit-content; margin: 12px auto 6px; }
-.qr-face .qr { margin: 0; }
-.qr-face .avatar { position: absolute; inset: 50% auto auto 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); }
-.address .qr { margin-block: 16px 6px; }
+.qr-view { margin-block: 12px 6px; }
+.address .qr-view { margin-top: 16px; }
 .payer { margin-bottom: 4px; font-weight: 600; overflow-wrap: anywhere; }
 .asks:not(:empty) { margin-top: 12px; }
 .asks .note { overflow-wrap: anywhere; }
@@ -476,8 +472,8 @@ h2 + p { margin-top: 6px; }
 .box:has([data-cancel], [data-done]) .card-close { display: none; }
 .box-body > .note + .reveal { margin-top: 12px; }
 .reveal > .note { margin-top: 10px; }
-.reveal > .qr { margin-block: 0; }
-.reveal > .qr ~ .note { text-align: center; }
+.reveal > .qr-view { margin-block: 0; }
+.reveal > .qr-view ~ .note { text-align: center; }
 .countdown { font-variant-numeric: tabular-nums; }
 .box .about-page { min-height: 0; }
 .box .about-page > .lockup { margin: 8px auto 20px; }
@@ -488,7 +484,7 @@ summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .block { margin-top: 16px; }
 .block + .note { margin-top: 14px; }
 .block-label { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
-.invoice-text { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+.invoice-text { margin-top: 12px; max-height: 92px; overflow-y: auto; font-size: 11.5px; color: var(--muted); } /* the buttons stay in view */
 :is(.secret-text, .invoice-text) { padding: 12px; border: 1px solid var(--edge); border-radius: 8px; user-select: all; }
 
 /* What the tabs show floats over the room on cards: a list on one, with a line between its rows,
