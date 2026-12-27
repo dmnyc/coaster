@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "Még mindig várakozás erre: {{domain}}. A kifizetés még megérkezhet, ezért újrapróbálkozás előtt ellenőrizze a tárcáját.",
  "Address": "Cím",
  "Withdraw {{count}} sat_one": "Pénzfelvétel: {{count}} sat",
- "Withdraw {{count}} sat_other": "Pénzfelvétel: {{count}} sat"
+ "Withdraw {{count}} sat_other": "Pénzfelvétel: {{count}} sat",
+ "QR code": "QR-kód",
+ "QR code brightness": "A QR-kód fényereje",
+ "Enlarge QR code": "QR-kód nagyítása",
+ "Shrink QR code": "QR-kód kicsinyítése"
 }

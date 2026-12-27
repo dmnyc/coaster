@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "همچنان در انتظار {{domain}}. ممکن است پرداخت هنوز برسد، پس پیش از تلاش دوباره کیف پول خود را بررسی کنید.",
  "Address": "نشانی",
  "Withdraw {{count}} sat_one": "برداشت {{count}} sat",
- "Withdraw {{count}} sat_other": "برداشت {{count}} sats"
+ "Withdraw {{count}} sat_other": "برداشت {{count}} sats",
+ "QR code": "کد QR",
+ "QR code brightness": "روشنایی کد QR",
+ "Enlarge QR code": "بزرگ کردن کد QR",
+ "Shrink QR code": "کوچک کردن کد QR"
 }

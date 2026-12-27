@@ -100,13 +100,13 @@ test('backing up a key', { timeout: 60000 }, async (t) => {
     await shown();
     await says('Hiding in ');
     await x.press('Show QR code', TOP);
-    await x.evaluate(`document.querySelector('${TOP} .qr').scrollIntoView({ block: 'center' })`);
+    await x.evaluate(`document.querySelector('${TOP} .qr-view').scrollIntoView({ block: 'center' })`);
     await sleep(300);
     assert.equal(await scan('qr'), nsec);
     assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false, 'the text stayed beside its code');
     // The code goes first, then the text, then the PIN is asked for again.
     await later(31000);
-    await x.waitFor(`!document.querySelector('${TOP} .qr') && !!document.querySelector('${TOP} .secret-text')`);
+    await x.waitFor(`!document.querySelector('${TOP} .qr-view') && !!document.querySelector('${TOP} .secret-text')`);
     await later(31000);
     await x.waitFor(`!document.querySelector('${TOP} .secret-text') && !!document.querySelector('${TOP} form')`);
     assert.equal(await x.evaluate(`document.body.innerHTML.includes('${nsec}')`), false, 'the key is still in the page');

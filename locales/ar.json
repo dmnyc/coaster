@@ -865,5 +865,9 @@
  "Withdraw {{count}} sat_one": "سحب {{count}} sats",
  "Withdraw {{count}} sat_other": "سحب {{count}} sats",
  "Withdraw {{count}} sat_two": "سحب {{count}} sats",
- "Withdraw {{count}} sat_zero": "سحب {{count}} sats"
+ "Withdraw {{count}} sat_zero": "سحب {{count}} sats",
+ "QR code": "رمز QR",
+ "QR code brightness": "سطوع رمز QR",
+ "Enlarge QR code": "تكبير رمز QR",
+ "Shrink QR code": "تصغير رمز QR"
 }

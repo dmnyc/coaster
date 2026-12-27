@@ -21,7 +21,7 @@ test('the account page', { timeout: 60000 }, async (t) => {
   const open = async () => {
     await x.evaluate('CoasterUI.closeSheets()');
     await x.evaluate(`document.querySelector('.item .item-actions .icon-btn').click()`);
-    await x.waitFor(`!!document.querySelector('.sheet .qr-face')`);
+    await x.waitFor(`!!document.querySelector('.sheet .qr-view')`);
   };
   const reads = async (name) => {
     assert.equal(await scan(name), npub, name);
@@ -31,7 +31,7 @@ test('the account page', { timeout: 60000 }, async (t) => {
   };
 
   await open();
-  await x.waitFor(`document.querySelector('.qr-face .avatar .mark').complete`);
+  await x.waitFor(`document.querySelector('.qr-paper .avatar .mark').complete`);
   await reads('mark');
 
   await x.ok({ type: 'COASTER_SET_PROFILE', pubkey: x.me, name: 'A name somebody made as long as names are allowed to be here', picture: 'https://pics.test/me.png' });
@@ -39,10 +39,10 @@ test('the account page', { timeout: 60000 }, async (t) => {
   await x.size();
   await scanner(t, x); // the reader again, for the reloaded page
   await open();
-  await x.waitFor(`!!document.querySelector('.qr-face .avatar img')`, 10000);
+  await x.waitFor(`!!document.querySelector('.qr-paper .avatar img')`, 10000);
   await sleep(400);
   await reads('picture');
-  const [name, code, face, row, rows, wide] = await x.evaluate(`[...['.box > h1', '.qr-face .qr', '.qr-face .avatar', '.npub-row', '.rows'].map((q) => { const r = document.querySelector('.sheet ' + q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }), document.querySelector('.box-body').scrollWidth]`);
+  const [name, code, face, row, rows, wide] = await x.evaluate(`[...['.box > h1', '.qr-code', '.qr-paper .avatar', '.npub-row', '.rows'].map((q) => { const r = document.querySelector('.sheet ' + q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }), document.querySelector('.box-body').scrollWidth]`);
   assert.ok(name.bottom < code.top && code.bottom < row.top && row.bottom <= rows.top, JSON.stringify([name, code, row, rows]));
   assert.ok(Math.abs(face.x - code.x) < 0.6 && Math.abs(face.y - code.y) < 0.6, 'the picture is not in the middle');
   assert.ok(wide <= 360);

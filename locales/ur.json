@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "ابھی تک {{domain}} کا انتظار ہے۔ ادائیگی اب بھی پہنچ سکتی ہے، اس لیے دوبارہ کوشش کرنے سے پہلے اپنا بٹوہ دیکھیں۔",
  "Address": "ایڈریس",
  "Withdraw {{count}} sat_one": "{{count}} sat نکالیں",
- "Withdraw {{count}} sat_other": "{{count}} sats نکالیں"
+ "Withdraw {{count}} sat_other": "{{count}} sats نکالیں",
+ "QR code": "QR کوڈ",
+ "QR code brightness": "QR کوڈ کی چمک",
+ "Enlarge QR code": "QR کوڈ بڑا کریں",
+ "Shrink QR code": "QR کوڈ چھوٹا کریں"
 }

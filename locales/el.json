@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "Αναμονή ακόμη για το {{domain}}. Η πληρωμή μπορεί ακόμη να φτάσει, οπότε ελέγξτε το πορτοφόλι σας πριν δοκιμάσετε ξανά.",
  "Address": "Διεύθυνση",
  "Withdraw {{count}} sat_one": "Ανάληψη {{count}} sat",
- "Withdraw {{count}} sat_other": "Ανάληψη {{count}} sats"
+ "Withdraw {{count}} sat_other": "Ανάληψη {{count}} sats",
+ "QR code": "Κωδικός QR",
+ "QR code brightness": "Φωτεινότητα κωδικού QR",
+ "Enlarge QR code": "Μεγέθυνση κωδικού QR",
+ "Shrink QR code": "Σμίκρυνση κωδικού QR"
 }

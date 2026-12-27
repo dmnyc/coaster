@@ -757,5 +757,9 @@
  "Still waiting for {{domain}}. The payment may yet arrive, so check your wallet before trying again.": "Hâlâ {{domain}} bekleniyor. Ödeme yine de gelebilir, bu yüzden tekrar denemeden önce cüzdanınızı kontrol edin.",
  "Address": "Adres",
  "Withdraw {{count}} sat_one": "{{count}} sat çek",
- "Withdraw {{count}} sat_other": "{{count}} sat çek"
+ "Withdraw {{count}} sat_other": "{{count}} sat çek",
+ "QR code": "QR kodu",
+ "QR code brightness": "QR kodunun parlaklığı",
+ "Enlarge QR code": "QR kodunu büyüt",
+ "Shrink QR code": "QR kodunu küçült"
 }

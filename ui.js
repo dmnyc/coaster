@@ -492,29 +492,9 @@
     at.after(h('p.error.paste-note', { role: 'alert' }, tSec('That is a private key, so it was not pasted here.')));
   }, true);
 
-  // `middle` clears a disc in the center: 'logo' draws the mark there, 'face' leaves it for an
-  // avatar laid over it (.qr-face). It hides some of the code, so the code is then drawn with
-  // the most spare data there is (H), which leaves it readable.
-  const MARK = 'M0 240a240 240 0 1 0 480 0a240 240 0 1 0 -480 0ZM135.368 433.526A220 220 0 1 1 433.526 135.368A80 80 0 0 1 368.902 253.209A125 125 0 0 0 253.209 368.902A80 80 0 0 1 135.368 433.526Z'; // icons/icon.svg
-  const qr = (value, label, middle) => {
-    const c = h('canvas.qr', { role: 'img', 'aria-label': label });
-    self.SidecarQR.draw(c, value, 440, middle ? 'H' : value.length > 300 ? 'L' : 'M');
-    if (middle) {
-      const g = c.getContext('2d');
-      g.fillStyle = '#fff';
-      g.beginPath();
-      g.arc(220, 220, 56, 0, 2 * Math.PI);
-      g.fill();
-    }
-    if (middle === 'logo') {
-      const g = c.getContext('2d');
-      g.translate(172, 172);
-      g.scale(0.2, 0.2);
-      g.fillStyle = '#000';
-      g.fill(new Path2D(MARK), 'evenodd');
-    }
-    return c;
-  };
+  // A code to scan (qr.js). `middle` is what its center holds, if anything: 'logo', or an avatar.
+  const MARK = { size: 480, width: 0.25, d: 'M0 240a240 240 0 1 0 480 0a240 240 0 1 0 -480 0ZM135.368 433.526A220 220 0 1 1 433.526 135.368A80 80 0 0 1 368.902 253.209A125 125 0 0 0 253.209 368.902A80 80 0 0 1 135.368 433.526Z' }; // icons/icon.svg
+  const qr = (value, label, middle) => self.SidecarQR.view(value, { label, mark: middle === 'logo' ? MARK : null, over: middle instanceof Element ? middle : null });
   // A secret on screen, as in Sidecar: to read, copy or scan, and not for long. After 30 seconds
   // `expired` puts the PIN form back. The QR code takes the place of the text and has 30 seconds of its
   // own, so it does not vanish while someone is still aiming at it.

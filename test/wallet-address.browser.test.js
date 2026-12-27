@@ -42,7 +42,7 @@ test('the Lightning address on the Wallet tab', { timeout: 120000 }, async (t) =
   });
   await t.test('its code opens and closes', async () => {
     const press = `document.querySelector('.address-line .icon-btn').click()`;
-    const state = () => x.evaluate(`[document.querySelector('.address-line .icon-btn').getAttribute('aria-expanded'), !!document.querySelector('.address-code .qr') && document.querySelector('.address-code .qr').getClientRects().length > 0]`);
+    const state = () => x.evaluate(`[document.querySelector('.address-line .icon-btn').getAttribute('aria-expanded'), !!document.querySelector('.address-code .qr-view') && document.querySelector('.address-code .qr-view').getClientRects().length > 0]`);
     assert.deepEqual(await state(), ['false', false]);
     await x.evaluate(press);
     assert.deepEqual(await state(), ['true', true]);
