@@ -1,6 +1,6 @@
 # Coaster Privacy Policy
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-27_
 
 Coaster is a browser extension by Sidecar. It holds your Nostr keys, signs for the sites you
 allow (NIP-07), and connects a Lightning wallet to each account (Nostr Wallet Connect).
@@ -46,6 +46,8 @@ PIN, nobody can recover your keys. Keep a backup.
   you paste, encrypted between Coaster and your wallet. Coaster never holds your money.
 - **Lightning addresses.** When you pay one, Coaster asks that address’s server for an invoice,
   and tells it the amount.
+- **Withdraw links.** When you paste one and press Continue, Coaster asks the service it names what it
+  pays. If you take it, Coaster sends that service an invoice from your wallet, and nothing else about you.
 - **Rizful.** Only if you use its quick start. Coaster sends rizful.com the one-time code you
   enter and the account’s public key, and receives a wallet connection.
 - **Pictures.** Profile pictures load from the addresses people put in their profiles, and a

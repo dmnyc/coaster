@@ -84,7 +84,7 @@
     const list = h('ul.list.cards');
     const rows = accounts.map((a) => {
       const on = a.pubkey === activePubkey;
-      const press = h('button.item-main', { 'aria-pressed': String(on) }, ...who(a), on ? icon('check') : null);
+      const press = h('button.item-main', { 'aria-pressed': String(on) }, ...who(a)); // the card's outline and wallet show which is active
       const options = iconButton('more', t('Options for {{name}}', { name: nameOf(a) }), () => accountSheet(app, a.pubkey));
       const li = h('li.item' + (on ? '.on' : ''), null, press, h('div.item-actions', null, options), on ? self.PanelWallet.line(app) : null);
       if (!on) UI.twoTaps(li, press, options, t('Set as active?'), () => app.activate(a.pubkey));

@@ -315,7 +315,7 @@ input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; 
 .disc { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
 .foot-btn:hover .disc { background: var(--accent-press); }
 .disc .icon { width: 12px; height: 12px; stroke-width: 4; }
-/* The active account, here and in the switcher. The button also says it is pressed. */
+/* The chosen account in a menu. The button also says it is pressed. */
 .on .icon-check { width: 18px; height: 18px; color: var(--accent); stroke-width: 2.4; }
 /* A row reaches both edges of the panel, so its highlight does too; the words and the line
    under it keep to the page's margins. */

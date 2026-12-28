@@ -1,6 +1,6 @@
 {
   "repo": "dmnyc/sidecar",
-  "commit": "2c188774f2f317f34826ae64c96b8f9f1b66a44b",
+  "commit": "77a4b2e7cf74b29edfd347e7e90d4eac3ed75b05",
   "ahead": {
     "docs/approval-flows.md": "Written here first. Sidecar’s copy is waiting to be merged.",
     "test/approval-flows.test.js": "Written here first. Sidecar’s copy is waiting to be merged."
@@ -19,7 +19,7 @@
     "private-host.js": "75549687ea26174fd2471769d8c0ad3d689bb44a92de1eba858a0f138c65649a",
     "lnurl-withdraw.js": "a7cea09b0325af2dfe8ee46f33f7ef0bb191e92cd0d6bb0f8b734abec0e3dc2b",
     "ws-guard.js": "c83632c913667adff05a965458f88e056ad6e761cd11ec7614b87c201f7d9759",
-    "relay-policy.js": "d166a48b31a305a45a7c1e269b2466d2274c65c41390817fa633d725924588f1",
+    "relay-policy.js": "e804bd4f14c2923fd07cfe1f2469442395639f1d782ca57d543b0720ce1f6eb8",
     "i18n.js": "6ef61b0590dbf2bd86ebad009398a07287fa7bc3f18320cf21a26e54dd3e3b06",
     "nip49.js": "bf2f461cfc78120933e1a745697f7a5cc735d535353b38fbba2dbeb96231fd6a",
     "nip49-worker.js": "1e06d416f7b12d2e327e82794100f9dbb0ac1f55e76d973fc8173e8f4ac3c45d",

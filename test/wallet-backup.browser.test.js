@@ -51,6 +51,7 @@ test('wallet backup', { timeout: 90000 }, async (t) => {
     await x.press('Back up', TOP);
     await toast('Wallet backed up');
     await says('This wallet is backed up.', TOP);
+    assert.equal(await x.evaluate(`document.querySelectorAll('.backup-state .icon').length`), 0, 'the words say it');
     await shot('done');
     const e = newest();
     assert.deepEqual(e.tags, [['d', DTAG], ['encryption', 'nip44']]);

@@ -128,6 +128,14 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
     await fresh();
     await sleep(400);
     assert.equal(await x.evaluate(`${card}.offsetParent === null`), true);
+    // With no wallet and no check, the outline alone marks the active account, in both looks.
+    for (const mode of ['', 'blackout']) {
+      await x.evaluate(`document.documentElement.dataset.mode = '${mode}'`);
+      const [on, off] = await x.evaluate(`[...document.querySelectorAll('.cards > .item')].map((r) => getComputedStyle(r).borderTopColor)`);
+      assert.notEqual(on, off);
+      await shot('no-wallet' + mode);
+    }
+    await x.evaluate(`delete document.documentElement.dataset.mode`);
   });
 
   await x.ok({ type: 'COASTER_WALLET_CONNECT', pubkey: x.me, connection: mine.connection(x.relay.url, '0c'.repeat(32)) });
@@ -140,7 +148,7 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
     await sleep(400);
     assert.equal(mine.asked, 1);
     await shot('card');
-    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('.item')].map((r) => [!!r.querySelector('.icon-check'), r.querySelector('.item-main').getAttribute('aria-pressed')])`), [[true, 'true'], [false, 'false']]);
+    assert.deepEqual(await x.evaluate(`[...document.querySelectorAll('.item')].map((r) => [!!r.querySelector('.icon-check'), r.querySelector('.item-main').getAttribute('aria-pressed')])`), [[false, 'true'], [false, 'false']]);
     await x.evaluate(`document.querySelector('.pill').click()`);
     await shot('switcher');
     await x.evaluate(`document.querySelector('.pill').click()`);
