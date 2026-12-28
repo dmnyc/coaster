@@ -402,7 +402,7 @@
       const risky = state === 'stale' || state === 'unknown';
       const line = { current: t('This wallet is backed up.'), none: t('This wallet is not backed up.'), stale: t('This wallet is not backed up. Your relays hold a different one.'), unknown: t('Couldn’t check what your relays hold.') }[state] || t('Checking your relays…');
       return [
-        h('p.backup-state', { role: 'status' }, b ? icon(state === 'current' ? 'check' : 'warn') : h('span.spinner'), h('span', null, line)),
+        h('p.backup-state', { role: 'status' }, !b ? h('span.spinner') : state === 'current' ? null : icon('warn'), h('span', null, line)),
         h('p.note', null, tSec('The connection is encrypted with this account’s key and kept on its relays. Coaster and Sidecar can both restore it.')),
         b ? UI.stack(...[
           UI.act(t('Back up'), () => (risky ? sure(t('Replace the backup?'), state === 'stale'

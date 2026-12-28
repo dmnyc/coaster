@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.0] - 2026-12-27
 
 - **A shorter card after an update.** The link to what’s new sits beside the version you came from. (As in
   Sidecar.)
@@ -8,7 +8,10 @@
   who pays and how much, and take it into your wallet. One pasted into Send opens there too. (As in Sidecar.)
 - **QR codes have a brightness slider, and a button that enlarges them.** They stay white in Blackout unless
   you dim them, and are the same size as Sidecar’s.
+- **Fewer check marks.** The active account’s outline and a backed-up wallet’s words say enough. (As in Sidecar.)
 - **Settings ends with the logos,** Coaster by Sidecar.
+- **Removing the active account moves you to the first one in your list,** in the order you dragged them
+  into. (As in Sidecar.)
 
 ## [1.1.0] - 2026-12-26
 
