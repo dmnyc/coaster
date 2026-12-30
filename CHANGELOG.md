@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.2] - 2026-12-30
 
 - **A calm card for secrets in your messages.** Apps open your messages when you sign in, and some hold a
   wallet connection or a key. Coaster still asks before a site reads one, without the red warning. Red now
