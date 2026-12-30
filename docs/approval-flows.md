@@ -42,9 +42,10 @@ No level, window or earlier answer skips these.
 - A post with a script in it, or a wallet connection, recovery phrase or private key in something
   signed or sent.
 - Reading a secret: a private key, a signer link, a recovery phrase or a wallet connection. Asked once
-  per secret, per site and account, with a red warning. Your own wallet connections and recovery
-  phrases get a calm card instead: one Allow covers all your connections on that site, but only the one
-  phrase. A connection can be cut off after a leak. A phrase cannot.
+  per secret, per site and account, on a calm card that says what it is: apps open your messages when
+  you sign in, and secrets turn up in them. The warning is red only for the key to one of the accounts
+  saved here. For your own wallet connections, one Allow covers them all on that site; for your own
+  recovery phrases, only the one. A connection can be cut off after a leak. A phrase cannot.
 - A new profile, follow list, mute list or trust provider list that loses much of what the last one
   had, or a follow list that suddenly grows by hundreds.
 - A request to vanish.

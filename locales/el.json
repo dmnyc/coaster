@@ -1,7 +1,6 @@
 {
  "asked for a payment Coaster can’t make": "ζήτησε μια πληρωμή που το Coaster δεν μπορεί να κάνει",
  "wants to send a Lightning payment": "θέλει να στείλει πληρωμή Lightning",
- "decrypted a sensitive secret and wants to read it": "αποκρυπτογράφησε ένα ευαίσθητο μυστικό και θέλει να το διαβάσει",
  "wants to read your wallet connection": "θέλει να διαβάσει τη σύνδεση του πορτοφολιού σας",
  "wants to sign: {{kind}}": "θέλει να υπογράψει: {{kind}}",
  "wants to see your public key (npub)": "θέλει να δει το δημόσιο κλειδί σας (npub)",
@@ -60,9 +59,6 @@
  "This event contains a secret": "Αυτό το συμβάν περιέχει ένα μυστικό",
  "This event contains {{secret}}. Signing it could expose your wallet or account.": "Αυτό το συμβάν περιέχει {{secret}}. Η υπογραφή του θα μπορούσε να εκθέσει το πορτοφόλι ή τον λογαριασμό σας.",
  "Never sign or publish wallet connections, remote signer URLs, or private keys unless you are certain. If you didn't mean to do this, don't allow it.": "Μην υπογράφετε και μην δημοσιεύετε ποτέ συνδέσεις πορτοφολιού, διευθύνσεις απομακρυσμένου υπογραφέα ή ιδιωτικά κλειδιά αν δεν είστε βέβαιοι. Αν δεν σκοπεύατε να το κάνετε, μην το επιτρέψετε.",
- "This site decrypted a secret": "Αυτός ο ιστότοπος αποκρυπτογράφησε ένα μυστικό",
- "This site decrypted {{secret}}. Allow the page to read it?": "Αυτός ο ιστότοπος αποκρυπτογράφησε {{secret}}. Να επιτραπεί στη σελίδα να το διαβάσει;",
- "Anyone who reads this can control your wallet or account. Once you allow it, this site can read the same one again without asking.": "Όποιος το διαβάσει μπορεί να ελέγξει το πορτοφόλι ή τον λογαριασμό σας. Μόλις το επιτρέψετε, αυτός ο ιστότοπος μπορεί να διαβάσει το ίδιο ξανά χωρίς να ρωτήσει.",
  "This site is encrypting a secret to someone else": "Αυτός ο ιστότοπος κρυπτογραφεί ένα μυστικό προς κάποιον άλλον",
  "This message contains {{secret}} and is being encrypted to another account.": "Αυτό το μήνυμα περιέχει {{secret}} και κρυπτογραφείται προς άλλον λογαριασμό.",
  "Sharing this can give another party control of your wallet or account. If you didn't mean to send it, don't allow it.": "Η κοινοποίηση αυτού μπορεί να δώσει σε τρίτον τον έλεγχο του πορτοφολιού ή του λογαριασμού σας. Αν δεν σκοπεύατε να το στείλετε, μην το επιτρέψετε.",
@@ -767,5 +763,18 @@
  "{{count}} h": "{{count}} ώ.",
  "Expires in {{time}}": "Λήγει σε {{time}}",
  "{{count}} day_one": "{{count}} ημέρα",
- "{{count}} day_other": "{{count}} ημέρες"
+ "{{count}} day_other": "{{count}} ημέρες",
+ "wants to read a wallet connection": "θέλει να διαβάσει μια σύνδεση πορτοφολιού",
+ "wants to read a remote signer connection": "θέλει να διαβάσει μια σύνδεση απομακρυσμένου υπογραφέα",
+ "wants to read a recovery phrase": "θέλει να διαβάσει μια φράση ανάκτησης",
+ "wants to read a message that contains a private key": "θέλει να διαβάσει ένα μήνυμα που περιέχει ιδιωτικό κλειδί",
+ "Apps read this to connect a wallet. Allow it only if you use this wallet here. This site won’t ask again for the same one.": "Οι εφαρμογές τη διαβάζουν για να συνδέσουν ένα πορτοφόλι. Επιτρέψτε το μόνο αν χρησιμοποιείτε αυτό το πορτοφόλι εδώ. Αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για την ίδια σύνδεση.",
+ "Apps read this to connect a signer. Allow it only if you use this signer here. This site won’t ask again for the same one.": "Οι εφαρμογές τη διαβάζουν για να συνδέσουν έναν υπογραφέα. Επιτρέψτε το μόνο αν χρησιμοποιείτε αυτόν τον υπογραφέα εδώ. Αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για την ίδια σύνδεση.",
+ "It isn’t the key to any of your saved accounts.": "Δεν είναι το κλειδί κανενός από τους αποθηκευμένους λογαριασμούς σας.",
+ "A password locks the key, so it can’t be checked against your accounts.": "Το κλειδί είναι κλειδωμένο με κωδικό, οπότε δεν μπορεί να συγκριθεί με τους λογαριασμούς σας.",
+ "Apps open your messages when you sign in. Allow this only if you trust this site with the key. It won’t ask again for this message.": "Οι εφαρμογές ανοίγουν τα μηνύματά σας όταν συνδέεστε. Επιτρέψτε το μόνο αν εμπιστεύεστε το κλειδί σε αυτόν τον ιστότοπο. Δεν θα ρωτήσει ξανά για αυτό το μήνυμα.",
+ "This message contains your own private key": "Αυτό το μήνυμα περιέχει το δικό σας ιδιωτικό κλειδί",
+ "It’s the key to {{name}}. Any site that reads it can control the account.": "Είναι το κλειδί του λογαριασμού {{name}}. Όποιος ιστότοπος το διαβάσει μπορεί να ελέγχει τον λογαριασμό.",
+ "If you allow it, this site won’t ask about this message again.": "Αν το επιτρέψετε, αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για αυτό το μήνυμα.",
+ "With": "Με"
 }

@@ -1,7 +1,6 @@
 {
  "asked for a payment Coaster can’t make": "olyan fizetést kért, amelyet a Coaster nem tud teljesíteni",
  "wants to send a Lightning payment": "Lightning-fizetést szeretne küldeni",
- "decrypted a sensitive secret and wants to read it": "visszafejtett egy érzékeny titkot, és el akarja olvasni",
  "wants to read your wallet connection": "szeretné elolvasni a tárcakapcsolatodat",
  "wants to sign: {{kind}}": "ezt szeretné aláírni: {{kind}}",
  "wants to see your public key (npub)": "szeretné látni a nyilvános kulcsot (npub)",
@@ -60,9 +59,6 @@
  "This event contains a secret": "Ez az esemény titkot tartalmaz",
  "This event contains {{secret}}. Signing it could expose your wallet or account.": "Ez az esemény ezt tartalmazza: {{secret}}. Az aláírása kiszolgáltathatja a tárcádat vagy a fiókodat.",
  "Never sign or publish wallet connections, remote signer URLs, or private keys unless you are certain. If you didn't mean to do this, don't allow it.": "Soha ne írj alá és ne tegyél közzé tárcakapcsolatokat, távoli aláíró URL-eket vagy privát kulcsokat, hacsak nem vagy teljesen biztos benne. Ha nem ezt akartad, ne engedélyezd.",
- "This site decrypted a secret": "Ez az oldal visszafejtett egy titkot",
- "This site decrypted {{secret}}. Allow the page to read it?": "Ez az oldal visszafejtette ezt: {{secret}}. Engedélyezed az oldalnak az olvasását?",
- "Anyone who reads this can control your wallet or account. Once you allow it, this site can read the same one again without asking.": "Bárki, aki ezt elolvassa, átveheti az irányítást a tárcád vagy a fiókod felett. Ha egyszer engedélyezed, ez az oldal kérdés nélkül újra elolvashatja ugyanezt.",
  "This site is encrypting a secret to someone else": "Ez az oldal egy titkot titkosít valaki másnak",
  "This message contains {{secret}} and is being encrypted to another account.": "Ez az üzenet ezt tartalmazza: {{secret}}, és egy másik fiók számára titkosítják.",
  "Sharing this can give another party control of your wallet or account. If you didn't mean to send it, don't allow it.": "Ennek megosztása egy másik fél kezébe adhatja a tárcád vagy a fiókod irányítását. Ha nem akartad elküldeni, ne engedélyezd.",
@@ -767,5 +763,18 @@
  "{{count}} h": "{{count}} óra",
  "Expires in {{time}}": "Lejár: {{time}} múlva",
  "{{count}} day_one": "{{count}} nap",
- "{{count}} day_other": "{{count}} nap"
+ "{{count}} day_other": "{{count}} nap",
+ "wants to read a wallet connection": "szeretne elolvasni egy tárcakapcsolatot",
+ "wants to read a remote signer connection": "szeretne elolvasni egy távoli aláíró-kapcsolatot",
+ "wants to read a recovery phrase": "szeretne elolvasni egy helyreállítási kifejezést",
+ "wants to read a message that contains a private key": "szeretne elolvasni egy üzenetet, amely privát kulcsot tartalmaz",
+ "Apps read this to connect a wallet. Allow it only if you use this wallet here. This site won’t ask again for the same one.": "Az alkalmazások ezt olvassák be egy tárca csatlakoztatásához. Csak akkor engedélyezd, ha ezt a tárcát itt használod. Ez az oldal ugyanerre a kapcsolatra nem kérdez rá többet.",
+ "Apps read this to connect a signer. Allow it only if you use this signer here. This site won’t ask again for the same one.": "Az alkalmazások ezt olvassák be egy aláíró csatlakoztatásához. Csak akkor engedélyezd, ha ezt az aláírót itt használod. Ez az oldal ugyanerre a kapcsolatra nem kérdez rá többet.",
+ "It isn’t the key to any of your saved accounts.": "Ez egyik mentett fiókodnak sem a kulcsa.",
+ "A password locks the key, so it can’t be checked against your accounts.": "A kulcsot jelszó zárja, ezért nem vethető össze a fiókjaiddal.",
+ "Apps open your messages when you sign in. Allow this only if you trust this site with the key. It won’t ask again for this message.": "Az alkalmazások bejelentkezéskor megnyitják az üzeneteidet. Csak akkor engedélyezd, ha rábízod a kulcsot erre az oldalra. Erre az üzenetre nem kérdez rá többet.",
+ "This message contains your own private key": "Ez az üzenet a saját privát kulcsodat tartalmazza",
+ "It’s the key to {{name}}. Any site that reads it can control the account.": "Ez {{name}} kulcsa. Bármely oldal, amely elolvassa, irányíthatja a fiókot.",
+ "If you allow it, this site won’t ask about this message again.": "Ha engedélyezed, ez az oldal nem kérdez rá többet erre az üzenetre.",
+ "With": "Vele"
 }

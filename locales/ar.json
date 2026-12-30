@@ -1,7 +1,6 @@
 {
  "asked for a payment Coaster can’t make": "طلب دفعة لا يستطيع Coaster إجراءها",
  "wants to send a Lightning payment": "يريد إرسال دفعة Lightning",
- "decrypted a sensitive secret and wants to read it": "فك تشفير سر حساس ويريد قراءته",
  "wants to read your wallet connection": "يريد قراءة اتصال محفظتك",
  "wants to sign: {{kind}}": "يريد توقيع: {{kind}}",
  "wants to see your public key (npub)": "يريد الاطلاع على مفتاحك العام (npub)",
@@ -60,9 +59,6 @@
  "This event contains a secret": "يحتوي هذا الحدث على سر",
  "This event contains {{secret}}. Signing it could expose your wallet or account.": "يحتوي هذا الحدث على {{secret}}. قد يؤدي توقيعه إلى كشف محفظتك أو حسابك.",
  "Never sign or publish wallet connections, remote signer URLs, or private keys unless you are certain. If you didn't mean to do this, don't allow it.": "لا توقّع أو تنشر أبداً اتصالات المحفظة أو روابط الموقّع عن بُعد أو المفاتيح الخاصة ما لم تكن متأكداً. إذا لم تقصد فعل ذلك، فلا تسمح به.",
- "This site decrypted a secret": "قام هذا الموقع بفك تشفير سر",
- "This site decrypted {{secret}}. Allow the page to read it?": "قام هذا الموقع بفك تشفير {{secret}}. هل تسمح للصفحة بقراءته؟",
- "Anyone who reads this can control your wallet or account. Once you allow it, this site can read the same one again without asking.": "يمكن لأي شخص يقرأ هذا التحكم في محفظتك أو حسابك. بعد أن تسمح به، يمكن لهذا الموقع قراءته مرة أخرى دون أن يسألك.",
  "This site is encrypting a secret to someone else": "يقوم هذا الموقع بتشفير سر لشخص آخر",
  "This message contains {{secret}} and is being encrypted to another account.": "تحتوي هذه الرسالة على {{secret}} ويجري تشفيرها لحساب آخر.",
  "Sharing this can give another party control of your wallet or account. If you didn't mean to send it, don't allow it.": "قد تمنح مشاركة هذا طرفاً آخر التحكم في محفظتك أو حسابك. إذا لم تقصد إرساله، فلا تسمح به.",
@@ -879,5 +875,18 @@
  "{{count}} day_one": "يوم واحد",
  "{{count}} day_two": "يومان",
  "{{count}} day_zero": "{{count}} يوم",
- "{{count}} day_other": "{{count}} يوم"
+ "{{count}} day_other": "{{count}} يوم",
+ "wants to read a wallet connection": "يريد قراءة اتصال محفظة",
+ "wants to read a remote signer connection": "يريد قراءة اتصال موقّع عن بُعد",
+ "wants to read a recovery phrase": "يريد قراءة عبارة استرداد",
+ "wants to read a message that contains a private key": "يريد قراءة رسالة تحتوي على مفتاح خاص",
+ "Apps read this to connect a wallet. Allow it only if you use this wallet here. This site won’t ask again for the same one.": "تقرأ التطبيقات هذا لربط محفظة. اسمح به فقط إذا كنت تستخدم هذه المحفظة هنا. لن يسألك هذا الموقع مرة أخرى عن الاتصال نفسه.",
+ "Apps read this to connect a signer. Allow it only if you use this signer here. This site won’t ask again for the same one.": "تقرأ التطبيقات هذا لربط موقّع. اسمح به فقط إذا كنت تستخدم هذا الموقّع هنا. لن يسألك هذا الموقع مرة أخرى عن الاتصال نفسه.",
+ "It isn’t the key to any of your saved accounts.": "ليس مفتاح أي من حساباتك المحفوظة.",
+ "A password locks the key, so it can’t be checked against your accounts.": "المفتاح مقفل بكلمة مرور، لذلك لا يمكن مقارنته بحساباتك.",
+ "Apps open your messages when you sign in. Allow this only if you trust this site with the key. It won’t ask again for this message.": "تفتح التطبيقات رسائلك عند تسجيل الدخول. اسمح بهذا فقط إذا كنت تأتمن هذا الموقع على المفتاح. لن يسألك مرة أخرى عن هذه الرسالة.",
+ "This message contains your own private key": "تحتوي هذه الرسالة على مفتاحك الخاص",
+ "It’s the key to {{name}}. Any site that reads it can control the account.": "إنه مفتاح {{name}}. أي موقع يقرؤه يمكنه التحكم في الحساب.",
+ "If you allow it, this site won’t ask about this message again.": "إذا سمحت به، فلن يسألك هذا الموقع عن هذه الرسالة مرة أخرى.",
+ "With": "مع"
 }

@@ -20,11 +20,28 @@
   const isEncrypt = (m) => m === 'nip04.encrypt' || m === 'nip44.encrypt';
   const eventOf = (data) => (data.params && (data.params.event || data.params)) || {};
 
+  // A site opened a text that holds a secret. The line under the host names it and nothing more:
+  // most of the time an app is only loading messages. Same words as Sidecar's.
+  function secretAsk(kind) {
+    if (kind === 'wallet') return tSec('wants to read a wallet connection');
+    if (kind === 'signer') return tSec('wants to read a remote signer connection');
+    if (kind === 'seed') return tSec('wants to read a recovery phrase');
+    return tSec('wants to read a message that contains a private key');
+  }
+  function secretNote(w) {
+    if (w.kind === 'wallet') return tSec('Apps read this to connect a wallet. Allow it only if you use this wallet here. This site won’t ask again for the same one.');
+    if (w.kind === 'signer') return tSec('Apps read this to connect a signer. Allow it only if you use this signer here. This site won’t ask again for the same one.');
+    if (w.kind === 'seed') return tSec('Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.');
+    const whose = w.whose === 'other' ? tSec('It isn’t the key to any of your saved accounts.') + ' '
+      : w.whose === 'locked' ? tSec('A password locks the key, so it can’t be checked against your accounts.') + ' ' : '';
+    return whose + tSec('Apps open your messages when you sign in. Allow this only if you trust this site with the key. It won’t ask again for this message.');
+  }
+
   function askText(data, count) {
     const m = data.method;
     if (data.refused) return tSec('asked for a payment Coaster can’t make');
     if (m === 'sendPayment') return tSec('wants to send a Lightning payment');
-    if (data.secretWarning && data.secretWarning.direction === 'decrypt') return tSec('decrypted a sensitive secret and wants to read it');
+    if (data.secretWarning && /^(decrypt|read-secret)$/.test(data.secretWarning.direction)) return secretAsk(data.secretWarning.kind);
     if (data.secretWarning && data.secretWarning.direction === 'read-wallet') {
       return data.secretWarning.kind === 'seed' ? tSec('wants to read your wallet’s recovery phrase') : tSec('wants to read your wallet connection');
     }
@@ -232,8 +249,8 @@
     }
     const w = data.secretWarning;
     if (w && w.direction === 'decrypt') {
-      out.push([tSec('This site decrypted a secret'), tSec('This site decrypted {{secret}}. Allow the page to read it?', { secret: secret(w.kind) }),
-        tSec('Anyone who reads this can control your wallet or account. Once you allow it, this site can read the same one again without asking.')]);
+      out.push([tSec('This message contains your own private key'), tSec('It’s the key to {{name}}. Any site that reads it can control the account.', { name: w.name }),
+        tSec('If you allow it, this site won’t ask about this message again.')]);
     } else if (w && w.direction === 'encrypt') {
       out.push([tSec('This site is encrypting a secret to someone else'), tSec('This message contains {{secret}} and is being encrypted to another account.', { secret: secret(w.kind) }),
         tSec("Sharing this can give another party control of your wallet or account. If you didn't mean to send it, don't allow it.")]);
@@ -311,7 +328,7 @@
         : payment ? (large && !armed ? tSec('Confirm amount above') : tSec('Pay {{amount}} sats', { amount: num(data.amountSats) }))
           : data.method === 'signEvent' ? (single ? t('Sign') : t('Sign all {{count}}', { count: num(count) }))
             : data.scope === 'webln' ? tSec('Allow this session')
-              : data.secretWarning && data.secretWarning.direction === 'read-wallet' ? tSec('Allow')
+              : data.secretWarning && /^read-/.test(data.secretWarning.direction) ? tSec('Allow')
                 : single ? t('Allow once') : t('Allow all {{count}}', { count: num(count) });
     }
 
@@ -474,7 +491,7 @@
       if (payment) about.append(...paymentBody(data));
       else if (!single && members.length) about.append(...batchBody(members));
       else if (data.method === 'signEvent') about.append(...eventBody(data).filter(Boolean));
-      else if (isDecrypt(data.method)) about.append(row(tSec('From'), peer()));
+      else if (isDecrypt(data.method)) about.append(row(data.secretWarning && data.params && data.params.pubkey !== data.activePubkey ? tSec('With') : tSec('From'), peer()));
       else if (isEncrypt(data.method)) {
         about.append(row(tSec('To'), peer()));
         const plain = String((data.params && data.params.plaintext) || '');
@@ -491,6 +508,7 @@
           ? tSec('Whoever has this phrase can take everything in the wallet. Allow it only if you use that wallet on this site, or are restoring it here. This site won’t ask again for the same one.')
           : tSec('Apps read this to connect your wallet, as when you log in or restore one. Allow it only if you just did that here. This site won’t ask again.')));
       }
+      if (data.secretWarning && data.secretWarning.direction === 'read-secret') body.append(h('p.note', null, secretNote(data.secretWarning)));
       if (data.scope === 'webln' && !payment) {
         body.append(h('p.note', null, tSec('Allowing lets {{host}} read wallet info from Coaster for the rest of this session.', { host: data.host })));
       }
