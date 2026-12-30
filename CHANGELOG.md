@@ -7,6 +7,8 @@
   means the key is to one of your own accounts here. (As in Sidecar.)
 - **A wallet connection is no longer called a private key.** Some apps write the connection’s own key as an
   nsec, and the card took it for yours.
+- **The card after an update stays on one line.** Its link is now “What’s new”, and the text beside it is
+  shorter in the languages that wrapped. (As in Sidecar.)
 
 ## [1.2.1] - 2026-12-29
 
