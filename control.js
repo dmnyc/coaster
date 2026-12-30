@@ -13,9 +13,14 @@ async function keysSaved(pubkeys) {
 // With what a large payment is, so that the Send card and the approvals go by one number.
 const panelSettings = (stored) => ({ ...resolveSettings(stored), largeSendSats: largeSendLimit(stored) });
 
+// The accounts, and whether the active one has a wallet, so its row is there from the first paint.
+async function panelState(state) {
+  return { ...state, hasWallet: await KS.hasNwc(state.activePubkey).catch(() => false) };
+}
+
 const CONTROL = {
   // ---- state, PIN, lock ----
-  COASTER_GET_STATE: () => KS.getState(),
+  COASTER_GET_STATE: async () => panelState(await KS.getState()),
   COASTER_ACTIVITY_PING: () => { bumpAutoLock(); return true; },
   async COASTER_INIT({ pin }) {
     const state = await KS.initialize(pin);
@@ -33,7 +38,7 @@ const CONTROL = {
       await chrome.storage.session.remove(AWAY_SINCE_KEY); // you are here: nothing older counts
       await clearUnlockGuard();
       unlocked();
-      return { status: 'ok', state };
+      return { status: 'ok', state: await panelState(state) };
     } catch (e) {
       if (!/incorrect pin/i.test(e.message || '')) return { status: 'error', error: e.message };
       const fails = guard.fails + 1;
@@ -72,7 +77,7 @@ const CONTROL = {
   COASTER_REORDER_ACCOUNTS: ({ pubkeys }) => KS.reorderAccounts(pubkeys),
   COASTER_SET_PROFILE: ({ pubkey, name, picture }) => KS.setProfile(pubkey, { name: name || cocktailName(pubkey), picture }),
   async COASTER_SET_ACTIVE({ pubkey }) {
-    return switchActive(pubkey);
+    return panelState(await switchActive(pubkey));
   },
   async COASTER_REMOVE_ACCOUNT({ pubkey, pin }) {
     // This may be the only copy of the key, so it takes the PIN here, where no caller can skip it.

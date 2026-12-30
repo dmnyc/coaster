@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.1] - 2026-12-29
+
+- **Send and Receive stay in reach.** Scroll down the Wallet tab, and the small balance at the top has
+  them beside it, with the button that hides amounts.
+- **The wallet row is there from the start.** It used to appear a moment after the accounts and push them
+  down. A soft bar holds the place of a balance still on its way. (As in Sidecar.)
+- **A long balance stays on one line,** shortened if it has to be.
+- **Pasting text that isn’t an amount no longer fills in a number.** A line with a 3 in it was read as 3
+  sats. (As in Sidecar.)
+- **Send says when an invoice expires,** in a box with its amount and description. (As in Sidecar.)
+- **A smaller download, with a limit.** Coaster will always be small enough to fit on a floppy disk.
+
 ## [1.2.0] - 2026-12-27
 
 - **A shorter card after an update.** The link to what’s new sits beside the version you came from. (As in

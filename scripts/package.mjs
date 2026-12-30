@@ -21,7 +21,9 @@ import { fileURLToPath } from 'node:url';
 import { versionFile } from './stamp-version.mjs';
 
 const TARGET = 1.2e6;
-const LIMIT = 1.5e6;
+// Coaster stays small enough to fit on a floppy disk: 1,457,664 bytes once formatted, less about 70 KB for the
+// signature Mozilla adds to the Firefox package. Never raise this; take something out instead.
+const LIMIT = 1457664 - 70000;
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
@@ -84,7 +86,7 @@ for (const browser of ['chrome', 'firefox']) {
   rmSync(stage, { recursive: true });
   report(out, files.length);
   const { size } = statSync(out);
-  if (size > LIMIT) throw new Error(`over the ${LIMIT / 1e6} MB limit`);
+  if (size > LIMIT) throw new Error(`${size} bytes: with its signature, it would not fit on a floppy disk`);
   if (size > TARGET) console.warn(`over the ${TARGET / 1e6} MB target`);
 }
 if (draft) console.log('Drafts, not for upload: ' + why.join(', '));

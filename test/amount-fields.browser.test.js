@@ -38,6 +38,18 @@ test('amount fields', { timeout: 90000 }, async (t) => {
       await x.cdp('Input.insertText', { text: put });
       assert.equal(await value(amount), kept, put);
     }
+    // Pasted or dropped, it has to be an amount: a line of text with a number in it is refused whole.
+    const taken = ['5,000', '12.50', '12,500 sats', '₿5,000', '1 000', '1,00,000', '٢٥٠', ' 12500 '];
+    const refused = ['a line with 3 in it', 'Ep. 042', 'abc', '-5', '12:30', 'lnbc210n1abc', '1.2.3', 'https://a.example/7'];
+    assert.deepEqual(await x.evaluate(`${JSON.stringify([taken, refused])}.map((l) => l.filter((data) => ['insertFromPaste', 'insertFromDrop'].every((inputType) => ${amount}.dispatchEvent(new InputEvent('beforeinput', { inputType, data, bubbles: true, cancelable: true })))))`), [taken, []]);
+    // And for real, by a drop, which leaves what was typed alone.
+    await x.evaluate(`${amount}.select()`);
+    await x.cdp('Input.insertText', { text: '21' });
+    const [dx, dy] = await x.evaluate(`(() => { const r = ${amount}.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+    const drop = async (text) => { for (const type of ['dragEnter', 'dragOver', 'drop']) await x.cdp('Input.dispatchDragEvent', { type, x: dx, y: dy, data: { items: [{ mimeType: 'text/plain', data: text }], dragOperationsMask: 1 } }); await sleep(200); };
+    await drop('a line with 3 in it'); assert.equal(await value(amount), '21');
+    await x.evaluate(`${amount}.value = ''; 0`);
+    await drop('7,000'); assert.equal(await value(amount), '7000');
     await x.evaluate('CoasterUI.closeSheets()');
   });
 

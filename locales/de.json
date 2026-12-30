@@ -761,5 +761,11 @@
  "QR code": "QR-Code",
  "QR code brightness": "Helligkeit des QR-Codes",
  "Enlarge QR code": "QR-Code vergrößern",
- "Shrink QR code": "QR-Code verkleinern"
+ "Shrink QR code": "QR-Code verkleinern",
+ "under a minute": "weniger als eine Minute",
+ "{{count}} min": "{{count}} Min.",
+ "{{count}} h": "{{count}} Std.",
+ "Expires in {{time}}": "Läuft in {{time}} ab",
+ "{{count}} day_one": "{{count}} Tag",
+ "{{count}} day_other": "{{count}} Tage"
 }

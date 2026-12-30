@@ -165,6 +165,19 @@ test('the payments', { timeout: 60000 }, async (t) => {
     await shot('pinned-blackout');
     await x.evaluate(`delete document.documentElement.dataset.mode`);
     assert.deepEqual({ ...down, words: down.words.replace(/\d+,\d+/, 'N') }, { shown: true, words: 'N sats', top: 8, wide: -32, all: top.all });
+    // Its own eye, Send and Receive, which do not take the page back up.
+    const bar = (n) => `document.querySelectorAll('.pinned-balance button')[${n}]`;
+    await x.evaluate(`${bar(0)}.click()`);
+    assert.deepEqual([(await at()).words, await x.evaluate(`document.querySelector('.balance strong').textContent`)], ['••• sats', '•••']);
+    await x.evaluate(`${bar(0)}.click()`);
+    for (const [n, name] of [[1, 'Send'], [2, 'Receive']]) {
+      assert.equal(await x.evaluate(`${bar(n)}.title`), name);
+      await x.evaluate(`${bar(n)}.click()`);
+      await x.waitFor(`!!document.querySelector('.sheet')`, 5000);
+      await x.evaluate(`document.querySelector('.sheet .sheet-head .icon-btn, .sheet .card-close').click()`);
+      await x.waitFor(`!document.querySelector('.sheet')`, 5000);
+    }
+    assert.ok(await x.evaluate(`document.querySelector('#view').scrollTop`) > 200);
     await x.evaluate(`document.querySelector('.pinned-balance').click()`);
     await x.waitFor(`document.querySelector('#view').scrollTop === 0 && getComputedStyle(document.querySelector('.pinned-balance')).visibility === 'hidden'`, 5000);
     await to(300);

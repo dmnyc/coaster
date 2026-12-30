@@ -761,5 +761,11 @@
  "QR code": "QR कोड",
  "QR code brightness": "QR कोड की चमक",
  "Enlarge QR code": "QR कोड बड़ा करें",
- "Shrink QR code": "QR कोड छोटा करें"
+ "Shrink QR code": "QR कोड छोटा करें",
+ "under a minute": "एक मिनट से कम",
+ "{{count}} min": "{{count}} मिनट",
+ "{{count}} h": "{{count}} घंटे",
+ "Expires in {{time}}": "{{time}} में समाप्त होगा",
+ "{{count}} day_one": "{{count}} दिन",
+ "{{count}} day_other": "{{count}} दिन"
 }

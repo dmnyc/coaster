@@ -111,7 +111,7 @@ test('the backup reminder', { timeout: 60000 }, async (t) => {
   assert.deepEqual(x.errors, []);
 });
 
-test('the wallet line', { timeout: 60000 }, async (t) => {
+test('the wallet line', { timeout: 90000 }, async (t) => {
   const mine = pretendWallet('0a'.repeat(32));
   const other = pretendWallet('0b'.repeat(32), { balance: 777 });
   let x;
@@ -139,10 +139,38 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
   });
 
   await x.ok({ type: 'COASTER_WALLET_CONNECT', pubkey: x.me, connection: mine.connection(x.relay.url, '0c'.repeat(32)) });
+  await t.test('the row does not wait to hear about the wallet: it is there with the account, its balance to come', async () => {
+    await x.ok({ type: 'COASTER_SET_ACTIVE', pubkey: x.bea });
+    await fresh();
+    // Nothing the panel asks about a wallet is answered.
+    await x.evaluate(`(() => { self.held = /^COASTER_WALLET_/; const send = chrome.runtime.sendMessage.bind(chrome.runtime); chrome.runtime.sendMessage = (m, ...rest) => (self.held.test(m.type) ? undefined : send(m, ...rest)); })()`);
+    assert.equal(await x.evaluate(`${card}.hidden`), true, 'a row for an account with no wallet');
+    const press = `[...document.querySelectorAll('.cards > .item')].find((e) => e.dataset.pubkey === '${x.me}').querySelector('.item-main').click()`;
+    await x.evaluate(press); await sleep(700); await x.evaluate(press); // and again to confirm
+    await x.waitFor(`${card} && !${card}.hidden`, 5000);
+    assert.deepEqual(await x.evaluate(`[${card}.querySelector('strong').textContent, ${card}.querySelectorAll('button').length]`), ['…', 4]);
+    // Something moves where the number will be, and the "…" under it is not seen.
+    const bar = `(() => { const e = ${card}.querySelector('strong'), s = getComputedStyle(e, '::before'); return [e.classList.contains('wait-bar'), s.animationName, getComputedStyle(e).color, e.getBoundingClientRect().width > 40]; })()`;
+    assert.deepEqual(await x.evaluate(bar), [true, 'balance-pulse', 'rgba(0, 0, 0, 0)', true]);
+    assert.doesNotMatch(await x.evaluate(`${card}.innerText`), /sats/, 'a unit with no number');
+    assert.equal(await x.evaluate(`${card}.querySelectorAll('.balance-amount .icon').length`), 0);
+    await shot('waiting');
+    // The Wallet tab the same, knowing the wallet and not yet its balance.
+    await x.evaluate(`self.held = /^COASTER_WALLET_(BALANCE|HISTORY)/; 0`);
+    await x.evaluate(`[...document.querySelectorAll('.tabs button')][3].click()`);
+    await x.waitFor(`document.querySelector('.balance > strong')`, 5000);
+    const big = await x.evaluate(`(() => { const e = document.querySelector('.balance > strong'); return [e.textContent, e.className]; })()`);
+    assert.deepEqual(big, ['…', 'wait-bar']);
+    assert.doesNotMatch(await x.evaluate(`document.querySelector('.balance').innerText`), /sats/);
+    await shot('waiting-tab');
+  });
+
   await t.test('the balance, asked for once however often the page is drawn', async () => {
     mine.asked = 0;
     await fresh();
     await reads('50,000');
+    assert.equal(await x.evaluate(`document.querySelectorAll('.wait-bar').length`), 0, 'the bar outlived the wait');
+    assert.match(await x.evaluate(`${card}.innerText`), /50,000 sats/);
     await x.evaluate(`document.querySelectorAll('.tabs button')[1].click(); document.querySelectorAll('.tabs button')[0].click(); document.querySelectorAll('.tabs button')[0].click()`);
     await reads('50,000');
     await sleep(400);
@@ -198,7 +226,17 @@ test('the wallet line', { timeout: 60000 }, async (t) => {
   await t.test('it sits in the active account’s row, fits a large balance, and opens the wallet', async () => {
     mine.balance = 2100000000;
     await fresh();
-    await reads('2,100,000,000');
+    await reads('2,100,000,000'); // still whole at 360
+    mine.balance = 21000000000000;
+    await fresh();
+    // Too long for the row, it is shortened, with the whole of it on hover; and whole again with room.
+    await reads('21T');
+    assert.equal(await x.evaluate(`${card}.querySelector('strong').title`), '21,000,000,000,000 sats');
+    await x.screenshot(require('node:os').devNull, { width: 480, height: 640 });
+    await reads('21,000,000,000,000');
+    assert.equal(await x.evaluate(`${card}.querySelector('strong').title`), '');
+    await x.screenshot(require('node:os').devNull, { width: 360, height: 640 });
+    await reads('21T');
     await shot('large');
     assert.equal(await x.evaluate(`${card}.closest('.item').dataset.pubkey`), x.me);
     const boxes = await x.evaluate(`[...${card}.children].filter((e) => e.offsetParent).map((e) => { const r = (e.querySelector('span') || e).getBoundingClientRect(); return [r.left, r.right, r.top]; })`);

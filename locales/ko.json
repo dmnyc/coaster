@@ -734,5 +734,10 @@
  "QR code": "QR 코드",
  "QR code brightness": "QR 코드 밝기",
  "Enlarge QR code": "QR 코드 확대",
- "Shrink QR code": "QR 코드 축소"
+ "Shrink QR code": "QR 코드 축소",
+ "under a minute": "1분 미만",
+ "{{count}} min": "{{count}}분",
+ "{{count}} h": "{{count}}시간",
+ "Expires in {{time}}": "{{time}} 후 만료",
+ "{{count}} day_other": "{{count}}일"
 }

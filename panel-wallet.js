@@ -27,28 +27,57 @@
     }, (e) => { if (memory.asked === asked) memory.noBalance = true; throw e; }).finally(() => { memory.askedAt = Date.now(); });
     return asked;
   }
-  // The balance and the button that hides it. onpaint is for anything else that shows amounts.
+  // A balance too long for its row is shortened, 1.23M in the language's own short form, and never
+  // takes a second line. Rounded down, so it never says there is more than there is.
+  const shortNum = (n) => new Intl.NumberFormat(I18N.numberLocale(), { notation: 'compact', maximumFractionDigits: 2, roundingMode: 'trunc' }).format(n);
+  // The balance as a row has it. The room is known once the row is on the page, and can change.
+  function rowBalance() {
+    const amount = h('strong');
+    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
+    const lead = h('span', null, before), unit = h('span', null, after);
+    const words = h('span', null, lead, amount, unit);
+    let full = '', short = '';
+    const fit = () => {
+      amount.textContent = full;
+      const cut = !!short && words.scrollWidth > words.clientWidth;
+      if (cut) amount.textContent = short;
+      amount.title = cut ? before + full + after : '';
+    };
+    // The words shrink to what they say, so more room shows only in the box around them.
+    let box = null;
+    const watch = new ResizeObserver(() => { if (!box && words.parentElement) watch.observe(box = words.parentElement); fit(); });
+    watch.observe(words);
+    // The unit comes with its number: a bar on its way says nothing of sats.
+    return { words, amount, set(text, shorter, waiting) { full = text; short = shorter; lead.hidden = unit.hidden = waiting; fit(); } };
+  }
+
+  // The balance and the buttons that hide it. onpaint is for anything else that shows amounts.
   function balance(app, memory, onpaint) {
     const amount = h('strong');
+    const row = rowBalance();
     let hidden = app.settings.hideBalance === true;
-    const eye = iconButton('eye', '', async () => {
+    const eyes = [0, 1].map(() => iconButton('eye', '', async () => {
       hidden = !hidden;
       paint();
       // Now, not when it is saved: another tab opened in between must not show what was just hidden.
       app.settings = { ...app.settings, hideBalance: hidden };
       await send('COASTER_SET_SETTINGS', { settings: { hideBalance: hidden } }).catch(UI.fault);
-    });
+    }));
     const money = (n) => (hidden ? '•••' : num(n));
     function paint() {
       amount.textContent = memory.sats == null ? (memory.noBalance ? '—' : '…') : money(memory.sats);
+      const waiting = memory.sats == null && !memory.noBalance;
+      row.set(amount.textContent, hidden || memory.sats == null ? '' : shortNum(memory.sats), waiting);
+      for (const el of [amount, row.amount]) el.classList.toggle('wait-bar', waiting);
       const label = hidden ? t('Show balance') : t('Hide balance');
-      eye.title = label;
-      eye.setAttribute('aria-label', label);
-      eye.replaceChildren(icon(hidden ? 'eyeOff' : 'eye'));
+      for (const eye of eyes) {
+        eye.title = label;
+        eye.setAttribute('aria-label', label);
+        eye.replaceChildren(icon(hidden ? 'eyeOff' : 'eye'));
+      }
       if (onpaint) onpaint(money);
     }
-    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-    return { paint, eye, words: [before, amount, after] };
+    return { paint, amount, row: row.words, eyes };
   }
 
   // On the Accounts tab: one line inside the active account's own row, so there is no doubt whose
@@ -67,24 +96,28 @@
       try { await readBalance(pubkey, memory); note.textContent = ''; } catch (_) { note.textContent = t('Couldn’t read the balance.'); }
       view.paint();
     };
-    const draw = () => {
-      box.hidden = !memory.meta.has;
+    // Whether there is a wallet came with the accounts, so the row is there from the first paint, with
+    // a balance still to come. The rest of what is known about the wallet follows.
+    let drawn = false;
+    const draw = (meta) => {
+      box.hidden = !meta.has;
+      drawn = !!meta.has;
       if (box.hidden) { box.replaceChildren(); return; }
-      if (memory.sats == null && memory.meta.sats != null) memory.sats = memory.meta.sats;
+      if (memory.sats == null && meta.sats != null) memory.sats = meta.sats;
       view.paint();
       box.replaceChildren(
-        h('button.balance-amount', { title: t('Open wallet'), onclick: () => app.show('wallet') }, h('span', null, ...view.words), icon('next')),
-        view.eye,
+        h('button.balance-amount', { title: t('Open wallet'), onclick: () => app.show('wallet') }, view.row),
+        view.eyes[0],
         iconButton('away', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
-        iconButton('arrive', t('Receive'), () => receiveSheet(app, pubkey, memory.meta, refresh), 'go'),
+        iconButton('arrive', t('Receive'), () => receiveSheet(app, pubkey, memory.meta || meta, refresh), 'go'),
         note);
     };
     app.onWallet = refresh;
-    if (memory.meta) draw();
+    draw(memory.meta || { has: app.state.hasWallet === true });
     send('COASTER_WALLET_META', { pubkey }).then((meta) => {
-      const same = memory.meta && memory.meta.has === meta.has && memory.meta.lud16 === meta.lud16;
       memory.meta = meta;
-      if (!same) draw();
+      if (drawn !== !!meta.has) draw(meta);
+      else if (drawn && memory.sats == null && meta.sats != null) { memory.sats = meta.sats; view.paint(); }
       if (Date.now() - (memory.askedAt || 0) > FRESH_MS) { memory.askedAt = Date.now(); refresh(); }
     }).catch(() => {}); // the Wallet tab says what is wrong
     return box;
@@ -226,17 +259,20 @@
     };
     showSaved();
     if (!memory.backup) BACKUP.check(pubkey).then((b) => { if (!memory.backup) memory.backup = b; showSaved(); });
-    // The balance again, small, once the page has scrolled past the big one. A press goes back up to it.
-    const small = h('strong');
+    // The Accounts tab's row again, once the page has scrolled past the big balance. A press on the
+    // balance goes back up to it.
     const toTop = () => document.getElementById('view').scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    const [before, after] = tSec('{{amount}} sats').split('{{amount}}');
-    const pinned = h('div.pinned', { 'aria-hidden': 'true' }, h('div.pinned-balance', { onclick: toTop }, h('span', null, before, small, after)));
     const view = balance(app, memory, (money) => {
-      small.textContent = view.words[1].textContent;
-      view.words[1].classList.toggle('long', small.textContent.length > 10);
+      view.amount.classList.toggle('long', view.amount.textContent.length > 10);
       if (memory.history) history(app, list, memory, money);
     });
-    const big = h('div.balance', null, view.eye, h('span.note', null, t('Balance')), iconButton('refresh', t('Refresh'), () => refresh()), view.words[1], h('span.note', null, (before + after).trim()));
+    const big = h('div.balance', null, view.eyes[0], h('span.note', null, t('Balance')), iconButton('refresh', t('Refresh'), () => refresh()), view.amount, h('span.note', null, tSec('{{amount}} sats').replace('{{amount}}', '').trim()));
+    view.row.setAttribute('aria-hidden', 'true'); // the big one says it
+    const pinned = h('div.pinned', null, h('div.pinned-balance', { onclick: (e) => { if (!e.target.closest('button')) toTop(); } },
+      view.row,
+      view.eyes[1],
+      iconButton('away', t('Send'), () => sendSheet(app, pubkey, refresh), 'go'),
+      iconButton('arrive', t('Receive'), () => receiveSheet(app, pubkey, meta, refresh), 'go')));
     new IntersectionObserver(([e]) => pinned.classList.toggle('shown', !e.isIntersecting && e.rootBounds !== null && e.boundingClientRect.bottom <= e.rootBounds.top + 1), { root: document.getElementById('view') }).observe(big);
     const refresh = async () => {
       const [b, tx] = await Promise.allSettled([readBalance(pubkey, memory), send('COASTER_WALLET_HISTORY', { pubkey })]);
@@ -448,7 +484,15 @@
 
   // ---- sending ----
   // One step, as in Sidecar: paste, see what it asks for, and press the button that names the amount.
+  // The parts and their order are the same in both apps: change both together.
   const READ_MS = 200;
+  // Coarse on purpose, since it is read once.
+  function timeLeft(seconds) {
+    if (seconds < 60) return tSec('under a minute');
+    if (seconds < 3570) return tSec('{{count}} min', { count: Math.round(seconds / 60) }); // never “60 min”
+    if (seconds < 48 * 3600) return tSec('{{count}} h', { count: Math.round(seconds / 3600) });
+    return tn('{{count}} day', '{{count}} days', Math.round(seconds / 86400));
+  }
   function sendSheet(app, pubkey, refresh) {
     sheet(t('Send'), ({ close, turn }) => {
       const to = text({ 'data-first': '', placeholder: 'name@example.com' });
@@ -485,7 +529,9 @@
         read = r;
         if (!r.address) {
           const [front, back] = tSec('{{amount}} sats').split('{{amount}}');
-          asks.replaceChildren(h('div.amount', null, front, h('strong', null, num(r.sats)), back), ...(r.memo ? [h('p.note', { dir: 'auto' }, r.memo)] : []));
+          asks.replaceChildren(h('div.amount', null, front, h('strong', null, num(r.sats)), back),
+            ...(r.expiresAt ? [h('p.note', null, tSec('Expires in {{time}}', { time: timeLeft(r.expiresAt - Date.now() / 1000) }))] : []),
+            ...(r.memo ? [h('p.note.memo', { dir: 'auto' }, r.memo)] : []));
         }
         paint();
         return r;

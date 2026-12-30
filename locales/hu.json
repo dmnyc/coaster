@@ -761,5 +761,11 @@
  "QR code": "QR-kód",
  "QR code brightness": "A QR-kód fényereje",
  "Enlarge QR code": "QR-kód nagyítása",
- "Shrink QR code": "QR-kód kicsinyítése"
+ "Shrink QR code": "QR-kód kicsinyítése",
+ "under a minute": "egy percnél kevesebb",
+ "{{count}} min": "{{count}} perc",
+ "{{count}} h": "{{count}} óra",
+ "Expires in {{time}}": "Lejár: {{time}} múlva",
+ "{{count}} day_one": "{{count}} nap",
+ "{{count}} day_other": "{{count}} nap"
 }

@@ -6,7 +6,8 @@ A simple multi-account Nostr signer with a Lightning wallet for each account, in
 sidebar. By [Sidecar](https://sidecar.top).
 
 Coaster holds your keys, signs you in to Nostr web apps, and pays from the right wallet. It shows you
-what will be signed or paid, and by whom, before it happens. Under 1 MB, with no build step.
+what will be signed or paid, and by whom, before it happens. It has no build step, and it will
+always be small enough to fit on a floppy disk.
 
 **[Chrome Web Store](https://chromewebstore.google.com/detail/lbfaanmaamnfiialikhbaibimefjcbae)** ·
 **[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/coaster-nostr-signer/)** ·
@@ -131,8 +132,9 @@ choose `manifest.json`. To have About show the commit, run `node scripts/stamp-v
 
 - `npm test` runs the tests, including the check that no shared module was edited here. The
   `*.browser.test.js` files run the real extension in Chrome for Testing and skip without it.
-- `npm run package` writes the packages for both stores to `dist/`, and fails over 1.5 MB. Only a
-  clean checkout of the version’s tag gives packages for upload; see [REVIEWERS.md](REVIEWERS.md).
+- `npm run package` writes the packages for both stores to `dist/`, and fails if one would not fit on a
+  floppy disk. Only a clean checkout of the version’s tag gives packages for upload; see
+  [REVIEWERS.md](REVIEWERS.md).
 - `npm run compare-core -- ../sidecar origin/main` lists shared modules that differ from Sidecar’s.
 
 `core-sources.json` lists every file shared with Sidecar and the commit it came from. Sidecar is the

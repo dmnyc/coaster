@@ -734,5 +734,10 @@
  "QR code": "QRコード",
  "QR code brightness": "QRコードの明るさ",
  "Enlarge QR code": "QRコードを拡大",
- "Shrink QR code": "QRコードを縮小"
+ "Shrink QR code": "QRコードを縮小",
+ "under a minute": "1分未満",
+ "{{count}} min": "{{count}}分",
+ "{{count}} h": "{{count}}時間",
+ "Expires in {{time}}": "{{time}}後に期限切れ",
+ "{{count}} day_other": "{{count}}日"
 }

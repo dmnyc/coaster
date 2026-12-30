@@ -50,7 +50,7 @@ test('help', { timeout: 90000 }, async (t) => {
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('section a, footer a')].map((a) => a.href)`),
       ['https://sidecar.top/coaster/apps?lang=en', 'https://sidecar.top/coaster/wallets?lang=en', 'https://sidecar.top/coaster/feedback', 'https://sidecar.top/']);
     assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('section p')).userSelect`), 'text');
-    assert.deepEqual(await page.evaluate(`Promise.all([...document.querySelectorAll('.picture')].map((i) => i.decode().then(() => i.naturalWidth * i.height === i.naturalHeight * i.width || Math.abs(i.naturalWidth / i.naturalHeight - i.width / i.height) < .01)))`), [true, true, true]);
+    assert.deepEqual(await page.evaluate(`Promise.all([...document.querySelectorAll('.picture')].map((i) => i.decode().then(() => i.naturalWidth * i.height === i.naturalHeight * i.width || Math.abs(i.naturalWidth / i.naturalHeight - i.width / i.height) < .01)))`), [true, true]);
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.family [role=img]')].map((e) => e.getAttribute('aria-label'))`), ['Coaster', 'Sidecar']);
     await page.close();
   });

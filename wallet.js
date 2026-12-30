@@ -381,7 +381,7 @@ async function reviewPayment({ to, amount, comment }) {
   const expires = invoiceExpiresAt(invoice);
   if (expires != null && expires * 1000 <= Date.now()) throw codedError('expired', 'This invoice has expired.');
   const settings = (await sget('sidecar_settings')).sidecar_settings;
-  return { invoice, sats, address, memo: address ? '' : bolt11Description(invoice), large: sats >= largeSendLimit(settings) };
+  return { invoice, sats, address, expiresAt: expires, memo: address ? '' : bolt11Description(invoice), large: sats >= largeSendLimit(settings) };
 }
 
 // An invoice being paid from the panel right now. A second press, or a second panel, must not

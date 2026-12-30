@@ -815,5 +815,13 @@
  "QR code": "QR-код",
  "QR code brightness": "Яркость QR-кода",
  "Enlarge QR code": "Увеличить QR-код",
- "Shrink QR code": "Уменьшить QR-код"
+ "Shrink QR code": "Уменьшить QR-код",
+ "under a minute": "менее минуты",
+ "{{count}} min": "{{count}} мин",
+ "{{count}} h": "{{count}} ч",
+ "Expires in {{time}}": "Истекает через {{time}}",
+ "{{count}} day_few": "{{count}} дня",
+ "{{count}} day_many": "{{count}} дней",
+ "{{count}} day_one": "{{count}} день",
+ "{{count}} day_other": "{{count}} дня"
 }
