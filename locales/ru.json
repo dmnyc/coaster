@@ -775,8 +775,7 @@
  "Locked since your browser closed.": "Заблокировано после закрытия браузера.",
  "Coaster updated to {{version}}.": "Coaster обновлён до {{version}}.",
  "Updated to {{version}}": "Обновлено до {{version}}",
- "You were on {{version}}.": "Предыдущая версия: {{version}}.",
- "See what’s new →": "Что нового →",
+ "You were on {{version}}.": "Ранее: {{version}}.",
  "Coaster can’t see websites yet.": "Coaster пока не видит сайты.",
  "Grant site access so Nostr apps can use your signer.": "Предоставьте доступ к сайтам, чтобы приложения Nostr могли использовать ваше средство подписи.",
  "Grant access": "Предоставить доступ",
@@ -832,5 +831,6 @@
  "This message contains your own private key": "В этом сообщении ваш собственный приватный ключ",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "Это ключ от аккаунта {{name}}. Любой сайт, который его прочитает, сможет управлять аккаунтом.",
  "If you allow it, this site won’t ask about this message again.": "Если вы разрешите, этот сайт больше не спросит об этом сообщении.",
- "With": "С кем"
+ "With": "С кем",
+ "What’s new →": "Что нового →"
 }

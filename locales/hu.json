@@ -724,7 +724,6 @@
  "Coaster updated to {{version}}.": "A Coaster frissült: {{version}}.",
  "Updated to {{version}}": "Frissítve a következő verzióra: {{version}}",
  "You were on {{version}}.": "Korábbi verzió: {{version}}.",
- "See what’s new →": "Újdonságok megtekintése →",
  "Coaster can’t see websites yet.": "A Coaster még nem lát webhelyeket.",
  "Grant site access so Nostr apps can use your signer.": "Adjon webhely-hozzáférést, hogy a Nostr-alkalmazások használhassák az aláírót.",
  "Grant access": "Hozzáférés megadása",
@@ -776,5 +775,6 @@
  "This message contains your own private key": "Ez az üzenet a saját privát kulcsodat tartalmazza",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "Ez {{name}} kulcsa. Bármely oldal, amely elolvassa, irányíthatja a fiókot.",
  "If you allow it, this site won’t ask about this message again.": "Ha engedélyezed, ez az oldal nem kérdez rá többet erre az üzenetre.",
- "With": "Vele"
+ "With": "Vele",
+ "What’s new →": "Újdonságok →"
 }

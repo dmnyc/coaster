@@ -724,7 +724,6 @@
  "Coaster updated to {{version}}.": "Coaster se actualizó a {{version}}.",
  "Updated to {{version}}": "Actualizado a {{version}}",
  "You were on {{version}}.": "Tenías la {{version}}.",
- "See what’s new →": "Ver las novedades →",
  "Coaster can’t see websites yet.": "Coaster aún no puede ver los sitios web.",
  "Grant site access so Nostr apps can use your signer.": "Permite el acceso a sitios para que las apps de Nostr puedan usar tu firmador.",
  "Grant access": "Permitir acceso",
@@ -776,5 +775,6 @@
  "This message contains your own private key": "Este mensaje contiene tu propia clave privada",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "Es la clave de {{name}}. Cualquier sitio que la lea puede controlar la cuenta.",
  "If you allow it, this site won’t ask about this message again.": "Si lo permites, este sitio no volverá a preguntar por este mensaje.",
- "With": "Con"
+ "With": "Con",
+ "What’s new →": "Novedades →"
 }

@@ -697,8 +697,7 @@
  "Locked since your browser closed.": "ล็อกตั้งแต่ปิดเบราว์เซอร์",
  "Coaster updated to {{version}}.": "Coaster อัปเดตเป็น {{version}} แล้ว",
  "Updated to {{version}}": "อัปเดตเป็น {{version}} แล้ว",
- "You were on {{version}}.": "คุณใช้เวอร์ชัน {{version}} ก่อนหน้านี้",
- "See what’s new →": "ดูมีอะไรใหม่ →",
+ "You were on {{version}}.": "ก่อนหน้านี้: {{version}}",
  "Coaster can’t see websites yet.": "Coaster ยังมองไม่เห็นเว็บไซต์",
  "Grant site access so Nostr apps can use your signer.": "ให้สิทธิ์เข้าถึงไซต์เพื่อให้แอป Nostr ใช้ตัวลงนามของคุณได้",
  "Grant access": "ให้สิทธิ์เข้าถึง",
@@ -748,5 +747,6 @@
  "This message contains your own private key": "ข้อความนี้มีคีย์ส่วนตัวของคุณเอง",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "นี่คือคีย์ของ {{name}} เว็บไซต์ใดก็ตามที่อ่านคีย์นี้สามารถควบคุมบัญชีได้",
  "If you allow it, this site won’t ask about this message again.": "หากคุณอนุญาต เว็บไซต์นี้จะไม่ถามเกี่ยวกับข้อความนี้อีก",
- "With": "กับ"
+ "With": "กับ",
+ "What’s new →": "มีอะไรใหม่ →"
 }

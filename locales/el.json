@@ -723,8 +723,7 @@
  "Locked since your browser closed.": "Κλειδώθηκε μετά το κλείσιμο του προγράμματος περιήγησης.",
  "Coaster updated to {{version}}.": "Το Coaster ενημερώθηκε στην έκδοση {{version}}.",
  "Updated to {{version}}": "Ενημερώθηκε στην έκδοση {{version}}",
- "You were on {{version}}.": "Η προηγούμενη έκδοση ήταν η {{version}}.",
- "See what’s new →": "Δείτε τι νέο υπάρχει →",
+ "You were on {{version}}.": "Πριν: {{version}}.",
  "Coaster can’t see websites yet.": "Το Coaster δεν βλέπει ακόμη ιστότοπους.",
  "Grant site access so Nostr apps can use your signer.": "Παραχωρήστε πρόσβαση σε ιστότοπους ώστε οι εφαρμογές Nostr να χρησιμοποιούν το εργαλείο υπογραφής σας.",
  "Grant access": "Παραχώρηση πρόσβασης",
@@ -776,5 +775,6 @@
  "This message contains your own private key": "Αυτό το μήνυμα περιέχει το δικό σας ιδιωτικό κλειδί",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "Είναι το κλειδί του λογαριασμού {{name}}. Όποιος ιστότοπος το διαβάσει μπορεί να ελέγχει τον λογαριασμό.",
  "If you allow it, this site won’t ask about this message again.": "Αν το επιτρέψετε, αυτός ο ιστότοπος δεν θα ρωτήσει ξανά για αυτό το μήνυμα.",
- "With": "Με"
+ "With": "Με",
+ "What’s new →": "Τι νέο υπάρχει →"
 }

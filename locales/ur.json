@@ -724,7 +724,6 @@
  "Coaster updated to {{version}}.": "Coaster {{version}} پر اپ ڈیٹ ہو گیا۔",
  "Updated to {{version}}": "{{version}} پر اپ ڈیٹ ہو گیا",
  "You were on {{version}}.": "آپ پہلے {{version}} پر تھے۔",
- "See what’s new →": "نیا کیا ہے دیکھیں ←",
  "Coaster can’t see websites yet.": "Coaster ابھی ویب سائٹس نہیں دیکھ سکتا۔",
  "Grant site access so Nostr apps can use your signer.": "سائٹ تک رسائی دیں تاکہ Nostr ایپس آپ کا سائنر استعمال کر سکیں۔",
  "Grant access": "رسائی دیں",
@@ -776,5 +775,6 @@
  "This message contains your own private key": "اس پیغام میں آپ کی اپنی پرائیویٹ کلید ہے",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "یہ {{name}} کی کلید ہے۔ اسے پڑھنے والی کوئی بھی سائٹ اکاؤنٹ کو کنٹرول کر سکتی ہے۔",
  "If you allow it, this site won’t ask about this message again.": "اگر آپ اجازت دیں تو یہ سائٹ اس پیغام کے بارے میں دوبارہ نہیں پوچھے گی۔",
- "With": "کس کے ساتھ"
+ "With": "کس کے ساتھ",
+ "What’s new →": "نیا کیا ہے ←"
 }

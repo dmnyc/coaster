@@ -697,8 +697,7 @@
  "Locked since your browser closed.": "ブラウザを閉じたためロックされています。",
  "Coaster updated to {{version}}.": "Coasterが{{version}}に更新されました。",
  "Updated to {{version}}": "{{version}}に更新しました",
- "You were on {{version}}.": "以前のバージョンは{{version}}でした。",
- "See what’s new →": "新機能を見る →",
+ "You were on {{version}}.": "以前は{{version}}でした。",
  "Coaster can’t see websites yet.": "Coasterはまだウェブサイトを見ることができません。",
  "Grant site access so Nostr apps can use your signer.": "サイトへのアクセスを許可すると、Nostrアプリがあなたの署名ツールを使えるようになります。",
  "Grant access": "アクセスを許可",
@@ -748,5 +747,6 @@
  "This message contains your own private key": "このメッセージにはあなた自身の秘密鍵が含まれています",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "これは {{name}} の鍵です。読み取ったサイトはアカウントを操作できます。",
  "If you allow it, this site won’t ask about this message again.": "許可すると、このサイトはこのメッセージについて今後確認しません。",
- "With": "相手"
+ "With": "相手",
+ "What’s new →": "新機能 →"
 }

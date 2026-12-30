@@ -698,7 +698,6 @@
  "Coaster updated to {{version}}.": "Coaster 已更新至 {{version}}。",
  "Updated to {{version}}": "已更新至 {{version}}",
  "You were on {{version}}.": "之前的版本是 {{version}}。",
- "See what’s new →": "查看更新内容 →",
  "Coaster can’t see websites yet.": "Coaster 目前还看不到网站。",
  "Grant site access so Nostr apps can use your signer.": "授予网站访问权限，Nostr 应用才能使用你的签名器。",
  "Grant access": "授予权限",
@@ -748,5 +747,6 @@
  "This message contains your own private key": "这条消息含有您自己的私钥",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "这是 {{name}} 的私钥。任何读取它的网站都能控制该账户。",
  "If you allow it, this site won’t ask about this message again.": "允许后，此网站不会再询问这条消息。",
- "With": "对方"
+ "With": "对方",
+ "What’s new →": "更新内容 →"
 }
