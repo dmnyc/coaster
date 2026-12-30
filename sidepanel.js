@@ -100,7 +100,7 @@
       h('h2.news-title', { id: 'news-title' }, icon('sparkle'), h('span', null, t('Updated to {{version}}', { version: update.to }))),
       h('div.news-row', null,
         update.from ? h('p', null, t('You were on {{version}}.', { version: update.from })) : null,
-        h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('See what’s new →'))),
+        h('a', { href: SITE + '/coaster/releases#v' + update.to, target: '_blank', rel: 'noopener noreferrer', onclick: done }, t('What’s new →'))),
       iconButton('close', t('Dismiss'), done));
     return el;
   }

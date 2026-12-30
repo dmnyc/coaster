@@ -497,6 +497,12 @@ const SECRET_RELEASE_WALLET = 'own-wallets';
 // The cards already on screen, so reads made at the same moment wait on one answer.
 const secretReleasesAsking = new Map();
 
+// The name a card gives one of the accounts saved here: its own, or its short npub.
+function accountLabel(accounts, pubkey) {
+  const a = (accounts || []).find((x) => x.pubkey === pubkey);
+  const npub = self.NostrTools.nip19.npubEncode(pubkey);
+  return (a && a.name) || npub.slice(0, 10) + '…' + npub.slice(-6);
+}
 async function secretFingerprint(host, pubkey, text) {
   const bytes = new TextEncoder().encode(host + '\n' + pubkey + '\n' + text);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -1065,7 +1071,7 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
         deletionCount, // how many things a kind 5 names, for the card's row
         destructive, // null, or { kind, type, from, to, lost, fields, message }
         suspicious, // null, or { type: 'script-injection' | 'secret-leak', secretKind? }
-        secretWarning, // null, or { direction: 'encrypt' | 'decrypt', kind }
+        secretWarning, // null, or { direction: 'encrypt', kind }; a read's comes later, once it is decrypted
         sensitiveAppData,
         level: await PERMS.getLevel(activePubkey, host),
         otherAccounts: otherAccounts && otherAccounts.length ? otherAccounts : null,
@@ -1229,13 +1235,22 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
       // It is still a card, past Trusted and Auto-sign, because a compromised client that
       // never used your wallet reads it the same way. A page can also be signed in from before
       // Coaster was here, so its first request is this read: the card just allowed for it, or
-      // Trust, counts as a login does, as it will below when the site is recorded. The red
-      // warning stays, asked once per secret, for a private key or signer link, and for a
-      // secret someone else encrypted to you.
+      // Trust, counts as a login does, as it will below when the site is recorded.
       // A recovery phrase of your own gets the same calm card in its own words. Its Allow covers
       // that phrase alone, never the next one: a connection can be cut off, but a phrase that got
       // out cannot be taken back.
-      const walletHere = !!decryptedSecret && (decryptedSecret.kind === 'wallet' || decryptedSecret.kind === 'seed') &&
+      // WHOSE KEY IT IS DECIDES THE COLOR. Red is for the key to one of the accounts saved here:
+      // whoever reads that has the account. Every other secret (a wallet connection or signer link
+      // in a message, a key that is not yours) turns up in ordinary use, as an app opens the
+      // messages of the account that signed in, so it gets a calm card, asked once for that text.
+      // It is still a card, past Trusted and Auto-sign: a compromised client asks the same way.
+      const holder = decryptedSecret
+        ? POLICY.whosePrivateKey(result, (nsec) => {
+          const key = self.NostrTools.nip19.decode(nsec);
+          return key.type === 'nsec' ? self.NostrTools.getPublicKey(key.data) : '';
+        }, ((await KS.getState()).accounts || []).map((a) => a.pubkey))
+        : { own: '', whose: '' };
+      const walletHere = !!decryptedSecret && !holder.own && (decryptedSecret.kind === 'wallet' || decryptedSecret.kind === 'seed') &&
         isSelfPeer && (hostAuthorized || needApproval || status === 'allow');
       const ownFp = decryptedSecret ? await secretFingerprint(host, activePubkey, result) : '';
       const releaseFp = walletHere && decryptedSecret.kind === 'wallet' ? SECRET_RELEASE_WALLET : ownFp;
@@ -1286,7 +1301,10 @@ async function handleNostrRpc(method, params, host, sendResponse, originWindowId
               autoLockNever: resolveSettings(releaseSettings).autoLockMinutes === 0,
               destructive: null,
               suspicious: null,
-              secretWarning: { direction: walletHere ? 'read-wallet' : 'decrypt', kind: decryptedSecret.kind },
+              secretWarning: holder.own
+                ? { direction: 'decrypt', kind: 'private-key', name: accountLabel(releaseSt.accounts, holder.own) }
+                : walletHere ? { direction: 'read-wallet', kind: decryptedSecret.kind }
+                    : { direction: 'read-secret', kind: decryptedSecret.kind, whose: decryptedSecret.kind === 'private-key' ? holder.whose : '' },
               level: await PERMS.getLevel(activePubkey, host),
               otherAccounts: null,
             }, originWindowId);

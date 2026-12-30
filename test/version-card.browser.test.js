@@ -41,19 +41,22 @@ test('the card after an update', { timeout: 60000 }, async (t) => {
     assert.deepEqual(seen, { title: 'Updated to ' + NOW, body: 'You were on 0.9.0.', link: 'https://sidecar.top/coaster/releases#v' + NOW, wide: false });
   });
 
-  await t.test('the version you came from and the link share a line, and a long language wraps inside the card', async () => {
-    const row = () => x.evaluate(`(() => { const n = document.querySelector('.news').getBoundingClientRect(), p = document.querySelector('.news p').getBoundingClientRect(), a = document.querySelector('.news a').getBoundingClientRect(); return { same: Math.abs(p.bottom - a.bottom) < 3, apart: a.left - p.right, inside: a.right <= n.right - 10 && a.left >= n.left + 10 && p.right <= n.right - 10 && a.bottom <= n.bottom - 8 }; })()`);
-    const en = await row();
-    assert.ok(en.same && en.apart >= 12 && en.inside, JSON.stringify(en));
+  await t.test('the version you came from and the link share a line in every language', async () => {
+    const row = () => x.evaluate(`(() => { const n = document.querySelector('.news').getBoundingClientRect(), p = document.querySelector('.news p').getBoundingClientRect(), a = document.querySelector('.news a').getBoundingClientRect(); return { same: Math.abs(p.bottom - a.bottom) < 4, apart: Math.max(a.left - p.right, p.left - a.right), inside: Math.max(a.right, p.right) <= n.right - 10 && Math.min(a.left, p.left) >= n.left + 10 && a.bottom <= n.bottom - 8 }; })()`);
+    const say = ([from, link], dir) => x.evaluate(`(() => { document.documentElement.dir = '${dir}'; const n = document.querySelector('.news'); n.querySelector('p').textContent = ${JSON.stringify(from)}; n.querySelector('a').textContent = ${JSON.stringify(link)}; })()`);
     const was = await x.evaluate(`(() => { const n = document.querySelector('.news'); return [n.querySelector('p').textContent, n.querySelector('a').textContent]; })()`);
-    const say = ([from, link]) => x.evaluate(`(() => { const n = document.querySelector('.news'); n.querySelector('p').textContent = ${JSON.stringify(from)}; n.querySelector('a').textContent = ${JSON.stringify(link)}; })()`);
-    for (const file of fs.readdirSync(path.join(__dirname, '../locales')).filter((f) => f !== 'en-GB.json')) {
-      const words = require('../locales/' + file);
-      await say([words['You were on {{version}}.'].replace('{{version}}', '10.10.10'), words['See what’s new →']]);
-      const at = await row();
-      assert.ok(at.inside, file + ' ' + JSON.stringify(at));
+    for (const width of [320, 360]) {
+      await x.size({ width, height: 740 });
+      const en = await row();
+      assert.ok(en.same && en.apart >= 12 && en.inside, width + ' ' + JSON.stringify(en));
+      for (const file of fs.readdirSync(path.join(__dirname, '../locales')).filter((f) => f !== 'en-GB.json')) {
+        const words = require('../locales/' + file);
+        await say([words['You were on {{version}}.'].replace('{{version}}', '1.2.10'), words['What’s new →']], /^(ar|fa|he|ur)\./.test(file) ? 'rtl' : 'ltr');
+        const at = await row();
+        assert.ok(at.same && at.apart >= 12 && at.inside, file + ' at ' + width + ' ' + JSON.stringify(at));
+      }
+      await say(was, 'ltr');
     }
-    await say(was);
   });
 
   await t.test('it waits behind the lock', async () => {
