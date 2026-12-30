@@ -1,6 +1,6 @@
 {
   "name": "coaster",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "description": "A simple multi-account Nostr signer with a Lightning wallet for each account, in your browser sidebar",
   "scripts": {

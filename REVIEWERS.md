@@ -9,11 +9,11 @@ folder loads unpacked in either, and each package keeps its own browser’s.
 With `git`, `node` 18 or later and `zip`, on a clean checkout:
 
 ```sh
-git checkout v1.2.1
+git checkout v1.2.2
 npm run package
 ```
 
-This writes `dist/coaster-1.2.1-chrome.zip`, `-firefox.zip` and `-source.zip` and prints their
+This writes `dist/coaster-1.2.2-chrome.zip`, `-firefox.zip` and `-source.zip` and prints their
 SHA-256. Files carry the commit’s date and are added in sorted order, so the same tag gives the
 same bytes. Compression can differ between versions of `zip`; the files inside do not. There are no
 dependencies to install.
