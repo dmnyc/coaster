@@ -761,5 +761,11 @@
  "QR code": "QR kodu",
  "QR code brightness": "QR kodunun parlaklığı",
  "Enlarge QR code": "QR kodunu büyüt",
- "Shrink QR code": "QR kodunu küçült"
+ "Shrink QR code": "QR kodunu küçült",
+ "under a minute": "bir dakikadan az",
+ "{{count}} min": "{{count}} dk",
+ "{{count}} h": "{{count}} sa",
+ "Expires in {{time}}": "{{time}} sonra sona erer",
+ "{{count}} day_one": "{{count}} gün",
+ "{{count}} day_other": "{{count}} gün"
 }

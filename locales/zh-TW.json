@@ -734,5 +734,10 @@
  "QR code": "QR 碼",
  "QR code brightness": "QR 碼亮度",
  "Enlarge QR code": "放大 QR 碼",
- "Shrink QR code": "縮小 QR 碼"
+ "Shrink QR code": "縮小 QR 碼",
+ "under a minute": "不到 1 分鐘",
+ "{{count}} min": "{{count}} 分鐘",
+ "{{count}} h": "{{count}} 小時",
+ "Expires in {{time}}": "{{time}}後到期",
+ "{{count}} day_other": "{{count}} 天"
 }

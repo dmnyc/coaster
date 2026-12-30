@@ -761,5 +761,11 @@
  "QR code": "Κωδικός QR",
  "QR code brightness": "Φωτεινότητα κωδικού QR",
  "Enlarge QR code": "Μεγέθυνση κωδικού QR",
- "Shrink QR code": "Σμίκρυνση κωδικού QR"
+ "Shrink QR code": "Σμίκρυνση κωδικού QR",
+ "under a minute": "λιγότερο από ένα λεπτό",
+ "{{count}} min": "{{count}} λ.",
+ "{{count}} h": "{{count}} ώ.",
+ "Expires in {{time}}": "Λήγει σε {{time}}",
+ "{{count}} day_one": "{{count}} ημέρα",
+ "{{count}} day_other": "{{count}} ημέρες"
 }

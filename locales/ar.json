@@ -869,5 +869,15 @@
  "QR code": "رمز QR",
  "QR code brightness": "سطوع رمز QR",
  "Enlarge QR code": "تكبير رمز QR",
- "Shrink QR code": "تصغير رمز QR"
+ "Shrink QR code": "تصغير رمز QR",
+ "under a minute": "أقل من دقيقة",
+ "{{count}} min": "{{count}} د",
+ "{{count}} h": "{{count}} س",
+ "Expires in {{time}}": "تنتهي الصلاحية خلال {{time}}",
+ "{{count}} day_few": "{{count}} أيام",
+ "{{count}} day_many": "{{count}} يومًا",
+ "{{count}} day_one": "يوم واحد",
+ "{{count}} day_two": "يومان",
+ "{{count}} day_zero": "{{count}} يوم",
+ "{{count}} day_other": "{{count}} يوم"
 }

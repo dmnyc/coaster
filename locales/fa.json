@@ -761,5 +761,11 @@
  "QR code": "کد QR",
  "QR code brightness": "روشنایی کد QR",
  "Enlarge QR code": "بزرگ کردن کد QR",
- "Shrink QR code": "کوچک کردن کد QR"
+ "Shrink QR code": "کوچک کردن کد QR",
+ "under a minute": "کمتر از یک دقیقه",
+ "{{count}} min": "{{count}} دقیقه",
+ "{{count}} h": "{{count}} ساعت",
+ "Expires in {{time}}": "{{time}} دیگر منقضی می‌شود",
+ "{{count}} day_one": "{{count}} روز",
+ "{{count}} day_other": "{{count}} روز"
 }

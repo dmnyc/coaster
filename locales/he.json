@@ -761,5 +761,11 @@
  "QR code": "קוד QR",
  "QR code brightness": "בהירות קוד ה-QR",
  "Enlarge QR code": "הגדלת קוד ה-QR",
- "Shrink QR code": "הקטנת קוד ה-QR"
+ "Shrink QR code": "הקטנת קוד ה-QR",
+ "under a minute": "פחות מדקה",
+ "{{count}} min": "{{count}} דק׳",
+ "{{count}} h": "{{count}} שע׳",
+ "Expires in {{time}}": "פג תוקף בעוד {{time}}",
+ "{{count}} day_one": "{{count}} יום",
+ "{{count}} day_other": "{{count}} ימים"
 }

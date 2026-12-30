@@ -431,7 +431,7 @@
     const npub = h('p.mono.note', null, UI.shortNpub({ pubkey }));
     const show = (p) => person.replaceChildren(h('div.halo', null, UI.avatar({ pubkey, ...p }, 'big')), h('h2.arrived.name', { dir: 'auto' }, nameOf({ pubkey, ...p })), npub);
     // Until a profile arrives: a ring turning around the picture, and a bar where the name goes.
-    person.append(h('div.halo.looking', null, UI.avatar({ pubkey }, 'big')), h('h2.placeholder', { 'aria-hidden': 'true' }), npub);
+    person.append(h('div.halo.looking', null, UI.avatar({ pubkey }, 'big')), h('h2.sk.placeholder', { 'aria-hidden': 'true' }), npub);
     const state = h('p.note.lookup', { role: 'status' }, t('Looking for its profile…'));
     const slow = setTimeout(() => { state.textContent = t('Still looking. Some relays are slow to answer.'); }, SLOW_MS);
     let profile = null;

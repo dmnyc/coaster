@@ -30,7 +30,7 @@ test('sending', { timeout: 90000 }, async (t) => {
     assert.equal(await button(), 'Pay');
     await type(0, invoice(21, 'two coffees'));
     await reads('Pay 21 sats');
-    assert.match(await x.evaluate(`document.querySelector('${TOP} .asks').innerText`), /21\s*sats\s*two coffees/);
+    assert.match(await x.evaluate(`document.querySelector('${TOP} .asks').innerText`), /21\s*sats\s*Expires in 1 h\s*two coffees/);
     await shot('send-invoice');
     await press();
     await done(21);

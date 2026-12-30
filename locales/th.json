@@ -734,5 +734,10 @@
  "QR code": "QR code",
  "QR code brightness": "ความสว่างของ QR code",
  "Enlarge QR code": "ขยาย QR code",
- "Shrink QR code": "ย่อ QR code"
+ "Shrink QR code": "ย่อ QR code",
+ "under a minute": "ไม่ถึงหนึ่งนาที",
+ "{{count}} min": "{{count}} นาที",
+ "{{count}} h": "{{count}} ชม.",
+ "Expires in {{time}}": "หมดอายุใน {{time}}",
+ "{{count}} day_other": "{{count}} วัน"
 }
