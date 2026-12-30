@@ -83,7 +83,11 @@ test('reading your own wallet', { timeout: 90000 }, async (t) => {
       const answer = await read(one, ct, from);
       const card = await says(ask);
       assert.match(card, note);
-      assert.match(card, /\bWith\b/);
+      assert.match(card, /\bWith npub1/);
+      assert.match(card, { wallet: /^Wallet connection$/m, signer: /^Remote signer$/m, phrase: /^Recovery phrase$/m }[name] || /^Private key$/m);
+      assert.doesNotMatch(card, /Signing as/); // it signs nothing
+      assert.equal(await x.evaluate(`document.querySelector('#approval .secret-icon .icon').classList[1]`),
+        'icon-' + ({ wallet: 'wallet', signer: 'link', phrase: 'list' }[name] || 'key'));
       assert.doesNotMatch(card, /I understand|Trust|nsec1/);
       if (process.env.SHOTS) { await sleep(400); await x.screenshot(process.env.SHOTS + 'secret-' + name + '.png', { width: 360, height: 640 }); await x.size(); }
       await x.press('Allow');

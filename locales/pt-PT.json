@@ -775,6 +775,8 @@
  "This message contains your own private key": "Esta mensagem contém a sua própria chave privada",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "É a chave de {{name}}. Qualquer site que a leia pode controlar a conta.",
  "If you allow it, this site won’t ask about this message again.": "Se permitir, este site não voltará a perguntar por esta mensagem.",
- "With": "Com",
+ "With {{name}}": "Com {{name}}",
+ "Remote signer": "Assinador remoto",
+ "Recovery phrase": "Frase de recuperação",
  "What’s new →": "Novidades →"
 }

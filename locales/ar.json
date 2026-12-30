@@ -887,6 +887,8 @@
  "This message contains your own private key": "تحتوي هذه الرسالة على مفتاحك الخاص",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "إنه مفتاح {{name}}. أي موقع يقرؤه يمكنه التحكم في الحساب.",
  "If you allow it, this site won’t ask about this message again.": "إذا سمحت به، فلن يسألك هذا الموقع عن هذه الرسالة مرة أخرى.",
- "With": "مع",
+ "With {{name}}": "مع {{name}}",
+ "Remote signer": "موقّع عن بُعد",
+ "Recovery phrase": "عبارة الاسترداد",
  "What’s new →": "الجديد ←"
 }

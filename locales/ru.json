@@ -440,7 +440,7 @@
  "Connect a wallet": "Подключить кошелёк",
  "The saved wallet connection can’t be read. Connect it again.": "Не удаётся прочитать сохранённое подключение кошелька. Подключите его снова.",
  "This account gets a wallet of its own. Make a connection in a wallet that supports Nostr Wallet Connect, such as Alby Hub, Zeus, Rizful or Blitz, and paste it here.": "У этого аккаунта будет собственный кошелёк. Создайте подключение в кошельке с поддержкой Nostr Wallet Connect, например Alby Hub, Zeus, Rizful или Blitz, и вставьте его сюда.",
- "Wallet connection": "Подключение кошелька",
+ "Wallet connection": "Связь с кошельком",
  "It can spend from your wallet, so set a limit on it there.": "Оно позволяет тратить средства из вашего кошелька, поэтому задайте там лимит для него.",
  "Connect": "Подключить",
  "Save it anyway": "Всё равно сохранить",
@@ -831,6 +831,8 @@
  "This message contains your own private key": "В этом сообщении ваш собственный приватный ключ",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "Это ключ от аккаунта {{name}}. Любой сайт, который его прочитает, сможет управлять аккаунтом.",
  "If you allow it, this site won’t ask about this message again.": "Если вы разрешите, этот сайт больше не спросит об этом сообщении.",
- "With": "С кем",
+ "With {{name}}": "С {{name}}",
+ "Remote signer": "Удалённый подписант",
+ "Recovery phrase": "Сид-фраза",
  "What’s new →": "Что нового →"
 }

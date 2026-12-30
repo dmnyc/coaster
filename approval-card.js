@@ -37,6 +37,19 @@
     return whose + tSec('Apps open your messages when you sign in. Allow this only if you trust this site with the key. It won’t ask again for this message.');
   }
 
+  // What the site wants to read, with its icon, in the box under the account. Only on a card that opens
+  // a text holding a secret: those sign nothing, so the account needs no Signing as above it.
+  const SECRET_ICONS = { wallet: 'wallet', signer: 'link', seed: 'list', 'private-key': 'key' };
+  function secretName(kind) {
+    if (kind === 'wallet') return tSec('Wallet connection');
+    if (kind === 'signer') return tSec('Remote signer');
+    if (kind === 'seed') return tSec('Recovery phrase');
+    return tSec('Private key');
+  }
+  function readsSecret(data) {
+    return !!(data && data.secretWarning && data.secretWarning.direction !== 'encrypt');
+  }
+
   function askText(data, count) {
     const m = data.method;
     if (data.refused) return tSec('asked for a payment Coaster can’t make');
@@ -354,7 +367,7 @@
         }, ...inside, icon('chevron'));
         box.append(line);
       } else box.append(h('div.account-line', null, ...inside));
-      accountBox.replaceChildren(h('div.block-label', null, payment ? tSec('Paying from') : tSec('Signing as')), box);
+      accountBox.replaceChildren(...(readsSecret(data) ? [] : [h('div.block-label', null, payment ? tSec('Paying from') : tSec('Signing as'))]), box);
       bindBox.hidden = !(payment && payer);
       if (bindBox.hidden) bind.checked = false;
       else bindBox.lastChild.textContent = t('Use {{name}} for all further payments on this site', { name: nameOf(picked) });
@@ -491,7 +504,14 @@
       if (payment) about.append(...paymentBody(data));
       else if (!single && members.length) about.append(...batchBody(members));
       else if (data.method === 'signEvent') about.append(...eventBody(data).filter(Boolean));
-      else if (isDecrypt(data.method)) about.append(row(data.secretWarning && data.params && data.params.pubkey !== data.activePubkey ? tSec('With') : tSec('From'), peer()));
+      else if (readsSecret(data)) {
+        // A message in a conversation may be one you sent, so it says With and not From. One you
+        // sealed to yourself names nobody: the account is right above.
+        const kind = data.secretWarning.kind;
+        about.append(h('div.secret-item', null, h('span.secret-icon', null, icon(SECRET_ICONS[kind] || 'key')),
+          h('span.who', null, h('span.who-name', null, secretName(kind)),
+            data.params && data.params.pubkey !== data.activePubkey ? h('span.who-sub', null, tSec('With {{name}}', { name: peer() })) : null)));
+      } else if (isDecrypt(data.method)) about.append(row(tSec('From'), peer()));
       else if (isEncrypt(data.method)) {
         about.append(row(tSec('To'), peer()));
         const plain = String((data.params && data.params.plaintext) || '');

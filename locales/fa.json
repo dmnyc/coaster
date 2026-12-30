@@ -775,6 +775,8 @@
  "This message contains your own private key": "این پیام کلید خصوصی خود شما را در بر دارد",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "این کلیدِ {{name}} است. هر سایتی که آن را بخواند می‌تواند حساب را کنترل کند.",
  "If you allow it, this site won’t ask about this message again.": "اگر اجازه دهید، این سایت دربارهٔ این پیام دوباره نمی‌پرسد.",
- "With": "با",
+ "With {{name}}": "با {{name}}",
+ "Remote signer": "امضاکننده از راه دور",
+ "Recovery phrase": "عبارت بازیابی",
  "What’s new →": "تازه‌ها ←"
 }

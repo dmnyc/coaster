@@ -420,7 +420,7 @@
  "Connect a wallet": "Connecter un portefeuille",
  "The saved wallet connection can’t be read. Connect it again.": "La connexion de portefeuille enregistrée est illisible. Reconnectez le portefeuille.",
  "This account gets a wallet of its own. Make a connection in a wallet that supports Nostr Wallet Connect, such as Alby Hub, Zeus, Rizful or Blitz, and paste it here.": "Ce compte aura son propre portefeuille. Créez une connexion dans un portefeuille compatible avec Nostr Wallet Connect, comme Alby Hub, Zeus, Rizful ou Blitz, et collez-la ici.",
- "Wallet connection": "Connexion du portefeuille",
+ "Wallet connection": "Connexion portefeuille",
  "It can spend from your wallet, so set a limit on it there.": "Elle permet de dépenser depuis votre portefeuille : fixez-y une limite.",
  "Connect": "Connecter",
  "Save it anyway": "Enregistrer quand même",
@@ -775,6 +775,8 @@
  "This message contains your own private key": "Ce message contient votre propre clé privée",
  "It’s the key to {{name}}. Any site that reads it can control the account.": "C’est la clé de {{name}}. Tout site qui la lit peut contrôler le compte.",
  "If you allow it, this site won’t ask about this message again.": "Si vous l’autorisez, ce site ne vous le redemandera pas pour ce message.",
- "With": "Avec",
+ "With {{name}}": "Avec {{name}}",
+ "Remote signer": "Signataire distant",
+ "Recovery phrase": "Phrase secrète",
  "What’s new →": "Nouveautés →"
 }
