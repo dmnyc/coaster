@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.1] - Unreleased
+## [1.2.1] - 2026-12-29
 
 - **Send and Receive stay in reach.** Scroll down the Wallet tab, and the small balance at the top has
   them beside it, with the button that hides amounts.
