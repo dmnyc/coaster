@@ -1,6 +1,6 @@
 # Coaster Privacy Policy
 
-_Last updated: 2026-12-27_
+_Last updated: 2027-01-01_
 
 Coaster is a browser extension by Sidecar. It holds your Nostr keys, signs for the sites you
 allow (NIP-07), and connects a Lightning wallet to each account (Nostr Wallet Connect).
@@ -69,9 +69,10 @@ Chrome Web Store User Data Policy, including its Limited Use requirements.
 ## This website
 
 The forms at sidecar.top/coaster/feedback and sidecar.top/coaster/uninstall send what you write to
-the maintainer by email, and nowhere else. Email and npub are optional, and used only to reply. A
-cookie holds the spam check’s answer until you close the browser. To stop floods, the server counts
-messages per network address, stored scrambled, for an hour.
+the maintainer by email, delivered by Resend (resend.com), which keeps a copy for a time. It goes to
+no one else. Email and npub are optional, and used only to reply. A cookie holds the spam check’s
+answer until you close the browser. To stop floods, the server counts messages per network address,
+stored scrambled, for an hour.
 
 ## Permissions
 
